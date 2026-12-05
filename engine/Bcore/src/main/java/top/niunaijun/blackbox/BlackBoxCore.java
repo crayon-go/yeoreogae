@@ -1652,6 +1652,14 @@ public class BlackBoxCore extends ClientConfiguration {
             throw new IllegalArgumentException("ClientConfiguration is null!");
         }
 
+        // [여러개 추가] 최신 targetSdk 에서도 숨겨진 API 접근 허용
+        if (Build.VERSION.SDK_INT >= 28) {
+            try {
+                org.lsposed.hiddenapibypass.HiddenApiBypass.addHiddenApiExemptions("");
+            } catch (Throwable t) {
+                Slog.w(TAG, "HiddenApiBypass failed: " + t);
+            }
+        }
         if(!NativeCore.disableHiddenApi()){
             try {
                 Reflection.unseal(context);

@@ -8,8 +8,8 @@ plugins {
 // 엔진 모듈(Groovy)이 읽는 공통 값
 ext {
     compileSdkVersion = 36
-    // 공간 엔진이 숨겨진 시스템 API에 접근하려면 28로 유지해야 함 (Play 스토어 배포 불가 사유)
-    targetSdkVersion = 28
+    // [실험] HiddenApiBypass 로 숨겨진 API 접근을 열어 Play 기준(36)으로 빌드
+    targetSdkVersion = 36
     minSdk = 26
     hiddenApiBypass = '4.3'
 }

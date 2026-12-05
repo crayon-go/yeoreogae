@@ -107,6 +107,8 @@ dependencies {
     implementation 'com.moandjiezana.toml:toml4j:0.7.2'
 
     implementation 'com.github.tiann:FreeReflection:3.2.2'
+    // [여러개 추가] targetSdk 를 올려도 숨겨진 시스템 API 를 쓸 수 있게 (Android 9+)
+    api 'org.lsposed.hiddenapibypass:hiddenapibypass:6.1'
 
     // ART Offset Verifier instrumented tests
     androidTestImplementation 'androidx.test.ext:junit:1.2.1'
