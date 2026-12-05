@@ -24,3 +24,6 @@ tools/pickle-apk/
 tools/screenshots/
 tools/*.log
 tools/*.apks
+
+# Play 업로드 키 비밀번호
+key.properties

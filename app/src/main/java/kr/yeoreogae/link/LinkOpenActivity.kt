@@ -108,7 +108,8 @@ class LinkOpenActivity : ComponentActivity() {
         if (forwardIfFromSpace()) return
         val payload = parse(intent)
         if (payload == null) { finish(); return }
-        val spaces = AppGraph.repo.spaces.value.filter { canHandle(payload, it.packageName) }
+        val all = AppGraph.repo.spaces.value
+        val spaces = all.filter { canHandle(payload, it.packageName) && kr.yeoreogae.data.License.canOpen(it, all) }
         val subtitle = when (payload) {
             is Payload.Link -> payload.uri.toString()
             is Payload.Text -> payload.text

@@ -23,7 +23,8 @@ object InstalledApps {
         pm.queryIntentActivities(launcher, 0)
             .asSequence()
             .map { it.activityInfo.applicationInfo }
-            .filter { it.packageName != context.packageName }
+            // 여러개 자신(개인용·Play용 모두)은 공간에 넣을 수 없다
+            .filter { it.packageName != context.packageName && !it.packageName.startsWith("kr.yeoreogae") }
             .distinctBy { it.packageName }
             .map {
                 InstalledApp(

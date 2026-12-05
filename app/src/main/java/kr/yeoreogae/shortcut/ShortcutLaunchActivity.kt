@@ -20,6 +20,13 @@ class ShortcutLaunchActivity : Activity() {
             finish()
             return
         }
+        if (!kr.yeoreogae.data.License.canOpen(space, AppGraph.repo.spaces.value)) {
+            Toast.makeText(this, "이 공간은 영구 이용권이 있어야 열 수 있어요", Toast.LENGTH_LONG).show()
+            startActivity(android.content.Intent(this, kr.yeoreogae.ui.MainActivity::class.java)
+                .addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK))
+            finish()
+            return
+        }
         val app = applicationContext
         scope.launch {
             val err = AppGraph.repo.open(space)

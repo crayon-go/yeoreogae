@@ -121,6 +121,8 @@ fun HomeScreen(
     val scope = rememberCoroutineScope()
 
     LaunchedEffect(Unit) { vm.messages.collect { Toast.makeText(ctx, it, Toast.LENGTH_SHORT).show() } }
+    LaunchedEffect(Unit) { vm.needLicense.collect { onNeedLicense() } }
+    val lifetime by License.hasLifetime.collectAsStateWithLifecycle()
 
     // Android 13+: 공간 안 앱의 알림을 보여 주려면 '여러개'가 알림 권한을 받아야 한다 (처음 한 번만 물어봄)
     val notifPermission = androidx.activity.compose.rememberLauncherForActivityResult(
@@ -208,6 +210,7 @@ fun HomeScreen(
                 items(groups, key = { it.packageName }) { g ->
                     AppGroupCard(
                         group = g,
+                        locked = if (lifetime) emptySet() else spaces.filterNot { License.canOpen(it, spaces) }.map { it.id }.toSet(),
                         sourceMissing = g.packageName in missing,
                         counts = counts,
                         selecting = selecting,
@@ -360,6 +363,7 @@ private fun RecentStrip(recent: List<Space>, counts: Map<Long, Int>, onOpen: (Sp
 @Composable
 private fun AppGroupCard(
     group: AppGroup,
+    locked: Set<Long>,
     sourceMissing: Boolean,
     counts: Map<Long, Int>,
     selecting: Boolean,
@@ -403,7 +407,8 @@ private fun AppGroupCard(
                 Spacer(Modifier.width(14.dp))
                 Column(Modifier.weight(1f)) {
                     EllipsisText(s.displayName, Yt.Body.copy(fontWeight = FontWeight.SemiBold))
-                    Text(relativeTime(s.lastUsedAt), style = Yt.Caption)
+                    if (s.id in locked) Text("영구 이용권이 있어야 열 수 있어요", style = Yt.Caption.copy(color = Yc.Brand))
+                    else Text(relativeTime(s.lastUsedAt), style = Yt.Caption)
                 }
                 if (!s.notificationsEnabled) {
                     Icon(Icons.Rounded.NotificationsOff, "알림 꺼짐", tint = Yc.Hint, modifier = Modifier.size(18.dp))

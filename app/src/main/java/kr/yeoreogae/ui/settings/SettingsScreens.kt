@@ -196,6 +196,10 @@ fun GuideScreen(onBack: () -> Unit) {
 fun PaywallScreen(onClose: () -> Unit) {
     val ctx = LocalContext.current
     val lifetime by License.hasLifetime.collectAsStateWithLifecycle()
+    androidx.compose.runtime.LaunchedEffect(Unit) {
+        License.refresh()
+        License.events.collect { Toast.makeText(ctx, it, Toast.LENGTH_LONG).show() }
+    }
     Column(Modifier.fillMaxSize().background(Yc.Bg).statusBarsPadding().navigationBarsPadding()) {
         Row(Modifier.fillMaxWidth().padding(8.dp), horizontalArrangement = Arrangement.End) {
             RoundIconButton(Icons.Rounded.Close, "닫기", onClose)
@@ -235,17 +239,23 @@ fun PaywallScreen(onClose: () -> Unit) {
             VSpace(16.dp)
         }
         Column(Modifier.padding(horizontal = 20.dp, vertical = 16.dp)) {
-            PrimaryButton(if (lifetime) "이용권 사용 중" else "${License.PRICE_LABEL} · 영구 이용권 구매", enabled = !lifetime) {
-                when (val r = License.purchase()) {
-                    License.PurchaseResult.Done -> Toast.makeText(ctx, "이용권이 적용됐어요", Toast.LENGTH_SHORT).show()
-                    is License.PurchaseResult.Unavailable -> Toast.makeText(ctx, r.reason, Toast.LENGTH_SHORT).show()
-                }
+            val price by License.price.collectAsStateWithLifecycle()
+            PrimaryButton(
+                when {
+                    lifetime -> "이용권 사용 중"
+                    price != null -> "$price · 영구 이용권 구매"
+                    else -> "영구 이용권 구매"
+                },
+                enabled = !lifetime,
+            ) {
+                (ctx as? android.app.Activity)?.let { License.purchase(it) }
             }
             VSpace(10.dp)
             SecondaryButton("구매 복원") {
-                when (val r = License.restore()) {
-                    License.PurchaseResult.Done -> Toast.makeText(ctx, "이미 이용권이 있어요", Toast.LENGTH_SHORT).show()
-                    is License.PurchaseResult.Unavailable -> Toast.makeText(ctx, r.reason, Toast.LENGTH_SHORT).show()
+                License.refresh { restored ->
+                    android.os.Handler(android.os.Looper.getMainLooper()).post {
+                        Toast.makeText(ctx, if (restored) "이용권을 복원했어요" else "이 Google 계정으로 산 이용권이 없어요", Toast.LENGTH_SHORT).show()
+                    }
                 }
             }
         }

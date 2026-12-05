@@ -64,7 +64,15 @@ class HomeViewModel(app: Application) : AndroidViewModel(app) {
 
     private fun selectedSpaces() = spaces.value.filter { it.id in _selected.value }
 
+    /** 이용권이 필요한 공간을 열려고 할 때 */
+    private val _needLicense = MutableSharedFlow<Unit>(extraBufferCapacity = 1)
+    val needLicense: SharedFlow<Unit> = _needLicense.asSharedFlow()
+
     fun open(space: Space) = viewModelScope.launch {
+        if (!kr.yeoreogae.data.License.canOpen(space, spaces.value)) {
+            _needLicense.tryEmit(Unit)
+            return@launch
+        }
         if (repo.isSourceMissing(space)) {
             toast("원본 앱이 폰에서 삭제돼서 열 수 없어요. 앱을 다시 설치해 주세요.")
             return@launch
