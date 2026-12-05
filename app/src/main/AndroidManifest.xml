@@ -2,59 +2,93 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
-    <!-- 공간에 넣을 앱 목록을 읽기 위해 필요 -->
-    <uses-permission
-        android:name="android.permission.QUERY_ALL_PACKAGES"
-        tools:ignore="QueryAllPackagesPermission" />
-    <uses-permission android:name="com.android.launcher.permission.INSTALL_SHORTCUT" />
-    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
-
     <!--
-        공간 안의 앱은 '여러개'의 권한으로 실행되므로, 요즘 앱들이 쓰는 일반 권한을 미리 선언해 둔다.
-        (빠져 있으면 예: 피클이 setHideOverlayWindows 에서 SecurityException 으로 멈춤)
+        권한 (Play 정책에 맞게 고른 목록)
+        공간 안의 앱은 '여러개'의 권한으로 실행되므로, 일반적인 앱이 쓰는 권한을 '여러개'가 선언한다.
+        위험 권한(카메라·위치 등)은 공간 안의 앱이 실제로 요청할 때만 사용자에게 허용 창이 뜬다.
+        넣지 않은 것: 전체 파일 접근, 백그라운드 위치, 다른 앱 위에 그리기, 문자·통화기록,
+        전화번호, 전체 앱 목록 조회, 접근성, 알림 읽기, 앱 설치, 시스템 전용 권한.
     -->
+
+    <!-- 네트워크·기본 -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+    <uses-permission android:name="android.permission.CHANGE_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.CHANGE_WIFI_MULTICAST_STATE" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <uses-permission android:name="android.permission.VIBRATE" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
+    <uses-permission android:name="android.permission.NFC" />
+    <uses-permission android:name="android.permission.FLASHLIGHT" />
+    <uses-permission android:name="android.permission.SET_WALLPAPER" />
+    <uses-permission android:name="android.permission.USE_BIOMETRIC" />
+    <uses-permission android:name="android.permission.USE_FINGERPRINT" />
     <uses-permission android:name="android.permission.HIDE_OVERLAY_WINDOWS" />
     <uses-permission android:name="android.permission.DETECT_SCREEN_CAPTURE" />
     <uses-permission android:name="android.permission.DETECT_SCREEN_RECORDING" />
-    <uses-permission android:name="android.permission.USE_BIOMETRIC" />
     <uses-permission android:name="android.permission.MANAGE_OWN_CALLS" />
-    <uses-permission android:name="android.permission.POST_PROMOTED_NOTIFICATIONS" />
-    <uses-permission android:name="android.permission.USE_FULL_SCREEN_INTENT" />
     <uses-permission android:name="android.permission.RUN_USER_INITIATED_JOBS" />
     <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
-    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_PHONE_CALL" />
-    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_CAMERA" />
-    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_LOCATION" />
-    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
-    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
-    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_CONNECTED_DEVICE" />
-    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PROJECTION" />
-    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_REMOTE_MESSAGING" />
-    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_HEALTH" />
+    <!-- 이미 열려 있는 공간을 다시 앞으로 가져올 때 엔진이 사용 -->
+    <uses-permission android:name="android.permission.REORDER_TASKS" />
+    <uses-permission android:name="com.android.vending.BILLING" />
 
-    <!--
-        엔진이 선언한 고위험 권한 제거.
-        Google Play 프로텍트의 "사기 방지 강화"가 파일로 설치하는 앱 중 문자·통화기록 권한을 요청하는
-        앱을 "기기 보호를 위해 앱 차단됨"으로 막기 때문. 공간 안의 앱도 문자 읽기·통화기록은 쓸 수 없게 됨.
-    -->
-    <uses-permission android:name="android.permission.READ_SMS" tools:node="remove" />
-    <uses-permission android:name="android.permission.RECEIVE_SMS" tools:node="remove" />
-    <uses-permission android:name="android.permission.SEND_SMS" tools:node="remove" />
-    <uses-permission android:name="android.permission.WRITE_SMS" tools:node="remove" />
-    <uses-permission android:name="android.permission.RECEIVE_MMS" tools:node="remove" />
-    <uses-permission android:name="android.permission.RECEIVE_WAP_PUSH" tools:node="remove" />
-    <uses-permission android:name="android.permission.BROADCAST_SMS" tools:node="remove" />
-    <uses-permission android:name="android.permission.BROADCAST_WAP_PUSH" tools:node="remove" />
-    <uses-permission android:name="android.provider.Telephony.SMS_RECEIVED" tools:node="remove" />
-    <uses-permission android:name="android.permission.READ_CALL_LOG" tools:node="remove" />
-    <uses-permission android:name="android.permission.WRITE_CALL_LOG" tools:node="remove" />
-    <uses-permission android:name="android.permission.PROCESS_OUTGOING_CALLS" tools:node="remove" />
-    <uses-permission android:name="com.google.android.gms.permission.READ_CALL_LOG" tools:node="remove" />
-    <uses-permission android:name="com.google.android.gms.permission.WRITE_CALL_LOG" tools:node="remove" />
-    <uses-permission android:name="android.permission.BIND_ACCESSIBILITY_SERVICE" tools:node="remove" />
-    <uses-permission android:name="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE" tools:node="remove" />
-    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" tools:node="remove" />
-    <uses-permission android:name="android.permission.BIND_VPN_SERVICE" tools:node="remove" />
+    <!-- 알림·바로가기 -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.POST_PROMOTED_NOTIFICATIONS" />
+    <uses-permission android:name="com.android.launcher.permission.INSTALL_SHORTCUT" />
+
+    <!-- 포그라운드 서비스 (공간 안 앱의 음악 재생·업로드 등) -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_REMOTE_MESSAGING" />
+
+    <!-- 블루투스·주변 기기 -->
+    <uses-permission android:name="android.permission.BLUETOOTH" android:maxSdkVersion="30" />
+    <uses-permission android:name="android.permission.BLUETOOTH_ADMIN" android:maxSdkVersion="30" />
+    <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
+    <uses-permission android:name="android.permission.BLUETOOTH_SCAN" android:usesPermissionFlags="neverForLocation" />
+    <uses-permission android:name="android.permission.NEARBY_WIFI_DEVICES" android:usesPermissionFlags="neverForLocation" />
+
+    <!-- 위험 권한: 공간 안 앱이 요청할 때만 허용 창이 뜸 -->
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <uses-permission android:name="android.permission.READ_CONTACTS" />
+    <uses-permission android:name="android.permission.WRITE_CONTACTS" />
+    <uses-permission android:name="android.permission.GET_ACCOUNTS" />
+    <uses-permission android:name="android.permission.READ_CALENDAR" />
+    <uses-permission android:name="android.permission.WRITE_CALENDAR" />
+    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
+    <uses-permission android:name="android.permission.READ_MEDIA_VIDEO" />
+    <uses-permission android:name="android.permission.READ_MEDIA_AUDIO" />
+    <uses-permission android:name="android.permission.READ_MEDIA_VISUAL_USER_SELECTED" />
+    <uses-permission android:name="android.permission.ACCESS_MEDIA_LOCATION" />
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" android:maxSdkVersion="32" />
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" android:maxSdkVersion="29" />
+    <uses-permission android:name="android.permission.CALL_PHONE" />
+    <uses-permission android:name="android.permission.ACTIVITY_RECOGNITION" />
+
+    <!-- 공간에 넣을 앱 목록: 전체 앱 조회 권한 대신 "실행할 수 있는 앱"만 본다 -->
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.MAIN" />
+            <category android:name="android.intent.category.LAUNCHER" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.VIEW" />
+            <data android:scheme="https" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.SEND" />
+            <data android:mimeType="*/*" />
+        </intent>
+    </queries>
 
     <application
         android:name=".YeoreogaeApp"
@@ -112,7 +146,19 @@
             </intent-filter>
         </activity>
 
-        <!-- 쓰지 않는 엔진 VPN 서비스 제거 (VPN 기능은 꺼 두었음) -->
+        <!-- 엔진 서버(:black)가 Android 의 프로세스 얼리기에 걸리지 않게 붙잡아 두는 연결용 서비스 -->
+        <service
+            android:name=".engine.EngineKeepAliveService"
+            android:exported="false"
+            android:process=":black" />
+
+        <!-- 쓰지 않는 엔진 서비스 제거: VPN(꺼 둠), 상시 실행 데몬(꺼 둠 — Play 의 특수 용도 서비스 심사 대상) -->
+        <service
+            android:name="top.niunaijun.blackbox.core.system.DaemonService"
+            tools:node="remove" />
+        <service
+            android:name="top.niunaijun.blackbox.core.system.DaemonService$DaemonInnerService"
+            tools:node="remove" />
         <service
             android:name="top.niunaijun.blackbox.proxy.ProxyVpnService"
             tools:node="remove" />

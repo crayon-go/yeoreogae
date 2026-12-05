@@ -121,6 +121,20 @@ fun HomeScreen(
     val scope = rememberCoroutineScope()
 
     LaunchedEffect(Unit) { vm.messages.collect { Toast.makeText(ctx, it, Toast.LENGTH_SHORT).show() } }
+
+    // Android 13+: 공간 안 앱의 알림을 보여 주려면 '여러개'가 알림 권한을 받아야 한다 (처음 한 번만 물어봄)
+    val notifPermission = androidx.activity.compose.rememberLauncherForActivityResult(
+        androidx.activity.result.contract.ActivityResultContracts.RequestPermission(),
+    ) { }
+    LaunchedEffect(Unit) {
+        if (android.os.Build.VERSION.SDK_INT >= 33 && !kr.yeoreogae.AppGraph.prefs.askedNotifications &&
+            androidx.core.content.ContextCompat.checkSelfPermission(ctx, android.Manifest.permission.POST_NOTIFICATIONS) !=
+            android.content.pm.PackageManager.PERMISSION_GRANTED
+        ) {
+            kr.yeoreogae.AppGraph.prefs.askedNotifications = true
+            notifPermission.launch(android.Manifest.permission.POST_NOTIFICATIONS)
+        }
+    }
     BackHandler(enabled = selecting) { vm.stopSelecting() }
     BackHandler(enabled = searching && !selecting) { searching = false; query = "" }
 

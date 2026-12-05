@@ -860,7 +860,9 @@ public class BlackBoxCore extends ClientConfiguration {
         String processName = getProcessName(getContext());
         if (processName.equals(BlackBoxCore.getHostPkg())) {
             mProcessType = ProcessType.Main;
-            startLogcat();
+            // [여러개 수정] 원본은 시작할 때마다 logcat 을 지우고, 이후 전체 로그를 공용 다운로드 폴더
+            // (Download/logs/<패키지>_logcat.txt)에 계속 기록했음. 개인정보·저장공간 문제로 제거.
+            // startLogcat();
         } else if (processName.endsWith(getContext().getString(R.string.black_box_service_name))) {
             mProcessType = ProcessType.Server;
         } else {

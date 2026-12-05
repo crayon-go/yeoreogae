@@ -24,7 +24,7 @@ class YeoreogaeApp : Application() {
         runCatching {
             core.doAttachBaseContext(base, object : ClientConfiguration() {
                 override fun getHostPackageName(): String = base.packageName
-                override fun isEnableDaemonService(): Boolean = true
+                override fun isEnableDaemonService(): Boolean = false
                 override fun isUseVpnNetwork(): Boolean = false
                 override fun isHideRoot(): Boolean = false
                 override fun isDisableFlagSecure(): Boolean = false
@@ -39,7 +39,12 @@ class YeoreogaeApp : Application() {
         super.onCreate()
         runCatching { BlackBoxCore.get().doCreate() }
             .onFailure { Log.e(TAG, "engine create failed", it) }
-        if (BlackBoxCore.get().isMainProcess) {
+        val core = BlackBoxCore.get()
+        // 화면을 가진 프로세스(여러개 본체, 공간 앱)는 엔진 서버에 연결해 두어 서버가 얼지 않게 한다
+        if (core.isMainProcess || core.isBlackProcess) {
+            kr.yeoreogae.engine.EngineKeepAlive.bind(this)
+        }
+        if (core.isMainProcess) {
             AppGraph.init(this)
         }
     }

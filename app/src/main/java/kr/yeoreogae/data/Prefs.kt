@@ -16,6 +16,11 @@ class Prefs(context: Context) {
         get() = sp.getBoolean("onboarded", false)
         set(v) = sp.edit().putBoolean("onboarded", v).apply()
 
+    /** 알림 권한을 한 번 물어봤는지 */
+    var askedNotifications: Boolean
+        get() = sp.getBoolean("askedNotifications", false)
+        set(v) = sp.edit().putBoolean("askedNotifications", v).apply()
+
     /** 홈 화면에서 마지막으로 확인한 비정상 종료 기록 시각 */
     var crashSeenAt: Long
         get() = sp.getLong("crashSeenAt", 0L)

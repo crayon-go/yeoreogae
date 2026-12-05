@@ -36,7 +36,7 @@ class HomeViewModel(app: Application) : AndroidViewModel(app) {
     private val _messages = MutableSharedFlow<String>(extraBufferCapacity = 4)
     val messages: SharedFlow<String> = _messages.asSharedFlow()
 
-    private fun toast(s: String) { _messages.tryEmit(s) }
+    private fun toast(s: String) { android.util.Log.i("YrgHome", "toast: $s"); _messages.tryEmit(s) }
 
     /** 아직 확인하지 않은 가장 최근의 비정상 종료 기록 */
     private val _crash = MutableStateFlow<kr.yeoreogae.data.SpaceCrash?>(null)

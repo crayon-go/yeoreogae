@@ -17,8 +17,8 @@ android {
         minSdk = rootExt["minSdk"] as Int
         @Suppress("ExpiredTargetSdkVersion")
         targetSdk = rootExt["targetSdkVersion"] as Int
-        versionCode = 8
-        versionName = "1.1.3"
+        versionCode = 9
+        versionName = "1.2.0"
         ndk { abiFilters += "arm64-v8a" }
 
         // 개인용 빌드: 결제 없이 모든 기능 사용. 나중에 배포용 빌드에서 false로.
