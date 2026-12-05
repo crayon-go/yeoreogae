@@ -1,0 +1,129 @@
+package kr.yeoreogae.ui.home
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.text.BasicTextField
+import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.text.TextRange
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.input.TextFieldValue
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.compose.ui.window.Dialog
+import kr.yeoreogae.ui.common.VSpace
+import kr.yeoreogae.ui.theme.Yc
+import kr.yeoreogae.ui.theme.Ys
+import kr.yeoreogae.ui.theme.Yt
+
+@Composable
+fun BaseDialog(
+    title: String,
+    onDismiss: () -> Unit,
+    confirm: String? = null,
+    danger: Boolean = false,
+    dismissLabel: String = "취소",
+    onConfirm: (() -> Unit)? = null,
+    content: @Composable () -> Unit = {},
+) {
+    Dialog(onDismissRequest = onDismiss) {
+        Column(
+            Modifier.fillMaxWidth().clip(Ys.Card).background(Yc.Card).padding(24.dp),
+        ) {
+            Text(title, style = Yt.Title.copy(fontSize = 20.sp))
+            VSpace(12.dp)
+            content()
+            VSpace(24.dp)
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                DialogButton(dismissLabel, Yc.Chip, Yc.Ink, Modifier.weight(1f), onDismiss)
+                if (confirm != null && onConfirm != null) {
+                    DialogButton(confirm, if (danger) Yc.Danger else Yc.Brand, if (danger) androidx.compose.ui.graphics.Color.White else Yc.OnBrand, Modifier.weight(1f), onConfirm)
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun DialogButton(
+    label: String,
+    bg: androidx.compose.ui.graphics.Color,
+    fg: androidx.compose.ui.graphics.Color,
+    modifier: Modifier,
+    onClick: () -> Unit,
+) {
+    Box(
+        modifier.height(52.dp).clip(Ys.Button).background(bg).clickable(onClick = onClick),
+        contentAlignment = Alignment.Center,
+    ) { Text(label, color = fg, fontSize = 16.sp, fontWeight = FontWeight.Bold) }
+}
+
+@Composable
+fun ConfirmDialog(
+    title: String,
+    message: String,
+    confirm: String,
+    danger: Boolean = false,
+    onConfirm: () -> Unit,
+    onDismiss: () -> Unit,
+) = BaseDialog(title, onDismiss, confirm, danger, onConfirm = onConfirm) {
+    Text(message, style = Yt.BodySub)
+}
+
+@Composable
+fun RenameDialog(current: String, placeholder: String, onSave: (String) -> Unit, onDismiss: () -> Unit) {
+    var value by remember { mutableStateOf(TextFieldValue(current, TextRange(0, current.length))) }
+    val focus = remember { FocusRequester() }
+    LaunchedEffect(Unit) { focus.requestFocus() }
+    BaseDialog("이름 바꾸기", onDismiss, "저장", onConfirm = { onSave(value.text) }) {
+        Box(
+            Modifier.fillMaxWidth().clip(Ys.Field).background(Yc.Bg).padding(horizontal = 18.dp, vertical = 16.dp),
+        ) {
+            if (value.text.isEmpty()) Text(placeholder, style = Yt.Body.copy(color = Yc.Hint))
+            BasicTextField(
+                value = value,
+                onValueChange = { if (it.text.length <= 30) value = it },
+                singleLine = true,
+                textStyle = Yt.Body,
+                cursorBrush = SolidColor(Yc.Brand),
+                keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
+                keyboardActions = KeyboardActions(onDone = { onSave(value.text) }),
+                modifier = Modifier.fillMaxWidth().focusRequester(focus),
+            )
+        }
+        VSpace(8.dp)
+        Text("비워 두면 원래 이름($placeholder)으로 돌아가요.", style = Yt.Caption)
+    }
+}
+
+@Composable
+fun InfoRow(label: String, value: String) {
+    Row(Modifier.fillMaxWidth().padding(vertical = 7.dp)) {
+        Text(label, style = Yt.BodySub, modifier = Modifier.width(96.dp))
+        Spacer(Modifier.width(8.dp))
+        Text(value, style = Yt.Body.copy(fontSize = 15.sp), modifier = Modifier.weight(1f))
+    }
+}

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 여러개 로고: 겹쳐진 세 장의 카드 = 하나의 앱, 여러 개의 공간 -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:fillColor="#C9BDFF"
+        android:pathData="M51,30h18a9,9 0,0 1,9 9v18a9,9 0,0 1,-9 9h-18a9,9 0,0 1,-9 -9v-18a9,9 0,0 1,9 -9z" />
+    <path
+        android:fillColor="#9A85FF"
+        android:pathData="M45,36h18a9,9 0,0 1,9 9v18a9,9 0,0 1,-9 9h-18a9,9 0,0 1,-9 -9v-18a9,9 0,0 1,9 -9z" />
+    <path
+        android:fillColor="#6A4DF4"
+        android:pathData="M39,42h18a9,9 0,0 1,9 9v18a9,9 0,0 1,-9 9h-18a9,9 0,0 1,-9 -9v-18a9,9 0,0 1,9 -9z" />
+</vector>

@@ -1,0 +1,65 @@
+package kr.yeoreogae.data
+
+import org.json.JSONArray
+import org.json.JSONObject
+
+/**
+ * 공간 하나 = 엔진의 가상 사용자(userId) 하나 + 그 안에 설치된 앱 하나.
+ * userId 가 공간마다 달라서 로그인·데이터가 서로 섞이지 않는다.
+ */
+data class Space(
+    val id: Long,
+    val userId: Int,
+    val packageName: String,
+    /** 같은 앱의 몇 번째 공간인지 (아이콘 배지 숫자) */
+    val number: Int,
+    val appLabel: String,
+    val customName: String? = null,
+    val customIconPath: String? = null,
+    val notificationsEnabled: Boolean = true,
+    val createdAt: Long = System.currentTimeMillis(),
+    /** 색 라벨 (SpaceColors 인덱스). null 이면 번호에 따라 자동 */
+    val colorTag: Int? = null,
+    /** 마지막으로 연 시각. null 이면 아직 안 열어 봄 */
+    val lastUsedAt: Long? = null,
+) {
+    val displayName: String get() = customName ?: "$appLabel $number"
+
+    fun toJson(): JSONObject = JSONObject().apply {
+        put("id", id)
+        put("userId", userId)
+        put("packageName", packageName)
+        put("number", number)
+        put("appLabel", appLabel)
+        customName?.let { put("customName", it) }
+        customIconPath?.let { put("customIconPath", it) }
+        put("notificationsEnabled", notificationsEnabled)
+        put("createdAt", createdAt)
+        colorTag?.let { put("colorTag", it) }
+        lastUsedAt?.let { put("lastUsedAt", it) }
+    }
+
+    companion object {
+        fun fromJson(o: JSONObject) = Space(
+            id = o.getLong("id"),
+            userId = o.getInt("userId"),
+            packageName = o.getString("packageName"),
+            number = o.getInt("number"),
+            appLabel = o.getString("appLabel"),
+            customName = o.optString("customName").ifEmpty { null },
+            customIconPath = o.optString("customIconPath").ifEmpty { null },
+            notificationsEnabled = o.optBoolean("notificationsEnabled", true),
+            createdAt = o.optLong("createdAt", System.currentTimeMillis()),
+            colorTag = if (o.has("colorTag")) o.getInt("colorTag") else null,
+            lastUsedAt = if (o.has("lastUsedAt")) o.getLong("lastUsedAt") else null,
+        )
+
+        fun listToJson(list: List<Space>): String =
+            JSONArray().apply { list.forEach { put(it.toJson()) } }.toString()
+
+        fun listFromJson(s: String): List<Space> {
+            val arr = JSONArray(s)
+            return (0 until arr.length()).map { fromJson(arr.getJSONObject(it)) }
+        }
+    }
+}

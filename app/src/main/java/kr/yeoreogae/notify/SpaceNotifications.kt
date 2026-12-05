@@ -1,0 +1,36 @@
+package kr.yeoreogae.notify
+
+import android.app.Notification
+import android.app.NotificationManager
+import android.content.Context
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kr.yeoreogae.data.Space
+import top.niunaijun.blackbox.core.system.notification.SpaceMeta
+
+/**
+ * 공간별로 떠 있는 알림 개수 (카드 배지에 표시). 키: Space.id
+ * 공간 안 앱의 알림은 엔진이 '여러개' 이름으로 다시 띄우면서 extras 에 userId 를 넣어 둔다.
+ */
+object SpaceNotifications {
+    private val _counts = MutableStateFlow<Map<Long, Int>>(emptyMap())
+    val counts: StateFlow<Map<Long, Int>> = _counts.asStateFlow()
+
+    fun refresh(context: Context, spaces: List<Space>) {
+        val nm = context.getSystemService(NotificationManager::class.java) ?: return
+        val byUser = runCatching { nm.activeNotifications }.getOrNull().orEmpty()
+            .filter { (it.notification.flags and Notification.FLAG_GROUP_SUMMARY) == 0 }
+            .mapNotNull { sbn ->
+                sbn.notification.extras?.takeIf { it.containsKey(SpaceMeta.EXTRA_USER_ID) }
+                    ?.getInt(SpaceMeta.EXTRA_USER_ID)
+            }
+            .groupingBy { it }.eachCount()
+        _counts.value = spaces.mapNotNull { s -> byUser[s.userId]?.let { s.id to it } }.toMap()
+    }
+
+    /** 공간을 열면 배지를 바로 지운다 (실제 알림은 앱이 스스로 정리) */
+    fun clear(spaceId: Long) {
+        _counts.value = _counts.value - spaceId
+    }
+}

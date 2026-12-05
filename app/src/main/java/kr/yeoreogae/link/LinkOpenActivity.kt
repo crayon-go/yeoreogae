@@ -1,0 +1,185 @@
+package kr.yeoreogae.link
+
+import android.content.Intent
+import android.net.Uri
+import android.os.Bundle
+import android.util.Patterns
+import android.widget.Toast
+import androidx.activity.ComponentActivity
+import androidx.activity.compose.setContent
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.lifecycle.lifecycleScope
+import kotlinx.coroutines.launch
+import kr.yeoreogae.AppGraph
+import kr.yeoreogae.data.Space
+import kr.yeoreogae.engine.SpaceEngine
+import kr.yeoreogae.ui.common.EllipsisText
+import kr.yeoreogae.ui.common.SpaceIcon
+import kr.yeoreogae.ui.common.VSpace
+import kr.yeoreogae.ui.theme.Yc
+import kr.yeoreogae.ui.theme.Ys
+import kr.yeoreogae.ui.theme.Yt
+import kr.yeoreogae.ui.theme.YeoreogaeTheme
+
+/**
+ * 공유받은 링크·텍스트를 원하는 공간에서 연다.
+ * - "다음으로 열기"에서 여러개를 고른 경우: ACTION_VIEW (http/https)
+ * - 공유 메뉴에서 여러개를 고른 경우: ACTION_SEND (text/plain)
+ */
+class LinkOpenActivity : ComponentActivity() {
+
+    private sealed interface Payload {
+        data class Link(val uri: Uri) : Payload
+        data class Text(val text: String) : Payload
+    }
+
+    private fun parse(intent: Intent): Payload? = when (intent.action) {
+        Intent.ACTION_VIEW -> intent.data?.let { Payload.Link(it) }
+        Intent.ACTION_SEND -> intent.getStringExtra(Intent.EXTRA_TEXT)?.let { text ->
+            val m = Patterns.WEB_URL.matcher(text)
+            if (m.find() && text.trim() == m.group()) Payload.Link(Uri.parse(normalize(m.group())))
+            else Payload.Text(text)
+        }
+        else -> null
+    }
+
+    private fun normalize(url: String) = if (url.startsWith("http://") || url.startsWith("https://")) url else "https://$url"
+
+    private fun targetIntent(p: Payload, pkg: String): Intent = when (p) {
+        is Payload.Link -> Intent(Intent.ACTION_VIEW, p.uri).addCategory(Intent.CATEGORY_BROWSABLE)
+        is Payload.Text -> Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, p.text)
+    }.setPackage(pkg).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+
+    /** 원본 앱이 이 링크/텍스트를 받을 수 있는지 (공간 안의 앱도 같은 구성요소를 가짐) */
+    private fun canHandle(p: Payload, pkg: String): Boolean =
+        runCatching { packageManager.queryIntentActivities(targetIntent(p, pkg), 0).isNotEmpty() }.getOrDefault(false)
+
+    /**
+     * 공간 안의 앱이 연 링크(예: 로그인 페이지)는 '여러개'가 보낸 것으로 보인다.
+     * 이 경우 공간 선택 창을 띄우지 말고, 원래대로 기기의 브라우저 등 다른 앱에 넘긴다.
+     */
+    private fun forwardIfFromSpace(): Boolean {
+        val fromSelf = referrer?.host == packageName
+        if (!fromSelf) return false
+        val out = Intent(intent).setComponent(null).setPackage(null)
+            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+        val others = packageManager.queryIntentActivities(out, android.content.pm.PackageManager.MATCH_DEFAULT_ONLY)
+            .filter { it.activityInfo.packageName != packageName }
+        runCatching {
+            if (others.size == 1) {
+                startActivity(out.setClassName(others[0].activityInfo.packageName, others[0].activityInfo.name))
+            } else {
+                val chooser = Intent.createChooser(out, null).putExtra(
+                    Intent.EXTRA_EXCLUDE_COMPONENTS,
+                    arrayOf(android.content.ComponentName(this, LinkOpenActivity::class.java)),
+                )
+                startActivity(chooser.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+            }
+        }.onFailure { Toast.makeText(this, "이 링크를 열 앱이 없어요", Toast.LENGTH_SHORT).show() }
+        finish()
+        return true
+    }
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        if (forwardIfFromSpace()) return
+        val payload = parse(intent)
+        if (payload == null) { finish(); return }
+        val spaces = AppGraph.repo.spaces.value.filter { canHandle(payload, it.packageName) }
+        val subtitle = when (payload) {
+            is Payload.Link -> payload.uri.toString()
+            is Payload.Text -> payload.text
+        }
+        setContent {
+            YeoreogaeTheme {
+                Picker(
+                    subtitle = subtitle,
+                    spaces = spaces,
+                    onPick = { space -> open(payload, space) },
+                    onDismiss = { finish() },
+                )
+            }
+        }
+    }
+
+    private fun open(p: Payload, space: Space) {
+        val app = applicationContext
+        // 엔진은 암시적 인텐트를 잘 못 찾으므로, 원본 앱 기준으로 받을 화면을 직접 골라 지정한다
+        val intent = targetIntent(p, space.packageName)
+        runCatching { packageManager.queryIntentActivities(intent, 0).firstOrNull() }.getOrNull()?.activityInfo?.let {
+            intent.setClassName(it.packageName, it.name)
+        }
+        lifecycleScope.launch {
+            val r = SpaceEngine.startActivity(intent, space.userId)
+            if (r is SpaceEngine.Result.Fail) Toast.makeText(app, r.message, Toast.LENGTH_LONG).show()
+            finish()
+        }
+    }
+}
+
+@Composable
+private fun Picker(subtitle: String, spaces: List<Space>, onPick: (Space) -> Unit, onDismiss: () -> Unit) {
+    Box(
+        Modifier.fillMaxSize().background(Yc.Scrim).clickable(
+            interactionSource = remember { androidx.compose.foundation.interaction.MutableInteractionSource() },
+            indication = null,
+            onClick = onDismiss,
+        ),
+        contentAlignment = Alignment.BottomCenter,
+    ) {
+        Column(
+            Modifier.fillMaxWidth().clip(Ys.Sheet).background(Yc.Card)
+                .clickable(enabled = false) {}
+                .navigationBarsPadding().padding(horizontal = 24.dp, vertical = 24.dp),
+        ) {
+            Text("어느 공간에서 열까요?", style = Yt.Title)
+            VSpace(6.dp)
+            EllipsisText(subtitle, Yt.Caption.copy(fontSize = 14.sp))
+            VSpace(18.dp)
+            if (spaces.isEmpty()) {
+                Text("이 링크를 열 수 있는 공간이 없어요.", style = Yt.BodySub)
+                VSpace(12.dp)
+            } else {
+                LazyColumn(Modifier.heightIn(max = 420.dp)) {
+                    items(spaces, key = { it.id }) { s ->
+                        Row(
+                            Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).clickable { onPick(s) }
+                                .padding(vertical = 12.dp, horizontal = 4.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                        ) {
+                            SpaceIcon(s, 44.dp)
+                            Spacer(Modifier.width(14.dp))
+                            Column(Modifier.weight(1f)) {
+                                EllipsisText(s.displayName, Yt.Body.copy(fontWeight = FontWeight.SemiBold, fontSize = 17.sp))
+                                EllipsisText(s.appLabel, Yt.Caption)
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

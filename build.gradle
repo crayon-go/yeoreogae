@@ -1,0 +1,15 @@
+plugins {
+    alias(libs.plugins.android.application) apply false
+    alias(libs.plugins.android.library) apply false
+    alias(libs.plugins.kotlin.android) apply false
+    alias(libs.plugins.kotlin.compose) apply false
+}
+
+// 엔진 모듈(Groovy)이 읽는 공통 값
+ext {
+    compileSdkVersion = 36
+    // 공간 엔진이 숨겨진 시스템 API에 접근하려면 28로 유지해야 함 (Play 스토어 배포 불가 사유)
+    targetSdkVersion = 28
+    minSdk = 26
+    hiddenApiBypass = '4.3'
+}

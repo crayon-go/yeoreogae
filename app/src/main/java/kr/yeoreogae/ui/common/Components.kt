@@ -1,0 +1,357 @@
+package kr.yeoreogae.ui.common
+
+import android.graphics.Bitmap
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.rounded.ArrowBack
+import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowRight
+import androidx.compose.material3.Icon
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.produceState
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
+import kr.yeoreogae.R
+import kr.yeoreogae.data.Space
+import kr.yeoreogae.ui.theme.SpaceColors
+import kr.yeoreogae.ui.theme.Yc
+import kr.yeoreogae.ui.theme.Ys
+import kr.yeoreogae.ui.theme.Yt
+import kr.yeoreogae.data.Icons as IconStore
+
+// ───────── 버튼 ─────────
+
+@Composable
+fun PrimaryButton(
+    text: String,
+    modifier: Modifier = Modifier,
+    enabled: Boolean = true,
+    icon: ImageVector? = null,
+    onClick: () -> Unit,
+) {
+    Row(
+        modifier
+            .fillMaxWidth()
+            .height(56.dp)
+            .clip(Ys.Button)
+            .background(if (enabled) Yc.Brand else Yc.Brand.copy(alpha = 0.35f))
+            .clickable(enabled = enabled, onClick = onClick),
+        horizontalArrangement = Arrangement.Center,
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        if (icon != null) {
+            Icon(icon, null, tint = Yc.OnBrand, modifier = Modifier.size(20.dp))
+            Spacer(Modifier.width(8.dp))
+        }
+        Text(text, style = Yt.Button)
+    }
+}
+
+@Composable
+fun SecondaryButton(text: String, modifier: Modifier = Modifier, onClick: () -> Unit) {
+    Box(
+        modifier
+            .fillMaxWidth()
+            .height(56.dp)
+            .clip(Ys.Button)
+            .background(Yc.BrandSoft)
+            .clickable(onClick = onClick),
+        contentAlignment = Alignment.Center,
+    ) { Text(text, style = Yt.Button.copy(color = Yc.Brand)) }
+}
+
+/** 오른쪽 아래에 떠 있는 둥근 버튼 */
+@Composable
+fun FloatingPill(text: String, icon: ImageVector, modifier: Modifier = Modifier, onClick: () -> Unit) {
+    Row(
+        modifier
+            .height(58.dp)
+            .shadow(14.dp, Ys.Pill, ambientColor = Yc.Brand, spotColor = Yc.Brand)
+            .clip(Ys.Pill)
+            .background(Yc.Brand)
+            .clickable(onClick = onClick)
+            .padding(horizontal = 22.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Icon(icon, null, tint = Yc.OnBrand, modifier = Modifier.size(22.dp))
+        Spacer(Modifier.width(8.dp))
+        Text(text, style = Yt.Button)
+    }
+}
+
+@Composable
+fun RoundIconButton(
+    icon: ImageVector,
+    contentDescription: String,
+    onClick: () -> Unit,
+    size: Dp = 44.dp,
+    tint: Color = Yc.Ink,
+    background: Color = Color.Transparent,
+) {
+    Box(
+        Modifier.size(size).clip(CircleShape).background(background).clickable(onClick = onClick),
+        contentAlignment = Alignment.Center,
+    ) { Icon(icon, contentDescription, tint = tint, modifier = Modifier.size(size * 0.52f)) }
+}
+
+/** 작은 알약 모양 텍스트 버튼 */
+@Composable
+fun PillButton(text: String, modifier: Modifier = Modifier, filled: Boolean = false, icon: ImageVector? = null, onClick: () -> Unit) {
+    Row(
+        modifier
+            .height(40.dp)
+            .clip(Ys.Pill)
+            .background(if (filled) Yc.Brand else Yc.BrandSoft)
+            .clickable(onClick = onClick)
+            .padding(horizontal = 16.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        if (icon != null) {
+            Icon(icon, null, tint = if (filled) Yc.OnBrand else Yc.Brand, modifier = Modifier.size(18.dp))
+            Spacer(Modifier.width(6.dp))
+        }
+        Text(text, fontSize = 14.sp, fontWeight = FontWeight.Bold, color = if (filled) Yc.OnBrand else Yc.Brand)
+    }
+}
+
+// ───────── 상단 ─────────
+
+@Composable
+fun TopBar(title: String, onBack: (() -> Unit)?, actions: @Composable () -> Unit = {}) {
+    Row(
+        Modifier.fillMaxWidth().statusBarsPadding().padding(start = 8.dp, end = 12.dp, top = 8.dp, bottom = 4.dp).height(56.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        if (onBack != null) RoundIconButton(Icons.AutoMirrored.Rounded.ArrowBack, "뒤로", onBack)
+        else Spacer(Modifier.width(12.dp))
+        Text(title, style = Yt.Title, modifier = Modifier.weight(1f).padding(start = 4.dp), maxLines = 1, overflow = TextOverflow.Ellipsis)
+        actions()
+    }
+}
+
+@Composable
+fun BackTopBar(title: String, onBack: () -> Unit) = TopBar(title, onBack)
+
+@Composable
+fun Logo(modifier: Modifier = Modifier, size: Dp = 32.dp, withText: Boolean = true) {
+    Row(modifier, verticalAlignment = Alignment.CenterVertically) {
+        Image(painterResource(R.drawable.ic_logo_foreground), null, Modifier.size(size * 1.7f).offset(x = -size * 0.35f))
+        if (withText) {
+            Text(
+                "여러개",
+                fontSize = (size.value * 0.78f).sp,
+                fontWeight = FontWeight.ExtraBold,
+                color = Yc.Ink,
+                letterSpacing = (-0.8).sp,
+                modifier = Modifier.offset(x = -size * 0.5f),
+            )
+        }
+    }
+}
+
+// ───────── 설정 목록 ─────────
+
+/** 제목이 있는 묶음 카드 */
+@Composable
+fun Section(title: String?, modifier: Modifier = Modifier, content: @Composable ColumnScope.() -> Unit) {
+    Column(modifier.fillMaxWidth().padding(horizontal = 20.dp)) {
+        if (title != null) Text(title, style = Yt.Label, modifier = Modifier.padding(start = 6.dp, bottom = 8.dp, top = 18.dp))
+        Column(Modifier.fillMaxWidth().clip(Ys.Card).background(Yc.Card), content = content)
+    }
+}
+
+@Composable
+fun SectionItem(
+    title: String,
+    subtitle: String? = null,
+    icon: ImageVector? = null,
+    trailing: String? = null,
+    danger: Boolean = false,
+    showChevron: Boolean = true,
+    onClick: (() -> Unit)?,
+) {
+    Row(
+        Modifier.fillMaxWidth()
+            .then(if (onClick != null) Modifier.clickable(onClick = onClick) else Modifier)
+            .padding(horizontal = 18.dp, vertical = 16.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        if (icon != null) {
+            Box(
+                Modifier.size(36.dp).clip(RoundedCornerShape(11.dp))
+                    .background(if (danger) Yc.Danger.copy(alpha = 0.12f) else Yc.BrandSoft),
+                contentAlignment = Alignment.Center,
+            ) { Icon(icon, null, tint = if (danger) Yc.Danger else Yc.Brand, modifier = Modifier.size(20.dp)) }
+            Spacer(Modifier.width(14.dp))
+        }
+        Column(Modifier.weight(1f)) {
+            Text(title, style = Yt.Body.copy(fontWeight = FontWeight.SemiBold, color = if (danger) Yc.Danger else Yc.Ink))
+            if (subtitle != null) Text(subtitle, style = Yt.Caption)
+        }
+        trailing?.let { Text(it, style = Yt.BodySub.copy(fontSize = 14.sp)) }
+        if (showChevron && onClick != null) {
+            Icon(Icons.AutoMirrored.Rounded.KeyboardArrowRight, null, tint = Yc.Hint, modifier = Modifier.size(22.dp))
+        }
+    }
+}
+
+@Composable
+fun SectionDivider() = Box(Modifier.fillMaxWidth().padding(start = 18.dp).height(1.dp).background(Yc.Line))
+
+/** 예전 화면 호환용 한 줄 항목 */
+@Composable
+fun SettingRow(title: String, trailing: String? = null, showChevron: Boolean = true, onClick: (() -> Unit)?) =
+    Section(null, Modifier.padding(vertical = 4.dp)) { SectionItem(title, trailing = trailing, showChevron = showChevron, onClick = onClick) }
+
+// ───────── 아이콘 ─────────
+
+@Composable
+private fun rememberBitmap(key: Any?, load: () -> Bitmap?): Bitmap? {
+    val bmp by produceState<Bitmap?>(initialValue = null, key) {
+        value = withContext(Dispatchers.IO) { load() }
+    }
+    return bmp
+}
+
+@Composable
+fun PackageIcon(packageName: String, size: Dp, modifier: Modifier = Modifier) {
+    val ctx = LocalContext.current
+    val bmp = rememberBitmap(packageName) { IconStore.appIcon(ctx, packageName) }
+    IconBox(bmp, size, modifier)
+}
+
+@Composable
+private fun IconBox(bmp: Bitmap?, size: Dp, modifier: Modifier) {
+    if (bmp != null) Image(bmp.asImageBitmap(), null, modifier.size(size))
+    else Box(modifier.size(size).clip(RoundedCornerShape(size * 0.28f)).background(Yc.Chip))
+}
+
+/** 공간 아바타: 사용자 지정 아이콘이 있으면 그것, 없으면 색 라벨 원 + 번호 */
+@Composable
+fun SpaceAvatar(space: Space, size: Dp, modifier: Modifier = Modifier) {
+    val ctx = LocalContext.current
+    val color = SpaceColors.of(space.colorTag, space.number)
+    if (space.customIconPath != null) {
+        val bmp = rememberBitmap(space.customIconPath) { IconStore.spaceIcon(ctx, space) }
+        Box(modifier.size(size)) {
+            if (bmp != null) Image(bmp.asImageBitmap(), null, Modifier.size(size).clip(CircleShape))
+            Box(
+                Modifier.align(Alignment.BottomEnd).size(size * 0.38f).clip(CircleShape).background(Yc.Card)
+                    .padding(2.dp).clip(CircleShape).background(color),
+                contentAlignment = Alignment.Center,
+            ) { Text("${space.number}", color = Color.White, fontSize = (size.value * 0.2f).sp, fontWeight = FontWeight.Bold) }
+        }
+    } else {
+        // 작게 쓸 때(다른 아이콘 위 배지)는 진한 색 원 + 흰 숫자로 잘 보이게
+        val small = size < 32.dp
+        Box(
+            modifier.size(size).clip(CircleShape).background(if (small) color else color.copy(alpha = 0.16f)),
+            contentAlignment = Alignment.Center,
+        ) {
+            Text(
+                "${space.number}",
+                color = if (small) Color.White else color,
+                fontSize = (size.value * if (small) 0.55f else 0.42f).sp,
+                fontWeight = FontWeight.ExtraBold,
+            )
+        }
+    }
+}
+
+/** 원본 앱 아이콘 + 오른쪽 아래 색 번호 (바로가기·링크 선택 등) */
+@Composable
+fun SpaceIcon(space: Space, size: Dp, modifier: Modifier = Modifier, notificationCount: Int = 0) {
+    val ctx = LocalContext.current
+    val bmp = rememberBitmap(space.customIconPath to space.packageName) { IconStore.spaceIcon(ctx, space) }
+    Box(modifier.size(size * 1.12f)) {
+        IconBox(bmp, size, Modifier.align(Alignment.TopStart))
+        NumberBadge(space.number, size * 0.44f, Modifier.align(Alignment.BottomEnd), SpaceColors.of(space.colorTag, space.number))
+        if (notificationCount > 0) CountBadge(notificationCount, Modifier.align(Alignment.TopEnd))
+    }
+}
+
+@Composable
+fun NumberBadge(number: Int, size: Dp, modifier: Modifier = Modifier, color: Color = Yc.Brand) {
+    Box(
+        modifier.size(size).clip(CircleShape).background(Yc.Card).padding(size * 0.08f).clip(CircleShape).background(color),
+        contentAlignment = Alignment.Center,
+    ) {
+        Text(
+            number.toString(), color = Color.White, fontWeight = FontWeight.Bold,
+            fontSize = (size.value * if (number > 9) 0.4f else 0.5f).sp, maxLines = 1,
+        )
+    }
+}
+
+@Composable
+fun CountBadge(count: Int, modifier: Modifier = Modifier) {
+    Box(
+        modifier.height(20.dp).clip(CircleShape).background(Yc.Danger).border(2.dp, Yc.Card, CircleShape)
+            .padding(horizontal = 6.dp),
+        contentAlignment = Alignment.Center,
+    ) {
+        Text(if (count > 99) "99+" else "$count", color = Color.White, fontSize = 11.sp, fontWeight = FontWeight.Bold)
+    }
+}
+
+// ───────── 기타 ─────────
+
+@Composable
+fun SectionCaption(text: String, modifier: Modifier = Modifier) = Text(text, style = Yt.BodySub, modifier = modifier)
+
+@Composable
+fun EllipsisText(text: String, style: TextStyle, modifier: Modifier = Modifier) =
+    Text(text, style = style, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = modifier)
+
+@Composable
+fun VSpace(h: Dp) = Spacer(Modifier.height(h))
+
+@Composable
+fun HSpace(w: Dp) = Spacer(Modifier.width(w))
+
+/** "3분 전" 같은 상대 시간 */
+fun relativeTime(t: Long?, now: Long = System.currentTimeMillis()): String {
+    if (t == null) return "아직 열지 않았어요"
+    val m = (now - t) / 60_000
+    return when {
+        m < 1 -> "방금 사용"
+        m < 60 -> "${m}분 전 사용"
+        m < 60 * 24 -> "${m / 60}시간 전 사용"
+        m < 60 * 24 * 30 -> "${m / 60 / 24}일 전 사용"
+        else -> "한 달 넘게 안 씀"
+    }
+}

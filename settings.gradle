@@ -1,0 +1,26 @@
+pluginManagement {
+    repositories {
+        google()
+        mavenCentral()
+        gradlePluginPortal()
+    }
+}
+dependencyResolutionManagement {
+    repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
+    repositories {
+        google()
+        mavenCentral()
+        // 엔진이 쓰는 FreeReflection 배포처
+        maven { url "https://www.jitpack.io" }
+    }
+}
+
+rootProject.name = "Yeoreogae"
+
+include ':app'
+include ':Bcore'
+include ':black-reflection'
+include ':compiler'
+project(':Bcore').projectDir = file('engine/Bcore')
+project(':black-reflection').projectDir = file('engine/black-reflection')
+project(':compiler').projectDir = file('engine/compiler')

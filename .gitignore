@@ -1,0 +1,26 @@
+# 빌드 결과물
+.gradle/
+.kotlin/
+build/
+**/build/
+**/.cxx/
+local.properties
+.idea/
+*.iml
+.DS_Store
+dist/
+
+# 서명 키: 저장소에 올리지 말고 따로 백업 (잃어버리면 업데이트 설치 시 공간 데이터가 사라짐)
+keystore/
+
+# 엔진 원본 저장소 클론(참고용, 각자 .git 포함) — engine/NOTICE.md 의 출처에서 다시 받을 수 있음
+third_party/engine-src/
+
+# 개발 도구 중 큰 바이너리·외부 앱·기기 기록 (개인정보가 담길 수 있음)
+tools/bundletool.jar
+tools/apkeep/
+tools/test-apks/
+tools/pickle-apk/
+tools/screenshots/
+tools/*.log
+tools/*.apks

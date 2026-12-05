@@ -1,0 +1,143 @@
+package kr.yeoreogae.engine
+
+import android.content.Intent
+import android.util.Log
+import java.io.File
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
+import kotlinx.coroutines.withContext
+import top.niunaijun.blackbox.BlackBoxCore
+import top.niunaijun.blackbox.core.env.BEnvironment
+import top.niunaijun.blackbox.core.system.ServiceManager
+
+/**
+ * 공간 엔진(BlackBox) 호출을 한곳에 모은 얇은 래퍼.
+ * 엔진 호출은 :black 서버 프로세스로 가는 바인더 호출이라 메인 스레드에서 부르지 않는다.
+ */
+object SpaceEngine {
+    private const val TAG = "SpaceEngine"
+    private val core get() = BlackBoxCore.get()
+
+    private val readyLock = Mutex()
+    @Volatile private var ready = false
+
+    /** 엔진 서버 프로세스(:black)가 떠서 서비스에 연결될 때까지 기다린다. */
+    suspend fun awaitReady(timeoutMs: Long = 20_000): Boolean = withContext(Dispatchers.IO) {
+        if (ready && ping()) return@withContext true
+        readyLock.withLock {
+            val end = System.currentTimeMillis() + timeoutMs
+            while (System.currentTimeMillis() < end) {
+                if (ping()) { ready = true; return@withLock true }
+                delay(300)
+            }
+            Log.e(TAG, "engine not ready after ${timeoutMs}ms")
+            false
+        }
+    }
+
+    private fun ping(): Boolean = runCatching {
+        core.getService(ServiceManager.PACKAGE_MANAGER)?.pingBinder() == true
+    }.getOrDefault(false)
+
+    private const val NOT_READY = "공간 엔진이 준비되지 않았어요. 잠시 후 다시 시도해 주세요."
+
+    sealed interface Result {
+        data object Ok : Result
+        data class Fail(val message: String) : Result
+    }
+
+    /**
+     * @param fresh true 면 이 userId 에 남아 있던 이전 데이터를 먼저 모두 지운다 (새 공간 만들 때).
+     */
+    suspend fun install(packageName: String, userId: Int, fresh: Boolean = false): Result = withContext(Dispatchers.IO) {
+        if (!awaitReady()) return@withContext Result.Fail(NOT_READY)
+        runCatching {
+            if (fresh) {
+                runCatching { core.deleteUser(userId) }
+                BEnvironment.getUserDir(userId).deleteRecursively()
+                BEnvironment.getExternalUserDir(userId).deleteRecursively()
+            } else if (core.isInstalled(packageName, userId)) {
+                return@runCatching Result.Ok
+            }
+            val r = core.installPackageAsUser(packageName, userId)
+            if (r != null && r.success) Result.Ok
+            else Result.Fail(r?.msg ?: "알 수 없는 오류")
+        }.getOrElse {
+            Log.e(TAG, "install $packageName@$userId", it)
+            Result.Fail(it.message ?: it.javaClass.simpleName)
+        }
+    }
+
+    suspend fun launch(packageName: String, userId: Int): Result = withContext(Dispatchers.IO) {
+        if (!awaitReady()) return@withContext Result.Fail(NOT_READY)
+        runCatching {
+            if (!core.isInstalled(packageName, userId)) {
+                val r = install(packageName, userId)
+                if (r is Result.Fail) return@runCatching r
+            }
+            if (core.launchApk(packageName, userId)) Result.Ok
+            else Result.Fail("앱을 열 수 없어요")
+        }.getOrElse {
+            Log.e(TAG, "launch $packageName@$userId", it)
+            Result.Fail(it.message ?: it.javaClass.simpleName)
+        }
+    }
+
+    /** 공간 안에서 특정 인텐트(링크 열기 등)를 실행 */
+    suspend fun startActivity(intent: Intent, userId: Int): Result = withContext(Dispatchers.IO) {
+        if (!awaitReady()) return@withContext Result.Fail(NOT_READY)
+        runCatching { core.startActivity(intent, userId); Result.Ok }
+            .getOrElse { Result.Fail(it.message ?: it.javaClass.simpleName) }
+    }
+
+    suspend fun forceStop(packageName: String, userId: Int) = withContext(Dispatchers.IO) {
+        awaitReady()
+        runCatching { core.stopPackage(packageName, userId) }
+            .onFailure { Log.e(TAG, "stop", it) }
+        Unit
+    }
+
+    /** 캐시만 지움 — 로그인과 데이터는 유지 */
+    suspend fun clearCache(packageName: String, userId: Int) = withContext(Dispatchers.IO) {
+        forceStop(packageName, userId)
+        listOf(
+            BEnvironment.getDataCacheDir(packageName, userId),
+            File(BEnvironment.getDataDir(packageName, userId), "code_cache"),
+            BEnvironment.getExternalDataCacheDir(packageName, userId),
+        ).forEach { dir -> dir.listFiles()?.forEach { it.deleteRecursively() } }
+    }
+
+    /** 저장소 전체 삭제 — 로그아웃되고 처음 상태로 */
+    suspend fun clearData(packageName: String, userId: Int) = withContext(Dispatchers.IO) {
+        awaitReady()
+        runCatching { core.clearPackage(packageName, userId) }
+            .onFailure { Log.e(TAG, "clear", it) }
+        Unit
+    }
+
+    /** 공간 삭제 — 앱과 데이터, 가상 사용자까지 모두 제거 */
+    suspend fun delete(packageName: String, userId: Int) = withContext(Dispatchers.IO) {
+        awaitReady()
+        runCatching { core.stopPackage(packageName, userId) }
+        runCatching { core.uninstallPackageAsUser(packageName, userId) }
+            .onFailure { Log.e(TAG, "uninstall", it) }
+        runCatching { core.deleteUser(userId) }
+            .onFailure { Log.e(TAG, "deleteUser", it) }
+        listOf(
+            BEnvironment.getUserDir(userId),
+            BEnvironment.getExternalUserDir(userId),
+        ).forEach { it.deleteRecursively() }
+        Unit
+    }
+
+    /** 공간이 차지하는 저장공간(바이트) */
+    suspend fun storageBytes(packageName: String, userId: Int): Long = withContext(Dispatchers.IO) {
+        listOf(
+            BEnvironment.getDataDir(packageName, userId),
+            BEnvironment.getDeDataDir(packageName, userId),
+            BEnvironment.getExternalDataDir(packageName, userId),
+        ).sumOf { dir -> dir.walkBottomUp().filter { it.isFile }.sumOf { it.length() } }
+    }
+}

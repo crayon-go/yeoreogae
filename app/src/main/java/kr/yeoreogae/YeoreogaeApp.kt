@@ -1,0 +1,47 @@
+package kr.yeoreogae
+
+import android.app.Application
+import android.content.Context
+import android.util.Log
+import java.io.File
+import top.niunaijun.blackbox.BlackBoxCore
+import top.niunaijun.blackbox.app.configuration.ClientConfiguration
+
+/**
+ * 공간 엔진은 앱의 모든 프로세스(메인, 엔진 서버 :black, 공간 프로세스 :p0~)에서
+ * 가장 먼저 초기화되어야 한다. 우리 앱 자체의 초기화는 메인 프로세스에서만 한다.
+ */
+class YeoreogaeApp : Application() {
+
+    override fun attachBaseContext(base: Context) {
+        super.attachBaseContext(base)
+        val core = BlackBoxCore.get()
+        runCatching { core.closeCodeInit() }
+        runCatching { core.onBeforeMainApplicationAttach(this, base) }
+        runCatching {
+            core.doAttachBaseContext(base, object : ClientConfiguration() {
+                override fun getHostPackageName(): String = base.packageName
+                override fun isEnableDaemonService(): Boolean = true
+                override fun isUseVpnNetwork(): Boolean = false
+                override fun isHideRoot(): Boolean = false
+                override fun isDisableFlagSecure(): Boolean = false
+                override fun requestInstallPackage(file: File?, userId: Int): Boolean = false
+                override fun getLogSenderChatId(): String? = null
+            })
+        }.onFailure { Log.e(TAG, "engine attach failed", it) }
+        runCatching { core.onAfterMainApplicationAttach(this, base) }
+    }
+
+    override fun onCreate() {
+        super.onCreate()
+        runCatching { BlackBoxCore.get().doCreate() }
+            .onFailure { Log.e(TAG, "engine create failed", it) }
+        if (BlackBoxCore.get().isMainProcess) {
+            AppGraph.init(this)
+        }
+    }
+
+    companion object {
+        const val TAG = "Yeoreogae"
+    }
+}

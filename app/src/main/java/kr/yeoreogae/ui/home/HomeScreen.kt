@@ -1,0 +1,484 @@
+package kr.yeoreogae.ui.home
+
+import android.content.Intent
+import android.widget.Toast
+import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.ExperimentalFoundationApi
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.combinedClickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.BasicTextField
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.Settings
+import androidx.compose.material.icons.rounded.Add
+import androidx.compose.material.icons.rounded.Check
+import androidx.compose.material.icons.rounded.Checklist
+import androidx.compose.material.icons.rounded.Close
+import androidx.compose.material.icons.rounded.MoreHoriz
+import androidx.compose.material.icons.rounded.NotificationsOff
+import androidx.compose.material.icons.rounded.Search
+import androidx.compose.material.icons.rounded.WarningAmber
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.Icon
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.compose.ui.window.Dialog
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LocalLifecycleOwner
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.repeatOnLifecycle
+import androidx.lifecycle.viewmodel.compose.viewModel
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
+import kr.yeoreogae.R
+import kr.yeoreogae.data.License
+import kr.yeoreogae.data.Space
+import kr.yeoreogae.notify.SpaceNotifications
+import kr.yeoreogae.support.ErrorLog
+import kr.yeoreogae.ui.common.CountBadge
+import kr.yeoreogae.ui.common.EllipsisText
+import kr.yeoreogae.ui.common.FloatingPill
+import kr.yeoreogae.ui.common.Logo
+import kr.yeoreogae.ui.common.PackageIcon
+import kr.yeoreogae.ui.common.PillButton
+import kr.yeoreogae.ui.common.PrimaryButton
+import kr.yeoreogae.ui.common.RoundIconButton
+import kr.yeoreogae.ui.common.SpaceAvatar
+import kr.yeoreogae.ui.common.VSpace
+import kr.yeoreogae.ui.common.josa
+import kr.yeoreogae.ui.common.relativeTime
+import kr.yeoreogae.ui.theme.Yc
+import kr.yeoreogae.ui.theme.Ys
+import kr.yeoreogae.ui.theme.Yt
+
+/** 같은 앱의 공간 묶음 */
+private data class AppGroup(val packageName: String, val label: String, val spaces: List<Space>) {
+    val lastUsed: Long = spaces.maxOf { it.lastUsedAt ?: it.createdAt }
+}
+
+@Composable
+fun HomeScreen(
+    onAddApp: () -> Unit,
+    onSettings: () -> Unit,
+    onNeedLicense: () -> Unit,
+    vm: HomeViewModel = viewModel(),
+) {
+    val spaces by vm.spaces.collectAsStateWithLifecycle()
+    val selecting by vm.selecting.collectAsStateWithLifecycle()
+    val selected by vm.selected.collectAsStateWithLifecycle()
+    val busy by vm.busy.collectAsStateWithLifecycle()
+    val counts by vm.notificationCounts.collectAsStateWithLifecycle()
+    val crash by vm.crash.collectAsStateWithLifecycle()
+    var sheetSpaceId by remember { mutableStateOf<Long?>(null) }
+    var confirmBulkDelete by remember { mutableStateOf(false) }
+    var showLog by remember { mutableStateOf(false) }
+    if (showLog) kr.yeoreogae.ui.common.ErrorLogDialog(onDismiss = { showLog = false })
+    var searching by remember { mutableStateOf(false) }
+    var query by remember { mutableStateOf("") }
+    val ctx = LocalContext.current
+    val scope = rememberCoroutineScope()
+
+    LaunchedEffect(Unit) { vm.messages.collect { Toast.makeText(ctx, it, Toast.LENGTH_SHORT).show() } }
+    BackHandler(enabled = selecting) { vm.stopSelecting() }
+    BackHandler(enabled = searching && !selecting) { searching = false; query = "" }
+
+    // 화면이 보이는 동안 알림 개수·비정상 종료 기록을 갱신
+    val lifecycle = LocalLifecycleOwner.current.lifecycle
+    LaunchedEffect(spaces) {
+        lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
+            vm.checkCrashes()
+            while (true) {
+                SpaceNotifications.refresh(ctx, spaces)
+                delay(3000)
+            }
+        }
+    }
+
+    val groups = remember(spaces, query) {
+        val q = query.trim()
+        spaces.filter { q.isEmpty() || it.displayName.contains(q, true) || it.appLabel.contains(q, true) }
+            .groupBy { it.packageName }
+            .map { (pkg, list) -> AppGroup(pkg, list.first().appLabel, list.sortedBy { it.number }) }
+            .sortedByDescending { it.lastUsed }
+    }
+    // 원본 앱이 폰에서 지워진 경우 표시
+    val missing = remember(spaces) {
+        spaces.map { it.packageName }.distinct().filter { kr.yeoreogae.data.InstalledApps.label(ctx, it) == null }.toSet()
+    }
+    val recent = remember(spaces) {
+        spaces.filter { it.lastUsedAt != null }.sortedByDescending { it.lastUsedAt }.take(6)
+    }
+
+    fun addOne(pkg: String) {
+        if (License.canCreate(spaces.size, 1)) vm.duplicate(spaces.first { it.packageName == pkg }, onNeedLicense)
+        else onNeedLicense()
+    }
+
+    Box(Modifier.fillMaxSize().background(Yc.Bg)) {
+        LazyColumn(
+            Modifier.fillMaxSize(),
+            contentPadding = PaddingValues(bottom = 120.dp),
+        ) {
+            item {
+                Header(
+                    selecting = selecting,
+                    selectedCount = selected.size,
+                    hasSpaces = spaces.isNotEmpty(),
+                    summary = "앱 ${spaces.map { it.packageName }.distinct().size}개 · 공간 ${spaces.size}개",
+                    onSearch = { searching = !searching; if (!searching) query = "" },
+                    onSelect = { if (selecting) vm.stopSelecting() else vm.startSelecting() },
+                    onSettings = onSettings,
+                    onSelectAll = vm::selectAll,
+                    onCancelSelect = vm::stopSelecting,
+                )
+            }
+            if (searching && !selecting) item { SearchBar(query) { query = it } }
+            crash?.let { c ->
+                if (!selecting) item {
+                    CrashBanner(
+                        name = spaces.firstOrNull { it.userId == c.userId && it.packageName == c.packageName }?.displayName
+                            ?: c.packageName,
+                        onSendLog = { showLog = true },
+                        onDismiss = vm::dismissCrash,
+                    )
+                }
+            }
+            if (spaces.isEmpty()) {
+                item { EmptyState(onAddApp) }
+            } else {
+                if (recent.size >= 2 && !selecting && query.isBlank()) {
+                    item { RecentStrip(recent, counts) { vm.open(it) } }
+                }
+                items(groups, key = { it.packageName }) { g ->
+                    AppGroupCard(
+                        group = g,
+                        sourceMissing = g.packageName in missing,
+                        counts = counts,
+                        selecting = selecting,
+                        selected = selected,
+                        onOpen = { vm.open(it) },
+                        onMenu = { sheetSpaceId = it.id },
+                        onToggle = { vm.toggle(it.id) },
+                        onAddOne = { addOne(g.packageName) },
+                    )
+                }
+                if (groups.isEmpty()) item {
+                    Text(
+                        "'$query'에 맞는 공간이 없어요",
+                        style = Yt.BodySub.copy(textAlign = TextAlign.Center),
+                        modifier = Modifier.fillMaxWidth().padding(top = 40.dp),
+                    )
+                }
+            }
+        }
+
+        Box(Modifier.align(Alignment.BottomCenter).fillMaxWidth().navigationBarsPadding().padding(20.dp)) {
+            if (selecting) {
+                BulkBar(
+                    enabled = selected.isNotEmpty(),
+                    onPin = vm::pinSelected,
+                    onStop = { vm.stopSelected() },
+                    onDelete = { confirmBulkDelete = true },
+                )
+            } else if (spaces.isNotEmpty() && !searching) {
+                FloatingPill("새 공간", Icons.Rounded.Add, Modifier.align(Alignment.BottomEnd)) {
+                    if (License.canCreate(spaces.size, 1)) onAddApp() else onNeedLicense()
+                }
+            }
+        }
+
+        busy?.let { BusyDialog(it) }
+    }
+
+    sheetSpaceId?.let { id ->
+        val space = spaces.firstOrNull { it.id == id }
+        if (space == null) sheetSpaceId = null
+        else SpaceActionSheet(space = space, vm = vm, onDismiss = { sheetSpaceId = null }, onNeedLicense = onNeedLicense)
+    }
+
+    if (confirmBulkDelete) {
+        ConfirmDialog(
+            title = "${selected.size}개 공간을 삭제할까요?",
+            message = "공간 안의 로그인 정보와 데이터가 모두 지워지고 되돌릴 수 없어요.",
+            confirm = "삭제",
+            danger = true,
+            onConfirm = { confirmBulkDelete = false; vm.deleteSelected() },
+            onDismiss = { confirmBulkDelete = false },
+        )
+    }
+}
+
+@Composable
+private fun Header(
+    selecting: Boolean,
+    selectedCount: Int,
+    hasSpaces: Boolean,
+    summary: String,
+    onSearch: () -> Unit,
+    onSelect: () -> Unit,
+    onSettings: () -> Unit,
+    onSelectAll: () -> Unit,
+    onCancelSelect: () -> Unit,
+) {
+    Column(Modifier.statusBarsPadding().padding(start = 24.dp, end = 12.dp, top = 12.dp)) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Logo(size = 26.dp)
+            Spacer(Modifier.weight(1f))
+            if (hasSpaces && !selecting) {
+                RoundIconButton(Icons.Rounded.Search, "검색", onSearch)
+                RoundIconButton(Icons.Rounded.Checklist, "여러 개 선택", onSelect)
+            }
+            if (!selecting) RoundIconButton(Icons.Outlined.Settings, "설정", onSettings)
+        }
+        VSpace(20.dp)
+        if (selecting) {
+            Text("${selectedCount}개 선택됨", style = Yt.Display)
+            VSpace(10.dp)
+            Row {
+                PillButton("모두 선택", onClick = onSelectAll)
+                Spacer(Modifier.width(8.dp))
+                PillButton("완료", filled = true, onClick = onCancelSelect)
+            }
+        } else {
+            Text("내 공간", style = Yt.Display)
+            if (hasSpaces) {
+                VSpace(4.dp)
+                Text(summary, style = Yt.BodySub)
+            }
+        }
+        VSpace(16.dp)
+    }
+}
+
+@Composable
+private fun SearchBar(value: String, onChange: (String) -> Unit) {
+    val focus = remember { androidx.compose.ui.focus.FocusRequester() }
+    LaunchedEffect(Unit) { focus.requestFocus() }
+    Row(
+        Modifier.padding(horizontal = 20.dp).padding(bottom = 12.dp).fillMaxWidth().height(52.dp)
+            .clip(Ys.Field).background(Yc.Card).padding(horizontal = 16.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Icon(Icons.Rounded.Search, null, tint = Yc.Hint, modifier = Modifier.size(20.dp))
+        Spacer(Modifier.width(10.dp))
+        Box(Modifier.weight(1f)) {
+            if (value.isEmpty()) Text("공간 이름이나 앱 이름", style = Yt.Body.copy(color = Yc.Hint))
+            BasicTextField(
+                value, onChange, singleLine = true, textStyle = Yt.Body,
+                cursorBrush = SolidColor(Yc.Brand),
+                modifier = Modifier.fillMaxWidth().then(Modifier.focusRequester(focus)),
+            )
+        }
+        if (value.isNotEmpty()) RoundIconButton(Icons.Rounded.Close, "지우기", { onChange("") }, size = 32.dp, tint = Yc.Sub)
+    }
+}
+
+@Composable
+private fun RecentStrip(recent: List<Space>, counts: Map<Long, Int>, onOpen: (Space) -> Unit) {
+    Column(Modifier.padding(bottom = 8.dp)) {
+        Text("최근에 연 공간", style = Yt.Label, modifier = Modifier.padding(start = 26.dp, bottom = 10.dp))
+        LazyRow(contentPadding = PaddingValues(horizontal = 20.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            items(recent, key = { it.id }) { s ->
+                Column(
+                    Modifier.width(96.dp).clip(Ys.Card).background(Yc.Card).clickable { onOpen(s) }
+                        .padding(vertical = 14.dp, horizontal = 8.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                ) {
+                    Box {
+                        PackageIcon(s.packageName, 44.dp)
+                        Box(Modifier.align(Alignment.BottomEnd).padding(start = 30.dp, top = 30.dp)) {
+                            SpaceAvatar(s, 22.dp, Modifier.border(2.dp, Yc.Card, CircleShape))
+                        }
+                        (counts[s.id] ?: 0).takeIf { it > 0 }?.let { CountBadge(it, Modifier.align(Alignment.TopEnd)) }
+                    }
+                    VSpace(8.dp)
+                    EllipsisText(s.displayName, Yt.Caption.copy(color = Yc.Ink, fontWeight = FontWeight.SemiBold, textAlign = TextAlign.Center))
+                }
+            }
+        }
+        VSpace(14.dp)
+    }
+}
+
+@OptIn(ExperimentalFoundationApi::class)
+@Composable
+private fun AppGroupCard(
+    group: AppGroup,
+    sourceMissing: Boolean,
+    counts: Map<Long, Int>,
+    selecting: Boolean,
+    selected: Set<Long>,
+    onOpen: (Space) -> Unit,
+    onMenu: (Space) -> Unit,
+    onToggle: (Space) -> Unit,
+    onAddOne: () -> Unit,
+) {
+    val haptic = LocalHapticFeedback.current
+    Column(
+        Modifier.padding(horizontal = 20.dp, vertical = 6.dp).fillMaxWidth().clip(Ys.Card).background(Yc.Card)
+            .padding(bottom = 6.dp),
+    ) {
+        Row(Modifier.padding(start = 18.dp, end = 12.dp, top = 16.dp, bottom = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+            PackageIcon(group.packageName, 34.dp)
+            Spacer(Modifier.width(12.dp))
+            Column(Modifier.weight(1f)) {
+                EllipsisText(group.label, Yt.CardTitle)
+                if (sourceMissing) Text("원본 앱이 폰에서 지워졌어요 · 다시 설치하면 열 수 있어요", style = Yt.Caption.copy(color = Yc.Danger))
+                else Text("공간 ${group.spaces.size}개", style = Yt.Caption)
+            }
+            if (!selecting && !sourceMissing) PillButton("추가", icon = Icons.Rounded.Add, onClick = onAddOne)
+        }
+        group.spaces.forEach { s ->
+            val checked = s.id in selected
+            Row(
+                Modifier.fillMaxWidth().padding(horizontal = 6.dp).clip(Ys.Row)
+                    .background(if (checked) Yc.BrandSoft else Color.Transparent)
+                    .combinedClickable(
+                        onClick = { if (selecting) onToggle(s) else onOpen(s) },
+                        onLongClick = {
+                            haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+                            if (selecting) onToggle(s) else onMenu(s)
+                        },
+                    )
+                    .padding(start = 12.dp, end = 4.dp, top = 10.dp, bottom = 10.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                SpaceAvatar(s, 42.dp)
+                Spacer(Modifier.width(14.dp))
+                Column(Modifier.weight(1f)) {
+                    EllipsisText(s.displayName, Yt.Body.copy(fontWeight = FontWeight.SemiBold))
+                    Text(relativeTime(s.lastUsedAt), style = Yt.Caption)
+                }
+                if (!s.notificationsEnabled) {
+                    Icon(Icons.Rounded.NotificationsOff, "알림 꺼짐", tint = Yc.Hint, modifier = Modifier.size(18.dp))
+                    Spacer(Modifier.width(6.dp))
+                }
+                (counts[s.id] ?: 0).takeIf { it > 0 }?.let { CountBadge(it); Spacer(Modifier.width(4.dp)) }
+                if (selecting) {
+                    Box(
+                        Modifier.padding(10.dp).size(24.dp).clip(RoundedCornerShape(7.dp))
+                            .background(if (checked) Yc.Brand else Color.Transparent)
+                            .border(2.dp, if (checked) Yc.Brand else Yc.Hint, RoundedCornerShape(7.dp)),
+                        contentAlignment = Alignment.Center,
+                    ) { if (checked) Icon(Icons.Rounded.Check, null, tint = Yc.OnBrand, modifier = Modifier.size(16.dp)) }
+                } else {
+                    RoundIconButton(Icons.Rounded.MoreHoriz, "${s.displayName} 메뉴", { onMenu(s) }, size = 40.dp, tint = Yc.Sub)
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun CrashBanner(name: String, onSendLog: () -> Unit, onDismiss: () -> Unit) {
+    Row(
+        Modifier.padding(horizontal = 20.dp).padding(bottom = 14.dp).fillMaxWidth().clip(Ys.Card)
+            .background(Yc.Danger.copy(alpha = 0.10f)).padding(16.dp),
+    ) {
+        Icon(Icons.Rounded.WarningAmber, null, tint = Yc.Danger, modifier = Modifier.size(22.dp))
+        Spacer(Modifier.width(12.dp))
+        Column(Modifier.weight(1f)) {
+            Text("${name.josa("이", "가")} 공간에서 종료됐어요", style = Yt.Body.copy(fontWeight = FontWeight.SemiBold))
+            VSpace(2.dp)
+            Text("이 앱은 공간에서 일부 기능이 동작하지 않을 수 있어요. 오류 기록을 보내 주시면 원인을 찾는 데 도움이 돼요.", style = Yt.Caption)
+            VSpace(10.dp)
+            Row {
+                PillButton("오류 기록 보내기", onClick = onSendLog)
+                Spacer(Modifier.width(8.dp))
+                PillButton("닫기", onClick = onDismiss)
+            }
+        }
+    }
+}
+
+@Composable
+private fun EmptyState(onAdd: () -> Unit) {
+    Column(
+        Modifier.fillMaxWidth().padding(horizontal = 32.dp).padding(top = 40.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+    ) {
+        Image(painterResource(R.drawable.ic_logo_foreground), null, Modifier.size(150.dp))
+        Text("첫 공간을 만들어 보세요", style = Yt.Headline)
+        VSpace(10.dp)
+        Text(
+            "자주 쓰는 앱을 골라 공간을 만들면\n계정마다 따로 로그인해서 쓸 수 있어요.",
+            style = Yt.BodySub.copy(textAlign = TextAlign.Center),
+        )
+        VSpace(28.dp)
+        PrimaryButton("공간 만들기", Modifier.widthIn(max = 280.dp), icon = Icons.Rounded.Add, onClick = onAdd)
+    }
+}
+
+@Composable
+private fun BulkBar(enabled: Boolean, onPin: () -> Unit, onStop: () -> Unit, onDelete: () -> Unit) {
+    Row(
+        Modifier.fillMaxWidth().height(64.dp).clip(Ys.Pill).background(Yc.Ink),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        @Composable
+        fun Action(label: String, color: Color, onClick: () -> Unit) {
+            Box(Modifier.weight(1f).fillMaxSize().clickable(enabled = enabled, onClick = onClick), contentAlignment = Alignment.Center) {
+                Text(label, fontSize = 15.sp, fontWeight = FontWeight.Bold, color = if (enabled) color else color.copy(alpha = 0.4f))
+            }
+        }
+        Action("홈 화면에 추가", Yc.Bg, onPin)
+        Action("종료", Yc.Bg, onStop)
+        Action("삭제", Color(0xFFFF7A7F), onDelete)
+    }
+}
+
+@Composable
+fun BusyDialog(message: String) {
+    Dialog(onDismissRequest = {}) {
+        Row(
+            Modifier.clip(Ys.Card).background(Yc.Card).padding(horizontal = 28.dp, vertical = 24.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            CircularProgressIndicator(Modifier.size(26.dp), color = Yc.Brand, strokeWidth = 3.dp)
+            Spacer(Modifier.width(18.dp))
+            Text(message, style = Yt.Body)
+        }
+    }
+}
