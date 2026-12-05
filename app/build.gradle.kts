@@ -24,11 +24,11 @@ android {
         minSdk = rootExt["minSdk"] as Int
         @Suppress("ExpiredTargetSdkVersion")
         targetSdk = rootExt["targetSdkVersion"] as Int
-        versionCode = 9
-        versionName = "1.2.0"
+        versionCode = 10
+        versionName = "1.3.0"
         ndk { abiFilters += "arm64-v8a" }
 
-        buildConfigField("String", "SUPPORT_EMAIL", "\"\"")
+        buildConfigField("String", "SUPPORT_EMAIL", "\"mintchoco.biz@gmail.com\"")
     }
 
     // personal: 개인 설치용(결제 없음, 모든 기능), play: Google Play 출시용(공간 1개 무료 + 영구 이용권)
@@ -41,8 +41,8 @@ android {
         }
         create("play") {
             dimension = "dist"
-            // TODO: Play 에 처음 올리기 전에 확정 (한 번 올리면 바꿀 수 없음)
-            applicationId = "kr.yeoreogae.app.play"
+            // Play 패키지 이름 (한 번 올리면 바꿀 수 없음)
+            applicationId = "com.mintchoco.yeoreogae"
             buildConfigField("boolean", "PERSONAL_BUILD", "false")
         }
     }

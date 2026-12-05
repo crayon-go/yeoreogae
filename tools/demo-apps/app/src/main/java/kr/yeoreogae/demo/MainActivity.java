@@ -1,0 +1,15 @@
+package kr.yeoreogae.demo;
+import android.app.Activity; import android.graphics.Color; import android.os.Bundle; import android.view.Gravity;
+import android.widget.LinearLayout; import android.widget.TextView; import android.widget.ScrollView;
+public class MainActivity extends Activity {
+  @Override protected void onCreate(Bundle b) { super.onCreate(b);
+    String kind = BuildConfig.KIND;
+    LinearLayout root = new LinearLayout(this); root.setOrientation(LinearLayout.VERTICAL); root.setBackgroundColor(Color.parseColor("#F5F6F8"));
+    TextView bar = new TextView(this); bar.setText(getString(R.string.app_name)); bar.setTextSize(22); bar.setTextColor(Color.WHITE);
+    bar.setBackgroundColor(getColor(R.color.ic)); bar.setPadding(48, 150, 48, 48); root.addView(bar);
+    String[] items = kind.equals("chat") ? new String[]{"오늘 회의 자료 공유 부탁드려요", "네, 정리해서 바로 올릴게요", "감사합니다! 3시에 봬요"}
+      : kind.equals("todo") ? new String[]{"☐ 보고서 초안 보내기", "☐ 장보기", "☑ 운동 30분"} : new String[]{"회의 메모", "읽을 책 목록", "여행 준비물"};
+    for (String s : items) { TextView t = new TextView(this); t.setText(s); t.setTextSize(17); t.setTextColor(Color.parseColor("#222222"));
+      t.setBackgroundColor(Color.WHITE); t.setPadding(40, 36, 40, 36); LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-1, -2); lp.setMargins(32, 24, 32, 0); root.addView(t, lp); }
+    setContentView(root); }
+}

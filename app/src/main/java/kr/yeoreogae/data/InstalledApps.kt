@@ -15,6 +15,9 @@ data class InstalledApp(
 )
 
 object InstalledApps {
+    /** 여러개 자신의 빌드들 (개인용·Play용) — 공간에 넣을 수 없다 */
+    private val OWN_PACKAGES = setOf("kr.yeoreogae.app", "com.mintchoco.yeoreogae")
+
     /** 런처에 아이콘이 있는(실행할 수 있는) 앱 목록. '여러개' 자신은 제외. */
     suspend fun load(context: Context): List<InstalledApp> = withContext(Dispatchers.IO) {
         val pm = context.packageManager
@@ -24,7 +27,7 @@ object InstalledApps {
             .asSequence()
             .map { it.activityInfo.applicationInfo }
             // 여러개 자신(개인용·Play용 모두)은 공간에 넣을 수 없다
-            .filter { it.packageName != context.packageName && !it.packageName.startsWith("kr.yeoreogae") }
+            .filter { it.packageName != context.packageName && it.packageName !in OWN_PACKAGES }
             .distinctBy { it.packageName }
             .map {
                 InstalledApp(

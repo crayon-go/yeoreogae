@@ -1,0 +1,13 @@
+// 스토어 스크린샷용 예시 앱 3개 (다른 회사 앱 상표가 화면에 나오지 않게)
+plugins { id 'com.android.application' }
+android {
+  namespace 'kr.yeoreogae.demo'; compileSdk 36
+  defaultConfig { minSdk 26; targetSdk 36; versionCode 1; versionName "1" }
+  flavorDimensions = ["app"]
+  productFlavors {
+    memo { dimension "app"; applicationId "kr.yeoreogae.demo.memo"; resValue "string", "app_name", "모아 메모"; resValue "color", "ic", "#3D7BF2"; buildConfigField "String", "KIND", '"memo"' }
+    chat { dimension "app"; applicationId "kr.yeoreogae.demo.chat"; resValue "string", "app_name", "모아 채팅"; resValue "color", "ic", "#21A66B"; buildConfigField "String", "KIND", '"chat"' }
+    todo { dimension "app"; applicationId "kr.yeoreogae.demo.todo"; resValue "string", "app_name", "오늘 할 일"; resValue "color", "ic", "#F2933D"; buildConfigField "String", "KIND", '"todo"' }
+  }
+  buildFeatures { buildConfig true }
+}
