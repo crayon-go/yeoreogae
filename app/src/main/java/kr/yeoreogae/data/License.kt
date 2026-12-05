@@ -35,6 +35,14 @@ object License {
     private const val TAG = "License"
     private const val PREF = "license"
     private const val KEY_LIFETIME = "lifetime"
+    private const val KEY_CODE = "code_unlocked"
+
+    /**
+     * 심사·프로모션 코드. 앱에는 원문이 아니라 해시만 둔다 (원문은 .secrets/review_code.txt, git 제외).
+     * Play 심사자는 결제할 수 없어서, Play Console '로그인 세부정보'에 이 코드를 적어 준다.
+     */
+    private const val CODE_SALT = "yeoreogae-review-v1"
+    private val CODE_HASHES = setOf("0dc3883bbc2a6dfe72b10c51d5ff3b05d2c469074c797f345ff239405c873aa9")
 
     val isPersonalBuild: Boolean = BuildConfig.PERSONAL_BUILD
 
@@ -56,7 +64,7 @@ object License {
     fun init(context: Context) {
         appContext = context.applicationContext
         if (isPersonalBuild) return
-        _hasLifetime.value = prefs().getBoolean(KEY_LIFETIME, false)
+        _hasLifetime.value = prefs().getBoolean(KEY_LIFETIME, false) || codeUnlocked()
         client = BillingClient.newBuilder(appContext)
             .setListener { result, purchases -> onPurchasesUpdated(result, purchases) }
             .enablePendingPurchases(PendingPurchasesParams.newBuilder().enableOneTimeProducts().build())
@@ -67,9 +75,24 @@ object License {
 
     private fun prefs() = appContext.getSharedPreferences(PREF, Context.MODE_PRIVATE)
 
-    private fun setLifetime(v: Boolean) {
-        _hasLifetime.value = v
-        prefs().edit().putBoolean(KEY_LIFETIME, v).apply()
+    private fun codeUnlocked() = prefs().getBoolean(KEY_CODE, false)
+
+    /** Play 구매 여부 저장. 코드로 연 경우는 구매 내역과 상관없이 유지 */
+    private fun setLifetime(purchased: Boolean) {
+        prefs().edit().putBoolean(KEY_LIFETIME, purchased).apply()
+        _hasLifetime.value = purchased || codeUnlocked()
+    }
+
+    /** 심사·프로모션 코드 사용. @return 맞는 코드면 true */
+    fun redeem(code: String): Boolean {
+        val normalized = code.trim().uppercase()
+        val digest = java.security.MessageDigest.getInstance("SHA-256")
+            .digest("$CODE_SALT:$normalized".toByteArray(Charsets.UTF_8))
+            .joinToString("") { "%02x".format(it) }
+        if (digest !in CODE_HASHES) return false
+        prefs().edit().putBoolean(KEY_CODE, true).apply()
+        _hasLifetime.value = true
+        return true
     }
 
     private fun connect(then: () -> Unit) {
@@ -116,7 +139,7 @@ object License {
                 val purchased = owned.firstOrNull { it.purchaseState == Purchase.PurchaseState.PURCHASED }
                 purchased?.let { acknowledge(it) }
                 setLifetime(purchased != null)
-                onDone?.invoke(purchased != null)
+                onDone?.invoke(_hasLifetime.value)
             }
         }
     }

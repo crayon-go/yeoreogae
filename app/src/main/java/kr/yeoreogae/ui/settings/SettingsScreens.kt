@@ -195,6 +195,8 @@ fun GuideScreen(onBack: () -> Unit) {
 @Composable
 fun PaywallScreen(onClose: () -> Unit) {
     val ctx = LocalContext.current
+    var showCode by remember { mutableStateOf(false) }
+    if (showCode) CodeDialog(onDismiss = { showCode = false })
     val lifetime by License.hasLifetime.collectAsStateWithLifecycle()
     androidx.compose.runtime.LaunchedEffect(Unit) {
         License.refresh()
@@ -251,14 +253,42 @@ fun PaywallScreen(onClose: () -> Unit) {
                 (ctx as? android.app.Activity)?.let { License.purchase(it) }
             }
             VSpace(10.dp)
-            SecondaryButton("구매 복원") {
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                SecondaryButton("코드 입력", Modifier.weight(1f)) { showCode = true }
+                SecondaryButton("구매 복원", Modifier.weight(1f)) {
                 License.refresh { restored ->
                     android.os.Handler(android.os.Looper.getMainLooper()).post {
                         Toast.makeText(ctx, if (restored) "이용권을 복원했어요" else "이 Google 계정으로 산 이용권이 없어요", Toast.LENGTH_SHORT).show()
                     }
                 }
+                }
             }
         }
+    }
+}
+
+/** 심사·프로모션 코드 입력 */
+@Composable
+private fun CodeDialog(onDismiss: () -> Unit) {
+    val ctx = LocalContext.current
+    var code by remember { mutableStateOf("") }
+    var wrong by remember { mutableStateOf(false) }
+    kr.yeoreogae.ui.home.BaseDialog("코드 입력", onDismiss, "확인", onConfirm = {
+        if (License.redeem(code)) {
+            Toast.makeText(ctx, "이용권이 적용됐어요", Toast.LENGTH_SHORT).show()
+            onDismiss()
+        } else wrong = true
+    }) {
+        Text("프로모션·심사용 코드를 입력하세요.", style = Yt.BodySub)
+        VSpace(12.dp)
+        Box(Modifier.fillMaxWidth().clip(Ys.Field).background(Yc.Bg).padding(horizontal = 16.dp, vertical = 15.dp)) {
+            if (code.isEmpty()) Text("YRG-XXXXXX-XXXXXX", style = Yt.Body.copy(color = Yc.Hint))
+            androidx.compose.foundation.text.BasicTextField(
+                code, { code = it; wrong = false }, singleLine = true, textStyle = Yt.Body,
+                cursorBrush = androidx.compose.ui.graphics.SolidColor(Yc.Brand), modifier = Modifier.fillMaxWidth(),
+            )
+        }
+        if (wrong) { VSpace(8.dp); Text("코드가 맞지 않아요", style = Yt.Caption.copy(color = Yc.Danger)) }
     }
 }
 

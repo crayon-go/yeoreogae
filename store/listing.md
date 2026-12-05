@@ -2,7 +2,7 @@
 
 - 패키지: `com.mintchoco.yeoreogae`
 - 업로드 파일: `app/build/outputs/bundle/playRelease/yeoreogae-play-release.aab` (`./gradlew :app:bundlePlayRelease`)
-- 버전: 1.3.0 (10)
+- 버전: 1.3.1 (11)
 - 이미지: `store/app_icon_512.png`, `store/feature_graphic_1024x500.png`, `store/screenshots/01~05_*.png` (1080x1920)
 - 개인정보처리방침 URL: (GitHub Pages 에 올린 뒤 채우기) `https://crayon-go.github.io/yeoreogae-docs/privacy.html`
 
@@ -69,7 +69,7 @@
 | 설명 | 공간을 제한 없이 만들 수 있어요. 한 번 결제로 계속 사용해요. |
 | 가격 | ₩5,900 (다른 국가는 Play 자동 환산) |
 
-## 출시 노트 1.3.0 (10)
+## 출시 노트 1.3.1 (11)
 
 ```text
 여러개 첫 출시예요.

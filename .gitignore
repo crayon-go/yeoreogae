@@ -27,3 +27,9 @@ tools/*.apks
 
 # Play 업로드 키 비밀번호
 key.properties
+
+# 브라우저 자동화 기록 (Play Console 화면 등 개인 정보 포함 가능)
+.playwright-mcp/
+
+# 심사·프로모션 코드 원문 (앱에는 해시만 들어감)
+.secrets/

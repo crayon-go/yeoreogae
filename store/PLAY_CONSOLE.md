@@ -7,10 +7,11 @@ Play Console → 정책 → **앱 콘텐츠** 에서 아래처럼 답한다. 근
 - URL: `https://crayon-go.github.io/yeoreogae-docs/privacy.html` (GitHub Pages 게시 후)
 - 내용 원본: `app/src/main/java/kr/yeoreogae/ui/settings/Docs.kt` → `tools/store/make_legal_html.py` 로 HTML 생성
 
-## 앱 액세스 권한
+## 로그인 세부정보 (옛 이름: 앱 액세스) — 2026-12-06 저장함
 
-- **모든 기능을 특별한 액세스 권한 없이 사용 가능** (로그인 없음)
-- 심사자 안내(선택): "설치된 앱(예: Chrome)을 골라 '새 공간'을 만들면 그 앱이 공간에서 따로 실행됩니다. 두 번째 공간부터는 인앱 상품 lifetime 이 필요합니다."
+- "앱에 제한된 부분이 있나요?" → **예** (두 번째 공간부터 일회성 상품 결제)
+- 심사자는 결제하지 않으므로 **심사·프로모션 코드**를 적어 둠: 설정 → 영구 이용권 → 코드 입력
+- 코드 원문은 `.secrets/review_code.txt` (git 제외), 앱에는 해시만 (`data/License.kt` 의 `CODE_HASHES`)
 
 ## 광고
 
