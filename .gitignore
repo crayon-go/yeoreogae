@@ -33,3 +33,4 @@ key.properties
 
 # 심사·프로모션 코드 원문 (앱에는 해시만 들어감)
 .secrets/
+tools/docs-publish/

@@ -24,8 +24,8 @@ android {
         minSdk = rootExt["minSdk"] as Int
         @Suppress("ExpiredTargetSdkVersion")
         targetSdk = rootExt["targetSdkVersion"] as Int
-        versionCode = 11
-        versionName = "1.3.1"
+        versionCode = 13
+        versionName = "1.3.3"
         ndk { abiFilters += "arm64-v8a" }
 
         buildConfigField("String", "SUPPORT_EMAIL", "\"mintchoco.biz@gmail.com\"")

@@ -4,6 +4,11 @@ import android.widget.LinearLayout; import android.widget.TextView; import andro
 public class MainActivity extends Activity {
   @Override protected void onCreate(Bundle b) { super.onCreate(b);
     String kind = BuildConfig.KIND;
+    if (kind.equals("fgs")) { // 포그라운드 서비스 시험: 종류별로 차례로 시작해 보고 결과를 logcat(FgsTest)에 남긴다
+      if (checkSelfPermission("android.permission.POST_NOTIFICATIONS") != 0) requestPermissions(new String[]{"android.permission.POST_NOTIFICATIONS"}, 1);
+      String mode = getIntent().getStringExtra("mode");
+      android.content.Intent i = new android.content.Intent().setClassName(this, "kr.yeoreogae.demo.FgsService").putExtra("mode", mode == null ? "media" : mode);
+      startForegroundService(i); }
     LinearLayout root = new LinearLayout(this); root.setOrientation(LinearLayout.VERTICAL); root.setBackgroundColor(Color.parseColor("#F5F6F8"));
     TextView bar = new TextView(this); bar.setText(getString(R.string.app_name)); bar.setTextSize(22); bar.setTextColor(Color.WHITE);
     bar.setBackgroundColor(getColor(R.color.ic)); bar.setPadding(48, 150, 48, 48); root.addView(bar);

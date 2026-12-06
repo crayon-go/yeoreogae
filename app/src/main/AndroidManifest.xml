@@ -40,12 +40,9 @@
     <uses-permission android:name="android.permission.POST_PROMOTED_NOTIFICATIONS" />
     <uses-permission android:name="com.android.launcher.permission.INSTALL_SHORTCUT" />
 
-    <!-- 포그라운드 서비스 (공간 안 앱의 음악 재생·업로드 등) -->
+    <!-- 포그라운드 서비스 종류 권한(DATA_SYNC·MEDIA_PLAYBACK 등)은 엔진이 공간 안 앱의 포그라운드 서비스를
+         지원할 때 다시 넣는다 (Play '포그라운드 서비스 권한' 신고 필요). engine/Bcore AndroidManifest 참고 -->
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
-    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
-    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
-    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
-    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_REMOTE_MESSAGING" />
 
     <!-- 블루투스·주변 기기 -->
     <uses-permission android:name="android.permission.BLUETOOTH" android:maxSdkVersion="30" />
@@ -64,15 +61,13 @@
     <uses-permission android:name="android.permission.GET_ACCOUNTS" />
     <uses-permission android:name="android.permission.READ_CALENDAR" />
     <uses-permission android:name="android.permission.WRITE_CALENDAR" />
-    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
-    <uses-permission android:name="android.permission.READ_MEDIA_VIDEO" />
+    <!-- 사진·동영상 전체 접근(READ_MEDIA_IMAGES/VIDEO)은 Play 정책상 갤러리 앱용이라 선언하지 않는다.
+         공간 안 앱은 시스템 사진 선택기(권한 불필요)로 사진을 첨부할 수 있다. -->
     <uses-permission android:name="android.permission.READ_MEDIA_AUDIO" />
-    <uses-permission android:name="android.permission.READ_MEDIA_VISUAL_USER_SELECTED" />
-    <uses-permission android:name="android.permission.ACCESS_MEDIA_LOCATION" />
     <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" android:maxSdkVersion="32" />
     <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" android:maxSdkVersion="29" />
     <uses-permission android:name="android.permission.CALL_PHONE" />
-    <uses-permission android:name="android.permission.ACTIVITY_RECOGNITION" />
+    <!-- ACTIVITY_RECOGNITION 은 Play 건강 앱 정책 대상이라 넣지 않는다 -->
 
     <!-- 공간에 넣을 앱 목록: 전체 앱 조회 권한 대신 "실행할 수 있는 앱"만 본다 -->
     <queries>
