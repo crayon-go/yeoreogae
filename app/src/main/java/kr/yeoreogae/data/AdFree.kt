@@ -20,7 +20,7 @@ object AdFree {
     private const val KEY_PAUSE_UNTIL = "open_ads_paused_until"
 
     /** 보상형 광고를 한 번 보면 이만큼 공간을 열 때 광고가 나오지 않는다 (배너는 그대로) */
-    const val REWARD_MINUTES = 30
+    const val REWARD_MINUTES = 10
     private const val REWARD_MS = REWARD_MINUTES * 60_000L
 
     /** 앱에는 코드 원문이 아니라 해시만 둔다 (원문은 .secrets/review_code.txt, git 제외) */
@@ -47,7 +47,7 @@ object AdFree {
         }
     }
 
-    /** 지금 공간을 열 때 광고를 쉬는 중인지. 기기 시계를 되돌려 30분보다 길게 남은 값은 버린다. */
+    /** 지금 공간을 열 때 광고를 쉬는 중인지. 기기 시계를 되돌려 [REWARD_MINUTES]분보다 길게 남은 값은 버린다. */
     fun openAdsPaused(now: Long = System.currentTimeMillis()): Boolean {
         val until = _pausedUntil.value
         return until > now && until - now <= REWARD_MS

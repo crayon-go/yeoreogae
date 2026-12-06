@@ -32,14 +32,13 @@ import kr.yeoreogae.data.AdFree
  * - 앱 안에서 공간을 열 때: 전면 광고. 앱 화면 → 공간 앱으로 넘어가는 전환 시점이다.
  * - 홈 화면 바로가기로 열 때: 앱 오프닝 광고. 앱을 켜는 순간에 전면 광고를 띄우는 것은
  *   AdMob 정책 위반이라(support.google.com/admob/answer/6201362) 그 자리에 허용되는 형식을 쓴다.
- * - 광고를 닫은 뒤 [REPEAT_SKIP_MS] 안에 다시 열면 건너뛴다(연달아 두 번 보지 않게).
+ * - 간격 없이 공간을 열 때마다 나온다(운영자 결정 2026-12-07). 광고가 떠 있는 동안 또 여는 것만 막는다.
  * - 광고가 준비되지 않았으면 [WAIT_MS]까지만 기다리고, 그래도 없으면 광고 없이 연다.
  *   광고 때문에 공간을 못 여는 일은 없어야 한다.
  * - 사용자가 고르면 보상형 광고를 보고 [AdFree.REWARD_MINUTES]분 동안 공간을 열 때 광고 없이 쓴다(배너는 그대로).
  */
 object Ads {
     private const val TAG = "Ads"
-    const val REPEAT_SKIP_MS = 60_000L
     private const val WAIT_MS = 3_000L
     /** 앱 오프닝 광고는 받은 지 4시간이 지나면 쓰지 않는다 (AdMob 안내) */
     private const val APP_OPEN_TTL_MS = 4 * 60 * 60 * 1000L
@@ -65,7 +64,6 @@ object Ads {
     private const val REWARDED_WAIT_MS = 8_000L
 
     private var showing = false
-    private var lastClosedAt = 0L
 
     /** 광고를 띄우는 빌드·기기인지 */
     val active: Boolean get() = !AdFree.isPersonalBuild && !AdFree.enabled.value
@@ -130,7 +128,6 @@ object Ads {
     private fun gate(activity: Activity, appOpenAd: Boolean, open: () -> Unit) {
         val once = Once(open)
         if (!active || showing || AdFree.openAdsPaused()) { once(); return }
-        if (lastClosedAt != 0L && SystemClock.elapsedRealtime() - lastClosedAt < REPEAT_SKIP_MS) { once(); return }
         start(activity)
         if (!started) { once(); return }
 
@@ -172,8 +169,7 @@ object Ads {
     private fun closer(done: Once, reload: () -> Unit) = object : FullScreenContentCallback() {
         override fun onAdDismissedFullScreenContent() {
             showing = false
-            lastClosedAt = SystemClock.elapsedRealtime()
-            done()
+                        done()
             reload()
         }
 
@@ -227,7 +223,7 @@ object Ads {
         })
     }
 
-    // ── 보상형: 광고 보고 30분 동안 공간 열 때 광고 없이 ──
+    // ── 보상형: 광고 보고 [AdFree.REWARD_MINUTES]분 동안 공간 열 때 광고 없이 ──
 
     /**
      * 사용자가 버튼을 눌렀을 때만 부른다(보상형은 사용자가 골라야 한다).
@@ -247,8 +243,7 @@ object Ads {
                 ad.fullScreenContentCallback = object : FullScreenContentCallback() {
                     override fun onAdDismissedFullScreenContent() {
                         showing = false
-                        lastClosedAt = SystemClock.elapsedRealtime()
-                        finish(earned)
+                                                finish(earned)
                         loadRewarded(activity.applicationContext)
                     }
                     override fun onAdFailedToShowFullScreenContent(error: AdError) {

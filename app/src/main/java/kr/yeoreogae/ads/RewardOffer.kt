@@ -22,7 +22,7 @@ import kr.yeoreogae.ui.common.Section
 import kr.yeoreogae.ui.common.SectionItem
 
 /**
- * "광고 한 번 보고 30분 동안 공간을 광고 없이 열기" (보상형 광고). 쉬는 중이면 남은 시간을 보여 준다.
+ * "광고 한 번 보고 10분 동안 공간을 광고 없이 열기" (보상형 광고). 쉬는 중이면 남은 시간을 보여 준다.
  * 광고를 띄울 수 없는 빌드·기기(개인용, 코드 입력, 동의 전)에서는 보이지 않는다.
  */
 @Composable
