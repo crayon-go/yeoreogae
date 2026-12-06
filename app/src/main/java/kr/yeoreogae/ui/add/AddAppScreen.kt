@@ -58,7 +58,6 @@ import kotlinx.coroutines.launch
 import kr.yeoreogae.AppGraph
 import kr.yeoreogae.data.InstalledApp
 import kr.yeoreogae.data.InstalledApps
-import kr.yeoreogae.data.License
 import kr.yeoreogae.ui.common.EllipsisText
 import kr.yeoreogae.ui.common.PackageIcon
 import kr.yeoreogae.ui.common.PrimaryButton
@@ -94,7 +93,7 @@ class AddAppViewModel(app: Application) : AndroidViewModel(app) {
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun AddAppScreen(onBack: () -> Unit, onCreated: () -> Unit, onNeedLicense: () -> Unit, vm: AddAppViewModel = viewModel()) {
+fun AddAppScreen(onBack: () -> Unit, onCreated: () -> Unit, vm: AddAppViewModel = viewModel()) {
     val apps by vm.apps.collectAsStateWithLifecycle()
     val progress by vm.progress.collectAsStateWithLifecycle()
     val spaces by AppGraph.repo.spaces.collectAsStateWithLifecycle()
@@ -134,7 +133,7 @@ fun AddAppScreen(onBack: () -> Unit, onCreated: () -> Unit, onNeedLicense: () ->
                     items(others, key = { it.packageName }) { a ->
                         Box(Modifier.padding(horizontal = 20.dp, vertical = 3.dp).clip(Ys.Row).background(Yc.Card)) {
                             AppRow(a, 0, false) {
-                                if (!License.canCreate(spaces.size, 1)) onNeedLicense() else picked = a
+                                picked = a
                             }
                         }
                     }
@@ -155,8 +154,7 @@ fun AddAppScreen(onBack: () -> Unit, onCreated: () -> Unit, onNeedLicense: () ->
         var count by remember(app.packageName) { mutableIntStateOf(1) }
         var name by remember(app.packageName) { mutableStateOf<String?>(null) }
         val existing = countByPkg[app.packageName] ?: 0
-        val maxCount = if (License.hasLifetime.value) MAX_AT_ONCE
-        else (License.FREE_SPACES - spaces.size).coerceIn(1, MAX_AT_ONCE)
+        val maxCount = MAX_AT_ONCE
         ModalBottomSheet(onDismissRequest = { picked = null }, sheetState = sheetState, containerColor = Yc.Bg, shape = Ys.Sheet) {
             Column(Modifier.fillMaxWidth().navigationBarsPadding().padding(horizontal = 24.dp).padding(bottom = 20.dp)) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
@@ -198,7 +196,6 @@ fun AddAppScreen(onBack: () -> Unit, onCreated: () -> Unit, onNeedLicense: () ->
                 }
                 VSpace(24.dp)
                 PrimaryButton(if (count == 1) "만들기" else "${count}개 만들기") {
-                    if (!License.canCreate(spaces.size, count)) { picked = null; onNeedLicense(); return@PrimaryButton }
                     picked = null
                     vm.create(app, count, name) { err ->
                         if (err != null) Toast.makeText(ctx, "공간을 만들지 못했어요: $err", Toast.LENGTH_LONG).show()

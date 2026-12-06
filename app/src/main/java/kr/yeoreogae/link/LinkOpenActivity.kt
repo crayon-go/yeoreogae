@@ -109,7 +109,7 @@ class LinkOpenActivity : ComponentActivity() {
         val payload = parse(intent)
         if (payload == null) { finish(); return }
         val all = AppGraph.repo.spaces.value
-        val spaces = all.filter { canHandle(payload, it.packageName) && kr.yeoreogae.data.License.canOpen(it, all) }
+        val spaces = all.filter { canHandle(payload, it.packageName) }
         val subtitle = when (payload) {
             is Payload.Link -> payload.uri.toString()
             is Payload.Text -> payload.text
@@ -119,7 +119,8 @@ class LinkOpenActivity : ComponentActivity() {
                 Picker(
                     subtitle = subtitle,
                     spaces = spaces,
-                    onPick = { space -> open(payload, space) },
+                    // Play 빌드: 전면 광고를 보고 나서 연다 (공간 고르기 → 공간 앱으로 넘어가는 전환 시점)
+                    onPick = { space -> kr.yeoreogae.ads.Ads.beforeOpen(this) { open(payload, space) } },
                     onDismiss = { finish() },
                 )
             }

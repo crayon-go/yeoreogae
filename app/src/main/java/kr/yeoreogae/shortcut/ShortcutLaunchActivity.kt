@@ -2,14 +2,21 @@ package kr.yeoreogae.shortcut
 
 import android.app.Activity
 import android.os.Bundle
+import android.view.Gravity
+import android.widget.FrameLayout
+import android.widget.ProgressBar
 import android.widget.Toast
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.launch
 import kr.yeoreogae.AppGraph
+import kr.yeoreogae.ads.Ads
 
-/** 홈 화면 바로가기·알림에서 공간을 바로 여는 투명 화면 */
+/**
+ * 홈 화면 바로가기에서 공간을 바로 여는 투명 화면.
+ * Play 빌드는 앱 오프닝 광고를 보여 준 뒤 연다(앱을 켜는 순간이라 전면 광고 대신 앱 오프닝 광고, ads/Ads.kt).
+ */
 class ShortcutLaunchActivity : Activity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -20,20 +27,25 @@ class ShortcutLaunchActivity : Activity() {
             finish()
             return
         }
-        if (!kr.yeoreogae.data.License.canOpen(space, AppGraph.repo.spaces.value)) {
-            Toast.makeText(this, "이 공간은 영구 이용권이 있어야 열 수 있어요", Toast.LENGTH_LONG).show()
-            startActivity(android.content.Intent(this, kr.yeoreogae.ui.MainActivity::class.java)
-                .addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK))
-            finish()
-            return
-        }
         val app = applicationContext
-        scope.launch {
-            val err = AppGraph.repo.open(space)
-            if (err != null) Toast.makeText(app, err, Toast.LENGTH_LONG).show()
+        val go = {
+            scope.launch {
+                val err = AppGraph.repo.open(space)
+                if (err != null) Toast.makeText(app, err, Toast.LENGTH_LONG).show()
+            }
+            finish()
+            overridePendingTransition(0, 0)
         }
-        finish()
-        overridePendingTransition(0, 0)
+        if (!Ads.active) { go(); return }
+
+        // 광고를 받는 동안(최대 몇 초) 보이는 화면
+        setContentView(FrameLayout(this).apply {
+            setBackgroundColor(0x66000000)
+            addView(ProgressBar(context), FrameLayout.LayoutParams(
+                FrameLayout.LayoutParams.WRAP_CONTENT, FrameLayout.LayoutParams.WRAP_CONTENT, Gravity.CENTER,
+            ))
+        })
+        Ads.beforeShortcutOpen(this) { go() }
     }
 
     companion object {

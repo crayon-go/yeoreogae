@@ -64,25 +64,25 @@ class HomeViewModel(app: Application) : AndroidViewModel(app) {
 
     private fun selectedSpaces() = spaces.value.filter { it.id in _selected.value }
 
-    /** 이용권이 필요한 공간을 열려고 할 때 */
-    private val _needLicense = MutableSharedFlow<Unit>(extraBufferCapacity = 1)
-    val needLicense: SharedFlow<Unit> = _needLicense.asSharedFlow()
-
-    fun open(space: Space) = viewModelScope.launch {
-        if (!kr.yeoreogae.data.License.canOpen(space, spaces.value)) {
-            _needLicense.tryEmit(Unit)
-            return@launch
-        }
+    /**
+     * 공간 열기. [activity]가 있으면 Play 빌드는 광고를 보여 준 뒤에 연다(ads/Ads.kt).
+     * 원본 앱이 지워졌으면 광고 없이 안내만 한다.
+     */
+    fun open(space: Space, activity: android.app.Activity? = null) = viewModelScope.launch {
         if (repo.isSourceMissing(space)) {
             toast("원본 앱이 폰에서 삭제돼서 열 수 없어요. 앱을 다시 설치해 주세요.")
             return@launch
         }
-        SpaceNotifications.clear(space.id)
-        repo.open(space)?.let { toast(it) }
+        val go: () -> Unit = {
+            viewModelScope.launch {
+                SpaceNotifications.clear(space.id)
+                repo.open(space)?.let { toast(it) }
+            }
+        }
+        if (activity == null) go() else kr.yeoreogae.ads.Ads.beforeOpen(activity, go)
     }
 
-    fun duplicate(space: Space, onNeedLicense: () -> Unit) = viewModelScope.launch {
-        if (!kr.yeoreogae.data.License.canCreate(spaces.value.size, 1)) { onNeedLicense(); return@launch }
+    fun duplicate(space: Space) = viewModelScope.launch {
         _busy.value = "공간을 만드는 중이에요"
         val err = repo.create(space.packageName, 1)
         _busy.value = null

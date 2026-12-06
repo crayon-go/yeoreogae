@@ -33,7 +33,6 @@
     <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
     <!-- 이미 열려 있는 공간을 다시 앞으로 가져올 때 엔진이 사용 -->
     <uses-permission android:name="android.permission.REORDER_TASKS" />
-    <uses-permission android:name="com.android.vending.BILLING" />
 
     <!-- 알림·바로가기 -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
@@ -94,6 +93,18 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.Yeoreogae">
 
+        <!-- AdMob 앱 ID (build.gradle.kts 의 admobAppId: play release 만 실제 ID, 나머지는 Google 테스트 ID) -->
+        <meta-data
+            android:name="com.google.android.gms.ads.APPLICATION_ID"
+            android:value="${admobAppId}" />
+        <!-- 초기화·광고 로드를 백그라운드 스레드에서 (앱 시작이 느려지지 않게) -->
+        <meta-data
+            android:name="com.google.android.gms.ads.flag.OPTIMIZE_INITIALIZATION"
+            android:value="true" />
+        <meta-data
+            android:name="com.google.android.gms.ads.flag.OPTIMIZE_AD_LOADING"
+            android:value="true" />
+
         <activity
             android:name=".ui.MainActivity"
             android:exported="true"
@@ -105,12 +116,11 @@
             </intent-filter>
         </activity>
 
-        <!-- 홈 화면 바로가기·알림에서 공간을 바로 여는 투명 화면 -->
+        <!-- 홈 화면 바로가기에서 공간을 바로 여는 투명 화면. 광고(앱 오프닝)가 위에 떠도 닫히지 않게 noHistory 는 쓰지 않고 직접 finish 한다 -->
         <activity
             android:name=".shortcut.ShortcutLaunchActivity"
             android:excludeFromRecents="true"
             android:exported="true"
-            android:noHistory="true"
             android:taskAffinity=""
             android:theme="@style/Theme.Yeoreogae.Transparent">
             <intent-filter>

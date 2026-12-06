@@ -39,7 +39,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import kr.yeoreogae.R
-import kr.yeoreogae.data.License
+import kr.yeoreogae.data.AdFree
 import kr.yeoreogae.ui.common.PrimaryButton
 import kr.yeoreogae.ui.common.VSpace
 import kr.yeoreogae.ui.theme.Yc
@@ -77,7 +77,7 @@ fun WelcomeScreen(onStart: () -> Unit) {
                             "공간에서 쓰는 앱의 이용약관은 그대로 적용돼요.",
                             "일부 앱이나 기능(다른 앱을 거치는 로그인, 알림 등)은 공간에서 동작하지 않을 수 있어요.",
                             "공간 안의 앱이 카메라·위치 등을 쓰려 하면 '여러개' 이름으로 허용 창이 떠요. 믿을 수 있는 앱만 넣어 주세요.",
-                            if (!License.isPersonalBuild) "공간 ${License.FREE_SPACES}개는 무료예요. 더 쓰려면 한 번만 결제하는 영구 이용권이 필요해요(구독 아님)." else null,
+                            if (!AdFree.isPersonalBuild) "공간은 무료로 만들 수 있고, 공간을 열 때 광고가 한 번 나와요." else null,
                         ).forEach {
                             Row(Modifier.padding(vertical = 4.dp)) {
                                 Text("·", style = Yt.BodySub, modifier = Modifier.width(14.dp))

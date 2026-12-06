@@ -28,7 +28,6 @@ import kr.yeoreogae.ui.onboarding.WelcomeScreen
 import kr.yeoreogae.ui.settings.Doc
 import kr.yeoreogae.ui.settings.DocScreen
 import kr.yeoreogae.ui.settings.GuideScreen
-import kr.yeoreogae.ui.settings.PaywallScreen
 import kr.yeoreogae.ui.settings.SettingsScreen
 import kr.yeoreogae.ui.theme.DarkPalette
 import kr.yeoreogae.ui.theme.LightPalette
@@ -40,7 +39,6 @@ object Routes {
     const val HOME = "home"
     const val ADD = "add"
     const val SETTINGS = "settings"
-    const val PAYWALL = "paywall"
     const val GUIDE = "guide"
     const val DOC = "doc/{doc}"
     fun doc(d: Doc) = "doc/${d.name}"
@@ -50,6 +48,8 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         val start = if (AppGraph.prefs.agreed) Routes.HOME else Routes.WELCOME
+        // Play 빌드: 광고 동의(필요한 지역만) 확인 후 광고를 미리 받아 둔다
+        kr.yeoreogae.ads.Ads.gatherConsent(this)
         setContent {
             val themeMode by AppGraph.prefs.theme.collectAsStateWithLifecycle()
             val dark = when (themeMode) { 1 -> false; 2 -> true; else -> isSystemInDarkTheme() }
@@ -91,25 +91,21 @@ private fun AppNavHost(nav: NavHostController, start: String) {
             HomeScreen(
                 onAddApp = { nav.navigate(Routes.ADD) },
                 onSettings = { nav.navigate(Routes.SETTINGS) },
-                onNeedLicense = { nav.navigate(Routes.PAYWALL) },
             )
         }
         composable(Routes.ADD) {
             AddAppScreen(
                 onBack = { nav.popBackStack() },
                 onCreated = { nav.popBackStack(Routes.HOME, inclusive = false) },
-                onNeedLicense = { nav.navigate(Routes.PAYWALL) },
             )
         }
         composable(Routes.SETTINGS) {
             SettingsScreen(
                 onBack = { nav.popBackStack() },
-                onPaywall = { nav.navigate(Routes.PAYWALL) },
                 onGuide = { nav.navigate(Routes.GUIDE) },
                 onDoc = { nav.navigate(Routes.doc(it)) },
             )
         }
-        composable(Routes.PAYWALL) { PaywallScreen(onClose = { nav.popBackStack() }) }
         composable(Routes.GUIDE) { GuideScreen(onBack = { nav.popBackStack() }) }
         composable(Routes.DOC) { entry ->
             val doc = runCatching { Doc.valueOf(entry.arguments?.getString("doc") ?: "") }.getOrNull() ?: Doc.Terms

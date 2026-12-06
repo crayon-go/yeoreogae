@@ -60,6 +60,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
+import kr.yeoreogae.ads.findActivity
 import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
@@ -88,7 +89,8 @@ private enum class SubDialog { Edit, Icon, Info, ClearData, Delete }
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun SpaceActionSheet(space: Space, vm: HomeViewModel, onDismiss: () -> Unit, onNeedLicense: () -> Unit) {
+fun SpaceActionSheet(space: Space, vm: HomeViewModel, onDismiss: () -> Unit) {
+    val activity = LocalContext.current.findActivity()
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
     val scope = rememberCoroutineScope()
     var dialog by remember { mutableStateOf<SubDialog?>(null) }
@@ -128,7 +130,7 @@ fun SpaceActionSheet(space: Space, vm: HomeViewModel, onDismiss: () -> Unit, onN
 
             // ── 빠른 동작 3개 ──
             Row(Modifier.padding(horizontal = 20.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                QuickAction(Icons.Rounded.OpenInNew, "열기", primary = true, Modifier.weight(1f)) { close { vm.open(space) } }
+                QuickAction(Icons.Rounded.OpenInNew, "열기", primary = true, Modifier.weight(1f)) { close { vm.open(space, activity) } }
                 QuickAction(Icons.Rounded.AddToHomeScreen, "홈 화면에", false, Modifier.weight(1f)) { close { vm.pinShortcut(space) } }
                 QuickAction(
                     if (space.notificationsEnabled) Icons.Outlined.Notifications else Icons.Outlined.NotificationsOff,
@@ -144,7 +146,7 @@ fun SpaceActionSheet(space: Space, vm: HomeViewModel, onDismiss: () -> Unit, onN
                 SectionDivider()
                 SectionItem("아이콘 바꾸기", icon = Icons.Rounded.Image, onClick = { dialog = SubDialog.Icon })
                 SectionDivider()
-                SectionItem("같은 앱으로 공간 하나 더", icon = Icons.Outlined.ContentCopy, onClick = { close { vm.duplicate(space, onNeedLicense) } })
+                SectionItem("같은 앱으로 공간 하나 더", icon = Icons.Outlined.ContentCopy, onClick = { close { vm.duplicate(space) } })
                 SectionDivider()
                 SectionItem("공간 정보", icon = Icons.Outlined.Info, onClick = { dialog = SubDialog.Info })
             }

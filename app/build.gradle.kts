@@ -24,14 +24,21 @@ android {
         minSdk = rootExt["minSdk"] as Int
         @Suppress("ExpiredTargetSdkVersion")
         targetSdk = rootExt["targetSdkVersion"] as Int
-        versionCode = 13
-        versionName = "1.3.3"
+        versionCode = 14
+        versionName = "1.4.0"
         ndk { abiFilters += "arm64-v8a" }
 
         buildConfigField("String", "SUPPORT_EMAIL", "\"mintchoco.biz@gmail.com\"")
+
+        // AdMob: 기본은 Google 공식 테스트 ID. 실제 ID는 play 플래버의 release 빌드에만 넣는다
+        // (내 앱의 실제 광고를 직접 보거나 누르면 무효 트래픽으로 계정이 정지될 수 있다)
+        manifestPlaceholders["admobAppId"] = "ca-app-pub-3940256099942544~3347511713"
+        buildConfigField("String", "AD_INTERSTITIAL", "\"ca-app-pub-3940256099942544/1033173712\"")
+        buildConfigField("String", "AD_APP_OPEN", "\"ca-app-pub-3940256099942544/9257395921\"")
     }
 
-    // personal: 개인 설치용(결제 없음, 모든 기능), play: Google Play 출시용(공간 1개 무료 + 영구 이용권)
+    // personal: 개인 설치용(광고 없음), play: Google Play 출시용(공간을 열 때 광고).
+    // 예전 영구 이용권(Play 결제) 버전은 git 태그 billing-lifetime-1.3.3 에 있다.
     flavorDimensions += "dist"
     productFlavors {
         create("personal") {
@@ -72,6 +79,7 @@ android {
         }
     }
 
+
     // 서명: personal 은 개인 키, play 는 업로드 키(없으면 개발용으로 개인 키 — 업로드용 빌드는 아래에서 막음)
     productFlavors.getByName("personal").signingConfig = signingConfigs.getByName("personal")
     productFlavors.getByName("play").signingConfig =
@@ -97,6 +105,17 @@ android {
 
 base.archivesName.set("yeoreogae")
 
+// play 의 release 빌드만 실제 AdMob ID (AdMob 앱 '여러개', 2026-12-06 생성)
+androidComponents {
+    onVariants(selector().withFlavor("dist" to "play").withBuildType("release")) { v ->
+        v.manifestPlaceholders.put("admobAppId", "ca-app-pub-7394067648690237~4800432230")
+        v.buildConfigFields?.put("AD_INTERSTITIAL",
+            com.android.build.api.variant.BuildConfigField("String", "\"ca-app-pub-7394067648690237/9669615531\"", "공간 열기 전면"))
+        v.buildConfigFields?.put("AD_APP_OPEN",
+            com.android.build.api.variant.BuildConfigField("String", "\"ca-app-pub-7394067648690237/2118428578\"", "바로가기 앱 오프닝"))
+    }
+}
+
 // Play 에 올릴 번들(bundlePlayRelease)은 반드시 업로드 키로 서명돼야 한다
 tasks.matching { it.name == "bundlePlayRelease" }.configureEach {
     doFirst {
@@ -121,6 +140,8 @@ dependencies {
     implementation(libs.androidx.navigation.compose)
     implementation(libs.androidx.lifecycle.viewmodel.compose)
     implementation(libs.androidx.lifecycle.runtime.compose)
-    implementation("com.android.billingclient:billing:9.1.0")
+    // 25.1+ 는 Kotlin 2.3 으로 빌드돼 지금 Kotlin(2.1)으로는 못 읽는다. Kotlin 을 올리면 같이 올린다.
+    implementation("com.google.android.gms:play-services-ads:25.0.0")
+    implementation("com.google.android.ump:user-messaging-platform:4.0.0")
     debugImplementation(libs.androidx.compose.ui.tooling)
 }

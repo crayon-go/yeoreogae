@@ -58,6 +58,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalContext
+import kr.yeoreogae.ads.findActivity
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
@@ -73,7 +74,6 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kr.yeoreogae.R
-import kr.yeoreogae.data.License
 import kr.yeoreogae.data.Space
 import kr.yeoreogae.notify.SpaceNotifications
 import kr.yeoreogae.support.ErrorLog
@@ -102,7 +102,6 @@ private data class AppGroup(val packageName: String, val label: String, val spac
 fun HomeScreen(
     onAddApp: () -> Unit,
     onSettings: () -> Unit,
-    onNeedLicense: () -> Unit,
     vm: HomeViewModel = viewModel(),
 ) {
     val spaces by vm.spaces.collectAsStateWithLifecycle()
@@ -121,8 +120,6 @@ fun HomeScreen(
     val scope = rememberCoroutineScope()
 
     LaunchedEffect(Unit) { vm.messages.collect { Toast.makeText(ctx, it, Toast.LENGTH_SHORT).show() } }
-    LaunchedEffect(Unit) { vm.needLicense.collect { onNeedLicense() } }
-    val lifetime by License.hasLifetime.collectAsStateWithLifecycle()
 
     // Android 13+: 공간 안 앱의 알림을 보여 주려면 '여러개'가 알림 권한을 받아야 한다 (처음 한 번만 물어봄)
     val notifPermission = androidx.activity.compose.rememberLauncherForActivityResult(
@@ -167,10 +164,10 @@ fun HomeScreen(
         spaces.filter { it.lastUsedAt != null }.sortedByDescending { it.lastUsedAt }.take(6)
     }
 
-    fun addOne(pkg: String) {
-        if (License.canCreate(spaces.size, 1)) vm.duplicate(spaces.first { it.packageName == pkg }, onNeedLicense)
-        else onNeedLicense()
-    }
+    fun addOne(pkg: String) = vm.duplicate(spaces.first { it.packageName == pkg })
+    // 공간 열기: Play 빌드는 전면 광고를 보고 나서 열린다 (ads/Ads.kt)
+    val activity = ctx.findActivity()
+    fun open(s: Space) = vm.open(s, activity)
 
     Box(Modifier.fillMaxSize().background(Yc.Bg)) {
         LazyColumn(
@@ -205,17 +202,16 @@ fun HomeScreen(
                 item { EmptyState(onAddApp) }
             } else {
                 if (recent.size >= 2 && !selecting && query.isBlank()) {
-                    item { RecentStrip(recent, counts) { vm.open(it) } }
+                    item { RecentStrip(recent, counts) { open(it) } }
                 }
                 items(groups, key = { it.packageName }) { g ->
                     AppGroupCard(
                         group = g,
-                        locked = if (lifetime) emptySet() else spaces.filterNot { License.canOpen(it, spaces) }.map { it.id }.toSet(),
                         sourceMissing = g.packageName in missing,
                         counts = counts,
                         selecting = selecting,
                         selected = selected,
-                        onOpen = { vm.open(it) },
+                        onOpen = { open(it) },
                         onMenu = { sheetSpaceId = it.id },
                         onToggle = { vm.toggle(it.id) },
                         onAddOne = { addOne(g.packageName) },
@@ -241,7 +237,7 @@ fun HomeScreen(
                 )
             } else if (spaces.isNotEmpty() && !searching) {
                 FloatingPill("새 공간", Icons.Rounded.Add, Modifier.align(Alignment.BottomEnd)) {
-                    if (License.canCreate(spaces.size, 1)) onAddApp() else onNeedLicense()
+                    onAddApp()
                 }
             }
         }
@@ -252,7 +248,7 @@ fun HomeScreen(
     sheetSpaceId?.let { id ->
         val space = spaces.firstOrNull { it.id == id }
         if (space == null) sheetSpaceId = null
-        else SpaceActionSheet(space = space, vm = vm, onDismiss = { sheetSpaceId = null }, onNeedLicense = onNeedLicense)
+        else SpaceActionSheet(space = space, vm = vm, onDismiss = { sheetSpaceId = null })
     }
 
     if (confirmBulkDelete) {
@@ -363,7 +359,6 @@ private fun RecentStrip(recent: List<Space>, counts: Map<Long, Int>, onOpen: (Sp
 @Composable
 private fun AppGroupCard(
     group: AppGroup,
-    locked: Set<Long>,
     sourceMissing: Boolean,
     counts: Map<Long, Int>,
     selecting: Boolean,
@@ -407,8 +402,7 @@ private fun AppGroupCard(
                 Spacer(Modifier.width(14.dp))
                 Column(Modifier.weight(1f)) {
                     EllipsisText(s.displayName, Yt.Body.copy(fontWeight = FontWeight.SemiBold))
-                    if (s.id in locked) Text("영구 이용권이 있어야 열 수 있어요", style = Yt.Caption.copy(color = Yc.Brand))
-                    else Text(relativeTime(s.lastUsedAt), style = Yt.Caption)
+                    Text(relativeTime(s.lastUsedAt), style = Yt.Caption)
                 }
                 if (!s.notificationsEnabled) {
                     Icon(Icons.Rounded.NotificationsOff, "알림 꺼짐", tint = Yc.Hint, modifier = Modifier.size(18.dp))

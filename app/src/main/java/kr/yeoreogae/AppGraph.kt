@@ -18,6 +18,6 @@ object AppGraph {
         this.app = app
         prefs = Prefs(app)
         repo = SpaceRepository(app, SpaceStore(app))
-        kr.yeoreogae.data.License.init(app)
+        kr.yeoreogae.data.AdFree.init(app)
     }
 }

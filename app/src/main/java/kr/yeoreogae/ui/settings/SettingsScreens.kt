@@ -57,7 +57,9 @@ import kotlinx.coroutines.launch
 import kr.yeoreogae.AppGraph
 import kr.yeoreogae.BuildConfig
 import kr.yeoreogae.R
-import kr.yeoreogae.data.License
+import kr.yeoreogae.ads.Ads
+import kr.yeoreogae.ads.findActivity
+import kr.yeoreogae.data.AdFree
 import kr.yeoreogae.support.ErrorLog
 import kr.yeoreogae.ui.common.PrimaryButton
 import kr.yeoreogae.ui.common.RoundIconButton
@@ -81,10 +83,11 @@ private fun Page(title: String, onBack: () -> Unit, content: @Composable () -> U
 }
 
 @Composable
-fun SettingsScreen(onBack: () -> Unit, onPaywall: () -> Unit, onGuide: () -> Unit, onDoc: (Doc) -> Unit) {
+fun SettingsScreen(onBack: () -> Unit, onGuide: () -> Unit, onDoc: (Doc) -> Unit) {
     val ctx = LocalContext.current
-    val scope = rememberCoroutineScope()
-    val lifetime by License.hasLifetime.collectAsStateWithLifecycle()
+    val adFree by AdFree.enabled.collectAsStateWithLifecycle()
+    var showCode by remember { mutableStateOf(false) }
+    if (showCode) CodeDialog(onDismiss = { showCode = false })
     val theme by AppGraph.prefs.theme.collectAsStateWithLifecycle()
     var pickTheme by remember { mutableStateOf(false) }
     var showLog by remember { mutableStateOf(false) }
@@ -92,18 +95,6 @@ fun SettingsScreen(onBack: () -> Unit, onPaywall: () -> Unit, onGuide: () -> Uni
     val themeLabels = listOf("기기 설정 따르기", "밝게", "어둡게")
 
     Page("설정", onBack) {
-        Section("이용권") {
-            SectionItem(
-                "영구 이용권",
-                subtitle = when {
-                    License.isPersonalBuild -> "개인용 빌드 · 모든 기능 무료"
-                    lifetime -> "사용 중이에요"
-                    else -> "공간 ${License.FREE_SPACES}개 무료 · 더 만들려면 필요해요"
-                },
-                icon = Icons.Outlined.WorkspacePremium,
-                onClick = onPaywall,
-            )
-        }
         Section("화면") {
             SectionItem("테마", trailing = themeLabels[theme], icon = Icons.Outlined.Palette, onClick = { pickTheme = !pickTheme })
             AnimatedVisibility(pickTheme) {
@@ -143,6 +134,13 @@ fun SettingsScreen(onBack: () -> Unit, onPaywall: () -> Unit, onGuide: () -> Uni
             SectionItem("개인정보처리방침", icon = Icons.Outlined.PrivacyTip) { onDoc(Doc.Privacy) }
             SectionDivider()
             SectionItem("오픈소스 라이선스", icon = Icons.Rounded.Code) { onDoc(Doc.OpenSource) }
+            // 유럽 등 맞춤 광고 동의가 필요한 지역에서만 보인다
+            if (Ads.privacyOptionsRequired(ctx)) {
+                SectionDivider()
+                SectionItem("광고 개인정보 설정", icon = Icons.Outlined.PrivacyTip) {
+                    ctx.findActivity()?.let { Ads.showPrivacyOptions(it) }
+                }
+            }
         }
         VSpace(20.dp)
         Text(
@@ -150,6 +148,14 @@ fun SettingsScreen(onBack: () -> Unit, onPaywall: () -> Unit, onGuide: () -> Uni
             style = Yt.Caption.copy(textAlign = TextAlign.Center),
             modifier = Modifier.fillMaxWidth().padding(horizontal = 32.dp),
         )
+        // 관리자·심사용 코드 (Play 빌드만). 눈에 띄지 않게 작게 둔다.
+        if (!AdFree.isPersonalBuild) {
+            Text(
+                if (adFree) "광고 없이 쓰는 중" else "코드 입력",
+                style = Yt.Caption.copy(textAlign = TextAlign.Center, color = Yc.Hint),
+                modifier = Modifier.fillMaxWidth().clickable(enabled = !adFree) { showCode = true }.padding(12.dp),
+            )
+        }
     }
 }
 
@@ -163,6 +169,7 @@ private val faqs = listOf(
     "앱이 멈추거나 꺼져요" to "공간 옆 ⋯ → '강제 종료' 후 다시 열거나 '캐시 지우기'를 해 보세요. 계속되면 설정 → '오류 기록 보내기'로 알려 주세요.",
     "원본 앱을 업데이트하면요?" to "공간도 새 버전으로 실행돼요. 공간의 로그인과 데이터는 그대로예요.",
     "원본 앱을 지우면요?" to "원본 앱이 없으면 공간을 열 수 없어요. 다시 설치하면 공간도 다시 열 수 있지만, 공간 데이터를 지키려면 원본 앱은 지우지 않는 게 안전해요.",
+    "광고는 언제 나와요?" to "공간을 열 때 전면 광고가 한 번 나오고, 광고를 닫으면 공간이 열려요. 광고를 닫고 1분 안에 다시 열면 광고 없이 바로 열려요. 광고가 준비되지 않았거나 인터넷이 없으면 광고 없이 열려요.",
     "데이터는 어디에 저장돼요?" to "모두 이 기기의 '여러개' 전용 보호 저장소에 있어요. 공간을 삭제하거나 여러개를 지우면 함께 지워지고, 백업되지 않아요.",
 )
 
@@ -192,94 +199,19 @@ fun GuideScreen(onBack: () -> Unit) {
     }
 }
 
-@Composable
-fun PaywallScreen(onClose: () -> Unit) {
-    val ctx = LocalContext.current
-    var showCode by remember { mutableStateOf(false) }
-    if (showCode) CodeDialog(onDismiss = { showCode = false })
-    val lifetime by License.hasLifetime.collectAsStateWithLifecycle()
-    androidx.compose.runtime.LaunchedEffect(Unit) {
-        License.refresh()
-        License.events.collect { Toast.makeText(ctx, it, Toast.LENGTH_LONG).show() }
-    }
-    Column(Modifier.fillMaxSize().background(Yc.Bg).statusBarsPadding().navigationBarsPadding()) {
-        Row(Modifier.fillMaxWidth().padding(8.dp), horizontalArrangement = Arrangement.End) {
-            RoundIconButton(Icons.Rounded.Close, "닫기", onClose)
-        }
-        Column(
-            Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(horizontal = 24.dp),
-        ) {
-            Image(painterResource(R.drawable.ic_logo_foreground), null, Modifier.size(110.dp))
-            Text("공간을 마음껏\n만들어 보세요", style = Yt.Display.copy(lineHeight = Yt.Display.fontSize * 1.25))
-            VSpace(10.dp)
-            Text("공간 ${License.FREE_SPACES}개는 무료예요. 영구 이용권은 한 번만 결제하면 계속 쓸 수 있어요.", style = Yt.BodySub)
-            VSpace(24.dp)
-            Column(Modifier.fillMaxWidth().clip(Ys.Card).background(Yc.Card).padding(vertical = 8.dp)) {
-                listOf(
-                    "공간 수 제한 없이 만들기",
-                    "한 번 결제로 계속 사용 (구독 아님)",
-                    "같은 Google 계정의 다른 기기에서도 복원",
-                    "앞으로 추가되는 기능 포함",
-                ).forEach {
-                    Row(Modifier.padding(horizontal = 18.dp, vertical = 10.dp), verticalAlignment = Alignment.CenterVertically) {
-                        Box(Modifier.size(24.dp).clip(Ys.Pill).background(Yc.BrandSoft), contentAlignment = Alignment.Center) {
-                            Icon(Icons.Rounded.Check, null, tint = Yc.Brand, modifier = Modifier.size(16.dp))
-                        }
-                        Spacer(Modifier.width(12.dp))
-                        Text(it, style = Yt.Body)
-                    }
-                }
-            }
-            VSpace(20.dp)
-            Text(
-                if (License.isPersonalBuild)
-                    "지금 쓰는 앱은 개인용 빌드라 결제 없이 모든 기능이 열려 있어요."
-                else
-                    "결제는 Google Play로 처리돼요. 결제 후 48시간 안에는 Google Play에서 직접 환불을 요청할 수 있어요. 이용권으로 두 번째 이후의 공간을 만들거나 열어 이용을 시작하면 관련 법령에 따라 청약철회가 제한될 수 있어요.",
-                style = Yt.Caption,
-            )
-            VSpace(16.dp)
-        }
-        Column(Modifier.padding(horizontal = 20.dp, vertical = 16.dp)) {
-            val price by License.price.collectAsStateWithLifecycle()
-            PrimaryButton(
-                when {
-                    lifetime -> "이용권 사용 중"
-                    price != null -> "$price · 영구 이용권 구매"
-                    else -> "영구 이용권 구매"
-                },
-                enabled = !lifetime,
-            ) {
-                (ctx as? android.app.Activity)?.let { License.purchase(it) }
-            }
-            VSpace(10.dp)
-            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                SecondaryButton("코드 입력", Modifier.weight(1f)) { showCode = true }
-                SecondaryButton("구매 복원", Modifier.weight(1f)) {
-                License.refresh { restored ->
-                    android.os.Handler(android.os.Looper.getMainLooper()).post {
-                        Toast.makeText(ctx, if (restored) "이용권을 복원했어요" else "이 Google 계정으로 산 이용권이 없어요", Toast.LENGTH_SHORT).show()
-                    }
-                }
-                }
-            }
-        }
-    }
-}
-
-/** 심사·프로모션 코드 입력 */
+/** 관리자·심사용 코드 입력: 맞으면 이 기기에서 광고를 끈다 */
 @Composable
 private fun CodeDialog(onDismiss: () -> Unit) {
     val ctx = LocalContext.current
     var code by remember { mutableStateOf("") }
     var wrong by remember { mutableStateOf(false) }
     kr.yeoreogae.ui.home.BaseDialog("코드 입력", onDismiss, "확인", onConfirm = {
-        if (License.redeem(code)) {
-            Toast.makeText(ctx, "이용권이 적용됐어요", Toast.LENGTH_SHORT).show()
+        if (AdFree.redeem(code)) {
+            Toast.makeText(ctx, "이제 이 기기에서는 광고가 나오지 않아요", Toast.LENGTH_SHORT).show()
             onDismiss()
         } else wrong = true
     }) {
-        Text("프로모션·심사용 코드를 입력하세요.", style = Yt.BodySub)
+        Text("관리자·심사용 코드를 입력하세요.", style = Yt.BodySub)
         VSpace(12.dp)
         Box(Modifier.fillMaxWidth().clip(Ys.Field).background(Yc.Bg).padding(horizontal = 16.dp, vertical = 15.dp)) {
             if (code.isEmpty()) Text("YRG-XXXXXX-XXXXXX", style = Yt.Body.copy(color = Yc.Hint))
