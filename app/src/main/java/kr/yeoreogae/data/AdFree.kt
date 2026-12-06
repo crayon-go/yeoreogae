@@ -17,6 +17,11 @@ import kr.yeoreogae.BuildConfig
 object AdFree {
     private const val PREF = "license"
     private const val KEY_CODE = "code_unlocked"
+    private const val KEY_PAUSE_UNTIL = "open_ads_paused_until"
+
+    /** 보상형 광고를 한 번 보면 이만큼 공간을 열 때 광고가 나오지 않는다 (배너는 그대로) */
+    const val REWARD_MINUTES = 30
+    private const val REWARD_MS = REWARD_MINUTES * 60_000L
 
     /** 앱에는 코드 원문이 아니라 해시만 둔다 (원문은 .secrets/review_code.txt, git 제외) */
     private const val CODE_SALT = "yeoreogae-review-v1"
@@ -28,11 +33,35 @@ object AdFree {
     /** true 면 광고를 띄우지 않는다 */
     val enabled: StateFlow<Boolean> = _enabled.asStateFlow()
 
+    private val _pausedUntil = MutableStateFlow(0L)
+    /** 이 시각(System.currentTimeMillis)까지 공간을 열 때 광고 없음. 0 이면 해당 없음 */
+    val pausedUntil: StateFlow<Long> = _pausedUntil.asStateFlow()
+
     private lateinit var appContext: Context
 
     fun init(context: Context) {
         appContext = context.applicationContext
-        if (!isPersonalBuild) _enabled.value = prefs().getBoolean(KEY_CODE, false)
+        if (!isPersonalBuild) {
+            _enabled.value = prefs().getBoolean(KEY_CODE, false)
+            _pausedUntil.value = prefs().getLong(KEY_PAUSE_UNTIL, 0L)
+        }
+    }
+
+    /** 지금 공간을 열 때 광고를 쉬는 중인지. 기기 시계를 되돌려 30분보다 길게 남은 값은 버린다. */
+    fun openAdsPaused(now: Long = System.currentTimeMillis()): Boolean {
+        val until = _pausedUntil.value
+        return until > now && until - now <= REWARD_MS
+    }
+
+    /** 남은 시간(분, 올림). 쉬는 중이 아니면 0 */
+    fun pausedMinutesLeft(now: Long = System.currentTimeMillis()): Int =
+        if (!openAdsPaused(now)) 0 else ((_pausedUntil.value - now + 59_999) / 60_000).toInt()
+
+    /** 보상형 광고 시청 보상: 지금부터 [REWARD_MINUTES]분 */
+    fun grantOpenAdPause() {
+        val until = System.currentTimeMillis() + REWARD_MS
+        prefs().edit().putLong(KEY_PAUSE_UNTIL, until).apply()
+        _pausedUntil.value = until
     }
 
     private fun prefs() = appContext.getSharedPreferences(PREF, Context.MODE_PRIVATE)

@@ -15,6 +15,8 @@ import com.google.android.gms.ads.MobileAds
 import com.google.android.gms.ads.appopen.AppOpenAd
 import com.google.android.gms.ads.interstitial.InterstitialAd
 import com.google.android.gms.ads.interstitial.InterstitialAdLoadCallback
+import com.google.android.gms.ads.rewarded.RewardedAd
+import com.google.android.gms.ads.rewarded.RewardedAdLoadCallback
 import com.google.android.ump.ConsentInformation
 import com.google.android.ump.ConsentRequestParameters
 import com.google.android.ump.UserMessagingPlatform
@@ -33,6 +35,7 @@ import kr.yeoreogae.data.AdFree
  * - 광고를 닫은 뒤 [REPEAT_SKIP_MS] 안에 다시 열면 건너뛴다(연달아 두 번 보지 않게).
  * - 광고가 준비되지 않았으면 [WAIT_MS]까지만 기다리고, 그래도 없으면 광고 없이 연다.
  *   광고 때문에 공간을 못 여는 일은 없어야 한다.
+ * - 사용자가 고르면 보상형 광고를 보고 [AdFree.REWARD_MINUTES]분 동안 공간을 열 때 광고 없이 쓴다(배너는 그대로).
  */
 object Ads {
     private const val TAG = "Ads"
@@ -55,6 +58,11 @@ object Ads {
     private var appOpenLoadedAt = 0L
     private var appOpenLoading = false
     private var appOpenWaiter: (() -> Unit)? = null
+
+    private var rewarded: RewardedAd? = null
+    private var rewardedLoading = false
+    private var rewardedWaiter: (() -> Unit)? = null
+    private const val REWARDED_WAIT_MS = 8_000L
 
     private var showing = false
     private var lastClosedAt = 0L
@@ -97,6 +105,7 @@ object Ads {
         val app = ctx.applicationContext
         Thread { MobileAds.initialize(app) {} }.start()
         loadInterstitial(app)
+        loadRewarded(app)
     }
 
     /** 설정 화면의 '광고 개인정보 설정'을 보여야 하는지 (유럽 등 동의가 필요한 지역만) */
@@ -120,7 +129,7 @@ object Ads {
 
     private fun gate(activity: Activity, appOpenAd: Boolean, open: () -> Unit) {
         val once = Once(open)
-        if (!active || showing) { once(); return }
+        if (!active || showing || AdFree.openAdsPaused()) { once(); return }
         if (lastClosedAt != 0L && SystemClock.elapsedRealtime() - lastClosedAt < REPEAT_SKIP_MS) { once(); return }
         start(activity)
         if (!started) { once(); return }
@@ -216,6 +225,71 @@ object Ads {
                 appOpenWaiter?.also { appOpenWaiter = null }?.invoke()
             }
         })
+    }
+
+    // ── 보상형: 광고 보고 30분 동안 공간 열 때 광고 없이 ──
+
+    /**
+     * 사용자가 버튼을 눌렀을 때만 부른다(보상형은 사용자가 골라야 한다).
+     * @param done 보상을 받았으면 true. 광고를 못 받았거나 끝까지 보지 않았으면 false
+     */
+    fun watchRewarded(activity: Activity, done: (granted: Boolean) -> Unit) {
+        val finish = OnceResult(done)
+        if (!active || showing) { finish(false); return }
+        start(activity)
+        if (!started) { finish(false); return }
+        val present = {
+            val ad = rewarded
+            if (ad == null || activity.isFinishing || activity.isDestroyed) finish(false)
+            else {
+                rewarded = null
+                var earned = false
+                ad.fullScreenContentCallback = object : FullScreenContentCallback() {
+                    override fun onAdDismissedFullScreenContent() {
+                        showing = false
+                        lastClosedAt = SystemClock.elapsedRealtime()
+                        finish(earned)
+                        loadRewarded(activity.applicationContext)
+                    }
+                    override fun onAdFailedToShowFullScreenContent(error: AdError) {
+                        Log.w(TAG, "rewarded show failed: ${error.code} ${error.message}")
+                        showing = false
+                        finish(false)
+                        loadRewarded(activity.applicationContext)
+                    }
+                }
+                showing = true
+                ad.show(activity) { earned = true; AdFree.grantOpenAdPause() }
+            }
+        }
+        if (rewarded != null) { present(); return }
+        val timeout = Runnable { rewardedWaiter = null; finish(false) }
+        rewardedWaiter = { main.removeCallbacks(timeout); present() }
+        loadRewarded(activity.applicationContext)
+        main.postDelayed(timeout, REWARDED_WAIT_MS)
+    }
+
+    private fun loadRewarded(ctx: Context) {
+        if (!started || rewarded != null || rewardedLoading) return
+        rewardedLoading = true
+        RewardedAd.load(ctx, BuildConfig.AD_REWARDED, AdRequest.Builder().build(), object : RewardedAdLoadCallback() {
+            override fun onAdLoaded(ad: RewardedAd) {
+                rewardedLoading = false
+                rewarded = ad
+                rewardedWaiter?.also { rewardedWaiter = null }?.invoke()
+            }
+
+            override fun onAdFailedToLoad(error: LoadAdError) {
+                rewardedLoading = false
+                Log.w(TAG, "rewarded load failed: ${error.code} ${error.message}")
+                rewardedWaiter?.also { rewardedWaiter = null }?.invoke()
+            }
+        })
+    }
+
+    private class OnceResult(private val block: (Boolean) -> Unit) : (Boolean) -> Unit {
+        private var done = false
+        override fun invoke(v: Boolean) { if (!done) { done = true; block(v) } }
     }
 
     /** 공간 열기를 딱 한 번만 실행 */

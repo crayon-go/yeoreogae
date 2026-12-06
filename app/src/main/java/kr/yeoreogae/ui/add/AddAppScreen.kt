@@ -102,7 +102,7 @@ fun AddAppScreen(onBack: () -> Unit, onCreated: () -> Unit, vm: AddAppViewModel 
     val ctx = LocalContext.current
     val countByPkg = remember(spaces) { spaces.groupingBy { it.packageName }.eachCount() }
 
-    Column(Modifier.fillMaxSize().background(Yc.Bg)) {
+    Column(Modifier.fillMaxSize().background(Yc.Bg).navigationBarsPadding()) {
         TopBar("새 공간 만들기", onBack)
         Text(
             "따로 쓰고 싶은 앱을 고르세요. 새 공간은 빈 상태로 시작해서 처음부터 로그인해요.",
@@ -115,7 +115,7 @@ fun AddAppScreen(onBack: () -> Unit, onCreated: () -> Unit, vm: AddAppViewModel 
 
         val list = apps
         if (list == null) {
-            Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { CircularProgressIndicator(color = Yc.Brand) }
+            Box(Modifier.weight(1f).fillMaxWidth(), contentAlignment = Alignment.Center) { CircularProgressIndicator(color = Yc.Brand) }
         } else {
             val q = query.trim()
             val filtered = if (q.isEmpty()) list else list.filter {
@@ -123,7 +123,7 @@ fun AddAppScreen(onBack: () -> Unit, onCreated: () -> Unit, vm: AddAppViewModel 
             }
             val using = filtered.filter { (countByPkg[it.packageName] ?: 0) > 0 }
             val others = filtered.filter { (countByPkg[it.packageName] ?: 0) == 0 }
-            LazyColumn(contentPadding = PaddingValues(bottom = 24.dp), modifier = Modifier.navigationBarsPadding()) {
+            LazyColumn(contentPadding = PaddingValues(bottom = 24.dp), modifier = Modifier.weight(1f)) {
                 if (using.isNotEmpty()) {
                     item { Header("이미 공간이 있는 앱") }
                     item { Card { using.forEachIndexed { i, a -> AppRow(a, countByPkg[a.packageName] ?: 0, i > 0) { picked = a } } } }
@@ -147,6 +147,8 @@ fun AddAppScreen(onBack: () -> Unit, onCreated: () -> Unit, vm: AddAppViewModel 
                 }
             }
         }
+        // 화면 아래 고정 배너 (만들기 버튼은 위에 뜨는 시트 안에 있어 겹치지 않는다)
+        kr.yeoreogae.ads.AdBanner(kr.yeoreogae.BuildConfig.AD_BANNER_ADD)
     }
 
     picked?.let { app ->

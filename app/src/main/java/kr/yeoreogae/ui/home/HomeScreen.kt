@@ -203,6 +203,8 @@ fun HomeScreen(
             if (spaces.isEmpty()) {
                 item { EmptyState(onAddApp) }
             } else {
+                // 광고 보고 30분 동안 광고 없이 (Play 빌드, 광고를 띄울 수 있을 때만 보임)
+                if (!selecting && query.isBlank()) item { kr.yeoreogae.ads.RewardOffer(modifier = Modifier.padding(bottom = 14.dp)) }
                 if (recent.size >= 2 && !selecting && query.isBlank()) {
                     item { RecentStrip(recent, counts) { open(it) } }
                 }

@@ -37,6 +37,9 @@ android {
         buildConfigField("String", "AD_APP_OPEN", "\"ca-app-pub-3940256099942544/9257395921\"")
         buildConfigField("String", "AD_BANNER_HOME", "\"ca-app-pub-3940256099942544/9214589741\"")
         buildConfigField("String", "AD_BANNER_SETTINGS", "\"ca-app-pub-3940256099942544/9214589741\"")
+        buildConfigField("String", "AD_BANNER_ADD", "\"ca-app-pub-3940256099942544/9214589741\"")
+        buildConfigField("String", "AD_BANNER_HELP", "\"ca-app-pub-3940256099942544/9214589741\"")
+        buildConfigField("String", "AD_REWARDED", "\"ca-app-pub-3940256099942544/5224354917\"")
     }
 
     // personal: 개인 설치용(광고 없음), play: Google Play 출시용(공간을 열 때 광고).
@@ -119,6 +122,12 @@ androidComponents {
             com.android.build.api.variant.BuildConfigField("String", "\"ca-app-pub-7394067648690237/1345557905\"", "홈 하단 배너"))
         v.buildConfigFields?.put("AD_BANNER_SETTINGS",
             com.android.build.api.variant.BuildConfigField("String", "\"ca-app-pub-7394067648690237/8181274041\"", "설정 하단 배너"))
+        v.buildConfigFields?.put("AD_BANNER_ADD",
+            com.android.build.api.variant.BuildConfigField("String", "\"ca-app-pub-7394067648690237/6746717539\"", "새 공간 하단 배너"))
+        v.buildConfigFields?.put("AD_BANNER_HELP",
+            com.android.build.api.variant.BuildConfigField("String", "\"ca-app-pub-7394067648690237/8045542671\"", "도움말·문서 하단 배너"))
+        v.buildConfigFields?.put("AD_REWARDED",
+            com.android.build.api.variant.BuildConfigField("String", "\"ca-app-pub-7394067648690237/4893920673\"", "광고 없이 30분 보상형"))
     }
 }
 
