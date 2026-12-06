@@ -74,11 +74,15 @@ import kr.yeoreogae.ui.theme.Ys
 import kr.yeoreogae.ui.theme.Yt
 
 @Composable
-private fun Page(title: String, onBack: () -> Unit, content: @Composable () -> Unit) {
-    Column(Modifier.fillMaxSize().background(Yc.Bg).verticalScroll(rememberScrollState()).navigationBarsPadding()) {
-        TopBar(title, onBack)
-        content()
-        VSpace(32.dp)
+private fun Page(title: String, onBack: () -> Unit, bannerUnit: String? = null, content: @Composable () -> Unit) {
+    Column(Modifier.fillMaxSize().background(Yc.Bg).navigationBarsPadding()) {
+        Column(Modifier.weight(1f).verticalScroll(rememberScrollState())) {
+            TopBar(title, onBack)
+            content()
+            VSpace(32.dp)
+        }
+        // 목록 맨 아래가 아니라 화면 아래에 고정 (스크롤하다 항목 대신 광고를 누르지 않게)
+        bannerUnit?.let { kr.yeoreogae.ads.AdBanner(it) }
     }
 }
 
@@ -94,7 +98,7 @@ fun SettingsScreen(onBack: () -> Unit, onGuide: () -> Unit, onDoc: (Doc) -> Unit
     if (showLog) kr.yeoreogae.ui.common.ErrorLogDialog(onDismiss = { showLog = false })
     val themeLabels = listOf("기기 설정 따르기", "밝게", "어둡게")
 
-    Page("설정", onBack) {
+    Page("설정", onBack, bannerUnit = BuildConfig.AD_BANNER_SETTINGS) {
         Section("화면") {
             SectionItem("테마", trailing = themeLabels[theme], icon = Icons.Outlined.Palette, onClick = { pickTheme = !pickTheme })
             AnimatedVisibility(pickTheme) {
@@ -169,7 +173,7 @@ private val faqs = listOf(
     "앱이 멈추거나 꺼져요" to "공간 옆 ⋯ → '강제 종료' 후 다시 열거나 '캐시 지우기'를 해 보세요. 계속되면 설정 → '오류 기록 보내기'로 알려 주세요.",
     "원본 앱을 업데이트하면요?" to "공간도 새 버전으로 실행돼요. 공간의 로그인과 데이터는 그대로예요.",
     "원본 앱을 지우면요?" to "원본 앱이 없으면 공간을 열 수 없어요. 다시 설치하면 공간도 다시 열 수 있지만, 공간 데이터를 지키려면 원본 앱은 지우지 않는 게 안전해요.",
-    "광고는 언제 나와요?" to "공간을 열 때 전면 광고가 한 번 나오고, 광고를 닫으면 공간이 열려요. 광고를 닫고 1분 안에 다시 열면 광고 없이 바로 열려요. 광고가 준비되지 않았거나 인터넷이 없으면 광고 없이 열려요.",
+    "광고는 언제 나와요?" to "공간을 열 때 전면 광고가 한 번 나오고, 광고를 닫으면 공간이 열려요. 광고를 닫고 1분 안에 다시 열면 광고 없이 바로 열려요. 광고가 준비되지 않았거나 인터넷이 없으면 광고 없이 열려요. 홈과 설정 화면 아래에는 작은 배너 광고가 있어요.",
     "데이터는 어디에 저장돼요?" to "모두 이 기기의 '여러개' 전용 보호 저장소에 있어요. 공간을 삭제하거나 여러개를 지우면 함께 지워지고, 백업되지 않아요.",
 )
 

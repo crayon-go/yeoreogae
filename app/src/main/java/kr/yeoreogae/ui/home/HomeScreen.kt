@@ -169,7 +169,9 @@ fun HomeScreen(
     val activity = ctx.findActivity()
     fun open(s: Space) = vm.open(s, activity)
 
-    Box(Modifier.fillMaxSize().background(Yc.Bg)) {
+    // 홈 맨 아래에 배너(Play 빌드), 그 위가 공간 목록
+    androidx.compose.foundation.layout.Column(Modifier.fillMaxSize().background(Yc.Bg).navigationBarsPadding()) {
+    Box(Modifier.weight(1f).fillMaxWidth()) {
         LazyColumn(
             Modifier.fillMaxSize(),
             contentPadding = PaddingValues(bottom = 120.dp),
@@ -227,7 +229,7 @@ fun HomeScreen(
             }
         }
 
-        Box(Modifier.align(Alignment.BottomCenter).fillMaxWidth().navigationBarsPadding().padding(20.dp)) {
+        Box(Modifier.align(Alignment.BottomCenter).fillMaxWidth().padding(20.dp)) {
             if (selecting) {
                 BulkBar(
                     enabled = selected.isNotEmpty(),
@@ -243,6 +245,9 @@ fun HomeScreen(
         }
 
         busy?.let { BusyDialog(it) }
+    }
+    // 고르는 중(아래에 삭제·종료 버튼이 뜰 때)에는 실수로 누르지 않게 배너를 숨긴다
+    if (!selecting) kr.yeoreogae.ads.AdBanner(kr.yeoreogae.BuildConfig.AD_BANNER_HOME)
     }
 
     sheetSpaceId?.let { id ->

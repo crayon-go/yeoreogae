@@ -35,6 +35,8 @@ android {
         manifestPlaceholders["admobAppId"] = "ca-app-pub-3940256099942544~3347511713"
         buildConfigField("String", "AD_INTERSTITIAL", "\"ca-app-pub-3940256099942544/1033173712\"")
         buildConfigField("String", "AD_APP_OPEN", "\"ca-app-pub-3940256099942544/9257395921\"")
+        buildConfigField("String", "AD_BANNER_HOME", "\"ca-app-pub-3940256099942544/9214589741\"")
+        buildConfigField("String", "AD_BANNER_SETTINGS", "\"ca-app-pub-3940256099942544/9214589741\"")
     }
 
     // personal: 개인 설치용(광고 없음), play: Google Play 출시용(공간을 열 때 광고).
@@ -113,6 +115,10 @@ androidComponents {
             com.android.build.api.variant.BuildConfigField("String", "\"ca-app-pub-7394067648690237/9669615531\"", "공간 열기 전면"))
         v.buildConfigFields?.put("AD_APP_OPEN",
             com.android.build.api.variant.BuildConfigField("String", "\"ca-app-pub-7394067648690237/2118428578\"", "바로가기 앱 오프닝"))
+        v.buildConfigFields?.put("AD_BANNER_HOME",
+            com.android.build.api.variant.BuildConfigField("String", "\"ca-app-pub-7394067648690237/1345557905\"", "홈 하단 배너"))
+        v.buildConfigFields?.put("AD_BANNER_SETTINGS",
+            com.android.build.api.variant.BuildConfigField("String", "\"ca-app-pub-7394067648690237/8181274041\"", "설정 하단 배너"))
     }
 }
 

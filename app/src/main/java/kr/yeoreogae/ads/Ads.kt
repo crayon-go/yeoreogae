@@ -18,6 +18,9 @@ import com.google.android.gms.ads.interstitial.InterstitialAdLoadCallback
 import com.google.android.ump.ConsentInformation
 import com.google.android.ump.ConsentRequestParameters
 import com.google.android.ump.UserMessagingPlatform
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
 import kr.yeoreogae.BuildConfig
 import kr.yeoreogae.data.AdFree
 
@@ -40,6 +43,9 @@ object Ads {
 
     private val main = Handler(Looper.getMainLooper())
     private var started = false
+    private val _ready = MutableStateFlow(false)
+    /** 광고 SDK 를 켰고 동의상 광고를 요청할 수 있는지 (배너가 이걸 보고 나타난다) */
+    val ready: StateFlow<Boolean> = _ready.asStateFlow()
 
     private var interstitial: InterstitialAd? = null
     private var interstitialLoading = false
@@ -87,6 +93,7 @@ object Ads {
         if (started || !active) return
         if (!consent(ctx).canRequestAds()) return
         started = true
+        _ready.value = true
         val app = ctx.applicationContext
         Thread { MobileAds.initialize(app) {} }.start()
         loadInterstitial(app)

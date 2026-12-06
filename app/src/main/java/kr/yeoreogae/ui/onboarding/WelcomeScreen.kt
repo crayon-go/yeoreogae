@@ -60,7 +60,11 @@ fun WelcomeScreen(onStart: () -> Unit) {
             VSpace(32.dp)
             Feature(Icons.Rounded.PersonAddAlt, "공간마다 따로 로그인", "같은 앱을 여러 개 만들고, 공간마다 다른 계정으로 써요.")
             Feature(Icons.Rounded.Lock, "데이터는 서로 섞이지 않아요", "원본 앱과 다른 공간의 로그인·데이터는 그대로예요.")
-            Feature(Icons.Rounded.PhoneAndroid, "이 기기 안에만 저장", "회원가입·광고·통계 없이, 정보를 밖으로 보내지 않아요.")
+            Feature(
+                Icons.Rounded.PhoneAndroid, "이 기기 안에만 저장",
+                if (AdFree.isPersonalBuild) "회원가입·광고·통계 없이, 정보를 밖으로 보내지 않아요."
+                else "회원가입·통계 없이, 공간의 데이터는 밖으로 보내지 않아요.",
+            )
             VSpace(8.dp)
             Column(Modifier.fillMaxWidth().clip(Ys.Card).background(Yc.Card)) {
                 Row(
