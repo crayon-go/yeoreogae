@@ -103,6 +103,11 @@ class HomeViewModel(app: Application) : AndroidViewModel(app) {
         if (path == null) toast("이미지를 불러오지 못했어요") else repo.setIcon(space, path)
     }
 
+    fun setLocked(space: Space, locked: Boolean) {
+        repo.setLocked(space, locked)
+        toast(if (locked) "이제 이 공간을 열 때 지문이나 화면 잠금으로 확인해요" else "이 공간의 잠금을 껐어요")
+    }
+
     fun toggleNotifications(space: Space) {
         val next = !space.notificationsEnabled
         repo.setNotifications(space, next)

@@ -21,6 +21,12 @@ class YeoreogaeApp : Application() {
         val core = BlackBoxCore.get()
         runCatching { core.closeCodeInit() }
         runCatching { core.onBeforeMainApplicationAttach(this, base) }
+        // 잠근 공간: 공간 프로세스에서 공간 앱 화면이 앞에 나올 때 확인한다 (lock/SpaceLockGuard)
+        runCatching {
+            core.addAppLifecycleCallback(
+                kr.yeoreogae.lock.SpaceLockGuard(base, kr.yeoreogae.lock.SpaceLocks.file(base.applicationInfo.dataDir)),
+            )
+        }
         runCatching {
             core.doAttachBaseContext(base, object : ClientConfiguration() {
                 override fun getHostPackageName(): String = base.packageName

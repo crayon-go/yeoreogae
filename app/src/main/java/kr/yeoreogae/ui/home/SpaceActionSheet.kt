@@ -28,6 +28,8 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.ContentCopy
 import androidx.compose.material.icons.outlined.Delete
 import androidx.compose.material.icons.outlined.Info
+import androidx.compose.material.icons.outlined.Lock
+import androidx.compose.material.icons.outlined.LockOpen
 import androidx.compose.material.icons.outlined.Notifications
 import androidx.compose.material.icons.outlined.NotificationsOff
 import androidx.compose.material.icons.rounded.AddToHomeScreen
@@ -149,6 +151,30 @@ fun SpaceActionSheet(space: Space, vm: HomeViewModel, onDismiss: () -> Unit) {
                 SectionItem("같은 앱으로 공간 하나 더", icon = Icons.Outlined.ContentCopy, onClick = { close { vm.duplicate(space) } })
                 SectionDivider()
                 SectionItem("공간 정보", icon = Icons.Outlined.Info, onClick = { dialog = SubDialog.Info })
+                if (kr.yeoreogae.lock.LockAuth.supported) {
+                    SectionDivider()
+                    val ctx = LocalContext.current
+                    SectionItem(
+                        if (space.locked) "잠금 끄기" else "잠금 켜기",
+                        if (space.locked) "지금은 열 때 확인해요" else "열 때 지문이나 화면 잠금으로 확인해요",
+                        icon = if (space.locked) Icons.Outlined.LockOpen else Icons.Outlined.Lock,
+                        showChevron = false,
+                        onClick = {
+                            when {
+                                space.locked -> {
+                                    // 끌 때도 본인 확인 (폰을 잠깐 빌린 사람이 끄지 못하게)
+                                    kr.yeoreogae.lock.LockAuth.prompt(ctx, ctx.mainExecutor, "잠금 끄기", space.displayName) { ok ->
+                                        if (ok) vm.setLocked(space, false)
+                                    }
+                                }
+                                !kr.yeoreogae.lock.LockAuth.deviceSecure(ctx) -> android.widget.Toast.makeText(
+                                    ctx, "휴대폰 설정에서 화면 잠금(PIN·패턴·지문)을 먼저 켜 주세요", android.widget.Toast.LENGTH_LONG,
+                                ).show()
+                                else -> vm.setLocked(space, true)
+                            }
+                        },
+                    )
+                }
             }
             VSpace(12.dp)
             // ── 문제 해결 ──

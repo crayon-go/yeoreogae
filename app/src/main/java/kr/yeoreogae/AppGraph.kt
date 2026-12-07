@@ -19,5 +19,6 @@ object AppGraph {
         prefs = Prefs(app)
         repo = SpaceRepository(app, SpaceStore(app))
         kr.yeoreogae.data.AdFree.init(app)
+        repo.syncLocks()
     }
 }

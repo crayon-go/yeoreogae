@@ -22,6 +22,8 @@ data class Space(
     val colorTag: Int? = null,
     /** 마지막으로 연 시각. null 이면 아직 안 열어 봄 */
     val lastUsedAt: Long? = null,
+    /** 잠금: 열 때 지문·화면 잠금으로 확인 (lock/SpaceLockGuard) */
+    val locked: Boolean = false,
 ) {
     val displayName: String get() = customName ?: "$appLabel $number"
 
@@ -37,6 +39,7 @@ data class Space(
         put("createdAt", createdAt)
         colorTag?.let { put("colorTag", it) }
         lastUsedAt?.let { put("lastUsedAt", it) }
+        if (locked) put("locked", true)
     }
 
     companion object {
@@ -52,6 +55,7 @@ data class Space(
             createdAt = o.optLong("createdAt", System.currentTimeMillis()),
             colorTag = if (o.has("colorTag")) o.getInt("colorTag") else null,
             lastUsedAt = if (o.has("lastUsedAt")) o.getLong("lastUsedAt") else null,
+            locked = o.optBoolean("locked", false),
         )
 
         fun listToJson(list: List<Space>): String =

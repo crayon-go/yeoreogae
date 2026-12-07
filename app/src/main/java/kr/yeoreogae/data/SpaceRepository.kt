@@ -64,6 +64,7 @@ class SpaceRepository(
         Shortcuts.remove(context, space)
         space.customIconPath?.let { java.io.File(it).delete() }
         store.remove(space.id)
+        if (space.locked) syncLocks()
     }
 
     suspend fun storageBytes(space: Space) = SpaceEngine.storageBytes(space.packageName, space.userId)
@@ -86,6 +87,14 @@ class SpaceRepository(
 
     fun setNotifications(space: Space, enabled: Boolean) =
         store.update(space.id) { it.copy(notificationsEnabled = enabled) }
+
+    fun setLocked(space: Space, locked: Boolean) {
+        store.update(space.id) { it.copy(locked = locked) }
+        syncLocks()
+    }
+
+    /** 공간 프로세스가 읽는 잠금 목록 파일을 공간 목록과 맞춘다 */
+    fun syncLocks() = kr.yeoreogae.lock.SpaceLocks.write(context, store.spaces.value)
 
     /** 원본 앱이 폰에서 지워졌는지 */
     fun isSourceMissing(space: Space): Boolean = InstalledApps.label(context, space.packageName) == null

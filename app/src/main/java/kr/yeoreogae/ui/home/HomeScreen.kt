@@ -58,6 +58,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.material.icons.outlined.Lock
 import kr.yeoreogae.ads.findActivity
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.painterResource
@@ -410,6 +411,10 @@ private fun AppGroupCard(
                 Column(Modifier.weight(1f)) {
                     EllipsisText(s.displayName, Yt.Body.copy(fontWeight = FontWeight.SemiBold))
                     Text(relativeTime(s.lastUsedAt), style = Yt.Caption)
+                }
+                if (s.locked) {
+                    Icon(androidx.compose.material.icons.Icons.Outlined.Lock, "잠김", tint = Yc.Hint, modifier = Modifier.size(18.dp))
+                    Spacer(Modifier.width(6.dp))
                 }
                 if (!s.notificationsEnabled) {
                     Icon(Icons.Rounded.NotificationsOff, "알림 꺼짐", tint = Yc.Hint, modifier = Modifier.size(18.dp))
