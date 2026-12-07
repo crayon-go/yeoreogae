@@ -133,6 +133,13 @@
                 android:resource="@xml/filepath" />
         </provider>
 
+        <!-- [여러개 수정] Android 14+ 공간 앱 작업을 그 공간 프로세스로 넘긴다 (ProxyJobForwarder) -->
+        <service
+            android:name=".proxy.ProxyJobForwarder"
+            android:exported="false"
+            android:permission="android.permission.BIND_JOB_SERVICE"
+            android:process="@string/black_box_service_name" />
+
         <receiver
             android:name=".proxy.ProxyBroadcastReceiver"
             android:enabled="true"

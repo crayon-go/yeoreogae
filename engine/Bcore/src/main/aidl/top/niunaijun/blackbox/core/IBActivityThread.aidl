@@ -9,6 +9,7 @@ import android.content.Intent;
 import java.util.List;
 import android.content.pm.ResolveInfo;
 import android.content.pm.ActivityInfo;
+import android.content.pm.ServiceInfo;
 import top.niunaijun.blackbox.entity.am.ReceiverData;
 
 interface IBActivityThread {
@@ -24,4 +25,6 @@ interface IBActivityThread {
     void handleNewIntent(IBinder token, in Intent intent);
 
     void scheduleReceiver(in ReceiverData data);
+
+    IBinder acquireJobService(in ServiceInfo serviceInfo);
 }

@@ -1093,6 +1093,35 @@ public class BActivityThread extends IBActivityThread.Stub {
         return null;
     }
 
+    /** [여러개 수정] :black 의 ProxyJobForwarder 가 작업을 넘길 이 앱 JobService 의 엔진 바인더 (Android 14+) */
+    private final Map<String, JobService> mJobServices = new HashMap<>();
+
+    @Override
+    public IBinder acquireJobService(ServiceInfo serviceInfo) throws RemoteException {
+        synchronized (mJobServices) {
+            JobService cached = mJobServices.get(serviceInfo.name);
+            if (cached != null) return cached.onBind(null);
+        }
+        final JobService[] holder = new JobService[1];
+        final ConditionVariable done = new ConditionVariable();
+        mH.post(() -> {
+            try {
+                holder[0] = createJobService(serviceInfo);
+            } catch (Throwable t) {
+                Slog.w(TAG, "createJobService failed: " + t);
+            } finally {
+                done.open();
+            }
+        });
+        done.block(15000);
+        JobService service = holder[0];
+        if (service == null) return null;
+        synchronized (mJobServices) {
+            mJobServices.put(serviceInfo.name, service);
+        }
+        return service.onBind(null);
+    }
+
     @Override
     public IBinder peekService(Intent intent) {
         return AppServiceDispatcher.get().peekService(intent);

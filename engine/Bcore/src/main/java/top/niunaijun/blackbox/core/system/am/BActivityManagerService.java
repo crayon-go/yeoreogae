@@ -92,7 +92,11 @@ public class BActivityManagerService extends IBActivityManagerService.Stub imple
         Intent shadow = new Intent();
         shadow.setPackage(BlackBoxCore.getHostPkg());
         shadow.setComponent(null);
-        shadow.setAction(intent.getAction());
+        // [여러개 수정] 대상이 정해진 방송(컴포넌트 지정)이나 액션 없는 방송은 엔진 수신기만 받는 액션으로 보낸다.
+        // 액션이 없으면 안드로이드는 호스트의 '모든' 매니페스트 수신기(WorkManager 진단 수신기 등)에 넘겨,
+        // 인스타그램처럼 1초마다 자기 수신기를 부르는 앱 때문에 호스트 작업이 1초마다 돌았다.
+        boolean targeted = intent.getComponent() != null || intent.getAction() == null;
+        shadow.setAction(targeted ? BlackBoxCore.getHostPkg() + ".stub_receiver" : intent.getAction());
         return shadow;
     }
 
