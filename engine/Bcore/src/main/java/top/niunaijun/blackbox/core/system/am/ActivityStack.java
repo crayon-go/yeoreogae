@@ -295,6 +295,7 @@ public class ActivityStack {
                                           Bundle options,
                                           int userId, ActivityRecord sourceRecord, ActivityInfo activityInfo, int launchMode) {
         ActivityRecord selfRecord = newActivityRecord(intent, activityInfo, resultTo, userId);
+        selfRecord.forResult = requestCode >= 0 && resultTo != null;
         Intent shadow = startActivityProcess(userId, intent, activityInfo, selfRecord);
         shadow.setAction(UUID.randomUUID().toString());
         shadow.addFlags(launchMode);
@@ -513,6 +514,8 @@ public class ActivityStack {
             synchronizeTasks();
             ActivityRecord activityRecordByToken = findActivityRecordByToken(userId, token);
             if (activityRecordByToken != null) {
+                // [여러개 수정] 결과를 바라고 연 게 아니면 안드로이드처럼 null (앱이 '누가 날 불렀나'로 다시 열기를 반복하지 않게)
+                if (!activityRecordByToken.forResult) return null;
                 ActivityRecord resultTo = findActivityRecordByToken(userId, activityRecordByToken.resultTo);
                 if (resultTo != null) {
                     return resultTo.info.packageName;
@@ -527,6 +530,7 @@ public class ActivityStack {
             synchronizeTasks();
             ActivityRecord activityRecordByToken = findActivityRecordByToken(userId, token);
             if (activityRecordByToken != null) {
+                if (!activityRecordByToken.forResult) return null;
                 ActivityRecord resultTo = findActivityRecordByToken(userId, activityRecordByToken.resultTo);
                 if (resultTo != null) {
                     return resultTo.component;

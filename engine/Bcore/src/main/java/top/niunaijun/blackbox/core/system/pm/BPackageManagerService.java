@@ -831,6 +831,7 @@ public class BPackageManagerService extends IBPackageManagerService.Stub impleme
     }
 
     void onPackageUninstalled(String packageName, boolean isRemove, int userId) {
+        ComponentStates.clear(userId, packageName);
         for (PackageMonitor packageMonitor : mPackageMonitors) {
             packageMonitor.onPackageUninstalled(packageName, isRemove, userId);
         }

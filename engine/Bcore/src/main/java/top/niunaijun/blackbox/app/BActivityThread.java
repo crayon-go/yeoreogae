@@ -38,6 +38,7 @@ import java.security.Security;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -60,6 +61,7 @@ import black.android.security.net.config.BRNetworkSecurityConfigProvider;
 import black.com.android.internal.content.BRReferrerIntent;
 import black.dalvik.system.BRVMRuntime;
 import top.niunaijun.blackbox.BlackBoxCore;
+import top.niunaijun.blackbox.entity.am.PendingResultData;
 import top.niunaijun.blackbox.app.configuration.AppLifecycleCallback;
 import top.niunaijun.blackbox.app.dispatcher.AppServiceDispatcher;
 import top.niunaijun.blackbox.core.CrashHandler;
@@ -1144,6 +1146,22 @@ public class BActivityThread extends IBActivityThread.Stub {
         });
     }
 
+    /**
+     * [여러개 수정] 공간 앱 정적 수신기의 완료는 :black 이 대신 알린다.
+     * 공간 쪽 PendingResult 에는 진짜 토큰 대신 표식 바인더를 넣어 두고, finish() 가 부르는 finishReceiver 를
+     * IActivityManagerProxy 가 가로채 :black 에 넘긴다 ({@link #takePendingReceiver}). 바로 끝내든 goAsync() 뒤에
+     * 끝내든 같은 길로 가고, 그 전에 공간이 죽으면 :black 의 타임아웃이 끝낸다.
+     * (원래는 공간이 직접 끝냈는데, QueuedWork 로 미뤄지거나 goAsync 중에 종료되면 완료가 사라져 :black 이 ANR 로 죽었다)
+     */
+    private static final Map<IBinder, PendingResultData> sPendingReceivers = new HashMap<>();
+
+    public static PendingResultData takePendingReceiver(IBinder token) {
+        if (token == null) return null;
+        synchronized (sPendingReceivers) {
+            return sPendingReceivers.remove(token);
+        }
+    }
+
     @Override
     public void scheduleReceiver(ReceiverData data) throws RemoteException {
         if (!isInit()) {
@@ -1153,7 +1171,15 @@ public class BActivityThread extends IBActivityThread.Stub {
             BroadcastReceiver mReceiver = null;
             Intent intent = data.intent;
             ActivityInfo activityInfo = data.activityInfo;
-            BroadcastReceiver.PendingResult pendingResult = data.data.build();
+            PendingResultData prd = data.data;
+            IBinder marker = new android.os.Binder();
+            IBinder realToken = prd.mToken;
+            prd.mToken = marker;
+            BroadcastReceiver.PendingResult pendingResult = prd.build();
+            prd.mToken = realToken;
+            synchronized (sPendingReceivers) {
+                sPendingReceivers.put(marker, prd);
+            }
 
             try {
                 Context baseContext = mInitialApplication.getBaseContext();
@@ -1167,8 +1193,9 @@ public class BActivityThread extends IBActivityThread.Stub {
                 if (finish != null) {
                     finish.finish();
                 }
-                BlackBoxCore.getBActivityManager().finishBroadcast(data.data);
+                // goAsync() 했으면 수신기가 나중에 finish() 한다
             } catch (Throwable throwable) {
+                takePendingReceiver(marker); // :black 의 타임아웃이 끝낸다
                 throwable.printStackTrace();
                 Slog.e(TAG,
                         "Error receiving broadcast " + intent

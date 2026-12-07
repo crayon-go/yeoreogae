@@ -122,7 +122,37 @@ public class IPackageManagerProxy extends BinderInvocationStub {
     public static class SetComponentEnabledSetting extends MethodHook {
         @Override
         protected Object hook(Object who, Method method, Object[] args) throws Throwable {
-            return 0;
+            // [여러개 수정] 공간 앱이 자기 컴포넌트를 켜고 끄면 기억해 둔다 (런처 alias 바꾸기 등)
+            if (args != null && args.length >= 2 && args[0] instanceof ComponentName) {
+                saveComponentState((ComponentName) args[0], MethodParameterUtils.toInt(args[1]));
+            }
+            return null;
+        }
+    }
+
+    @ProxyMethod("setComponentEnabledSettings")
+    public static class SetComponentEnabledSettings extends MethodHook {
+        @Override
+        protected Object hook(Object who, Method method, Object[] args) throws Throwable {
+            if (android.os.Build.VERSION.SDK_INT >= 33 && args != null && args.length > 0 && args[0] instanceof List) {
+                for (Object o : (List<?>) args[0]) {
+                    if (o instanceof PackageManager.ComponentEnabledSetting) {
+                        PackageManager.ComponentEnabledSetting cs = (PackageManager.ComponentEnabledSetting) o;
+                        if (cs.getComponentName() != null) saveComponentState(cs.getComponentName(), cs.getEnabledState());
+                    }
+                }
+            }
+            return null;
+        }
+    }
+
+    private static void saveComponentState(ComponentName cn, int state) {
+        try {
+            int userId = BActivityThread.getUserId();
+            if (BlackBoxCore.getBPackageManager().getApplicationInfo(cn.getPackageName(), 0, userId) == null) return;
+            top.niunaijun.blackbox.core.system.pm.ComponentStates.set(userId, cn.getPackageName(), cn.getClassName(), state);
+        } catch (Throwable t) {
+            Slog.w(TAG, "setComponentEnabledSetting failed: " + t);
         }
     }
 
@@ -487,7 +517,8 @@ public class IPackageManagerProxy extends BinderInvocationStub {
 
 
             if(applicationInfo != null){
-                return PackageManager.COMPONENT_ENABLED_STATE_DEFAULT;
+                return top.niunaijun.blackbox.core.system.pm.ComponentStates.get(
+                        BActivityThread.getUserId(), packageName, componentName.getClassName());
             }
             if (AppSystemEnv.isOpenPackage(componentName)) {
                 return method.invoke(who, args);

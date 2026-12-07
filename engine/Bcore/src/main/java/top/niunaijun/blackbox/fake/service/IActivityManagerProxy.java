@@ -154,7 +154,17 @@ public class IActivityManagerProxy extends ClassInvocationStub {
                         || auth.equals("com.google.android.gms.chimera")
                         || auth.equals("com.huawei.android.launcher.settings")
                         || auth.equals("com.hihonor.android.launcher.settings")) {
-                    content = method.invoke(who, args);
+                    try {
+                        content = method.invoke(who, args);
+                    } catch (java.lang.reflect.InvocationTargetException e) {
+                        // [여러개 수정] 호스트에 권한이 없는 GMS/GSF 프로바이더(gservices 등)는 '없음'으로 돌려
+                        // 앱이 기본값으로 계속 가게 한다 (YouTube 가 여기서 죽었다)
+                        if (e.getCause() instanceof SecurityException) {
+                            Slog.w(TAG, "provider denied, returning null: " + auth);
+                            return null;
+                        }
+                        throw e;
+                    }
                     ContentProviderDelegate.update(content, (String) auth);
                     return content;
                 } else {
@@ -382,7 +392,21 @@ public class IActivityManagerProxy extends ClassInvocationStub {
             int userId = intent.getIntExtra("_B_|_UserId", -1);
             userId = userId == -1 ? BActivityThread.getUserId() : userId;
             ResolveInfo resolveInfo = BlackBoxCore.getBPackageManager().resolveService(intent, 0, resolvedType, userId);
-            if (resolveInfo != null || AppSystemEnv.isOpenPackage(intent.getComponent())) {
+            // [여러개 수정] 공간에 없는 진짜 GMS 에 바인드하면, 받은 바인더의 요청 패키지명을 호스트로 바꿔 준다
+            if (resolveInfo == null && connection != null && BlackBoxCore.get().isBlackProcess() && isRealGms(intent)) {
+                IServiceConnection proxy = ServiceConnectionDelegate.createGmsProxy(connection);
+                args[4] = proxy;
+                try {
+                    WeakReference<?> weakReference = BRLoadedApkServiceDispatcherInnerConnection.get(connection).mDispatcher();
+                    if (weakReference != null) {
+                        BRLoadedApkServiceDispatcher.get(weakReference.get())._set_mConnection(proxy);
+                    }
+                } catch (Throwable t) {
+                    Slog.w(TAG, "gms dispatcher swap failed: " + t);
+                }
+                return method.invoke(who, args);
+            }
+            if (resolveInfo != null ||AppSystemEnv.isOpenPackage(intent.getComponent())) {
                 Intent proxyIntent = BlackBoxCore.getBActivityManager().bindService(intent,
                         connection == null ? null : connection.asBinder(),
                         resolvedType,
@@ -422,6 +446,12 @@ public class IActivityManagerProxy extends ClassInvocationStub {
             Slog.e(TAG, "BindServiceCommon: Unexpected error", e);
             return method.invoke(who, args);
         }
+    }
+
+    private static boolean isRealGms(Intent intent) {
+        String pkg = intent.getPackage();
+        if (pkg == null && intent.getComponent() != null) pkg = intent.getComponent().getPackageName();
+        return "com.google.android.gms".equals(pkg);
     }
 
     private static int getFlagsIndex(Object[] args) {
@@ -644,6 +674,20 @@ public class IActivityManagerProxy extends ClassInvocationStub {
 
         @Override
         protected Object hook(Object who, Method method, Object[] args) throws Throwable {
+            // [여러개 수정] 공간 앱 정적 수신기의 완료면 :black 에 넘겨 대신 끝내게 한다 (BActivityThread.scheduleReceiver)
+            if (args != null && args.length >= 5 && args[0] instanceof IBinder) {
+                top.niunaijun.blackbox.entity.am.PendingResultData prd =
+                        top.niunaijun.blackbox.app.BActivityThread.takePendingReceiver((IBinder) args[0]);
+                if (prd != null) {
+                    prd.mResultCode = args[1] instanceof Integer ? (Integer) args[1] : 0;
+                    prd.mResultData = (String) args[2];
+                    prd.mResultExtras = (android.os.Bundle) args[3];
+                    prd.mAbortBroadcast = Boolean.TRUE.equals(args[4]);
+                    prd.mFinishHere = true;
+                    BlackBoxCore.getBActivityManager().finishBroadcast(prd);
+                    return null;
+                }
+            }
             return method.invoke(who, args);
         }
     }

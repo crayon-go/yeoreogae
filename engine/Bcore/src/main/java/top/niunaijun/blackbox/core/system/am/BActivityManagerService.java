@@ -195,6 +195,7 @@ public class BActivityManagerService extends IBActivityManagerService.Stub imple
             return;
         }
         mBroadcastManager.sendBroadcast(pendingResultData);
+        int scheduled = 0;
         for (ResolveInfo resolve : resolves) {
             ProcessRecord processRecord = BProcessManagerService.get().findProcessRecord(resolve.activityInfo.packageName, resolve.activityInfo.processName, userId);
             if (processRecord != null) {
@@ -202,7 +203,22 @@ public class BActivityManagerService extends IBActivityManagerService.Stub imple
                 data.intent = intent;
                 data.activityInfo = resolve.activityInfo;
                 data.data = pendingResultData;
-                processRecord.bActivityThread.scheduleReceiver(data);
+                try {
+                    processRecord.bActivityThread.scheduleReceiver(data);
+                    scheduled++;
+                } catch (Throwable t) {
+                    Slog.w(TAG, "scheduleReceiver failed: " + t);
+                }
+            }
+        }
+        // [여러개 수정] 받을 공간 프로세스가 하나도 안 떠 있으면(방금 종료된 앱 등) 바로 끝낸다.
+        // 기다려 봐야 아무도 끝내 주지 않고, 그동안 :black 의 방송 줄이 막힌다.
+        if (scheduled == 0) {
+            mBroadcastManager.finishBroadcast(pendingResultData);
+            try {
+                pendingResultData.build().finish();
+            } catch (Throwable t) {
+                Slog.w(TAG, "finish unscheduled broadcast failed: " + t);
             }
         }
     }

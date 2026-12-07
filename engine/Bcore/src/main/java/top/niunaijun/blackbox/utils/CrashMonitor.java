@@ -43,6 +43,7 @@ public class CrashMonitor {
     
     private static boolean sIsMonitoring = false;
     private static Handler sMainHandler;
+    private static volatile Thread.UncaughtExceptionHandler sPreviousHandler;
     
     
     public static class CrashInfo {
@@ -137,6 +138,11 @@ public class CrashMonitor {
     private static void installGlobalCrashHandlers() {
         try {
             
+            // [여러개 수정] 원래 처리기(안드로이드의 KillApplicationHandler)를 기억해 둔다
+            Thread.UncaughtExceptionHandler prev = Thread.getDefaultUncaughtExceptionHandler();
+            if (prev != null && !prev.getClass().getName().startsWith(CrashMonitor.class.getName())) {
+                sPreviousHandler = prev;
+            }
             Thread.setDefaultUncaughtExceptionHandler(new Thread.UncaughtExceptionHandler() {
                 @Override
                 public void uncaughtException(Thread thread, Throwable throwable) {
@@ -265,6 +271,16 @@ public class CrashMonitor {
                 Slog.w(TAG, "space crash: main=" + mainThread + " dying=" + threadDying);
                 if (mainThread && threadDying) {
                     recordSpaceCrash(crashInfo);
+                    // [여러개 수정] 그냥 죽이면 시스템은 '크래시'가 아니라 '프로세스 사라짐'으로 보고 맨 위 화면을
+                    // 계속 다시 띄워, 복원 중에 죽는 앱(카카오톡 등)이 2초마다 죽고 살아나기를 반복했다.
+                    // 안드로이드 원래 처리기에 넘겨 크래시로 보고하게 한다 (화면 정리 + 반복 재시작 막기).
+                    Thread.UncaughtExceptionHandler prev = sPreviousHandler;
+                    if (prev != null) {
+                        try {
+                            prev.uncaughtException(thread, throwable);
+                        } catch (Throwable ignored) {
+                        }
+                    }
                     android.os.Process.killProcess(android.os.Process.myPid());
                     System.exit(10);
                 }

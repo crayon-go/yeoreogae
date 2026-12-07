@@ -34,3 +34,11 @@ key.properties
 # 심사·프로모션 코드 원문 (앱에는 해시만 들어감)
 .secrets/
 tools/docs-publish/
+
+# 호환성 점검 산출물 (외부 앱 APK, 프레임워크 덤프, 기기 기록·화면 — 크고 개인 정보가 담길 수 있음)
+tools/compat/apk/
+tools/compat/fw/
+tools/compat/bugreport/
+tools/compat/shots/
+tools/compat/*.log
+tools/compat/*.txt

@@ -44,9 +44,13 @@ public class BroadcastManager implements PackageMonitor {
                 case MSG_TIME_OUT:
                     try {
                         PendingResultData data = (PendingResultData) msg.obj;
+                        synchronized (mReceiversData) {
+                            mReceiversData.remove(data.mBToken);
+                        }
                         data.build().finish();
                         Slog.d(TAG, "Timeout Receiver: " + data);
-                    } catch (Throwable ignore) {
+                    } catch (Throwable t) {
+                        Slog.w(TAG, "timeout finish failed: " + t);
                     }
                     break;
             }
@@ -116,8 +120,20 @@ public class BroadcastManager implements PackageMonitor {
 
     public void finishBroadcast(PendingResultData data) {
         synchronized (mReceiversData) {
-            
-            mHandler.removeMessages(MSG_TIME_OUT, mReceiversData.get(data.mBToken));
+            // [여러개 수정] 모르는 토큰이면 null 로 removeMessages 를 불러 '모든' 타임아웃을 지워 버렸다.
+            // 그러면 끝내지 못한 방송이 그대로 남아 60초 뒤 :black 이 ANR 로 죽었다 (공간 전체가 멈춤).
+            PendingResultData pending = data == null ? null : mReceiversData.remove(data.mBToken);
+            if (pending == null) return;
+            mHandler.removeMessages(MSG_TIME_OUT, pending);
+            if (data.mFinishHere) {
+                try {
+                    BroadcastReceiver.PendingResult result = data.build();
+                    if (data.mAbortBroadcast && data.mOrderedHint) result.abortBroadcast();
+                    result.finish();
+                } catch (Throwable t) {
+                    Slog.w(TAG, "finish failed: " + t);
+                }
+            }
         }
     }
 

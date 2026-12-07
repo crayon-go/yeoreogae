@@ -478,6 +478,11 @@ public class ComponentResolver {
             }
             ActivityInfo ai =
                     PackageManagerCompat.generateActivityInfo(activity, mFlags, ps.readUserState(userId), userId);
+            // [여러개 수정] 꺼진 컴포넌트(매니페스트 enabled=false 또는 앱이 끈 것)는 찾지 않는다
+            if (ai != null && (mFlags & PackageManager.MATCH_DISABLED_COMPONENTS) == 0
+                    && !ComponentStates.isEnabled(ai, userId)) {
+                return null;
+            }
 
             final ResolveInfo res = new ResolveInfo();
             res.activityInfo = ai;

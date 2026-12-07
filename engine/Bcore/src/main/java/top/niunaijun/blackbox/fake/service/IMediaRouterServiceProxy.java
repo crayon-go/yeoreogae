@@ -33,6 +33,17 @@ public class IMediaRouterServiceProxy extends BinderInvocationStub {
         return false;
     }
 
+    /**
+     * [여러개 수정] MediaRouter2 는 getSystemRoutes 등 여러 호출에 호출자 패키지명을 실어 보내고,
+     * 시스템이 uid 와 안 맞으면 SecurityException 을 낸다 (YouTube 가 시작하자마자 죽었다).
+     * 이 서비스로 가는 모든 호출에서 공간 앱 패키지명을 호스트로 바꾼다.
+     */
+    @Override
+    public Object invoke(Object proxy, Method method, Object[] args) throws Throwable {
+        MethodParameterUtils.replaceAllAppPkg(args);
+        return super.invoke(proxy, method, args);
+    }
+
     @ProxyMethod("registerClientAsUser")
     public static class registerClientAsUser extends MethodHook {
 

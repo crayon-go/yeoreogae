@@ -20,10 +20,38 @@ public class ServiceConnectionDelegate extends IServiceConnection.Stub {
     private static final Map<IBinder, ServiceConnectionDelegate> sServiceConnectDelegate = new HashMap<>();
     private final IServiceConnection mConn;
     private final ComponentName mComponentName;
+    /** [여러개 수정] 진짜 GMS 에 붙은 연결이면 받은 바인더를 GmsBrokerBinder 로 감싼다 */
+    private final boolean mGms;
+    private static final Map<IBinder, ServiceConnectionDelegate> sGmsDelegate = new HashMap<>();
 
-    private ServiceConnectionDelegate(IServiceConnection mConn, ComponentName targetComponent) {
+    private ServiceConnectionDelegate(IServiceConnection mConn, ComponentName targetComponent, boolean gms) {
         this.mConn = mConn;
         this.mComponentName = targetComponent;
+        this.mGms = gms;
+    }
+
+    /** [여러개 수정] 공간에 없는 진짜 GMS 서비스에 바인드할 때 쓰는 연결 */
+    public static IServiceConnection createGmsProxy(IServiceConnection base) {
+        final IBinder iBinder = base.asBinder();
+        synchronized (sGmsDelegate) {
+            ServiceConnectionDelegate delegate = sGmsDelegate.get(iBinder);
+            if (delegate == null) {
+                try {
+                    iBinder.linkToDeath(new IBinder.DeathRecipient() {
+                        @Override
+                        public void binderDied() {
+                            synchronized (sGmsDelegate) { sGmsDelegate.remove(iBinder); }
+                            iBinder.unlinkToDeath(this, 0);
+                        }
+                    }, 0);
+                } catch (RemoteException e) {
+                    e.printStackTrace();
+                }
+                delegate = new ServiceConnectionDelegate(base, null, true);
+                sGmsDelegate.put(iBinder, delegate);
+            }
+            return delegate;
+        }
     }
 
     public static ServiceConnectionDelegate getDelegate(IBinder iBinder) {
@@ -45,7 +73,7 @@ public class ServiceConnectionDelegate extends IServiceConnection.Stub {
             } catch (RemoteException e) {
                 e.printStackTrace();
             }
-            delegate = new ServiceConnectionDelegate(base, intent.getComponent());
+            delegate = new ServiceConnectionDelegate(base, intent.getComponent(), false);
             sServiceConnectDelegate.put(iBinder, delegate);
         }
         return delegate;
@@ -94,6 +122,15 @@ public class ServiceConnectionDelegate extends IServiceConnection.Stub {
     }
 
     public void connected(ComponentName name, IBinder service, boolean dead) throws RemoteException {
+        if (mGms) {
+            if (service != null) service = GmsBrokerBinder.wrap(service);
+            if (BuildCompat.isOreo()) {
+                BRIServiceConnectionO.get(mConn).connected(name, service, dead);
+            } else {
+                mConn.connected(name, service);
+            }
+            return;
+        }
         if (BuildCompat.isOreo()) {
             BRIServiceConnectionO.get(mConn).connected(mComponentName, service, dead);
         } else {

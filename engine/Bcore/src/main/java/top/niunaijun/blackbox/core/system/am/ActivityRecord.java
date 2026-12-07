@@ -20,6 +20,8 @@ public class ActivityRecord extends Binder {
     public int userId;
     public boolean finished;
     public ProcessRecord processRecord;
+    /** [여러개 수정] startActivityForResult 로 열렸는지 (resultTo 는 태스크 배치용으로도 쓰여서 따로 둔다) */
+    public boolean forResult;
 
     public static ActivityRecord create(Intent intent, ActivityInfo info, IBinder resultTo, int userId) {
         ActivityRecord record = new ActivityRecord();

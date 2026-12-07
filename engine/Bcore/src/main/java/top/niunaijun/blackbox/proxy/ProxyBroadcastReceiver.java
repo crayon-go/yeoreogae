@@ -22,8 +22,10 @@ public class ProxyBroadcastReceiver extends BroadcastReceiver {
         }
         PendingResult pendingResult = goAsync();
         try {
-            BlackBoxCore.getBActivityManager().scheduleBroadcastReceiver(record.mIntent, new PendingResultData(pendingResult), record.mUserId);
-        } catch (RemoteException e) {
+            PendingResultData prd = new PendingResultData(pendingResult);
+            BlackBoxCore.getBActivityManager().scheduleBroadcastReceiver(record.mIntent, prd, record.mUserId);
+        } catch (Throwable e) {
+            android.util.Log.w(TAG, "schedule failed", e);
             pendingResult.finish();
         }
     }
