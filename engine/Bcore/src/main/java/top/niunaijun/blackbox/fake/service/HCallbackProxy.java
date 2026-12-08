@@ -148,9 +148,17 @@ public class HCallbackProxy implements IInjectHook, Handler.Callback {
             if (BActivityThread.getAppConfig() == null) {
                 BlackBoxCore.getBActivityManager().restartProcess(activityInfo.packageName, activityInfo.processName, stubRecord.mUserId);
 
-                Intent launchIntentForPackage = BlackBoxCore.getBPackageManager().getLaunchIntentForPackage(activityInfo.packageName, stubRecord.mUserId);
+                // [여러개 수정] 프로세스가 죽은 뒤 최근 앱에서 다시 열면 원래는 늘 첫 화면(런처)으로 바꿨다.
+                // 그런데 저장된 화면 상태(savedInstanceState)는 원래 화면 것이라, 다른 화면에 그 프래그먼트를
+                // 되살리다 죽었다 (카카오톡 로그인 화면). 안드로이드처럼 원래 화면을 되살리고,
+                // 원래 화면을 모를 때만 첫 화면으로 열되 저장 상태는 버린다.
+                Intent target = stubRecord.mTarget;
+                if (target == null) {
+                    target = BlackBoxCore.getBPackageManager().getLaunchIntentForPackage(activityInfo.packageName, stubRecord.mUserId);
+                    if (BuildCompat.isPie()) dropSavedState(r);
+                }
                 intent.setExtrasClassLoader(this.getClass().getClassLoader());
-                ProxyActivityRecord.saveStub(intent, launchIntentForPackage, stubRecord.mActivityInfo, stubRecord.mActivityRecord, stubRecord.mUserId);
+                ProxyActivityRecord.saveStub(intent, target, stubRecord.mActivityInfo, stubRecord.mActivityRecord, stubRecord.mUserId);
                 if (BuildCompat.isPie()) {
                     LaunchActivityItemContext launchActivityItemContext = BRLaunchActivityItem.get(r);
                     launchActivityItemContext._set_mIntent(intent);
@@ -195,6 +203,18 @@ public class HCallbackProxy implements IInjectHook, Handler.Callback {
             }
         }
         return false;
+    }
+
+    /** 다른 화면으로 바꿔 여는 경우 원래 화면의 저장 상태를 넘기지 않는다 */
+    private static void dropSavedState(Object launchItem) {
+        for (String name : new String[]{"mState", "mPersistentState"}) {
+            try {
+                java.lang.reflect.Field f = launchItem.getClass().getDeclaredField(name);
+                f.setAccessible(true);
+                f.set(launchItem, null);
+            } catch (Throwable ignored) {
+            }
+        }
     }
 
     private boolean handleCreateService(Object data) {
