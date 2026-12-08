@@ -88,6 +88,18 @@ Play Console → 정책 → **앱 콘텐츠** 에서 아래처럼 답한다. 근
 
 - 개발자 계정이 판매자로 선언돼 있어 이 앱도 **예 (판매자 상태 적용)**
 - 서비스 약관 URL: `https://crayon-go.github.io/yeoreogae-docs/terms.html`
+- (그 뒤 2026-12-06 계정을 **비판매자**로 바꿈, 아래 '진행 상황' 참고 — 앱도 계정을 따라감)
+
+## 전세계 출시 준비 — 2026-12-08 결정 (사용자)
+
+- 영어 이름 **Multi Apps** (등록정보 'Multi Apps - Multiple Accounts'), 한국어는 '여러개' 그대로.
+- 스토어 등록정보 기본 언어를 **English (United States) en-US** 로, 한국어(ko-KR)는 번역으로 둔다. 문구는 listing.md, 스크린샷 `store/screenshots/en/`(영어)·`store/screenshots/`(한국어).
+- **판매자 상태: 비판매자 유지하고 먼저 출시** ("우선 비판매자로하고 출시부터 하자. 나중에 대처해보자").
+  EU 는 디지털 서비스법(DSA)상 판매자 정보가 없으면 EU 에서 앱이 내려갈 수 있음 → 문제가 생기면 그때 사업자등록 후 판매자로 바꾸거나 EU 를 국가 목록에서 뺀다.
+- 국가: 프로덕션 출시 때 '모든 국가'로 넓힌다 (지금 비공개 테스트는 대한민국).
+- AdMob 개인정보 보호 및 메시지: **EU(EEA·영국·스위스) GDPR 동의 메시지**와 **미국 주 규정 메시지** 게시함. 앱의 UMP 가 지역에 맞게 띄우고, 설정의 '개인정보 보호 옵션'에서 다시 열 수 있음.
+- 영어 개인정보처리방침·약관: `https://crayon-go.github.io/yeoreogae-docs/privacy-en.html`, `terms-en.html` (한국어 페이지 위에 English 링크).
+- 해외 앱(WhatsApp, Instagram, Facebook, Messenger, Telegram, Snapchat, Discord, TikTok) 공간 호환은 하나씩 시험해 `tools/compat/RESULTS.md` 에 쌓는다.
 
 ## 진행 상황 (2026-12-06)
 
