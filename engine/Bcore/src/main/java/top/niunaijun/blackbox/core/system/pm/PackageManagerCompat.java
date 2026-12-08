@@ -53,6 +53,28 @@ public class PackageManagerCompat {
         return null;
     }
 
+    /**
+     * [여러개 수정] splitNames 는 원래 앱과 같게 (분할 APK 이름, 없으면 빈 배열). 원래는 늘 null 이라
+     * getPackageInfo(자기).splitNames 를 바로 쓰는 앱(라인 등)이 NullPointerException 으로 죽었다.
+     */
+    private static void fillSplits(PackageInfo pi) {
+        try {
+            PackageInfo real = BlackBoxCore.getPackageManager().getPackageInfo(pi.packageName, 0);
+            if (real != null && real.splitNames != null) {
+                pi.splitNames = real.splitNames;
+                pi.splitRevisionCodes = real.splitRevisionCodes;
+            }
+        } catch (Throwable ignored) {
+        }
+        if (pi.splitNames == null && pi.applicationInfo != null && Build.VERSION.SDK_INT >= 26) {
+            pi.splitNames = pi.applicationInfo.splitNames;
+        }
+        if (pi.splitNames == null) pi.splitNames = new String[0];
+        if (pi.splitRevisionCodes == null || pi.splitRevisionCodes.length != pi.splitNames.length) {
+            pi.splitRevisionCodes = new int[pi.splitNames.length];
+        }
+    }
+
     public static PackageInfo generatePackageInfo(BPackage p, int flags, long firstInstallTime, long lastUpdateTime, BPackageUserState state, int userId) {
         if (!checkUseInstalledOrHidden(flags, state, p.applicationInfo)) {
             return null;
@@ -65,6 +87,7 @@ public class PackageManagerCompat {
         pi.sharedUserId = p.mSharedUserId;
         pi.sharedUserLabel = p.mSharedUserLabel;
         pi.applicationInfo = generateApplicationInfo(p, flags, state, userId);
+        fillSplits(pi);
 
         pi.firstInstallTime = firstInstallTime;
         pi.lastUpdateTime = lastUpdateTime;

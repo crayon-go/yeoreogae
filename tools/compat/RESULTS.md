@@ -19,7 +19,7 @@
 | 배달의민족 | com.sampleapp | ❌ 앱이 스스로 종료 | "App tampering attempt detected" — 앱 자체 보안 검사. 우회하지 않음 |
 | 토스 | viva.republica.toss | ❌ 앱이 스스로 종료 | 금융 앱 보안 모듈(:gt_svc). 우회하지 않음 |
 | 유튜브 | com.google.android.youtube | ❌ 앱이 스스로 종료 | "Failed to fetch kids onboarding status" — 구글 계정 필요 |
-| 라인 | jp.naver.line.android | ⚠️ 백그라운드 스레드 NPE | 화면은 뜸. 원인 미확인 |
+| 라인 | jp.naver.line.android | ✅ 첫 화면 (2026-12-08) | 고침 전: getPackageInfo(자기).splitNames 가 null → 백그라운드 NPE |
 | 틱톡 | com.zhiliaoapp.musically | — | 에뮬레이터 스토어에서 설치 불가 |
 
 ### 엔진 수정 (이번 점검으로)
