@@ -162,6 +162,14 @@
             android:process="@string/black_box_service_name"
             android:foregroundServiceType="specialUse" />
 
+        <!-- [여러개 수정] 공간 앱의 웹 로그인 창. 로그인 결과 주소를 공간 안으로 보낸다 (메인 프로세스) -->
+        <activity
+            android:name=".proxy.OAuthLoginActivity"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboard|keyboardHidden|uiMode"
+            android:exported="false"
+            android:theme="@android:style/Theme.DeviceDefault.Light.NoActionBar"
+            android:windowSoftInputMode="adjustResize" />
+
         <activity
             android:name=".app.LauncherActivity"
             android:excludeFromRecents="true"

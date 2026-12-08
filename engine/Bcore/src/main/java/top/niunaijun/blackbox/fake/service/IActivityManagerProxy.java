@@ -862,6 +862,12 @@ public class IActivityManagerProxy extends ClassInvocationStub {
                     && (int) args[2] == BlackBoxCore.getBUid()) {
                 args[2] = BlackBoxCore.getHostUid();
             }
+            // [여러개 수정] 공간 앱의 계정 앱(예: 카카오톡 TalkAuthenticatorService)은 호출한 쪽이 ACCOUNT_MANAGER 를
+            // 가졌는지 본다 (원래는 system_server 가 부름). 공간에서는 엔진 계정 서비스가 부르므로 checkPermission 과
+            // 같이 허용한다. 예전엔 Android 14+ 에서 이 검사로 addAccount 가 거부돼 카카오 로그인 창이 멈췄다
+            if (args != null && args.length >= 1 && Manifest.permission.ACCOUNT_MANAGER.equals(args[0])) {
+                return PackageManager.PERMISSION_GRANTED;
+            }
             return method.invoke(who, args);
         }
     }

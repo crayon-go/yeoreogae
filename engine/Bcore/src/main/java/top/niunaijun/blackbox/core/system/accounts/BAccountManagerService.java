@@ -1739,13 +1739,13 @@ public class BAccountManagerService extends IBAccountManagerService.Stub impleme
                 }
                 return false;
             }
-
-
-
-
-
-
-
+            // [여러개 수정] 계정 앱은 모든 공간을 통틀어 찾아 두므로, 이 공간에 없는 앱(예: 다른 공간에만 있는 카카오톡)을
+            // 이 공간에서 띄우지 않는다. 없으면 실제 안드로이드처럼 '계정 앱 없음' 으로 끝나 앱이 웹 로그인 등으로 넘어간다
+            if (!mPms.isInstalled(authenticatorInfo.serviceInfo.packageName, mAccounts.userId)) {
+                Log.w(TAG, "authenticator " + authenticatorInfo.serviceInfo.packageName
+                        + " not installed in space " + mAccounts.userId);
+                return false;
+            }
 
             Intent intent = new Intent();
             intent.setAction(AccountManager.ACTION_AUTHENTICATOR_INTENT);

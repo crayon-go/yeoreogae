@@ -103,6 +103,8 @@ dependencies {
     implementation(project(":black-reflection"))
     annotationProcessor(project(":compiler"))
     implementation 'androidx.appcompat:appcompat:1.2.0'
+    // [여러개 추가] 공간 웹 로그인 창의 공간별 쿠키 (WebView 프로필)
+    implementation 'androidx.webkit:webkit:1.12.1'
 
     implementation 'com.moandjiezana.toml:toml4j:0.7.2'
 

@@ -374,6 +374,9 @@ public class ComponentResolver {
                 return null;
             }
             ServiceInfo si = PackageManagerCompat.generateServiceInfo(service, mFlags, ps.readUserState(userId), userId);
+            if (si == null) {
+                return null; // [여러개 수정] 이 공간에 없는 앱
+            }
 
             final ResolveInfo res = new ResolveInfo();
             res.serviceInfo = si;
@@ -478,6 +481,11 @@ public class ComponentResolver {
             }
             ActivityInfo ai =
                     PackageManagerCompat.generateActivityInfo(activity, mFlags, ps.readUserState(userId), userId);
+            // [여러개 수정] 이 공간에 설치되지 않은 앱이면 결과에서 뺀다. 예전에는 activityInfo 가 null 인 결과를 돌려줘
+            // 다른 공간에만 있는 카카오톡을 찾던 카카오 SDK 가 NPE 로 죽었다 (카카오맵 '카카오 로그인')
+            if (ai == null) {
+                return null;
+            }
             // [여러개 수정] 꺼진 컴포넌트(매니페스트 enabled=false 또는 앱이 끈 것)는 찾지 않는다
             if (ai != null && (mFlags & PackageManager.MATCH_DISABLED_COMPONENTS) == 0
                     && !ComponentStates.isEnabled(ai, userId)) {
@@ -602,6 +610,9 @@ public class ComponentResolver {
             }
 
             ProviderInfo pi = PackageManagerCompat.generateProviderInfo(provider, mFlags, ps.readUserState(userId), userId);
+            if (pi == null) {
+                return null; // [여러개 수정] 이 공간에 없는 앱
+            }
             final ResolveInfo res = new ResolveInfo();
             res.providerInfo = pi;
             if ((mFlags & PackageManager.GET_RESOLVED_FILTER) != 0) {

@@ -16,6 +16,7 @@ import top.niunaijun.blackbox.app.BActivityThread;
 import top.niunaijun.blackbox.fake.hook.MethodHook;
 import top.niunaijun.blackbox.fake.hook.ProxyMethod;
 import top.niunaijun.blackbox.fake.provider.FileProviderHandler;
+import top.niunaijun.blackbox.proxy.OAuthLoginActivity;
 import top.niunaijun.blackbox.utils.ComponentUtils;
 import top.niunaijun.blackbox.utils.MethodParameterUtils;
 import top.niunaijun.blackbox.utils.Slog;
@@ -92,6 +93,8 @@ public class ActivityManagerCommonProxy {
                         BActivityThread.getUserId());
                 if (resolveInfo == null) {
                     intent.setPackage(origPackage);
+                    // [여러개 수정] 공간 안으로 돌아오는 웹 로그인은 맞춤 탭 대신 여러개 로그인 창에서 연다
+                    OAuthLoginActivity.maybeRedirect(intent, BActivityThread.getUserId());
                     return method.invoke(who, args);
                 }
             }
