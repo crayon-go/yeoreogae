@@ -1171,8 +1171,37 @@ public class BActivityThread extends IBActivityThread.Stub {
                         true);
             } else if (BRActivityThreadQ.get(mainThread)._check_handleNewIntent(null, null) != null) {
                 BRActivityThreadQ.get(mainThread).handleNewIntent(token, Collections.singletonList(newIntent));
+            } else if (!handleNewIntentS(mainThread, token, newIntent)) {
+                Slog.w(TAG, "new intent not delivered: " + intent);
             }
         });
+    }
+
+    /**
+     * [여러개 수정] Android 12+ 는 ActivityThread.handleNewIntent(ActivityClientRecord, List) 로 바뀌어
+     * 위의 토큰 방식이 모두 없다. 예전엔 singleTask/singleTop 화면에 새 인텐트가 조용히 버려졌다
+     * (카카오 웹 로그인 결과가 AuthCodeHandlerActivity 에 안 가 '취소' 로 끝남).
+     */
+    private static boolean handleNewIntentS(Object mainThread, IBinder token, Intent intent) {
+        try {
+            java.lang.reflect.Field f = mainThread.getClass().getDeclaredField("mActivities");
+            f.setAccessible(true);
+            Object record = ((Map<?, ?>) f.get(mainThread)).get(token);
+            if (record == null) return false;
+            for (java.lang.reflect.Method m : mainThread.getClass().getDeclaredMethods()) {
+                Class<?>[] p = m.getParameterTypes();
+                if (m.getName().equals("handleNewIntent") && p.length == 2
+                        && p[0].isInstance(record) && p[1] == List.class) {
+                    m.setAccessible(true);
+                    m.invoke(mainThread, record, Collections.singletonList(intent));
+                    Slog.d(TAG, "new intent delivered: " + intent.getComponent());
+                    return true;
+                }
+            }
+        } catch (Throwable t) {
+            Slog.w(TAG, "handleNewIntent failed: " + t);
+        }
+        return false;
     }
 
     /**

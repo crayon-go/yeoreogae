@@ -234,7 +234,10 @@ public class OAuthLoginActivity extends Activity {
                 // 로그인 결과를 공간 앱에 넘겼으니 창을 닫는다
                 mDelivered = true;
                 Slog.d(TAG, "delivered login result to space " + mUserId);
-                finish();
+                // 공간 앱이 결과(onNewIntent)를 먼저 받은 뒤에 다시 앞으로 나오게 조금 늦게 닫는다.
+                // 먼저 닫히면 카카오 SDK 는 '브라우저에서 그냥 돌아옴' 으로 보고 취소 처리한다
+                mWebView.setVisibility(View.INVISIBLE);
+                mWebView.postDelayed(this::finish, 600);
             }
             return true;
         }
