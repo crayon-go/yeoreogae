@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 홈 화면·공간 메뉴 (한국어). 키는 values/strings_home.xml 과 같아야 한다 -->
+<resources>
+    <!-- 공통 버튼 -->
+    <string name="home_cancel">취소</string>
+    <string name="home_save">저장</string>
+    <string name="home_close">닫기</string>
+    <string name="home_delete">삭제</string>
+
+    <!-- 홈 화면 -->
+    <plurals name="home_summary_apps">
+        <item quantity="other">앱 %1$d개</item>
+    </plurals>
+    <plurals name="home_space_count">
+        <item quantity="other">공간 %1$d개</item>
+    </plurals>
+    <string name="home_no_search_results">\'%1$s\'에 맞는 공간이 없어요</string>
+    <string name="home_new_space">새 공간</string>
+    <plurals name="home_bulk_delete_title">
+        <item quantity="other">%1$d개 공간을 삭제할까요?</item>
+    </plurals>
+    <string name="home_bulk_delete_message">공간 안의 로그인 정보와 데이터가 모두 지워지고 되돌릴 수 없어요.</string>
+    <string name="home_search">검색</string>
+    <string name="home_select_multiple">여러 개 선택</string>
+    <string name="home_settings">설정</string>
+    <plurals name="home_selected_count">
+        <item quantity="other">%1$d개 선택됨</item>
+    </plurals>
+    <string name="home_select_all">모두 선택</string>
+    <string name="home_done">완료</string>
+    <string name="home_my_spaces">내 공간</string>
+    <string name="home_search_hint">공간 이름이나 앱 이름</string>
+    <string name="home_clear">지우기</string>
+    <string name="home_recent_spaces">최근에 연 공간</string>
+    <string name="home_source_missing">원본 앱이 폰에서 지워졌어요 · 다시 설치하면 열 수 있어요</string>
+    <string name="home_add">추가</string>
+    <string name="home_locked">잠김</string>
+    <string name="home_notifications_off">알림 꺼짐</string>
+    <string name="home_space_menu">%1$s 메뉴</string>
+    <string name="home_crash_title">%1$s 공간에서 종료됐어요</string>
+    <string name="home_crash_message">이 앱은 공간에서 일부 기능이 동작하지 않을 수 있어요. 오류 기록을 보내 주시면 원인을 찾는 데 도움이 돼요.</string>
+    <string name="home_send_error_log">오류 기록 보내기</string>
+    <string name="home_empty_title">첫 공간을 만들어 보세요</string>
+    <string name="home_empty_message">자주 쓰는 앱을 골라 공간을 만들면\n계정마다 따로 로그인해서 쓸 수 있어요.</string>
+    <string name="home_create_space">공간 만들기</string>
+    <string name="home_add_to_home_screen">홈 화면에 추가</string>
+    <string name="home_stop">종료</string>
+
+    <!-- 공간 메뉴 -->
+    <string name="home_open">열기</string>
+    <string name="home_to_home_screen">홈 화면에</string>
+    <string name="home_notifications_on">알림 켜짐</string>
+    <string name="home_edit_name_color">이름·색 바꾸기</string>
+    <string name="home_change_icon">아이콘 바꾸기</string>
+    <string name="home_duplicate">같은 앱으로 공간 하나 더</string>
+    <string name="home_space_info">공간 정보</string>
+    <string name="home_lock_off">잠금 끄기</string>
+    <string name="home_lock_on">잠금 켜기</string>
+    <string name="home_lock_off_desc">지금은 열 때 확인해요</string>
+    <string name="home_lock_on_desc">열 때 지문이나 화면 잠금으로 확인해요</string>
+    <string name="home_set_screen_lock_first">휴대폰 설정에서 화면 잠금(PIN·패턴·지문)을 먼저 켜 주세요</string>
+    <string name="home_force_stop">강제 종료</string>
+    <string name="home_force_stop_desc">앱이 멈췄을 때 다시 시작해요</string>
+    <string name="home_clear_cache">캐시 지우기</string>
+    <string name="home_clear_cache_desc">로그인과 데이터는 그대로예요</string>
+    <string name="home_reset">처음 상태로 되돌리기</string>
+    <string name="home_reset_desc">로그아웃되고 데이터가 지워져요</string>
+    <string name="home_delete_space">공간 삭제</string>
+    <string name="home_delete_space_desc">이 공간과 데이터가 모두 지워져요</string>
+    <string name="home_pick_from_gallery">갤러리에서 고르기</string>
+    <string name="home_pick_from_gallery_desc">사진을 이 공간의 아이콘으로 써요</string>
+    <string name="home_reset_icon">기본으로 되돌리기</string>
+    <string name="home_reset_icon_desc">색 라벨과 번호로 표시해요</string>
+    <string name="home_reset_confirm_title">처음 상태로 되돌릴까요?</string>
+    <string name="home_reset_confirm_message">%1$s에서 로그아웃되고, 앱을 처음 설치한 상태로 돌아가요. 되돌릴 수 없어요.</string>
+    <string name="home_reset_confirm">되돌리기</string>
+    <string name="home_delete_confirm_title">공간을 삭제할까요?</string>
+    <string name="home_delete_confirm_message">%1$s 공간과 그 안의 로그인 정보·데이터가 모두 지워져요. 원본 앱과 다른 공간은 그대로예요.</string>
+
+    <!-- 이름·색 바꾸기 -->
+    <string name="home_preset_work">업무</string>
+    <string name="home_preset_personal">개인</string>
+    <string name="home_preset_alt">부계정</string>
+    <string name="home_color_label">색 라벨</string>
+    <string name="home_edit_empty_hint">이름을 비워 두면 \'%1$s\'(으)로 돌아가요.</string>
+
+    <!-- 공간 정보 -->
+    <string name="home_info_name">공간 이름</string>
+    <string name="home_info_app">원본 앱</string>
+    <string name="home_info_package">패키지</string>
+    <string name="home_info_created">만든 날짜</string>
+    <string name="home_info_last_used">마지막 사용</string>
+    <string name="home_info_storage">사용 용량</string>
+    <string name="home_info_calculating">계산 중…</string>
+    <string name="home_info_notifications">알림</string>
+    <string name="home_info_notifications_on">받음</string>
+    <string name="home_info_notifications_off">받지 않음</string>
+
+    <!-- 이름 바꾸기 -->
+    <string name="home_rename">이름 바꾸기</string>
+    <string name="home_rename_empty_hint">비워 두면 원래 이름(%1$s)으로 돌아가요.</string>
+
+    <!-- 안내 메시지·진행 중 -->
+    <string name="home_toast_source_missing">원본 앱이 폰에서 삭제돼서 열 수 없어요. 앱을 다시 설치해 주세요.</string>
+    <string name="home_busy_creating">공간을 만드는 중이에요</string>
+    <string name="home_toast_duplicated">%1$s 공간을 하나 더 만들었어요</string>
+    <string name="home_toast_shortcut_unsupported">이 홈 화면 앱은 바로가기 추가를 지원하지 않아요</string>
+    <string name="home_toast_image_failed">이미지를 불러오지 못했어요</string>
+    <string name="home_toast_lock_on">이제 이 공간을 열 때 지문이나 화면 잠금으로 확인해요</string>
+    <string name="home_toast_lock_off">이 공간의 잠금을 껐어요</string>
+    <string name="home_toast_notifications_on">이 공간의 알림을 받아요</string>
+    <string name="home_toast_notifications_off">이 공간의 알림을 끕니다</string>
+    <string name="home_toast_stopped">%1$s 종료했어요</string>
+    <string name="home_busy_clearing_cache">캐시를 지우는 중이에요</string>
+    <string name="home_toast_cache_cleared">캐시를 지웠어요</string>
+    <string name="home_busy_clearing_storage">저장소를 지우는 중이에요</string>
+    <string name="home_toast_storage_cleared">저장소를 지웠어요. 처음 상태로 돌아갔어요</string>
+    <string name="home_busy_deleting">공간을 삭제하는 중이에요</string>
+    <string name="home_busy_deleting_multiple">공간을 삭제하는 중이에요</string>
+    <string name="home_toast_deleted">공간을 삭제했어요</string>
+    <plurals name="home_toast_stopped_count">
+        <item quantity="other">%1$d개 공간을 종료했어요</item>
+    </plurals>
+    <plurals name="home_toast_deleted_count">
+        <item quantity="other">%1$d개 공간을 삭제했어요</item>
+    </plurals>
+</resources>

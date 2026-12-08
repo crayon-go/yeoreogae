@@ -12,11 +12,12 @@ import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import kr.yeoreogae.AppGraph
+import kr.yeoreogae.R
 import kr.yeoreogae.data.Icons
 import kr.yeoreogae.data.Space
 import kr.yeoreogae.notify.SpaceNotifications
 import kr.yeoreogae.shortcut.Shortcuts
-import kr.yeoreogae.ui.common.josa
+import kr.yeoreogae.ui.common.josaKo
 
 class HomeViewModel(app: Application) : AndroidViewModel(app) {
     private val repo = AppGraph.repo
@@ -35,6 +36,10 @@ class HomeViewModel(app: Application) : AndroidViewModel(app) {
 
     private val _messages = MutableSharedFlow<String>(extraBufferCapacity = 4)
     val messages: SharedFlow<String> = _messages.asSharedFlow()
+
+    private fun str(id: Int, vararg args: Any): String = getApplication<Application>().getString(id, *args)
+    private fun plural(id: Int, count: Int): String =
+        getApplication<Application>().resources.getQuantityString(id, count, count)
 
     private fun toast(s: String) { android.util.Log.i("YrgHome", "toast: $s"); _messages.tryEmit(s) }
 
@@ -70,7 +75,7 @@ class HomeViewModel(app: Application) : AndroidViewModel(app) {
      */
     fun open(space: Space, activity: android.app.Activity? = null) = viewModelScope.launch {
         if (repo.isSourceMissing(space)) {
-            toast("원본 앱이 폰에서 삭제돼서 열 수 없어요. 앱을 다시 설치해 주세요.")
+            toast(str(R.string.home_toast_source_missing))
             return@launch
         }
         val go: () -> Unit = {
@@ -83,14 +88,14 @@ class HomeViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     fun duplicate(space: Space) = viewModelScope.launch {
-        _busy.value = "공간을 만드는 중이에요"
+        _busy.value = str(R.string.home_busy_creating)
         val err = repo.create(space.packageName, 1)
         _busy.value = null
-        toast(err ?: "${space.appLabel} 공간을 하나 더 만들었어요")
+        toast(err ?: str(R.string.home_toast_duplicated, space.appLabel))
     }
 
     fun pinShortcut(space: Space) {
-        if (!Shortcuts.pin(getApplication(), space)) toast("이 홈 화면 앱은 바로가기 추가를 지원하지 않아요")
+        if (!Shortcuts.pin(getApplication(), space)) toast(str(R.string.home_toast_shortcut_unsupported))
     }
 
     fun rename(space: Space, name: String) = repo.rename(space, name)
@@ -100,44 +105,44 @@ class HomeViewModel(app: Application) : AndroidViewModel(app) {
         val path = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
             Icons.saveCustomIcon(getApplication(), space.id, uri)
         }
-        if (path == null) toast("이미지를 불러오지 못했어요") else repo.setIcon(space, path)
+        if (path == null) toast(str(R.string.home_toast_image_failed)) else repo.setIcon(space, path)
     }
 
     fun setLocked(space: Space, locked: Boolean) {
         repo.setLocked(space, locked)
-        toast(if (locked) "이제 이 공간을 열 때 지문이나 화면 잠금으로 확인해요" else "이 공간의 잠금을 껐어요")
+        toast(str(if (locked) R.string.home_toast_lock_on else R.string.home_toast_lock_off))
     }
 
     fun toggleNotifications(space: Space) {
         val next = !space.notificationsEnabled
         repo.setNotifications(space, next)
-        toast(if (next) "이 공간의 알림을 받아요" else "이 공간의 알림을 끕니다")
+        toast(str(if (next) R.string.home_toast_notifications_on else R.string.home_toast_notifications_off))
     }
 
     fun forceStop(space: Space) = viewModelScope.launch {
         repo.forceStop(space)
-        toast("${space.displayName.josa("을", "를")} 종료했어요")
+        toast(str(R.string.home_toast_stopped, space.displayName.josaKo("을", "를")))
     }
 
     fun clearCache(space: Space) = viewModelScope.launch {
-        _busy.value = "캐시를 지우는 중이에요"
+        _busy.value = str(R.string.home_busy_clearing_cache)
         repo.clearCache(space)
         _busy.value = null
-        toast("캐시를 지웠어요")
+        toast(str(R.string.home_toast_cache_cleared))
     }
 
     fun clearData(space: Space) = viewModelScope.launch {
-        _busy.value = "저장소를 지우는 중이에요"
+        _busy.value = str(R.string.home_busy_clearing_storage)
         repo.clearData(space)
         _busy.value = null
-        toast("저장소를 지웠어요. 처음 상태로 돌아갔어요")
+        toast(str(R.string.home_toast_storage_cleared))
     }
 
     fun delete(space: Space) = viewModelScope.launch {
-        _busy.value = "공간을 삭제하는 중이에요"
+        _busy.value = str(R.string.home_busy_deleting)
         repo.delete(space)
         _busy.value = null
-        toast("공간을 삭제했어요")
+        toast(str(R.string.home_toast_deleted))
     }
 
     suspend fun storageBytes(space: Space) = repo.storageBytes(space)
@@ -152,15 +157,15 @@ class HomeViewModel(app: Application) : AndroidViewModel(app) {
         val list = selectedSpaces()
         list.forEach { repo.forceStop(it) }
         stopSelecting()
-        toast("${list.size}개 공간을 종료했어요")
+        toast(plural(R.plurals.home_toast_stopped_count, list.size))
     }
 
     fun deleteSelected() = viewModelScope.launch {
         val list = selectedSpaces()
-        _busy.value = "공간을 삭제하는 중이에요"
+        _busy.value = str(R.string.home_busy_deleting_multiple)
         list.forEach { repo.delete(it) }
         _busy.value = null
         stopSelecting()
-        toast("${list.size}개 공간을 삭제했어요")
+        toast(plural(R.plurals.home_toast_deleted_count, list.size))
     }
 }

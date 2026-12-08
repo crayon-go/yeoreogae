@@ -29,11 +29,13 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.lifecycleScope
 import kotlinx.coroutines.launch
 import kr.yeoreogae.AppGraph
+import kr.yeoreogae.R
 import kr.yeoreogae.data.Space
 import kr.yeoreogae.engine.SpaceEngine
 import kr.yeoreogae.ui.common.EllipsisText
@@ -98,7 +100,7 @@ class LinkOpenActivity : ComponentActivity() {
                 )
                 startActivity(chooser.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
             }
-        }.onFailure { Toast.makeText(this, "이 링크를 열 앱이 없어요", Toast.LENGTH_SHORT).show() }
+        }.onFailure { Toast.makeText(this, getString(R.string.link_no_app), Toast.LENGTH_SHORT).show() }
         finish()
         return true
     }
@@ -157,12 +159,12 @@ private fun Picker(subtitle: String, spaces: List<Space>, onPick: (Space) -> Uni
                 .clickable(enabled = false) {}
                 .navigationBarsPadding().padding(horizontal = 24.dp, vertical = 24.dp),
         ) {
-            Text("어느 공간에서 열까요?", style = Yt.Title)
+            Text(stringResource(R.string.link_pick_title), style = Yt.Title)
             VSpace(6.dp)
             EllipsisText(subtitle, Yt.Caption.copy(fontSize = 14.sp))
             VSpace(18.dp)
             if (spaces.isEmpty()) {
-                Text("이 링크를 열 수 있는 공간이 없어요.", style = Yt.BodySub)
+                Text(stringResource(R.string.link_no_space), style = Yt.BodySub)
                 VSpace(12.dp)
             } else {
                 LazyColumn(Modifier.heightIn(max = 420.dp)) {

@@ -13,6 +13,7 @@ import java.io.File
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import kr.yeoreogae.BuildConfig
+import kr.yeoreogae.R
 import kr.yeoreogae.link.LinkOpenActivity
 
 /**
@@ -30,21 +31,21 @@ object ErrorLog {
             dir.listFiles()?.forEach { it.delete() }
             val file = File(dir, "yeoreogae-log-${System.currentTimeMillis()}.txt")
             file.bufferedWriter().use { w ->
-                w.appendLine("여러개 ${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE})")
-                w.appendLine("기기: ${Build.MANUFACTURER} ${Build.MODEL}")
+                w.appendLine("Yeoreogae ${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE})")
+                w.appendLine("Device: ${Build.MANUFACTURER} ${Build.MODEL}")
                 w.appendLine("Android ${Build.VERSION.RELEASE} (API ${Build.VERSION.SDK_INT})")
                 w.appendLine()
                 // 공간 안 앱이 비정상 종료된 기록 (엔진이 파일로 남긴 것)
                 val crashes = (listOf("space_crashes", "crash_logs")).flatMap { name ->
                     File(context.filesDir, name).listFiles().orEmpty().toList()
                 }.sortedByDescending { it.lastModified() }.take(MAX_CRASH_FILES)
-                w.appendLine("===== 공간 오류 기록 ${crashes.size}개 =====")
+                w.appendLine("===== Space crash logs (${crashes.size}) =====")
                 crashes.forEach { f ->
                     w.appendLine("----- ${f.parentFile?.name}/${f.name} -----")
                     runCatching { w.appendLine(f.readText().take(20_000)) }
                 }
                 w.appendLine()
-                w.appendLine("===== 실행 기록 (최근 ${MAX_LOG_LINES}줄) =====")
+                w.appendLine("===== Logcat (last ${MAX_LOG_LINES} lines) =====")
                 val p = ProcessBuilder("logcat", "-d", "-v", "threadtime", "-t", MAX_LOG_LINES.toString())
                     .redirectErrorStream(true).start()
                 p.inputStream.bufferedReader().useLines { lines -> lines.forEach { w.appendLine(it) } }
@@ -60,10 +61,10 @@ object ErrorLog {
         val send = Intent(Intent.ACTION_SEND)
             .setType("text/plain")
             .putExtra(Intent.EXTRA_STREAM, uri)
-            .putExtra(Intent.EXTRA_SUBJECT, "여러개 오류 기록")
+            .putExtra(Intent.EXTRA_SUBJECT, context.getString(R.string.errlog_email_subject))
             .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
         send.clipData = ClipData.newRawUri(file.name, uri)
-        return Intent.createChooser(send, "오류 기록 보내기")
+        return Intent.createChooser(send, context.getString(R.string.errlog_title))
             // 공유 목록에 여러개 자신("공간에서 열기")이 끼지 않게
             .putExtra(Intent.EXTRA_EXCLUDE_COMPONENTS, arrayOf(ComponentName(context, LinkOpenActivity::class.java)))
             .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
@@ -84,7 +85,7 @@ object ErrorLog {
             values.clear()
             values.put(MediaStore.Downloads.IS_PENDING, 0)
             resolver.update(uri, values, null, null)
-            "내 파일 → 다운로드 → ${file.name}"
+            context.getString(R.string.errlog_saved_path, file.name)
         }.getOrNull()
     }
 

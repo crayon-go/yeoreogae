@@ -1,9 +1,12 @@
 package kr.yeoreogae.ui.settings
 
-enum class Doc(val title: String) {
-    Terms("이용약관"),
-    Privacy("개인정보처리방침"),
-    OpenSource("오픈소스 라이선스"),
+import androidx.annotation.StringRes
+import kr.yeoreogae.R
+
+enum class Doc(@StringRes val titleRes: Int) {
+    Terms(R.string.doc_terms),
+    Privacy(R.string.doc_privacy),
+    OpenSource(R.string.doc_open_source),
 }
 
 /**
@@ -13,10 +16,14 @@ object Docs {
     const val DEVELOPER = "민트초코맛꼬깔콘"
     const val EMAIL = "mintchoco.biz@gmail.com"
 
-    fun text(doc: Doc): String = when (doc) {
-        Doc.Terms -> TERMS
-        Doc.Privacy -> PRIVACY
-        Doc.OpenSource -> OPEN_SOURCE
+    /** 한국어 기기에서는 한국어 원문, 그 밖에는 영어 번역본. 두 판이 다르면 한국어가 우선한다. */
+    fun text(doc: Doc): String {
+        val ko = java.util.Locale.getDefault().language == "ko"
+        return when (doc) {
+            Doc.Terms -> if (ko) TERMS else TERMS_EN
+            Doc.Privacy -> if (ko) PRIVACY else PRIVACY_EN
+            Doc.OpenSource -> if (ko) OPEN_SOURCE else OPEN_SOURCE_EN
+        }
     }
 
     private val TERMS = """
@@ -115,5 +122,111 @@ object Docs {
 
         Apache License 2.0 전문: https://www.apache.org/licenses/LICENSE-2.0
         MIT License 전문: https://opensource.org/license/mit
+    """.trimIndent()
+
+    // ---- 영어 번역본 (한국어 원문을 고치면 함께 고친다) ----
+
+    private val TERMS_EN = """
+        This is an English translation. If there is any difference, the Korean version prevails.
+
+        Article 1 (Purpose)
+        These Terms set out the conditions and procedures for using 'Yeoreogae' (the "App").
+
+        Article 2 (Service)
+        The App is a tool that lets you run apps already installed on your device separately in "spaces". The App does not download or install other apps.
+
+        Article 3 (User obligations)
+        1. You must yourself comply with the terms of service of each app you run in a space and with applicable laws.
+        2. You must not use another person's account without authorization or use an app in a way prohibited by its operator.
+        3. You should only put apps you trust into a space. All spaces run together inside this App.
+
+        Article 4 (Limitations)
+        1. Some apps or features (sign-in through another app, file sharing, payments, etc.) may not work properly in a space.
+        2. Apps that require a secure environment (banking and authentication apps, etc.) may not run in a space.
+
+        Article 5 (Data)
+        Space data is kept only in protected storage on this device and is deleted together with the space when you delete the space or uninstall the App. Data backup is not provided.
+
+        Article 6 (Limitation of liability)
+        Except in cases of intent or gross negligence, the App is not liable for the behavior of other apps run in a space, account sanctions, or data loss. The apps used in spaces and their trademarks belong to their respective operators, and the App is not affiliated with those operators.
+
+        Article 7 (Advertising)
+        1. The App is free. In the App downloaded from Google Play, a Google AdMob ad is shown once when you open a space. Closing the ad opens the space. Banner ads are shown at the bottom of the Home, Settings, Create new space, and Help screens.
+        2. If you wish, you can watch a rewarded ad to the end and then open spaces without ads for 10 minutes. Banner ads are still shown. This benefit applies only on that device and cannot be exchanged for anything else or refunded.
+        3. If an ad cannot be received, the space opens without an ad. Each advertiser is responsible for the content of its ads and for the products and services reached through them.
+
+        Article 8 (Operator)
+        Operator: $DEVELOPER
+        Contact: $EMAIL
+
+        Effective date: December 7, 2026
+    """.trimIndent()
+
+    private val PRIVACY_EN = """
+        This is an English translation. If there is any difference, the Korean version prevails.
+
+        The operator of 'Yeoreogae' (the "App") does not collect users' personal information. However, the advertising SDK (Google AdMob) included in the App downloaded from Google Play directly collects the information described in Section 3 below.
+
+        1. Information collected by the operator
+        The App has no account sign-up or usage statistics features, and the App does not send any personal information to the operator's servers. The operator does not operate any servers.
+
+        2. Information stored only on the device
+        • The list of spaces (space name, color, icon, package name of the original app, time last used)
+        • Data created by the apps run inside each space (sign-in information, etc.)
+        This information is stored only in the App's private protected storage on this device and is deleted when you delete the space or uninstall the App. The operator cannot see this information.
+
+        3. Advertising and behavioral information
+        The App downloaded from Google Play shows Google AdMob ads when you open a space, at the bottom of App screens, and in rewarded ads that you choose to watch. AdMob, which is included in the App, directly collects the advertising ID, IP address and the approximate location estimated from it, device and app information, and ad interactions for ad delivery and measurement and for personalized ads, and sends them to Google LLC (USA). The operator does not separately receive or store this information.
+        For details, please see the Google Privacy Policy (https://policies.google.com/privacy). You can reset or delete your advertising ID in your device settings. Users in regions where consent is required, such as the European Economic Area and the United Kingdom, are separately asked for consent to personalized ads and can change their choice at any time under 'Ad privacy settings' in Settings.
+        Yeoreogae ads are not shown in apps running inside a space, and AdMob does not see the screens or data of apps inside a space.
+
+        4. Error logs
+        When you tap 'Send error log', a file containing recent run logs is created on the device. This file leaves the device only when you share it with an app you choose yourself (email, messenger, etc.) or tap 'Save to phone'. Logs received by the operator are used only to resolve the problem and are deleted once it is resolved.
+
+        5. Permissions
+        • View installed apps: Used to show the list of apps you can add to a space; only launchable apps are queried.
+        • Camera, microphone, location, contacts, etc.: When an app inside a space requests these, a permission dialog appears under the name 'Yeoreogae'. You decide whether to allow it, and Yeoreogae itself does not collect information through these permissions.
+        • Notifications: Used to show notifications from apps inside spaces.
+        • Biometric authentication: When you open a locked space, it is verified with your phone's fingerprint or face recognition or screen lock. Authentication is handled by the phone; Yeoreogae receives only the verification result and does not receive biometric information.
+
+        6. Apps inside spaces
+        Each app run in a space processes information according to that app's own privacy policy.
+
+        7. Contact
+        Privacy inquiries: $EMAIL (Operator: $DEVELOPER)
+
+        Effective date: December 8, 2026
+    """.trimIndent()
+
+    private val OPEN_SOURCE_EN = """
+        This is an English translation. If there is any difference, the Korean version prevails.
+
+        Yeoreogae uses the following open source software.
+
+        ■ BlackBox / NewBlackbox / BlackBox Reborn (space engine)
+        Copyright niunaijun, ALEX5402, fdavids77 and other contributors
+        Apache License 2.0
+        Used by Yeoreogae with some modifications (such as removing external log transmission).
+
+        ■ Dobby, xDL (native hooking libraries inside the engine)
+        Apache License 2.0 / MIT License
+
+        ■ FreeReflection — Copyright weishu
+        MIT License
+
+        ■ AndroidX, Jetpack Compose, Material Components — Copyright The Android Open Source Project
+        Apache License 2.0
+
+        ■ Kotlin, kotlinx.coroutines — Copyright JetBrains s.r.o.
+        Apache License 2.0
+
+        ■ Google Mobile Ads SDK, User Messaging Platform — Copyright Google LLC
+        Used under the Google Terms of Service (https://policies.google.com/terms) and the AdMob policies.
+
+        ■ toml4j — Copyright Moandji Ezana
+        MIT License
+
+        Full text of the Apache License 2.0: https://www.apache.org/licenses/LICENSE-2.0
+        Full text of the MIT License: https://opensource.org/license/mit
     """.trimIndent()
 }

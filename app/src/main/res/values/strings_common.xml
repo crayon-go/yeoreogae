@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 공통 컴포넌트·잠금·광고·엔진·바로가기·링크·오류 기록 문구 (기본=영어). 한국어는 values-ko/strings_common.xml -->
+<resources>
+    <!-- ui/common/Components.kt -->
+    <string name="common_back">Back</string>
+    <string name="common_close">Close</string>
+    <string name="common_loading">Loading…</string>
+    <string name="common_never_opened">Not opened yet</string>
+    <string name="common_used_just_now">Used just now</string>
+    <plurals name="common_used_minutes_ago">
+        <item quantity="one">Used %1$d minute ago</item>
+        <item quantity="other">Used %1$d minutes ago</item>
+    </plurals>
+    <plurals name="common_used_hours_ago">
+        <item quantity="one">Used %1$d hour ago</item>
+        <item quantity="other">Used %1$d hours ago</item>
+    </plurals>
+    <plurals name="common_used_days_ago">
+        <item quantity="one">Used %1$d day ago</item>
+        <item quantity="other">Used %1$d days ago</item>
+    </plurals>
+    <string name="common_unused_over_month">Not used in over a month</string>
+
+    <!-- ui/theme/Theme.kt: 공간 색 라벨 -->
+    <string name="common_color_purple">Purple</string>
+    <string name="common_color_blue">Blue</string>
+    <string name="common_color_teal">Teal</string>
+    <string name="common_color_green">Green</string>
+    <string name="common_color_yellow">Yellow</string>
+    <string name="common_color_orange">Orange</string>
+    <string name="common_color_pink">Pink</string>
+    <string name="common_color_gray">Gray</string>
+
+    <!-- ui/common/ErrorLogDialog.kt, support/ErrorLog.kt -->
+    <string name="errlog_title">Send error log</string>
+    <string name="errlog_build_failed">Couldn\'t create the error log. Please try again in a moment.</string>
+    <string name="errlog_collecting">Collecting logs…</string>
+    <string name="errlog_ready">Your log file is ready (%1$s). It includes recent activity from apps in your spaces, so only send it to someone you trust.</string>
+    <string name="errlog_share">Share via messenger or email</string>
+    <string name="errlog_share_failed">Couldn\'t open an app to share with. Try \'Save to phone\' instead.</string>
+    <string name="errlog_save">Save to phone</string>
+    <string name="errlog_saved">Saved: %1$s</string>
+    <string name="errlog_save_failed">Couldn\'t save</string>
+    <string name="errlog_email_subject">Yeoreogae error log</string>
+    <string name="errlog_saved_path">My Files → Downloads → %1$s</string>
+
+    <!-- ads/RewardOffer.kt -->
+    <string name="ad_free_active_title">Opening without ads</string>
+    <string name="ad_free_active_desc">No ads when you open a space</string>
+    <string name="ad_free_minutes_left">%1$d min left</string>
+    <string name="ad_reward_title">Watch an ad, go ad-free for %1$d min</string>
+    <string name="ad_reward_desc">No ads when you open spaces during that time</string>
+    <string name="ad_watch">Watch</string>
+    <string name="ad_reward_granted">You can open spaces ad-free for %1$d min</string>
+    <string name="ad_reward_failed">The ad wasn\'t watched to the end or couldn\'t load. Please try again in a moment.</string>
+
+    <!-- lock/SpaceLockGuard.kt -->
+    <string name="lock_fallback_label">this space</string>
+    <string name="lock_prompt_title">Locked space</string>
+    <string name="lock_prompt_subtitle">Confirm it\'s you to open %1$s</string>
+    <string name="lock_overlay_title">This space is locked</string>
+    <string name="lock_overlay_desc">Verify with your fingerprint or screen lock to open it</string>
+    <string name="lock_unlock">Unlock</string>
+    <string name="lock_exit">Exit</string>
+
+    <!-- link/LinkOpenActivity.kt -->
+    <string name="link_no_app">No app can open this link</string>
+    <string name="link_pick_title">Which space should open it?</string>
+    <string name="link_no_space">No space can open this link.</string>
+
+    <!-- engine/SpaceEngine.kt -->
+    <string name="engine_not_ready">The space engine isn\'t ready yet. Please try again in a moment.</string>
+    <string name="engine_unknown_error">Unknown error</string>
+    <string name="engine_cannot_open_app">Couldn\'t open the app</string>
+
+    <!-- shortcut/Shortcuts.kt, shortcut/ShortcutLaunchActivity.kt -->
+    <string name="shortcut_space_deleted">This space has been deleted</string>
+</resources>

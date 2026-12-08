@@ -14,3 +14,7 @@ fun String.josa(withBatchim: String, withoutBatchim: String): String {
         null -> "$withBatchim($withoutBatchim)"
     }
 }
+
+/** 지금 앱 언어가 한국어일 때만 조사를 붙인다 (영어 문구에는 이름만 넣는다) */
+fun String.josaKo(withBatchim: String, withoutBatchim: String): String =
+    if (java.util.Locale.getDefault().language == "ko") josa(withBatchim, withoutBatchim) else this

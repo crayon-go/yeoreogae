@@ -44,6 +44,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -56,6 +58,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import kr.yeoreogae.AppGraph
+import kr.yeoreogae.R
 import kr.yeoreogae.data.InstalledApp
 import kr.yeoreogae.data.InstalledApps
 import kr.yeoreogae.ui.common.EllipsisText
@@ -82,9 +85,9 @@ class AddAppViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     fun create(app: InstalledApp, count: Int, name: String?, onDone: (error: String?) -> Unit) = viewModelScope.launch {
-        _progress.value = "공간을 만드는 중이에요 (0/$count)"
+        _progress.value = getApplication<Application>().getString(R.string.add_progress, 0, count)
         val err = AppGraph.repo.create(app.packageName, count, firstName = name) { done ->
-            _progress.value = "공간을 만드는 중이에요 ($done/$count)"
+            _progress.value = getApplication<Application>().getString(R.string.add_progress, done, count)
         }
         _progress.value = null
         onDone(err)
@@ -103,9 +106,9 @@ fun AddAppScreen(onBack: () -> Unit, onCreated: () -> Unit, vm: AddAppViewModel 
     val countByPkg = remember(spaces) { spaces.groupingBy { it.packageName }.eachCount() }
 
     Column(Modifier.fillMaxSize().background(Yc.Bg).navigationBarsPadding()) {
-        TopBar("새 공간 만들기", onBack)
+        TopBar(stringResource(R.string.add_title), onBack)
         Text(
-            "따로 쓰고 싶은 앱을 고르세요. 새 공간은 빈 상태로 시작해서 처음부터 로그인해요.",
+            stringResource(R.string.add_intro),
             style = Yt.BodySub,
             modifier = Modifier.padding(horizontal = 24.dp),
         )
@@ -125,11 +128,11 @@ fun AddAppScreen(onBack: () -> Unit, onCreated: () -> Unit, vm: AddAppViewModel 
             val others = filtered.filter { (countByPkg[it.packageName] ?: 0) == 0 }
             LazyColumn(contentPadding = PaddingValues(bottom = 24.dp), modifier = Modifier.weight(1f)) {
                 if (using.isNotEmpty()) {
-                    item { Header("이미 공간이 있는 앱") }
+                    item { Header(stringResource(R.string.add_header_using)) }
                     item { Card { using.forEachIndexed { i, a -> AppRow(a, countByPkg[a.packageName] ?: 0, i > 0) { picked = a } } } }
                 }
                 if (others.isNotEmpty()) {
-                    item { Header("설치된 앱 ${others.size}개") }
+                    item { Header(pluralStringResource(R.plurals.add_header_installed, others.size, others.size)) }
                     items(others, key = { it.packageName }) { a ->
                         Box(Modifier.padding(horizontal = 20.dp, vertical = 3.dp).clip(Ys.Row).background(Yc.Card)) {
                             AppRow(a, 0, false) {
@@ -140,7 +143,7 @@ fun AddAppScreen(onBack: () -> Unit, onCreated: () -> Unit, vm: AddAppViewModel 
                 }
                 if (filtered.isEmpty()) item {
                     Text(
-                        "'$q'에 맞는 앱이 없어요",
+                        stringResource(R.string.add_no_results, q),
                         style = Yt.BodySub.copy(textAlign = TextAlign.Center),
                         modifier = Modifier.fillMaxWidth().padding(top = 40.dp),
                     )
@@ -163,8 +166,8 @@ fun AddAppScreen(onBack: () -> Unit, onCreated: () -> Unit, vm: AddAppViewModel 
                     PackageIcon(app.packageName, 52.dp)
                     Spacer(Modifier.width(14.dp))
                     Column {
-                        Text("${app.label} 공간 만들기", style = Yt.Title)
-                        Text(if (existing > 0) "지금 ${existing}개 있어요" else "처음 만드는 공간이에요", style = Yt.Caption)
+                        Text(stringResource(R.string.add_sheet_title, app.label), style = Yt.Title)
+                        Text(if (existing > 0) pluralStringResource(R.plurals.add_existing_count, existing, existing) else stringResource(R.string.add_first_space), style = Yt.Caption)
                     }
                 }
                 VSpace(24.dp)
@@ -173,8 +176,8 @@ fun AddAppScreen(onBack: () -> Unit, onCreated: () -> Unit, vm: AddAppViewModel 
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Column(Modifier.weight(1f)) {
-                        Text("만들 개수", style = Yt.Body.copy(fontWeight = FontWeight.SemiBold))
-                        Text("한 번에 ${MAX_AT_ONCE}개까지", style = Yt.Caption)
+                        Text(stringResource(R.string.add_count_label), style = Yt.Body.copy(fontWeight = FontWeight.SemiBold))
+                        Text(pluralStringResource(R.plurals.add_count_max, MAX_AT_ONCE, MAX_AT_ONCE), style = Yt.Caption)
                     }
                     StepButton(Icons.Rounded.Remove, count > 1) { count-- }
                     Text("$count", fontSize = 24.sp, fontWeight = FontWeight.Bold, color = Yc.Ink, textAlign = TextAlign.Center, modifier = Modifier.width(52.dp))
@@ -183,10 +186,14 @@ fun AddAppScreen(onBack: () -> Unit, onCreated: () -> Unit, vm: AddAppViewModel 
                 if (count == 1) {
                     VSpace(12.dp)
                     Column(Modifier.fillMaxWidth().clip(Ys.Card).background(Yc.Card).padding(18.dp)) {
-                        Text("이름 붙이기 (선택)", style = Yt.Body.copy(fontWeight = FontWeight.SemiBold))
+                        Text(stringResource(R.string.add_name_label), style = Yt.Body.copy(fontWeight = FontWeight.SemiBold))
                         VSpace(10.dp)
                         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                            listOf("업무", "개인", "부계정").forEach { preset ->
+                            listOf(
+                                stringResource(R.string.add_preset_work),
+                                stringResource(R.string.add_preset_personal),
+                                stringResource(R.string.add_preset_alt),
+                            ).forEach { preset ->
                                 val on = name == preset
                                 Box(
                                     Modifier.clip(Ys.Pill).background(if (on) Yc.Brand else Yc.BrandSoft)
@@ -197,12 +204,12 @@ fun AddAppScreen(onBack: () -> Unit, onCreated: () -> Unit, vm: AddAppViewModel 
                     }
                 }
                 VSpace(24.dp)
-                PrimaryButton(if (count == 1) "만들기" else "${count}개 만들기") {
+                PrimaryButton(if (count == 1) stringResource(R.string.add_create) else pluralStringResource(R.plurals.add_create_count, count, count)) {
                     picked = null
                     vm.create(app, count, name) { err ->
-                        if (err != null) Toast.makeText(ctx, "공간을 만들지 못했어요: $err", Toast.LENGTH_LONG).show()
+                        if (err != null) Toast.makeText(ctx, ctx.getString(R.string.add_create_failed, err), Toast.LENGTH_LONG).show()
                         else {
-                            Toast.makeText(ctx, "${app.label} 공간을 만들었어요", Toast.LENGTH_SHORT).show()
+                            Toast.makeText(ctx, ctx.resources.getQuantityString(R.plurals.add_created, count, app.label), Toast.LENGTH_SHORT).show()
                             onCreated()
                         }
                     }
@@ -231,10 +238,10 @@ private fun SearchField(value: String, onChange: (String) -> Unit) {
         Icon(Icons.Rounded.Search, null, tint = Yc.Hint, modifier = Modifier.size(20.dp))
         Spacer(Modifier.width(10.dp))
         Box(Modifier.weight(1f)) {
-            if (value.isEmpty()) Text("앱 이름이나 패키지 검색", style = Yt.Body.copy(color = Yc.Hint))
+            if (value.isEmpty()) Text(stringResource(R.string.add_search_hint), style = Yt.Body.copy(color = Yc.Hint))
             BasicTextField(value, onChange, singleLine = true, textStyle = Yt.Body, cursorBrush = SolidColor(Yc.Brand), modifier = Modifier.fillMaxWidth())
         }
-        if (value.isNotEmpty()) RoundIconButton(Icons.Rounded.Close, "지우기", { onChange("") }, size = 32.dp, tint = Yc.Sub)
+        if (value.isNotEmpty()) RoundIconButton(Icons.Rounded.Close, stringResource(R.string.add_clear), { onChange("") }, size = 32.dp, tint = Yc.Sub)
     }
 }
 
@@ -249,7 +256,7 @@ private fun AppRow(app: InstalledApp, existing: Int, divider: Boolean, onClick: 
         Spacer(Modifier.width(14.dp))
         Column(Modifier.weight(1f)) {
             EllipsisText(app.label, Yt.Body.copy(fontWeight = FontWeight.SemiBold))
-            EllipsisText(if (existing > 0) "공간 ${existing}개 · ${app.packageName}" else app.packageName, Yt.Caption)
+            EllipsisText(if (existing > 0) pluralStringResource(R.plurals.add_row_spaces, existing, existing, app.packageName) else app.packageName, Yt.Caption)
         }
         Icon(Icons.AutoMirrored.Rounded.KeyboardArrowRight, null, tint = Yc.Hint, modifier = Modifier.size(22.dp))
     }

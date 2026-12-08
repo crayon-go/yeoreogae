@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 홈 화면·공간 메뉴 (기본 = 영어). 한국어는 values-ko/strings_home.xml -->
+<resources>
+    <!-- 공통 버튼 -->
+    <string name="home_cancel">Cancel</string>
+    <string name="home_save">Save</string>
+    <string name="home_close">Close</string>
+    <string name="home_delete">Delete</string>
+
+    <!-- 홈 화면 -->
+    <plurals name="home_summary_apps">
+        <item quantity="one">%1$d app</item>
+        <item quantity="other">%1$d apps</item>
+    </plurals>
+    <plurals name="home_space_count">
+        <item quantity="one">%1$d space</item>
+        <item quantity="other">%1$d spaces</item>
+    </plurals>
+    <string name="home_no_search_results">No spaces match \"%1$s\"</string>
+    <string name="home_new_space">New space</string>
+    <plurals name="home_bulk_delete_title">
+        <item quantity="one">Delete %1$d space?</item>
+        <item quantity="other">Delete %1$d spaces?</item>
+    </plurals>
+    <string name="home_bulk_delete_message">All sign-in info and data in these spaces will be erased. This can\'t be undone.</string>
+    <string name="home_search">Search</string>
+    <string name="home_select_multiple">Select multiple</string>
+    <string name="home_settings">Settings</string>
+    <plurals name="home_selected_count">
+        <item quantity="one">%1$d selected</item>
+        <item quantity="other">%1$d selected</item>
+    </plurals>
+    <string name="home_select_all">Select all</string>
+    <string name="home_done">Done</string>
+    <string name="home_my_spaces">My spaces</string>
+    <string name="home_search_hint">Space or app name</string>
+    <string name="home_clear">Clear</string>
+    <string name="home_recent_spaces">Recently opened</string>
+    <string name="home_source_missing">Original app was uninstalled · Reinstall it to open</string>
+    <string name="home_add">Add</string>
+    <string name="home_locked">Locked</string>
+    <string name="home_notifications_off">Notifications off</string>
+    <string name="home_space_menu">More options for %1$s</string>
+    <string name="home_crash_title">%1$s closed unexpectedly</string>
+    <string name="home_crash_message">Some features of this app may not work in a space. Sending the error log helps us find the cause.</string>
+    <string name="home_send_error_log">Send error log</string>
+    <string name="home_empty_title">Create your first space</string>
+    <string name="home_empty_message">Pick an app you use often and create a space\nto sign in with a separate account in each one.</string>
+    <string name="home_create_space">Create space</string>
+    <string name="home_add_to_home_screen">Add to Home screen</string>
+    <string name="home_stop">Stop</string>
+
+    <!-- 공간 메뉴 -->
+    <string name="home_open">Open</string>
+    <string name="home_to_home_screen">Add to Home</string>
+    <string name="home_notifications_on">Notifications on</string>
+    <string name="home_edit_name_color">Edit name &amp; color</string>
+    <string name="home_change_icon">Change icon</string>
+    <string name="home_duplicate">Add another space for this app</string>
+    <string name="home_space_info">Space info</string>
+    <string name="home_lock_off">Turn off lock</string>
+    <string name="home_lock_on">Turn on lock</string>
+    <string name="home_lock_off_desc">Currently asks you to verify when opening</string>
+    <string name="home_lock_on_desc">Verify with fingerprint or screen lock when opening</string>
+    <string name="home_set_screen_lock_first">Set up a screen lock (PIN, pattern, or fingerprint) in your phone settings first</string>
+    <string name="home_force_stop">Force stop</string>
+    <string name="home_force_stop_desc">Restart the app if it\'s frozen</string>
+    <string name="home_clear_cache">Clear cache</string>
+    <string name="home_clear_cache_desc">Your sign-in and data stay as they are</string>
+    <string name="home_reset">Reset to initial state</string>
+    <string name="home_reset_desc">Signs you out and erases data</string>
+    <string name="home_delete_space">Delete space</string>
+    <string name="home_delete_space_desc">Erases this space and all its data</string>
+    <string name="home_pick_from_gallery">Choose from gallery</string>
+    <string name="home_pick_from_gallery_desc">Use a photo as this space\'s icon</string>
+    <string name="home_reset_icon">Restore default</string>
+    <string name="home_reset_icon_desc">Shows the color label and number</string>
+    <string name="home_reset_confirm_title">Reset to initial state?</string>
+    <string name="home_reset_confirm_message">You\'ll be signed out of %1$s and the app will go back to how it was when first installed. This can\'t be undone.</string>
+    <string name="home_reset_confirm">Reset</string>
+    <string name="home_delete_confirm_title">Delete space?</string>
+    <string name="home_delete_confirm_message">The %1$s space and all sign-in info and data in it will be erased. The original app and other spaces won\'t be affected.</string>
+
+    <!-- 이름·색 바꾸기 -->
+    <string name="home_preset_work">Work</string>
+    <string name="home_preset_personal">Personal</string>
+    <string name="home_preset_alt">Alt account</string>
+    <string name="home_color_label">Color label</string>
+    <string name="home_edit_empty_hint">Leave the name blank to go back to \"%1$s\".</string>
+
+    <!-- 공간 정보 -->
+    <string name="home_info_name">Space name</string>
+    <string name="home_info_app">Original app</string>
+    <string name="home_info_package">Package</string>
+    <string name="home_info_created">Created</string>
+    <string name="home_info_last_used">Last used</string>
+    <string name="home_info_storage">Storage used</string>
+    <string name="home_info_calculating">Calculating…</string>
+    <string name="home_info_notifications">Notifications</string>
+    <string name="home_info_notifications_on">On</string>
+    <string name="home_info_notifications_off">Off</string>
+
+    <!-- 이름 바꾸기 -->
+    <string name="home_rename">Rename</string>
+    <string name="home_rename_empty_hint">Leave blank to go back to the original name (%1$s).</string>
+
+    <!-- 안내 메시지·진행 중 -->
+    <string name="home_toast_source_missing">Can\'t open because the original app was uninstalled. Please reinstall it.</string>
+    <string name="home_busy_creating">Creating space…</string>
+    <string name="home_toast_duplicated">Created another %1$s space</string>
+    <string name="home_toast_shortcut_unsupported">Your home screen app doesn\'t support adding shortcuts</string>
+    <string name="home_toast_image_failed">Couldn\'t load the image</string>
+    <string name="home_toast_lock_on">You\'ll now verify with fingerprint or screen lock to open this space</string>
+    <string name="home_toast_lock_off">Lock turned off for this space</string>
+    <string name="home_toast_notifications_on">You\'ll get notifications from this space</string>
+    <string name="home_toast_notifications_off">Notifications turned off for this space</string>
+    <string name="home_toast_stopped">Stopped %1$s</string>
+    <string name="home_busy_clearing_cache">Clearing cache…</string>
+    <string name="home_toast_cache_cleared">Cache cleared</string>
+    <string name="home_busy_clearing_storage">Clearing storage…</string>
+    <string name="home_toast_storage_cleared">Storage cleared. The space is back to its initial state</string>
+    <string name="home_busy_deleting">Deleting space…</string>
+    <string name="home_busy_deleting_multiple">Deleting spaces…</string>
+    <string name="home_toast_deleted">Space deleted</string>
+    <plurals name="home_toast_stopped_count">
+        <item quantity="one">Stopped %1$d space</item>
+        <item quantity="other">Stopped %1$d spaces</item>
+    </plurals>
+    <plurals name="home_toast_deleted_count">
+        <item quantity="one">Deleted %1$d space</item>
+        <item quantity="other">Deleted %1$d spaces</item>
+    </plurals>
+</resources>

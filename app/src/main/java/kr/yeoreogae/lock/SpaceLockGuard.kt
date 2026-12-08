@@ -21,6 +21,7 @@ import android.window.OnBackInvokedCallback
 import android.window.OnBackInvokedDispatcher
 import java.io.File
 import java.util.WeakHashMap
+import kr.yeoreogae.R
 import top.niunaijun.blackbox.app.configuration.AppLifecycleCallback
 
 /**
@@ -92,8 +93,8 @@ class SpaceLockGuard(private val host: Context, private val lockFile: File) : Ap
         private fun ask(a: Activity) {
             if (prompting) return
             prompting = true
-            val label = runCatching { a.applicationInfo.loadLabel(a.packageManager).toString() }.getOrDefault("공간")
-            LockAuth.prompt(host, a.mainExecutor, "잠긴 공간", "$label 공간을 열려면 확인해 주세요") { ok ->
+            val label = runCatching { a.applicationInfo.loadLabel(a.packageManager).toString() }.getOrDefault(host.getString(R.string.lock_fallback_label))
+            LockAuth.prompt(host, a.mainExecutor, host.getString(R.string.lock_prompt_title), host.getString(R.string.lock_prompt_subtitle, label)) { ok ->
                 prompting = false
                 if (ok) { unlocked = true; autoAsked = false; hideAll() }
             }
@@ -146,14 +147,14 @@ class SpaceLockGuard(private val host: Context, private val lockFile: File) : Ap
                 orientation = LinearLayout.VERTICAL
                 gravity = Gravity.CENTER_HORIZONTAL
                 addView(text("🔒", 44f, Color.WHITE))
-                addView(text("잠긴 공간이에요", 20f, Color.WHITE, bold = true), lp(a, top = dp(16)))
-                addView(text("지문이나 화면 잠금으로 확인하면 열려요", 14f, 0xFFB9B3D6.toInt()), lp(a, top = dp(8)))
-                addView(text("잠금 풀기", 16f, Color.WHITE, bold = true).apply {
+                addView(text(host.getString(R.string.lock_overlay_title), 20f, Color.WHITE, bold = true), lp(a, top = dp(16)))
+                addView(text(host.getString(R.string.lock_overlay_desc), 14f, 0xFFB9B3D6.toInt()), lp(a, top = dp(8)))
+                addView(text(host.getString(R.string.lock_unlock), 16f, Color.WHITE, bold = true).apply {
                     background = GradientDrawable().apply { setColor(0xFF6A4DF4.toInt()); cornerRadius = dp(26).toFloat() }
                     setPadding(dp(32), dp(14), dp(32), dp(14))
                     setOnClickListener { ask(a) }
                 }, lp(a, top = dp(32)))
-                addView(text("나가기", 15f, 0xFFB9B3D6.toInt()).apply {
+                addView(text(host.getString(R.string.lock_exit), 15f, 0xFFB9B3D6.toInt()).apply {
                     setPadding(dp(24), dp(14), dp(24), dp(14))
                     setOnClickListener { a.moveTaskToBack(true) }
                 }, lp(a, top = dp(8)))

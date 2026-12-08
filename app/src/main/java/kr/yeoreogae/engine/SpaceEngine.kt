@@ -8,6 +8,8 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
+import kr.yeoreogae.AppGraph
+import kr.yeoreogae.R
 import top.niunaijun.blackbox.BlackBoxCore
 import top.niunaijun.blackbox.core.env.BEnvironment
 import top.niunaijun.blackbox.core.system.ServiceManager
@@ -41,7 +43,8 @@ object SpaceEngine {
         core.getService(ServiceManager.PACKAGE_MANAGER)?.pingBinder() == true
     }.getOrDefault(false)
 
-    private const val NOT_READY = "공간 엔진이 준비되지 않았어요. 잠시 후 다시 시도해 주세요."
+    /** 사용자에게 보여 줄 오류 문구 (엔진 호출은 메인 프로세스에서만 하므로 AppGraph.app 을 쓴다) */
+    private fun msg(id: Int): String = AppGraph.app.getString(id)
 
     sealed interface Result {
         data object Ok : Result
@@ -52,7 +55,7 @@ object SpaceEngine {
      * @param fresh true 면 이 userId 에 남아 있던 이전 데이터를 먼저 모두 지운다 (새 공간 만들 때).
      */
     suspend fun install(packageName: String, userId: Int, fresh: Boolean = false): Result = withContext(Dispatchers.IO) {
-        if (!awaitReady()) return@withContext Result.Fail(NOT_READY)
+        if (!awaitReady()) return@withContext Result.Fail(msg(R.string.engine_not_ready))
         runCatching {
             if (fresh) {
                 runCatching { core.deleteUser(userId) }
@@ -63,7 +66,7 @@ object SpaceEngine {
             }
             val r = core.installPackageAsUser(packageName, userId)
             if (r != null && r.success) Result.Ok
-            else Result.Fail(r?.msg ?: "알 수 없는 오류")
+            else Result.Fail(r?.msg ?: msg(R.string.engine_unknown_error))
         }.getOrElse {
             Log.e(TAG, "install $packageName@$userId", it)
             Result.Fail(it.message ?: it.javaClass.simpleName)
@@ -71,14 +74,14 @@ object SpaceEngine {
     }
 
     suspend fun launch(packageName: String, userId: Int): Result = withContext(Dispatchers.IO) {
-        if (!awaitReady()) return@withContext Result.Fail(NOT_READY)
+        if (!awaitReady()) return@withContext Result.Fail(msg(R.string.engine_not_ready))
         runCatching {
             if (!core.isInstalled(packageName, userId)) {
                 val r = install(packageName, userId)
                 if (r is Result.Fail) return@runCatching r
             }
             if (core.launchApk(packageName, userId)) Result.Ok
-            else Result.Fail("앱을 열 수 없어요")
+            else Result.Fail(msg(R.string.engine_cannot_open_app))
         }.getOrElse {
             Log.e(TAG, "launch $packageName@$userId", it)
             Result.Fail(it.message ?: it.javaClass.simpleName)
@@ -87,7 +90,7 @@ object SpaceEngine {
 
     /** 공간 안에서 특정 인텐트(링크 열기 등)를 실행 */
     suspend fun startActivity(intent: Intent, userId: Int): Result = withContext(Dispatchers.IO) {
-        if (!awaitReady()) return@withContext Result.Fail(NOT_READY)
+        if (!awaitReady()) return@withContext Result.Fail(msg(R.string.engine_not_ready))
         runCatching { core.startActivity(intent, userId); Result.Ok }
             .getOrElse { Result.Fail(it.message ?: it.javaClass.simpleName) }
     }

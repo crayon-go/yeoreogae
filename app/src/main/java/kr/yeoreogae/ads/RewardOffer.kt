@@ -14,9 +14,11 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import kotlinx.coroutines.delay
+import kr.yeoreogae.R
 import kr.yeoreogae.data.AdFree
 import kr.yeoreogae.ui.common.Section
 import kr.yeoreogae.ui.common.SectionItem
@@ -44,19 +46,19 @@ fun RewardOffer(title: String? = null, modifier: Modifier = Modifier) {
     Section(title, modifier) {
         if (left > 0) {
             SectionItem(
-                "광고 없이 여는 중",
-                "공간을 열 때 광고가 나오지 않아요",
+                stringResource(R.string.ad_free_active_title),
+                stringResource(R.string.ad_free_active_desc),
                 icon = Icons.Outlined.Timer,
-                trailing = "${left}분 남음",
+                trailing = stringResource(R.string.ad_free_minutes_left, left),
                 showChevron = false,
                 onClick = null,
             )
         } else {
             SectionItem(
-                "광고 보고 ${minutes}분 동안 광고 없이",
-                "그동안 공간을 열 때 광고가 안 나와요",
+                stringResource(R.string.ad_reward_title, minutes),
+                stringResource(R.string.ad_reward_desc),
                 icon = Icons.Outlined.PlayCircle,
-                trailing = if (loading) "불러오는 중…" else "보기",
+                trailing = if (loading) stringResource(R.string.common_loading) else stringResource(R.string.ad_watch),
                 showChevron = !loading,
                 onClick = if (loading) null else ({
                     val activity = ctx.findActivity()
@@ -65,8 +67,8 @@ fun RewardOffer(title: String? = null, modifier: Modifier = Modifier) {
                         Ads.watchRewarded(activity) { granted ->
                             loading = false
                             now = System.currentTimeMillis()
-                            val msg = if (granted) "${minutes}분 동안 공간을 광고 없이 열 수 있어요"
-                            else "광고를 끝까지 보지 않았거나 불러오지 못했어요. 잠시 후 다시 해 주세요."
+                            val msg = if (granted) ctx.getString(R.string.ad_reward_granted, minutes)
+                            else ctx.getString(R.string.ad_reward_failed)
                             Toast.makeText(ctx, msg, Toast.LENGTH_SHORT).show()
                         }
                     }

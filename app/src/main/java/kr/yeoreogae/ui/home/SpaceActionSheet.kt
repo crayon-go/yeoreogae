@@ -62,6 +62,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import kr.yeoreogae.ads.findActivity
 import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.font.FontWeight
@@ -73,6 +74,7 @@ import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
 import kotlinx.coroutines.launch
+import kr.yeoreogae.R
 import kr.yeoreogae.data.InstalledApps
 import kr.yeoreogae.data.Space
 import kr.yeoreogae.ui.common.EllipsisText
@@ -132,11 +134,11 @@ fun SpaceActionSheet(space: Space, vm: HomeViewModel, onDismiss: () -> Unit) {
 
             // ── 빠른 동작 3개 ──
             Row(Modifier.padding(horizontal = 20.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                QuickAction(Icons.Rounded.OpenInNew, "열기", primary = true, Modifier.weight(1f)) { close { vm.open(space, activity) } }
-                QuickAction(Icons.Rounded.AddToHomeScreen, "홈 화면에", false, Modifier.weight(1f)) { close { vm.pinShortcut(space) } }
+                QuickAction(Icons.Rounded.OpenInNew, stringResource(R.string.home_open), primary = true, Modifier.weight(1f)) { close { vm.open(space, activity) } }
+                QuickAction(Icons.Rounded.AddToHomeScreen, stringResource(R.string.home_to_home_screen), false, Modifier.weight(1f)) { close { vm.pinShortcut(space) } }
                 QuickAction(
                     if (space.notificationsEnabled) Icons.Outlined.Notifications else Icons.Outlined.NotificationsOff,
-                    if (space.notificationsEnabled) "알림 켜짐" else "알림 꺼짐",
+                    stringResource(if (space.notificationsEnabled) R.string.home_notifications_on else R.string.home_notifications_off),
                     false, Modifier.weight(1f),
                 ) { vm.toggleNotifications(space) }
             }
@@ -144,31 +146,31 @@ fun SpaceActionSheet(space: Space, vm: HomeViewModel, onDismiss: () -> Unit) {
 
             // ── 꾸미기 ──
             Group {
-                SectionItem("이름·색 바꾸기", icon = Icons.Rounded.Edit, onClick = { dialog = SubDialog.Edit })
+                SectionItem(stringResource(R.string.home_edit_name_color), icon = Icons.Rounded.Edit, onClick = { dialog = SubDialog.Edit })
                 SectionDivider()
-                SectionItem("아이콘 바꾸기", icon = Icons.Rounded.Image, onClick = { dialog = SubDialog.Icon })
+                SectionItem(stringResource(R.string.home_change_icon), icon = Icons.Rounded.Image, onClick = { dialog = SubDialog.Icon })
                 SectionDivider()
-                SectionItem("같은 앱으로 공간 하나 더", icon = Icons.Outlined.ContentCopy, onClick = { close { vm.duplicate(space) } })
+                SectionItem(stringResource(R.string.home_duplicate), icon = Icons.Outlined.ContentCopy, onClick = { close { vm.duplicate(space) } })
                 SectionDivider()
-                SectionItem("공간 정보", icon = Icons.Outlined.Info, onClick = { dialog = SubDialog.Info })
+                SectionItem(stringResource(R.string.home_space_info), icon = Icons.Outlined.Info, onClick = { dialog = SubDialog.Info })
                 if (kr.yeoreogae.lock.LockAuth.supported) {
                     SectionDivider()
                     val ctx = LocalContext.current
                     SectionItem(
-                        if (space.locked) "잠금 끄기" else "잠금 켜기",
-                        if (space.locked) "지금은 열 때 확인해요" else "열 때 지문이나 화면 잠금으로 확인해요",
+                        stringResource(if (space.locked) R.string.home_lock_off else R.string.home_lock_on),
+                        stringResource(if (space.locked) R.string.home_lock_off_desc else R.string.home_lock_on_desc),
                         icon = if (space.locked) Icons.Outlined.LockOpen else Icons.Outlined.Lock,
                         showChevron = false,
                         onClick = {
                             when {
                                 space.locked -> {
                                     // 끌 때도 본인 확인 (폰을 잠깐 빌린 사람이 끄지 못하게)
-                                    kr.yeoreogae.lock.LockAuth.prompt(ctx, ctx.mainExecutor, "잠금 끄기", space.displayName) { ok ->
+                                    kr.yeoreogae.lock.LockAuth.prompt(ctx, ctx.mainExecutor, ctx.getString(R.string.home_lock_off), space.displayName) { ok ->
                                         if (ok) vm.setLocked(space, false)
                                     }
                                 }
                                 !kr.yeoreogae.lock.LockAuth.deviceSecure(ctx) -> android.widget.Toast.makeText(
-                                    ctx, "휴대폰 설정에서 화면 잠금(PIN·패턴·지문)을 먼저 켜 주세요", android.widget.Toast.LENGTH_LONG,
+                                    ctx, ctx.getString(R.string.home_set_screen_lock_first), android.widget.Toast.LENGTH_LONG,
                                 ).show()
                                 else -> vm.setLocked(space, true)
                             }
@@ -179,18 +181,18 @@ fun SpaceActionSheet(space: Space, vm: HomeViewModel, onDismiss: () -> Unit) {
             VSpace(12.dp)
             // ── 문제 해결 ──
             Group {
-                SectionItem("강제 종료", "앱이 멈췄을 때 다시 시작해요", icon = Icons.Rounded.StopCircle, showChevron = false,
+                SectionItem(stringResource(R.string.home_force_stop), stringResource(R.string.home_force_stop_desc), icon = Icons.Rounded.StopCircle, showChevron = false,
                     onClick = { close { vm.forceStop(space) } })
                 SectionDivider()
-                SectionItem("캐시 지우기", "로그인과 데이터는 그대로예요", icon = Icons.Rounded.CleaningServices, showChevron = false,
+                SectionItem(stringResource(R.string.home_clear_cache), stringResource(R.string.home_clear_cache_desc), icon = Icons.Rounded.CleaningServices, showChevron = false,
                     onClick = { close { vm.clearCache(space) } })
                 SectionDivider()
-                SectionItem("처음 상태로 되돌리기", "로그아웃되고 데이터가 지워져요", icon = Icons.Rounded.RestartAlt, showChevron = false,
+                SectionItem(stringResource(R.string.home_reset), stringResource(R.string.home_reset_desc), icon = Icons.Rounded.RestartAlt, showChevron = false,
                     onClick = { dialog = SubDialog.ClearData })
             }
             VSpace(12.dp)
             Group {
-                SectionItem("공간 삭제", "이 공간과 데이터가 모두 지워져요", icon = Icons.Outlined.Delete, danger = true, showChevron = false,
+                SectionItem(stringResource(R.string.home_delete_space), stringResource(R.string.home_delete_space_desc), icon = Icons.Outlined.Delete, danger = true, showChevron = false,
                     onClick = { dialog = SubDialog.Delete })
             }
         }
@@ -202,15 +204,15 @@ fun SpaceActionSheet(space: Space, vm: HomeViewModel, onDismiss: () -> Unit) {
             onSave = { name, tag -> vm.rename(space, name); vm.setColor(space, tag); dialog = null },
             onDismiss = { dialog = null },
         )
-        SubDialog.Icon -> BaseDialog("아이콘 바꾸기", onDismiss = { dialog = null }, dismissLabel = "닫기") {
+        SubDialog.Icon -> BaseDialog(stringResource(R.string.home_change_icon), onDismiss = { dialog = null }, dismissLabel = stringResource(R.string.home_close)) {
             Column(Modifier.clip(Ys.Card).background(Yc.Bg)) {
-                SectionItem("갤러리에서 고르기", "사진을 이 공간의 아이콘으로 써요", icon = Icons.Rounded.Image) {
+                SectionItem(stringResource(R.string.home_pick_from_gallery), stringResource(R.string.home_pick_from_gallery_desc), icon = Icons.Rounded.Image) {
                     dialog = null
                     pickImage.launch("image/*")
                 }
                 if (space.customIconPath != null) {
                     SectionDivider()
-                    SectionItem("기본으로 되돌리기", "색 라벨과 번호로 표시해요", icon = Icons.Rounded.RestartAlt) {
+                    SectionItem(stringResource(R.string.home_reset_icon), stringResource(R.string.home_reset_icon_desc), icon = Icons.Rounded.RestartAlt) {
                         dialog = null
                         vm.setIcon(space, null)
                     }
@@ -219,17 +221,17 @@ fun SpaceActionSheet(space: Space, vm: HomeViewModel, onDismiss: () -> Unit) {
         }
         SubDialog.Info -> SpaceInfoDialog(space, vm) { dialog = null }
         SubDialog.ClearData -> ConfirmDialog(
-            title = "처음 상태로 되돌릴까요?",
-            message = "${space.displayName}에서 로그아웃되고, 앱을 처음 설치한 상태로 돌아가요. 되돌릴 수 없어요.",
-            confirm = "되돌리기",
+            title = stringResource(R.string.home_reset_confirm_title),
+            message = stringResource(R.string.home_reset_confirm_message, space.displayName),
+            confirm = stringResource(R.string.home_reset_confirm),
             danger = true,
             onConfirm = { dialog = null; close { vm.clearData(space) } },
             onDismiss = { dialog = null },
         )
         SubDialog.Delete -> ConfirmDialog(
-            title = "공간을 삭제할까요?",
-            message = "${space.displayName} 공간과 그 안의 로그인 정보·데이터가 모두 지워져요. 원본 앱과 다른 공간은 그대로예요.",
-            confirm = "삭제",
+            title = stringResource(R.string.home_delete_confirm_title),
+            message = stringResource(R.string.home_delete_confirm_message, space.displayName),
+            confirm = stringResource(R.string.home_delete),
             danger = true,
             onConfirm = { dialog = null; close { vm.delete(space) } },
             onDismiss = { dialog = null },
@@ -265,7 +267,7 @@ fun EditSpaceDialog(space: Space, onSave: (name: String, tag: Int?) -> Unit, onD
     val focus = remember { FocusRequester() }
     LaunchedEffect(Unit) { focus.requestFocus() }
     val placeholder = "${space.appLabel} ${space.number}"
-    BaseDialog("이름·색 바꾸기", onDismiss, "저장", onConfirm = { onSave(value.text, tag) }) {
+    BaseDialog(stringResource(R.string.home_edit_name_color), onDismiss, stringResource(R.string.home_save), onConfirm = { onSave(value.text, tag) }) {
         Box(Modifier.fillMaxWidth().clip(Ys.Field).background(Yc.Bg).padding(horizontal = 16.dp, vertical = 15.dp)) {
             if (value.text.isEmpty()) Text(placeholder, style = Yt.Body.copy(color = Yc.Hint))
             BasicTextField(
@@ -281,7 +283,7 @@ fun EditSpaceDialog(space: Space, onSave: (name: String, tag: Int?) -> Unit, onD
         }
         VSpace(8.dp)
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            listOf("업무", "개인", "부계정").forEach { preset ->
+            listOf(R.string.home_preset_work, R.string.home_preset_personal, R.string.home_preset_alt).map { stringResource(it) }.forEach { preset ->
                 Box(
                     Modifier.clip(Ys.Pill).background(Yc.BrandSoft).clickable { value = TextFieldValue(preset, TextRange(preset.length)) }
                         .padding(horizontal = 12.dp, vertical = 6.dp),
@@ -289,18 +291,18 @@ fun EditSpaceDialog(space: Space, onSave: (name: String, tag: Int?) -> Unit, onD
             }
         }
         VSpace(18.dp)
-        Text("색 라벨", style = Yt.Label)
+        Text(stringResource(R.string.home_color_label), style = Yt.Label)
         VSpace(10.dp)
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
             SpaceColors.all.forEachIndexed { i, c ->
                 Box(
                     Modifier.size(30.dp).clip(CircleShape).background(c).clickable { tag = i },
                     contentAlignment = Alignment.Center,
-                ) { if (tag == i) Icon(Icons.Rounded.Check, SpaceColors.names[i], tint = Color.White, modifier = Modifier.size(18.dp)) }
+                ) { if (tag == i) Icon(Icons.Rounded.Check, stringResource(SpaceColors.nameRes[i]), tint = Color.White, modifier = Modifier.size(18.dp)) }
             }
         }
         VSpace(10.dp)
-        Text("이름을 비워 두면 '$placeholder'(으)로 돌아가요.", style = Yt.Caption)
+        Text(stringResource(R.string.home_edit_empty_hint, placeholder), style = Yt.Caption)
     }
 }
 
@@ -309,16 +311,16 @@ private fun SpaceInfoDialog(space: Space, vm: HomeViewModel, onDismiss: () -> Un
     val ctx = LocalContext.current
     val bytes by produceState<Long?>(null, space.id) { value = vm.storageBytes(space) }
     val version = remember(space.packageName) { InstalledApps.versionName(ctx, space.packageName) }
-    BaseDialog("공간 정보", onDismiss = onDismiss, dismissLabel = "닫기") {
+    BaseDialog(stringResource(R.string.home_space_info), onDismiss = onDismiss, dismissLabel = stringResource(R.string.home_close)) {
         Column {
-            InfoRow("공간 이름", space.displayName)
-            InfoRow("원본 앱", space.appLabel + (version?.let { " ($it)" } ?: ""))
-            InfoRow("패키지", space.packageName)
-            InfoRow("색 라벨", SpaceColors.names[(space.colorTag ?: (space.number - 1)).mod(SpaceColors.all.size)])
-            InfoRow("만든 날짜", SimpleDateFormat("yyyy.MM.dd HH:mm", Locale.KOREA).format(Date(space.createdAt)))
-            InfoRow("마지막 사용", relativeTime(space.lastUsedAt))
-            InfoRow("사용 용량", bytes?.let { Formatter.formatShortFileSize(ctx, it) } ?: "계산 중…")
-            InfoRow("알림", if (space.notificationsEnabled) "받음" else "받지 않음")
+            InfoRow(stringResource(R.string.home_info_name), space.displayName)
+            InfoRow(stringResource(R.string.home_info_app), space.appLabel + (version?.let { " ($it)" } ?: ""))
+            InfoRow(stringResource(R.string.home_info_package), space.packageName)
+            InfoRow(stringResource(R.string.home_color_label), stringResource(SpaceColors.nameRes[(space.colorTag ?: (space.number - 1)).mod(SpaceColors.all.size)]))
+            InfoRow(stringResource(R.string.home_info_created), SimpleDateFormat("yyyy.MM.dd HH:mm", Locale.KOREA).format(Date(space.createdAt)))
+            InfoRow(stringResource(R.string.home_info_last_used), relativeTime(space.lastUsedAt))
+            InfoRow(stringResource(R.string.home_info_storage), bytes?.let { Formatter.formatShortFileSize(ctx, it) } ?: stringResource(R.string.home_info_calculating))
+            InfoRow(stringResource(R.string.home_info_notifications), stringResource(if (space.notificationsEnabled) R.string.home_info_notifications_on else R.string.home_info_notifications_off))
         }
     }
 }

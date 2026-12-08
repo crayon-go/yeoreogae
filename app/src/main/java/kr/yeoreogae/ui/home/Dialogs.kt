@@ -27,6 +27,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
@@ -34,6 +35,7 @@ import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
+import kr.yeoreogae.R
 import kr.yeoreogae.ui.common.VSpace
 import kr.yeoreogae.ui.theme.Yc
 import kr.yeoreogae.ui.theme.Ys
@@ -45,7 +47,7 @@ fun BaseDialog(
     onDismiss: () -> Unit,
     confirm: String? = null,
     danger: Boolean = false,
-    dismissLabel: String = "취소",
+    dismissLabel: String = stringResource(R.string.home_cancel),
     onConfirm: (() -> Unit)? = null,
     content: @Composable () -> Unit = {},
 ) {
@@ -98,7 +100,7 @@ fun RenameDialog(current: String, placeholder: String, onSave: (String) -> Unit,
     var value by remember { mutableStateOf(TextFieldValue(current, TextRange(0, current.length))) }
     val focus = remember { FocusRequester() }
     LaunchedEffect(Unit) { focus.requestFocus() }
-    BaseDialog("이름 바꾸기", onDismiss, "저장", onConfirm = { onSave(value.text) }) {
+    BaseDialog(stringResource(R.string.home_rename), onDismiss, stringResource(R.string.home_save), onConfirm = { onSave(value.text) }) {
         Box(
             Modifier.fillMaxWidth().clip(Ys.Field).background(Yc.Bg).padding(horizontal = 18.dp, vertical = 16.dp),
         ) {
@@ -115,7 +117,7 @@ fun RenameDialog(current: String, placeholder: String, onSave: (String) -> Unit,
             )
         }
         VSpace(8.dp)
-        Text("비워 두면 원래 이름($placeholder)으로 돌아가요.", style = Yt.Caption)
+        Text(stringResource(R.string.home_rename_empty_hint, placeholder), style = Yt.Caption)
     }
 }
 

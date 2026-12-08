@@ -62,6 +62,8 @@ import androidx.compose.material.icons.outlined.Lock
 import kr.yeoreogae.ads.findActivity
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -88,7 +90,7 @@ import kr.yeoreogae.ui.common.PrimaryButton
 import kr.yeoreogae.ui.common.RoundIconButton
 import kr.yeoreogae.ui.common.SpaceAvatar
 import kr.yeoreogae.ui.common.VSpace
-import kr.yeoreogae.ui.common.josa
+import kr.yeoreogae.ui.common.josaKo
 import kr.yeoreogae.ui.common.relativeTime
 import kr.yeoreogae.ui.theme.Yc
 import kr.yeoreogae.ui.theme.Ys
@@ -182,7 +184,10 @@ fun HomeScreen(
                     selecting = selecting,
                     selectedCount = selected.size,
                     hasSpaces = spaces.isNotEmpty(),
-                    summary = "앱 ${spaces.map { it.packageName }.distinct().size}개 · 공간 ${spaces.size}개",
+                    summary = spaces.map { it.packageName }.distinct().size.let { apps ->
+                        pluralStringResource(R.plurals.home_summary_apps, apps, apps) + " · " +
+                            pluralStringResource(R.plurals.home_space_count, spaces.size, spaces.size)
+                    },
                     onSearch = { searching = !searching; if (!searching) query = "" },
                     onSelect = { if (selecting) vm.stopSelecting() else vm.startSelecting() },
                     onSettings = onSettings,
@@ -224,7 +229,7 @@ fun HomeScreen(
                 }
                 if (groups.isEmpty()) item {
                     Text(
-                        "'$query'에 맞는 공간이 없어요",
+                        stringResource(R.string.home_no_search_results, query),
                         style = Yt.BodySub.copy(textAlign = TextAlign.Center),
                         modifier = Modifier.fillMaxWidth().padding(top = 40.dp),
                     )
@@ -241,7 +246,7 @@ fun HomeScreen(
                     onDelete = { confirmBulkDelete = true },
                 )
             } else if (spaces.isNotEmpty() && !searching) {
-                FloatingPill("새 공간", Icons.Rounded.Add, Modifier.align(Alignment.BottomEnd)) {
+                FloatingPill(stringResource(R.string.home_new_space), Icons.Rounded.Add, Modifier.align(Alignment.BottomEnd)) {
                     onAddApp()
                 }
             }
@@ -261,9 +266,9 @@ fun HomeScreen(
 
     if (confirmBulkDelete) {
         ConfirmDialog(
-            title = "${selected.size}개 공간을 삭제할까요?",
-            message = "공간 안의 로그인 정보와 데이터가 모두 지워지고 되돌릴 수 없어요.",
-            confirm = "삭제",
+            title = pluralStringResource(R.plurals.home_bulk_delete_title, selected.size, selected.size),
+            message = stringResource(R.string.home_bulk_delete_message),
+            confirm = stringResource(R.string.home_delete),
             danger = true,
             onConfirm = { confirmBulkDelete = false; vm.deleteSelected() },
             onDismiss = { confirmBulkDelete = false },
@@ -288,22 +293,22 @@ private fun Header(
             Logo(size = 26.dp)
             Spacer(Modifier.weight(1f))
             if (hasSpaces && !selecting) {
-                RoundIconButton(Icons.Rounded.Search, "검색", onSearch)
-                RoundIconButton(Icons.Rounded.Checklist, "여러 개 선택", onSelect)
+                RoundIconButton(Icons.Rounded.Search, stringResource(R.string.home_search), onSearch)
+                RoundIconButton(Icons.Rounded.Checklist, stringResource(R.string.home_select_multiple), onSelect)
             }
-            if (!selecting) RoundIconButton(Icons.Outlined.Settings, "설정", onSettings)
+            if (!selecting) RoundIconButton(Icons.Outlined.Settings, stringResource(R.string.home_settings), onSettings)
         }
         VSpace(20.dp)
         if (selecting) {
-            Text("${selectedCount}개 선택됨", style = Yt.Display)
+            Text(pluralStringResource(R.plurals.home_selected_count, selectedCount, selectedCount), style = Yt.Display)
             VSpace(10.dp)
             Row {
-                PillButton("모두 선택", onClick = onSelectAll)
+                PillButton(stringResource(R.string.home_select_all), onClick = onSelectAll)
                 Spacer(Modifier.width(8.dp))
-                PillButton("완료", filled = true, onClick = onCancelSelect)
+                PillButton(stringResource(R.string.home_done), filled = true, onClick = onCancelSelect)
             }
         } else {
-            Text("내 공간", style = Yt.Display)
+            Text(stringResource(R.string.home_my_spaces), style = Yt.Display)
             if (hasSpaces) {
                 VSpace(4.dp)
                 Text(summary, style = Yt.BodySub)
@@ -325,21 +330,21 @@ private fun SearchBar(value: String, onChange: (String) -> Unit) {
         Icon(Icons.Rounded.Search, null, tint = Yc.Hint, modifier = Modifier.size(20.dp))
         Spacer(Modifier.width(10.dp))
         Box(Modifier.weight(1f)) {
-            if (value.isEmpty()) Text("공간 이름이나 앱 이름", style = Yt.Body.copy(color = Yc.Hint))
+            if (value.isEmpty()) Text(stringResource(R.string.home_search_hint), style = Yt.Body.copy(color = Yc.Hint))
             BasicTextField(
                 value, onChange, singleLine = true, textStyle = Yt.Body,
                 cursorBrush = SolidColor(Yc.Brand),
                 modifier = Modifier.fillMaxWidth().then(Modifier.focusRequester(focus)),
             )
         }
-        if (value.isNotEmpty()) RoundIconButton(Icons.Rounded.Close, "지우기", { onChange("") }, size = 32.dp, tint = Yc.Sub)
+        if (value.isNotEmpty()) RoundIconButton(Icons.Rounded.Close, stringResource(R.string.home_clear), { onChange("") }, size = 32.dp, tint = Yc.Sub)
     }
 }
 
 @Composable
 private fun RecentStrip(recent: List<Space>, counts: Map<Long, Int>, onOpen: (Space) -> Unit) {
     Column(Modifier.padding(bottom = 8.dp)) {
-        Text("최근에 연 공간", style = Yt.Label, modifier = Modifier.padding(start = 26.dp, bottom = 10.dp))
+        Text(stringResource(R.string.home_recent_spaces), style = Yt.Label, modifier = Modifier.padding(start = 26.dp, bottom = 10.dp))
         LazyRow(contentPadding = PaddingValues(horizontal = 20.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
             items(recent, key = { it.id }) { s ->
                 Column(
@@ -386,10 +391,10 @@ private fun AppGroupCard(
             Spacer(Modifier.width(12.dp))
             Column(Modifier.weight(1f)) {
                 EllipsisText(group.label, Yt.CardTitle)
-                if (sourceMissing) Text("원본 앱이 폰에서 지워졌어요 · 다시 설치하면 열 수 있어요", style = Yt.Caption.copy(color = Yc.Danger))
-                else Text("공간 ${group.spaces.size}개", style = Yt.Caption)
+                if (sourceMissing) Text(stringResource(R.string.home_source_missing), style = Yt.Caption.copy(color = Yc.Danger))
+                else Text(pluralStringResource(R.plurals.home_space_count, group.spaces.size, group.spaces.size), style = Yt.Caption)
             }
-            if (!selecting && !sourceMissing) PillButton("추가", icon = Icons.Rounded.Add, onClick = onAddOne)
+            if (!selecting && !sourceMissing) PillButton(stringResource(R.string.home_add), icon = Icons.Rounded.Add, onClick = onAddOne)
         }
         group.spaces.forEach { s ->
             val checked = s.id in selected
@@ -413,11 +418,11 @@ private fun AppGroupCard(
                     Text(relativeTime(s.lastUsedAt), style = Yt.Caption)
                 }
                 if (s.locked) {
-                    Icon(androidx.compose.material.icons.Icons.Outlined.Lock, "잠김", tint = Yc.Hint, modifier = Modifier.size(18.dp))
+                    Icon(androidx.compose.material.icons.Icons.Outlined.Lock, stringResource(R.string.home_locked), tint = Yc.Hint, modifier = Modifier.size(18.dp))
                     Spacer(Modifier.width(6.dp))
                 }
                 if (!s.notificationsEnabled) {
-                    Icon(Icons.Rounded.NotificationsOff, "알림 꺼짐", tint = Yc.Hint, modifier = Modifier.size(18.dp))
+                    Icon(Icons.Rounded.NotificationsOff, stringResource(R.string.home_notifications_off), tint = Yc.Hint, modifier = Modifier.size(18.dp))
                     Spacer(Modifier.width(6.dp))
                 }
                 (counts[s.id] ?: 0).takeIf { it > 0 }?.let { CountBadge(it); Spacer(Modifier.width(4.dp)) }
@@ -429,7 +434,7 @@ private fun AppGroupCard(
                         contentAlignment = Alignment.Center,
                     ) { if (checked) Icon(Icons.Rounded.Check, null, tint = Yc.OnBrand, modifier = Modifier.size(16.dp)) }
                 } else {
-                    RoundIconButton(Icons.Rounded.MoreHoriz, "${s.displayName} 메뉴", { onMenu(s) }, size = 40.dp, tint = Yc.Sub)
+                    RoundIconButton(Icons.Rounded.MoreHoriz, stringResource(R.string.home_space_menu, s.displayName), { onMenu(s) }, size = 40.dp, tint = Yc.Sub)
                 }
             }
         }
@@ -445,14 +450,14 @@ private fun CrashBanner(name: String, onSendLog: () -> Unit, onDismiss: () -> Un
         Icon(Icons.Rounded.WarningAmber, null, tint = Yc.Danger, modifier = Modifier.size(22.dp))
         Spacer(Modifier.width(12.dp))
         Column(Modifier.weight(1f)) {
-            Text("${name.josa("이", "가")} 공간에서 종료됐어요", style = Yt.Body.copy(fontWeight = FontWeight.SemiBold))
+            Text(stringResource(R.string.home_crash_title, name.josaKo("이", "가")), style = Yt.Body.copy(fontWeight = FontWeight.SemiBold))
             VSpace(2.dp)
-            Text("이 앱은 공간에서 일부 기능이 동작하지 않을 수 있어요. 오류 기록을 보내 주시면 원인을 찾는 데 도움이 돼요.", style = Yt.Caption)
+            Text(stringResource(R.string.home_crash_message), style = Yt.Caption)
             VSpace(10.dp)
             Row {
-                PillButton("오류 기록 보내기", onClick = onSendLog)
+                PillButton(stringResource(R.string.home_send_error_log), onClick = onSendLog)
                 Spacer(Modifier.width(8.dp))
-                PillButton("닫기", onClick = onDismiss)
+                PillButton(stringResource(R.string.home_close), onClick = onDismiss)
             }
         }
     }
@@ -465,14 +470,14 @@ private fun EmptyState(onAdd: () -> Unit) {
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         Image(painterResource(R.drawable.ic_logo_foreground), null, Modifier.size(150.dp))
-        Text("첫 공간을 만들어 보세요", style = Yt.Headline)
+        Text(stringResource(R.string.home_empty_title), style = Yt.Headline)
         VSpace(10.dp)
         Text(
-            "자주 쓰는 앱을 골라 공간을 만들면\n계정마다 따로 로그인해서 쓸 수 있어요.",
+            stringResource(R.string.home_empty_message),
             style = Yt.BodySub.copy(textAlign = TextAlign.Center),
         )
         VSpace(28.dp)
-        PrimaryButton("공간 만들기", Modifier.widthIn(max = 280.dp), icon = Icons.Rounded.Add, onClick = onAdd)
+        PrimaryButton(stringResource(R.string.home_create_space), Modifier.widthIn(max = 280.dp), icon = Icons.Rounded.Add, onClick = onAdd)
     }
 }
 
@@ -488,9 +493,9 @@ private fun BulkBar(enabled: Boolean, onPin: () -> Unit, onStop: () -> Unit, onD
                 Text(label, fontSize = 15.sp, fontWeight = FontWeight.Bold, color = if (enabled) color else color.copy(alpha = 0.4f))
             }
         }
-        Action("홈 화면에 추가", Yc.Bg, onPin)
-        Action("종료", Yc.Bg, onStop)
-        Action("삭제", Color(0xFFFF7A7F), onDelete)
+        Action(stringResource(R.string.home_add_to_home_screen), Yc.Bg, onPin)
+        Action(stringResource(R.string.home_stop), Yc.Bg, onStop)
+        Action(stringResource(R.string.home_delete), Color(0xFFFF7A7F), onDelete)
     }
 }
 

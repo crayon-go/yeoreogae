@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 설정 -->
+    <string name="settings_title">설정</string>
+    <string name="settings_section_display">화면</string>
+    <string name="settings_theme">테마</string>
+    <string name="settings_theme_system">기기 설정 따르기</string>
+    <string name="settings_theme_light">밝게</string>
+    <string name="settings_theme_dark">어둡게</string>
+    <string name="settings_section_ads">광고</string>
+    <string name="settings_section_help">도움말</string>
+    <string name="settings_guide_faq">사용 가이드 · 자주 묻는 질문</string>
+    <string name="settings_send_error_log">오류 기록 보내기</string>
+    <string name="settings_send_error_log_desc">앱이 멈추거나 꺼질 때 원인을 찾는 데 써요</string>
+    <string name="settings_email_us">이메일 문의</string>
+    <string name="settings_email_subject">[%1$s] 문의</string>
+    <string name="settings_no_mail_app">메일 앱이 없어요</string>
+    <string name="settings_section_about">정보</string>
+    <string name="settings_terms">이용약관</string>
+    <string name="settings_privacy">개인정보처리방침</string>
+    <string name="settings_open_source">오픈소스 라이선스</string>
+    <string name="settings_ad_privacy">광고 개인정보 설정</string>
+    <string name="settings_version_disclaimer">%1$s %2$s\n공간에서 쓰는 앱과 그 상표는 각 운영자의 것이며, %1$s는 해당 운영자와 제휴 관계가 없어요.</string>
+    <string name="settings_ad_free_active">광고 없이 쓰는 중</string>
+    <string name="settings_enter_code">코드 입력</string>
+    <string name="settings_ok">확인</string>
+    <string name="settings_code_redeemed">이제 이 기기에서는 광고가 나오지 않아요</string>
+    <string name="settings_code_prompt">관리자·심사용 코드를 입력하세요.</string>
+    <string name="settings_code_wrong">코드가 맞지 않아요</string>
+
+    <!-- 사용 가이드 -->
+    <string name="settings_guide_title">사용 가이드</string>
+    <string name="settings_guide_hint">궁금한 질문을 눌러 보세요.</string>
+    <string name="settings_faq_q1">공간이 뭐예요?</string>
+    <string name="settings_faq_a1">폰에 설치된 앱을 \'%1$s\' 안에서 하나 더 실행하는 칸이에요. 공간마다 로그인과 데이터가 따로 보관돼서, 같은 앱을 서로 다른 계정으로 쓸 수 있어요.</string>
+    <string name="settings_faq_q2">공간은 어떻게 만들어요?</string>
+    <string name="settings_faq_a2">홈의 \'새 공간\'을 누르고 앱을 고른 다음 개수를 정하면 돼요. 이미 공간이 있는 앱은 그 앱 카드의 \'추가\'로 바로 하나 더 만들 수 있어요.</string>
+    <string name="settings_faq_q3">공간을 구분하기 어려워요</string>
+    <string name="settings_faq_a3">공간 옆 ⋯ 를 눌러 \'이름·색 바꾸기\'에서 \'업무\', \'개인\'처럼 이름과 색을 정해 보세요. 아이콘도 사진으로 바꿀 수 있어요.</string>
+    <string name="settings_faq_q4">다른 사람이 못 열게 잠글 수 있어요?</string>
+    <string name="settings_faq_a4">공간 옆 ⋯ → \'잠금 켜기\'를 누르면, 그 공간을 열 때마다 지문이나 휴대폰 화면 잠금으로 확인해요. 공간을 쓰다가 화면을 끄거나 30초 넘게 다른 곳에 있다 돌아오면 다시 잠겨요. 휴대폰에 화면 잠금이 설정돼 있어야 하고 Android 10 이상에서 쓸 수 있어요.</string>
+    <string name="settings_faq_q5">홈 화면에서 바로 열고 싶어요</string>
+    <string name="settings_faq_a5">공간 옆 ⋯ → \'홈 화면에\'를 누르면 바로가기가 생겨요. 아이콘 왼쪽 아래의 숫자로 공간을 구분할 수 있어요.</string>
+    <string name="settings_faq_q6">로그인이 안 돼요</string>
+    <string name="settings_faq_a6">카카오·구글 로그인처럼 다른 앱을 거치는 로그인은 공간에서 실패할 수 있어요. 전화번호나 이메일로 로그인해 보세요.</string>
+    <string name="settings_faq_q7">공간에서 안 되는 앱도 있어요?</string>
+    <string name="settings_faq_a7">은행·증권·간편결제 앱이나 배달·중고거래 앱 중에는 보안을 위해 복제 환경에서 실행을 스스로 막는 앱이 있어요. \'보안 위협이 감지됐어요\' 같은 안내가 뜨고 꺼진다면 그 앱은 공간에서 쓸 수 없어요. 유튜브처럼 구글 계정이 꼭 필요한 구글 앱도 공간에서는 열리지 않을 수 있어요.</string>
+    <string name="settings_faq_q8">알림이 안 와요</string>
+    <string name="settings_faq_a8">공간 옆 ⋯ 에서 알림이 켜져 있는지 확인해 주세요. 일부 앱은 공간에서 푸시 알림이 오지 않을 수 있어요.</string>
+    <string name="settings_faq_q9">앱이 멈추거나 꺼져요</string>
+    <string name="settings_faq_a9">공간 옆 ⋯ → \'강제 종료\' 후 다시 열거나 \'캐시 지우기\'를 해 보세요. 계속되면 설정 → \'오류 기록 보내기\'로 알려 주세요.</string>
+    <string name="settings_faq_q10">원본 앱을 업데이트하면요?</string>
+    <string name="settings_faq_a10">공간도 새 버전으로 실행돼요. 공간의 로그인과 데이터는 그대로예요.</string>
+    <string name="settings_faq_q11">원본 앱을 지우면요?</string>
+    <string name="settings_faq_a11">원본 앱이 없으면 공간을 열 수 없어요. 다시 설치하면 공간도 다시 열 수 있지만, 공간 데이터를 지키려면 원본 앱은 지우지 않는 게 안전해요.</string>
+    <string name="settings_faq_q12">광고는 언제 나와요?</string>
+    <string name="settings_faq_a12">공간을 열 때마다 전면 광고가 한 번 나오고, 광고를 닫으면 공간이 열려요. 광고가 준비되지 않았거나 인터넷이 없으면 광고 없이 열려요. 몇몇 화면 아래에는 작은 배너 광고가 있어요.</string>
+    <string name="settings_faq_q13">광고 없이 쓸 수는 없어요?</string>
+    <string name="settings_faq_a13">홈이나 설정의 \'광고 보고 10분 동안 광고 없이\'를 눌러 광고를 한 번 끝까지 보면, 10분 동안 공간을 열 때 광고가 나오지 않아요. 화면 아래 배너는 그대로 보여요.</string>
+    <string name="settings_faq_q14">데이터는 어디에 저장돼요?</string>
+    <string name="settings_faq_a14">모두 이 기기의 \'%1$s\' 전용 보호 저장소에 있어요. 공간을 삭제하거나 %1$s를 지우면 함께 지워지고, 백업되지 않아요.</string>
+
+    <!-- 새 공간 만들기 -->
+    <string name="add_progress">공간을 만드는 중이에요 (%1$d/%2$d)</string>
+    <string name="add_title">새 공간 만들기</string>
+    <string name="add_intro">따로 쓰고 싶은 앱을 고르세요. 새 공간은 빈 상태로 시작해서 처음부터 로그인해요.</string>
+    <string name="add_header_using">이미 공간이 있는 앱</string>
+    <plurals name="add_header_installed">
+        <item quantity="other">설치된 앱 %1$d개</item>
+    </plurals>
+    <string name="add_no_results">\'%1$s\'에 맞는 앱이 없어요</string>
+    <string name="add_sheet_title">%1$s 공간 만들기</string>
+    <plurals name="add_existing_count">
+        <item quantity="other">지금 %1$d개 있어요</item>
+    </plurals>
+    <string name="add_first_space">처음 만드는 공간이에요</string>
+    <string name="add_count_label">만들 개수</string>
+    <plurals name="add_count_max">
+        <item quantity="other">한 번에 %1$d개까지</item>
+    </plurals>
+    <string name="add_name_label">이름 붙이기 (선택)</string>
+    <string name="add_preset_work">업무</string>
+    <string name="add_preset_personal">개인</string>
+    <string name="add_preset_alt">부계정</string>
+    <string name="add_create">만들기</string>
+    <plurals name="add_create_count">
+        <item quantity="other">%1$d개 만들기</item>
+    </plurals>
+    <string name="add_create_failed">공간을 만들지 못했어요: %1$s</string>
+    <plurals name="add_created">
+        <item quantity="other">%1$s 공간을 만들었어요</item>
+    </plurals>
+    <string name="add_search_hint">앱 이름이나 패키지 검색</string>
+    <string name="add_clear">지우기</string>
+    <plurals name="add_row_spaces">
+        <item quantity="other">공간 %1$d개 · %2$s</item>
+    </plurals>
+
+    <!-- 첫 실행 -->
+    <string name="welcome_headline">앱 하나를\n여러 개처럼 쓰세요</string>
+    <string name="welcome_subtitle">업무용·개인용 계정을 오갈 때마다 로그아웃할 필요가 없어요.</string>
+    <string name="welcome_feature_login_title">공간마다 따로 로그인</string>
+    <string name="welcome_feature_login_body">같은 앱을 여러 개 만들고, 공간마다 다른 계정으로 써요.</string>
+    <string name="welcome_feature_data_title">데이터는 서로 섞이지 않아요</string>
+    <string name="welcome_feature_data_body">원본 앱과 다른 공간의 로그인·데이터는 그대로예요.</string>
+    <string name="welcome_feature_local_title">이 기기 안에만 저장</string>
+    <string name="welcome_feature_local_body_personal">회원가입·광고·통계 없이, 정보를 밖으로 보내지 않아요.</string>
+    <string name="welcome_feature_local_body">회원가입·통계 없이, 공간의 데이터는 밖으로 보내지 않아요.</string>
+    <string name="welcome_notes_title">시작하기 전에 알아 둘 점</string>
+    <string name="welcome_note_installed_only">폰에 이미 설치된 앱만 공간에 넣을 수 있어요. 앱을 새로 내려받지 않아요.</string>
+    <string name="welcome_note_terms">공간에서 쓰는 앱의 이용약관은 그대로 적용돼요.</string>
+    <string name="welcome_note_limits">일부 앱이나 기능(다른 앱을 거치는 로그인, 알림 등)은 공간에서 동작하지 않을 수 있어요.</string>
+    <string name="welcome_note_permissions">공간 안의 앱이 카메라·위치 등을 쓰려 하면 \'%1$s\' 이름으로 허용 창이 떠요. 믿을 수 있는 앱만 넣어 주세요.</string>
+    <string name="welcome_note_ads">공간은 무료로 만들 수 있고, 공간을 열 때 광고가 한 번 나와요.</string>
+    <string name="welcome_agree_start">동의하고 시작하기</string>
+    <string name="welcome_consent">시작하면 이용약관과 개인정보처리방침에 동의하게 돼요. (설정 &gt; 정보에서 볼 수 있어요)</string>
+</resources>

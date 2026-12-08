@@ -11,6 +11,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.launch
 import kr.yeoreogae.AppGraph
+import kr.yeoreogae.R
 import kr.yeoreogae.ads.Ads
 
 /**
@@ -23,7 +24,7 @@ class ShortcutLaunchActivity : Activity() {
         val id = intent.getLongExtra(EXTRA_SPACE_ID, -1)
         val space = AppGraph.repo.get(id)
         if (space == null) {
-            Toast.makeText(this, "삭제된 공간이에요", Toast.LENGTH_SHORT).show()
+            Toast.makeText(this, getString(R.string.shortcut_space_deleted), Toast.LENGTH_SHORT).show()
             finish()
             return
         }

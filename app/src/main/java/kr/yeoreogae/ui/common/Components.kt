@@ -1,5 +1,6 @@
 package kr.yeoreogae.ui.common
 
+import android.content.Context
 import android.graphics.Bitmap
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -37,6 +38,7 @@ import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -156,7 +158,7 @@ fun TopBar(title: String, onBack: (() -> Unit)?, actions: @Composable () -> Unit
         Modifier.fillMaxWidth().statusBarsPadding().padding(start = 8.dp, end = 12.dp, top = 8.dp, bottom = 4.dp).height(56.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        if (onBack != null) RoundIconButton(Icons.AutoMirrored.Rounded.ArrowBack, "뒤로", onBack)
+        if (onBack != null) RoundIconButton(Icons.AutoMirrored.Rounded.ArrowBack, stringResource(R.string.common_back), onBack)
         else Spacer(Modifier.width(12.dp))
         Text(title, style = Yt.Title, modifier = Modifier.weight(1f).padding(start = 4.dp), maxLines = 1, overflow = TextOverflow.Ellipsis)
         actions()
@@ -172,7 +174,7 @@ fun Logo(modifier: Modifier = Modifier, size: Dp = 32.dp, withText: Boolean = tr
         Image(painterResource(R.drawable.ic_logo_foreground), null, Modifier.size(size * 1.7f).offset(x = -size * 0.35f))
         if (withText) {
             Text(
-                "여러개",
+                stringResource(R.string.app_name),
                 fontSize = (size.value * 0.78f).sp,
                 fontWeight = FontWeight.ExtraBold,
                 color = Yc.Ink,
@@ -344,14 +346,18 @@ fun VSpace(h: Dp) = Spacer(Modifier.height(h))
 fun HSpace(w: Dp) = Spacer(Modifier.width(w))
 
 /** "3분 전" 같은 상대 시간 */
-fun relativeTime(t: Long?, now: Long = System.currentTimeMillis()): String {
-    if (t == null) return "아직 열지 않았어요"
+fun relativeTime(context: Context, t: Long?, now: Long = System.currentTimeMillis()): String {
+    val res = context.resources
+    if (t == null) return res.getString(R.string.common_never_opened)
     val m = (now - t) / 60_000
     return when {
-        m < 1 -> "방금 사용"
-        m < 60 -> "${m}분 전 사용"
-        m < 60 * 24 -> "${m / 60}시간 전 사용"
-        m < 60 * 24 * 30 -> "${m / 60 / 24}일 전 사용"
-        else -> "한 달 넘게 안 씀"
+        m < 1 -> res.getString(R.string.common_used_just_now)
+        m < 60 -> res.getQuantityString(R.plurals.common_used_minutes_ago, m.toInt(), m)
+        m < 60 * 24 -> (m / 60).let { res.getQuantityString(R.plurals.common_used_hours_ago, it.toInt(), it) }
+        m < 60 * 24 * 30 -> (m / 60 / 24).let { res.getQuantityString(R.plurals.common_used_days_ago, it.toInt(), it) }
+        else -> res.getString(R.string.common_unused_over_month)
     }
 }
+
+@Composable
+fun relativeTime(t: Long?, now: Long = System.currentTimeMillis()): String = relativeTime(LocalContext.current, t, now)

@@ -111,3 +111,65 @@
 • 공간을 열 때 광고가 한 번 나와요.
 • 광고를 한 번 끝까지 보면 10분 동안 공간을 광고 없이 열 수 있어요.
 ```
+
+## English listing
+
+Play Console → 스토어 등록정보 → 번역 추가 → English (United States) en-US. 내용은 위 한국어 등록정보와 같게 유지한다(지원하지 않는 앱, 광고, 앱 자체의 개인정보 수집 없음 등).
+영어 개인정보처리방침: `https://crayon-go.github.io/yeoreogae-docs/privacy-en.html` (게시 후)
+
+### App name (29/30)
+
+```text
+Yeoreogae - Multiple Accounts
+```
+
+### Short description (80/80)
+
+```text
+Run the same app in separate spaces. Switch work & personal accounts, no logout.
+```
+
+### Full description (2306/4000)
+
+```text
+One app, many accounts. Use each one in its own space.
+
+Yeoreogae runs apps installed on your phone separately in "spaces". Each space keeps its own sign-in and data, so you don't have to log out every time you switch between your work and personal accounts.
+
+■ Key features
+· Grouped by app — spaces of the same app are gathered on one card.
+· Tell them apart by name and color — add names and color labels like "Work" and "Personal" so you never mix them up.
+· Separate sign-ins — a new space starts empty, and accounts and data never mix.
+· Quick management — tap ⋯ next to a space to add it to the home screen, change its icon, clear its cache, force stop it, or delete it.
+· Tidy up in one go — select several spaces to add them to the home screen, stop them, or delete them at once.
+· Per-space notifications — notifications show the space name, and tapping one takes you straight into that space.
+· Open links — open a link shared with you in the space you choose.
+· Space lock — require your fingerprint or screen lock to open a space.
+· Dark mode, recently opened spaces, and space search.
+
+■ Free to use
+· Create as many spaces as you like, for free.
+· An ad is shown once when you open a space; close the ad and the space opens right away.
+· Some screens have a small banner ad at the bottom.
+· Watch one ad to the end and you can open spaces without ads for 10 minutes.
+
+■ Privacy and data
+· There is no sign-up or usage statistics feature, and the operator does not collect personal information. Ads are shown by Google AdMob, which collects the advertising ID and other data (see the Privacy Policy).
+· Space data is kept only in protected storage on this device and is deleted when you delete the space.
+· All spaces run inside Yeoreogae, so please only put apps you trust into a space.
+
+■ Good to know
+· Yeoreogae only uses apps that are already installed; it does not download or install apps.
+· Some apps may not work perfectly in a space. Some features, such as sign-in through another app, push notifications, and file sharing, may be limited.
+· Apps that require a secure environment (banking and authentication apps, etc.) cannot be opened in a space.
+· The terms of service of each app you use in a space still apply, and Yeoreogae is not affiliated with the operators of those apps.
+```
+
+### Release notes 1.4.1 (15) (293/500)
+
+```text
+• Space lock: tap ⋯ next to a space → 'Turn on lock' to require your fingerprint or screen lock to open it.
+• Fixed KakaoTalk, X, and Coupang closing immediately in a space.
+• Background sync for apps in spaces works again on Android 14 and above.
+• Fixed all spaces suddenly stopping at once.
+```

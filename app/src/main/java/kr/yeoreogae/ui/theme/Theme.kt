@@ -1,5 +1,6 @@
 package kr.yeoreogae.ui.theme
 
+import android.content.Context
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
@@ -15,6 +16,7 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import kr.yeoreogae.R
 
 /** 화면 색. 밝은 테마·어두운 테마 두 벌 */
 @Immutable
@@ -80,7 +82,12 @@ object SpaceColors {
         Color(0xFFE5487E), // 분홍
         Color(0xFF6F6E77), // 회색
     )
-    val names = listOf("보라", "파랑", "청록", "초록", "노랑", "주황", "분홍", "회색")
+    /** 색 이름 (all 과 같은 순서) */
+    val nameRes = listOf(
+        R.string.common_color_purple, R.string.common_color_blue, R.string.common_color_teal, R.string.common_color_green,
+        R.string.common_color_yellow, R.string.common_color_orange, R.string.common_color_pink, R.string.common_color_gray,
+    )
+    fun names(context: Context): List<String> = nameRes.map(context::getString)
 
     /** 색을 고르지 않았으면 공간 번호로 정한다 */
     fun of(tag: Int?, number: Int): Color = all[(tag ?: (number - 1)).mod(all.size)]

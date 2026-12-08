@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 설정·가이드, 새 공간 만들기, 첫 실행 화면 문구 (기본=영어). 한국어는 values-ko/strings_screens.xml -->
+<resources>
+    <!-- Settings -->
+    <string name="settings_title">Settings</string>
+    <string name="settings_section_display">Display</string>
+    <string name="settings_theme">Theme</string>
+    <string name="settings_theme_system">Use device setting</string>
+    <string name="settings_theme_light">Light</string>
+    <string name="settings_theme_dark">Dark</string>
+    <string name="settings_section_ads">Ads</string>
+    <string name="settings_section_help">Help</string>
+    <string name="settings_guide_faq">User guide · FAQ</string>
+    <string name="settings_send_error_log">Send error log</string>
+    <string name="settings_send_error_log_desc">Helps us find out why the app freezes or closes</string>
+    <string name="settings_email_us">Contact us by email</string>
+    <string name="settings_email_subject">[%1$s] Inquiry</string>
+    <string name="settings_no_mail_app">No email app found</string>
+    <string name="settings_section_about">About</string>
+    <string name="settings_terms">Terms of Service</string>
+    <string name="settings_privacy">Privacy Policy</string>
+    <string name="settings_open_source">Open source licenses</string>
+    <string name="settings_ad_privacy">Ad privacy settings</string>
+    <string name="settings_version_disclaimer">%1$s %2$s\nApps used in spaces and their trademarks belong to their respective owners. %1$s is not affiliated with them.</string>
+    <string name="settings_ad_free_active">Ad-free on this device</string>
+    <string name="settings_enter_code">Enter code</string>
+    <string name="settings_ok">OK</string>
+    <string name="settings_code_redeemed">Ads are now turned off on this device</string>
+    <string name="settings_code_prompt">Enter an admin or review code.</string>
+    <string name="settings_code_wrong">That code isn\'t valid</string>
+
+    <!-- User guide -->
+    <string name="settings_guide_title">User guide</string>
+    <string name="settings_guide_hint">Tap a question to see the answer.</string>
+    <string name="settings_faq_q1">What is a space?</string>
+    <string name="settings_faq_a1">A space runs one more copy of an app installed on your phone, inside \'%1$s\'. Each space keeps its own login and data, so you can use the same app with different accounts.</string>
+    <string name="settings_faq_q2">How do I create a space?</string>
+    <string name="settings_faq_a2">Tap \'New space\' on the home screen, pick an app, and choose how many to create. If an app already has a space, tap \'Add\' on its card to create another one right away.</string>
+    <string name="settings_faq_q3">It\'s hard to tell my spaces apart</string>
+    <string name="settings_faq_a3">Tap ⋯ next to a space and use \'Edit name &amp; color\' to give it a name and color, like \'Work\' or \'Personal\'. You can also use a photo as its icon.</string>
+    <string name="settings_faq_q4">Can I lock a space so others can\'t open it?</string>
+    <string name="settings_faq_a4">Tap ⋯ next to a space → \'Turn on lock\', and you\'ll confirm with your fingerprint or screen lock every time you open it. It locks again if you turn off the screen or leave for more than 30 seconds while using it. Your phone needs a screen lock, and Android 10 or later is required.</string>
+    <string name="settings_faq_q5">I want to open a space from my home screen</string>
+    <string name="settings_faq_a5">Tap ⋯ next to a space → \'Add to Home\' to add a shortcut. The number at the bottom left of the icon tells you which space it is.</string>
+    <string name="settings_faq_q6">I can\'t log in</string>
+    <string name="settings_faq_a6">Logins that go through another app, like Kakao or Google sign-in, may fail in a space. Try logging in with your phone number or email instead.</string>
+    <string name="settings_faq_q7">Are there apps that don\'t work in a space?</string>
+    <string name="settings_faq_a7">Some banking, investing, payment, delivery, and secondhand marketplace apps block themselves from running in cloned environments for security. If an app shows a message like \'Security threat detected\' and closes, it can\'t be used in a space. Google apps that require a Google account, like YouTube, may also not open in a space.</string>
+    <string name="settings_faq_q8">I\'m not getting notifications</string>
+    <string name="settings_faq_a8">Tap ⋯ next to the space and check that notifications are on. Some apps may not receive push notifications in a space.</string>
+    <string name="settings_faq_q9">An app freezes or closes</string>
+    <string name="settings_faq_a9">Tap ⋯ next to the space → \'Force stop\' and open it again, or try \'Clear cache\'. If it keeps happening, let us know with Settings → \'Send error log\'.</string>
+    <string name="settings_faq_q10">What if I update the original app?</string>
+    <string name="settings_faq_a10">Your spaces run the new version too. Their logins and data stay as they are.</string>
+    <string name="settings_faq_q11">What if I uninstall the original app?</string>
+    <string name="settings_faq_a11">Spaces can\'t open without the original app. Reinstalling it lets you open your spaces again, but to keep your space data safe, it\'s best not to uninstall the original app.</string>
+    <string name="settings_faq_q12">When do ads appear?</string>
+    <string name="settings_faq_a12">A full-screen ad shows once each time you open a space, and the space opens when you close the ad. If no ad is ready or you\'re offline, the space opens without one. Some screens also have a small banner ad at the bottom.</string>
+    <string name="settings_faq_q13">Can I use it without ads?</string>
+    <string name="settings_faq_a13">Tap \'Watch an ad, go ad-free for 10 min\' on the home or settings screen and watch the ad to the end. For the next 10 minutes, no ads show when you open a space. Banner ads at the bottom of the screen still appear.</string>
+    <string name="settings_faq_q14">Where is my data stored?</string>
+    <string name="settings_faq_a14">Everything is kept in %1$s\'s protected storage on this device. It\'s deleted when you delete a space or uninstall %1$s, and it isn\'t backed up.</string>
+
+    <!-- New space -->
+    <string name="add_progress">Creating spaces… (%1$d/%2$d)</string>
+    <string name="add_title">Create a new space</string>
+    <string name="add_intro">Choose an app you want to use separately. A new space starts empty, so you\'ll sign in from scratch.</string>
+    <string name="add_header_using">Apps with spaces</string>
+    <plurals name="add_header_installed">
+        <item quantity="one">%1$d installed app</item>
+        <item quantity="other">%1$d installed apps</item>
+    </plurals>
+    <string name="add_no_results">No apps match \'%1$s\'</string>
+    <string name="add_sheet_title">Create a %1$s space</string>
+    <plurals name="add_existing_count">
+        <item quantity="one">You already have %1$d space</item>
+        <item quantity="other">You already have %1$d spaces</item>
+    </plurals>
+    <string name="add_first_space">This is your first space for this app</string>
+    <string name="add_count_label">How many</string>
+    <plurals name="add_count_max">
+        <item quantity="one">Up to %1$d at a time</item>
+        <item quantity="other">Up to %1$d at a time</item>
+    </plurals>
+    <string name="add_name_label">Add a name (optional)</string>
+    <string name="add_preset_work">Work</string>
+    <string name="add_preset_personal">Personal</string>
+    <string name="add_preset_alt">Alt account</string>
+    <string name="add_create">Create</string>
+    <plurals name="add_create_count">
+        <item quantity="one">Create %1$d space</item>
+        <item quantity="other">Create %1$d spaces</item>
+    </plurals>
+    <string name="add_create_failed">Couldn\'t create the space: %1$s</string>
+    <plurals name="add_created">
+        <item quantity="one">%1$s space created</item>
+        <item quantity="other">%1$s spaces created</item>
+    </plurals>
+    <string name="add_search_hint">Search by app or package name</string>
+    <string name="add_clear">Clear</string>
+    <plurals name="add_row_spaces">
+        <item quantity="one">%1$d space · %2$s</item>
+        <item quantity="other">%1$d spaces · %2$s</item>
+    </plurals>
+
+    <!-- Welcome -->
+    <string name="welcome_headline">One app,\nmany accounts</string>
+    <string name="welcome_subtitle">No need to log out every time you switch between work and personal accounts.</string>
+    <string name="welcome_feature_login_title">Separate login for each space</string>
+    <string name="welcome_feature_login_body">Make several copies of the same app and use a different account in each space.</string>
+    <string name="welcome_feature_data_title">Your data never mixes</string>
+    <string name="welcome_feature_data_body">Logins and data in the original app and your other spaces stay untouched.</string>
+    <string name="welcome_feature_local_title">Stored only on this device</string>
+    <string name="welcome_feature_local_body_personal">No sign-up, ads, or analytics. Nothing is sent off your device.</string>
+    <string name="welcome_feature_local_body">No sign-up or analytics. Data in your spaces is never sent off your device.</string>
+    <string name="welcome_notes_title">Good to know before you start</string>
+    <string name="welcome_note_installed_only">Only apps already installed on your phone can go in a space. Nothing new is downloaded.</string>
+    <string name="welcome_note_terms">The terms of service of apps you use in a space still apply.</string>
+    <string name="welcome_note_limits">Some apps or features (like signing in through another app, or notifications) may not work in a space.</string>
+    <string name="welcome_note_permissions">When an app in a space wants to use the camera, location, and so on, the permission prompt shows the name \'%1$s\'. Only add apps you trust.</string>
+    <string name="welcome_note_ads">Spaces are free to create, and an ad shows once each time you open a space.</string>
+    <string name="welcome_agree_start">Agree and start</string>
+    <string name="welcome_consent">By starting, you agree to the Terms of Service and Privacy Policy. (You can view them in Settings &gt; About.)</string>
+</resources>

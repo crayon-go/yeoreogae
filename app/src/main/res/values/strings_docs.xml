@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 약관 문서 제목(Docs.kt 의 Doc). 한국어는 values-ko/strings_docs.xml -->
+<resources>
+    <string name="doc_terms">Terms of Service</string>
+    <string name="doc_privacy">Privacy Policy</string>
+    <string name="doc_open_source">Open source licenses</string>
+</resources>

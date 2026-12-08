@@ -5,6 +5,7 @@ import android.content.Intent
 import androidx.core.content.pm.ShortcutInfoCompat
 import androidx.core.content.pm.ShortcutManagerCompat
 import androidx.core.graphics.drawable.IconCompat
+import kr.yeoreogae.R
 import kr.yeoreogae.data.Icons
 import kr.yeoreogae.data.Space
 
@@ -44,7 +45,7 @@ object Shortcuts {
 
     fun remove(context: Context, space: Space) {
         runCatching {
-            ShortcutManagerCompat.disableShortcuts(context, listOf(id(space)), "삭제된 공간이에요")
+            ShortcutManagerCompat.disableShortcuts(context, listOf(id(space)), context.getString(R.string.shortcut_space_deleted))
             ShortcutManagerCompat.removeLongLivedShortcuts(context, listOf(id(space)))
         }
     }

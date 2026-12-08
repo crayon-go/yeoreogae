@@ -90,6 +90,7 @@
         android:icon="@mipmap/ic_launcher"
         android:roundIcon="@mipmap/ic_launcher"
         android:label="@string/app_name"
+        android:localeConfig="@xml/locales_config"
         android:supportsRtl="true"
         android:theme="@style/Theme.Yeoreogae">
 
@@ -134,7 +135,7 @@
             android:name=".link.LinkOpenActivity"
             android:excludeFromRecents="true"
             android:exported="true"
-            android:label="공간에서 열기"
+            android:label="@string/link_open_label"
             android:taskAffinity=""
             android:theme="@style/Theme.Yeoreogae.Transparent">
             <intent-filter>

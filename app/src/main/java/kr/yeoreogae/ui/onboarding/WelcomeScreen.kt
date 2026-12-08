@@ -36,6 +36,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import kr.yeoreogae.R
@@ -54,16 +55,16 @@ fun WelcomeScreen(onStart: () -> Unit) {
         Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(horizontal = 28.dp)) {
             VSpace(36.dp)
             Image(painterResource(R.drawable.ic_logo_foreground), null, Modifier.size(120.dp).padding(end = 8.dp))
-            Text("앱 하나를\n여러 개처럼 쓰세요", style = Yt.Display.copy(lineHeight = Yt.Display.fontSize * 1.25))
+            Text(stringResource(R.string.welcome_headline), style = Yt.Display.copy(lineHeight = Yt.Display.fontSize * 1.25))
             VSpace(12.dp)
-            Text("업무용·개인용 계정을 오갈 때마다 로그아웃할 필요가 없어요.", style = Yt.BodySub)
+            Text(stringResource(R.string.welcome_subtitle), style = Yt.BodySub)
             VSpace(32.dp)
-            Feature(Icons.Rounded.PersonAddAlt, "공간마다 따로 로그인", "같은 앱을 여러 개 만들고, 공간마다 다른 계정으로 써요.")
-            Feature(Icons.Rounded.Lock, "데이터는 서로 섞이지 않아요", "원본 앱과 다른 공간의 로그인·데이터는 그대로예요.")
+            Feature(Icons.Rounded.PersonAddAlt, stringResource(R.string.welcome_feature_login_title), stringResource(R.string.welcome_feature_login_body))
+            Feature(Icons.Rounded.Lock, stringResource(R.string.welcome_feature_data_title), stringResource(R.string.welcome_feature_data_body))
             Feature(
-                Icons.Rounded.PhoneAndroid, "이 기기 안에만 저장",
-                if (AdFree.isPersonalBuild) "회원가입·광고·통계 없이, 정보를 밖으로 보내지 않아요."
-                else "회원가입·통계 없이, 공간의 데이터는 밖으로 보내지 않아요.",
+                Icons.Rounded.PhoneAndroid, stringResource(R.string.welcome_feature_local_title),
+                if (AdFree.isPersonalBuild) stringResource(R.string.welcome_feature_local_body_personal)
+                else stringResource(R.string.welcome_feature_local_body),
             )
             VSpace(8.dp)
             Column(Modifier.fillMaxWidth().clip(Ys.Card).background(Yc.Card)) {
@@ -71,17 +72,17 @@ fun WelcomeScreen(onStart: () -> Unit) {
                     Modifier.fillMaxWidth().clickable { showNotes = !showNotes }.padding(18.dp),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    Text("시작하기 전에 알아 둘 점", style = Yt.Body.copy(fontWeight = FontWeight.SemiBold), modifier = Modifier.weight(1f))
+                    Text(stringResource(R.string.welcome_notes_title), style = Yt.Body.copy(fontWeight = FontWeight.SemiBold), modifier = Modifier.weight(1f))
                     Icon(if (showNotes) Icons.Rounded.ExpandLess else Icons.Rounded.ExpandMore, null, tint = Yc.Sub)
                 }
                 AnimatedVisibility(showNotes) {
                     Column(Modifier.padding(start = 18.dp, end = 18.dp, bottom = 18.dp)) {
                         listOfNotNull(
-                            "폰에 이미 설치된 앱만 공간에 넣을 수 있어요. 앱을 새로 내려받지 않아요.",
-                            "공간에서 쓰는 앱의 이용약관은 그대로 적용돼요.",
-                            "일부 앱이나 기능(다른 앱을 거치는 로그인, 알림 등)은 공간에서 동작하지 않을 수 있어요.",
-                            "공간 안의 앱이 카메라·위치 등을 쓰려 하면 '여러개' 이름으로 허용 창이 떠요. 믿을 수 있는 앱만 넣어 주세요.",
-                            if (!AdFree.isPersonalBuild) "공간은 무료로 만들 수 있고, 공간을 열 때 광고가 한 번 나와요." else null,
+                            stringResource(R.string.welcome_note_installed_only),
+                            stringResource(R.string.welcome_note_terms),
+                            stringResource(R.string.welcome_note_limits),
+                            stringResource(R.string.welcome_note_permissions, stringResource(R.string.app_name)),
+                            if (!AdFree.isPersonalBuild) stringResource(R.string.welcome_note_ads) else null,
                         ).forEach {
                             Row(Modifier.padding(vertical = 4.dp)) {
                                 Text("·", style = Yt.BodySub, modifier = Modifier.width(14.dp))
@@ -94,10 +95,10 @@ fun WelcomeScreen(onStart: () -> Unit) {
             VSpace(24.dp)
         }
         Column(Modifier.padding(horizontal = 20.dp, vertical = 16.dp)) {
-            PrimaryButton("동의하고 시작하기", onClick = onStart)
+            PrimaryButton(stringResource(R.string.welcome_agree_start), onClick = onStart)
             VSpace(8.dp)
             Text(
-                "시작하면 이용약관과 개인정보처리방침에 동의하게 돼요. (설정 > 정보에서 볼 수 있어요)",
+                stringResource(R.string.welcome_consent),
                 style = Yt.Caption,
                 modifier = Modifier.fillMaxWidth().padding(horizontal = 8.dp),
             )

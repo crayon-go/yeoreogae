@@ -27,10 +27,12 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import java.io.File
 import kotlinx.coroutines.launch
+import kr.yeoreogae.R
 import kr.yeoreogae.support.ErrorLog
 import kr.yeoreogae.ui.theme.Yc
 import kr.yeoreogae.ui.theme.Ys
@@ -49,33 +51,32 @@ fun ErrorLogDialog(onDismiss: () -> Unit) {
     }
     Dialog(onDismissRequest = onDismiss) {
         Column(Modifier.fillMaxWidth().clip(Ys.Card).background(Yc.Card).padding(24.dp)) {
-            Text("오류 기록 보내기", style = Yt.Title)
+            Text(stringResource(R.string.errlog_title), style = Yt.Title)
             VSpace(12.dp)
             val f = file
             when {
-                failed -> Text("오류 기록을 만들지 못했어요. 잠시 후 다시 시도해 주세요.", style = Yt.BodySub)
+                failed -> Text(stringResource(R.string.errlog_build_failed), style = Yt.BodySub)
                 f == null -> Row(verticalAlignment = Alignment.CenterVertically) {
                     CircularProgressIndicator(Modifier.size(22.dp), color = Yc.Brand, strokeWidth = 3.dp)
                     Spacer(Modifier.width(14.dp))
-                    Text("기록을 모으는 중이에요…", style = Yt.Body)
+                    Text(stringResource(R.string.errlog_collecting), style = Yt.Body)
                 }
                 else -> {
                     Text(
-                        "기록 파일이 준비됐어요 (${Formatter.formatShortFileSize(ctx, f.length())}). " +
-                            "공간 안 앱들의 최근 실행 기록이 들어 있으니 믿을 수 있는 곳에만 보내 주세요.",
+                        stringResource(R.string.errlog_ready, Formatter.formatShortFileSize(ctx, f.length())),
                         style = Yt.BodySub,
                     )
                     VSpace(18.dp)
-                    PrimaryButton("카카오톡·메일로 공유하기", icon = Icons.Outlined.Share) {
+                    PrimaryButton(stringResource(R.string.errlog_share), icon = Icons.Outlined.Share) {
                         runCatching { ctx.startActivity(ErrorLog.shareIntent(ctx, f)) }
-                            .onFailure { Toast.makeText(ctx, "공유할 앱을 열지 못했어요. '휴대폰에 저장'을 써 주세요.", Toast.LENGTH_LONG).show() }
+                            .onFailure { Toast.makeText(ctx, ctx.getString(R.string.errlog_share_failed), Toast.LENGTH_LONG).show() }
                         onDismiss()
                     }
                     VSpace(10.dp)
-                    SecondaryButton("휴대폰에 저장") {
+                    SecondaryButton(stringResource(R.string.errlog_save)) {
                         scope.launch {
                             val where = ErrorLog.saveToDownloads(ctx, f)
-                            Toast.makeText(ctx, where?.let { "저장했어요: $it" } ?: "저장하지 못했어요", Toast.LENGTH_LONG).show()
+                            Toast.makeText(ctx, where?.let { ctx.getString(R.string.errlog_saved, it) } ?: ctx.getString(R.string.errlog_save_failed), Toast.LENGTH_LONG).show()
                             onDismiss()
                         }
                     }
@@ -83,7 +84,7 @@ fun ErrorLogDialog(onDismiss: () -> Unit) {
             }
             VSpace(12.dp)
             Text(
-                "닫기",
+                stringResource(R.string.common_close),
                 style = Yt.Body.copy(color = Yc.Sub),
                 modifier = Modifier.align(Alignment.CenterHorizontally).clip(Ys.Pill)
                     .clickable(onClick = onDismiss).padding(horizontal = 16.dp, vertical = 8.dp),
