@@ -95,6 +95,14 @@
 | 앱 정보 및 성능 › 진단 | 예 | 예(Google AdMob) | 광고, 분석, 사기 방지 | 필수 |
 | 기기 또는 기타 ID(광고 ID) | 예 | 예(Google AdMob) | 광고, 분석, 사기 방지 | 필수 |
 
+## 출시 노트 1.4.2 (16) — 초안
+
+```text
+• 영어를 지원해요. 폰 언어가 한국어가 아니면 영어로 보여요.
+• 공간 안 앱의 음악·동영상 재생과 파일 업로드·다운로드가 화면을 꺼도 계속돼요 (알림에 '여러개'로 표시).
+• 공간 앱이 꺼진 뒤 최근 앱에서 다시 열 때 카카오톡이 꺼지던 문제를 고쳤어요.
+```
+
 ## 출시 노트 1.4.1 (15)
 
 ```text
@@ -163,6 +171,14 @@ Yeoreogae runs apps installed on your phone separately in "spaces". Each space k
 · Some apps may not work perfectly in a space. Some features, such as sign-in through another app, push notifications, and file sharing, may be limited.
 · Apps that require a secure environment (banking and authentication apps, etc.) cannot be opened in a space.
 · The terms of service of each app you use in a space still apply, and Yeoreogae is not affiliated with the operators of those apps.
+```
+
+### Release notes 1.4.2 (16) — draft
+
+```text
+• English is now supported. If your phone isn't set to Korean, the app shows in English.
+• Music and video playback and file uploads/downloads in spaces now keep going with the screen off (shown as 'Yeoreogae' in notifications).
+• Fixed KakaoTalk closing when reopened from recent apps after it was stopped.
 ```
 
 ### Release notes 1.4.1 (15) (293/500)

@@ -39,9 +39,11 @@
     <uses-permission android:name="android.permission.POST_PROMOTED_NOTIFICATIONS" />
     <uses-permission android:name="com.android.launcher.permission.INSTALL_SHORTCUT" />
 
-    <!-- 포그라운드 서비스 종류 권한(DATA_SYNC·MEDIA_PLAYBACK 등)은 엔진이 공간 안 앱의 포그라운드 서비스를
-         지원할 때 다시 넣는다 (Play '포그라운드 서비스 권한' 신고 필요). engine/Bcore AndroidManifest 참고 -->
+    <!-- 공간 안 앱의 포그라운드 서비스: 음악·동영상 백그라운드 재생, 파일 업로드·다운로드
+         (Play '포그라운드 서비스 권한' 신고: store/PLAY_CONSOLE.md). 다른 종류는 선언하지 않는다 -->
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
 
     <!-- 블루투스·주변 기기 -->
     <uses-permission android:name="android.permission.BLUETOOTH" android:maxSdkVersion="30" />

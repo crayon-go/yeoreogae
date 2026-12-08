@@ -16,6 +16,32 @@ import top.niunaijun.blackbox.utils.compat.BuildCompat;
 public class ProxyService extends Service {
     public static final String TAG = "StubService";
 
+    /** [여러개 수정] 이 공간 프로세스의 스텁 서비스 (공간 앱 서비스의 포그라운드를 대신 맡는다, ServiceForeground) */
+    private static volatile ProxyService sCurrent;
+
+    public static ProxyService current() {
+        return sCurrent;
+    }
+
+    @Override
+    public void onCreate() {
+        super.onCreate();
+        sCurrent = this;
+    }
+
+    /** Android 15+ 데이터 동기화 시간 한도: 시스템이 정한 시간 안에 포그라운드를 내려야 앱이 죽지 않는다 */
+    @Override
+    public void onTimeout(int startId, int fgsType) {
+        stopForeground(STOP_FOREGROUND_REMOVE);
+        top.niunaijun.blackbox.app.dispatcher.ServiceForeground.onStubStopped();
+    }
+
+    @Override
+    public void onTimeout(int startId) {
+        stopForeground(STOP_FOREGROUND_REMOVE);
+        top.niunaijun.blackbox.app.dispatcher.ServiceForeground.onStubStopped();
+    }
+
     @Nullable
     @Override
     public IBinder onBind(Intent intent) {
@@ -32,6 +58,8 @@ public class ProxyService extends Service {
     public void onDestroy() {
         super.onDestroy();
         AppServiceDispatcher.get().onDestroy();
+        top.niunaijun.blackbox.app.dispatcher.ServiceForeground.onStubStopped();
+        if (sCurrent == this) sCurrent = null;
     }
 
     @Override

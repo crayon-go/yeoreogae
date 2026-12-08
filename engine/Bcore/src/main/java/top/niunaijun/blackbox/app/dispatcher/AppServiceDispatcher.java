@@ -96,6 +96,7 @@ public class AppServiceDispatcher {
             for (ServiceRecord record : mService.values()) {
                 try {
                     record.getService().onDestroy();
+                    ServiceForeground.onServiceGone(record.getService());
                 } catch (Throwable e) {
                     e.printStackTrace();
                 }
@@ -169,6 +170,7 @@ public class AppServiceDispatcher {
                 boolean b = service.onUnbind(intent);
                 if (destroy) {
                     service.onDestroy();
+                    ServiceForeground.onServiceGone(service);
                     BlackBoxCore.getBActivityManager().onServiceDestroy(proxyIntent, BlackBoxCore.getUserId());
                     mService.remove(new Intent.FilterComparison(intent));
                 }
@@ -199,7 +201,10 @@ public class AppServiceDispatcher {
             boolean destroy = record.getStartId() > 0;
             try {
                 if (destroy) {
-                    mHandler.post(() -> record.getService().onDestroy());
+                    mHandler.post(() -> {
+                        record.getService().onDestroy();
+                        ServiceForeground.onServiceGone(record.getService());
+                    });
                     BlackBoxCore.getBActivityManager().onServiceDestroy(intent, BlackBoxCore.getUserId());
                     mService.remove(new Intent.FilterComparison(intent));
                 }

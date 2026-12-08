@@ -815,11 +815,16 @@ public class IActivityManagerProxy extends ClassInvocationStub {
     public static class setServiceForeground extends MethodHook {
         @Override
         protected Object hook(Object who, Method method, Object[] args) throws Throwable {
-            
-            
+            // [여러개 수정] 스텁 서비스 자신의 호출(ServiceForeground 가 부름)은 그대로, 공간 앱 서비스는 스텁으로 잇는다
+            if (top.niunaijun.blackbox.app.dispatcher.ServiceForeground.isInside()) {
+                return method.invoke(who, args);
+            }
+            if (top.niunaijun.blackbox.app.dispatcher.ServiceForeground.handle(args)) {
+                return null;
+            }
             for (int i = args.length - 1; i >= 0; i--) {
                 if (args[i] instanceof Integer) {
-                    args[i] = 0; 
+                    args[i] = 0;
                     break;
                 }
             }
