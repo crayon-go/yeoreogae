@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- 기본(영어). 한국어는 values-ko/ 에 같은 키로 둔다. tools/i18n-check.sh 로 키 짝을 확인 -->
 <resources>
-    <string name="app_name">Yeoreogae</string>
+    <string name="app_name">Multi Apps</string>
     <string name="link_open_label">Open in a space</string>
 </resources>

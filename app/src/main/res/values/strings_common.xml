@@ -41,7 +41,7 @@
     <string name="errlog_save">Save to phone</string>
     <string name="errlog_saved">Saved: %1$s</string>
     <string name="errlog_save_failed">Couldn\'t save</string>
-    <string name="errlog_email_subject">Yeoreogae error log</string>
+    <string name="errlog_email_subject">Multi Apps error log</string>
     <string name="errlog_saved_path">My Files → Downloads → %1$s</string>
 
     <!-- ads/RewardOffer.kt -->

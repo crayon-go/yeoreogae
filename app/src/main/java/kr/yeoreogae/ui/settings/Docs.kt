@@ -130,7 +130,7 @@ object Docs {
         This is an English translation. If there is any difference, the Korean version prevails.
 
         Article 1 (Purpose)
-        These Terms set out the conditions and procedures for using 'Yeoreogae' (the "App").
+        These Terms set out the conditions and procedures for using 'Multi Apps' (the "App").
 
         Article 2 (Service)
         The App is a tool that lets you run apps already installed on your device separately in "spaces". The App does not download or install other apps.
@@ -165,7 +165,7 @@ object Docs {
     private val PRIVACY_EN = """
         This is an English translation. If there is any difference, the Korean version prevails.
 
-        The operator of 'Yeoreogae' (the "App") does not collect users' personal information. However, the advertising SDK (Google AdMob) included in the App downloaded from Google Play directly collects the information described in Section 3 below.
+        The operator of 'Multi Apps' (the "App") does not collect users' personal information. However, the advertising SDK (Google AdMob) included in the App downloaded from Google Play directly collects the information described in Section 3 below.
 
         1. Information collected by the operator
         The App has no account sign-up or usage statistics features, and the App does not send any personal information to the operator's servers. The operator does not operate any servers.
@@ -178,16 +178,16 @@ object Docs {
         3. Advertising and behavioral information
         The App downloaded from Google Play shows Google AdMob ads when you open a space, at the bottom of App screens, and in rewarded ads that you choose to watch. AdMob, which is included in the App, directly collects the advertising ID, IP address and the approximate location estimated from it, device and app information, and ad interactions for ad delivery and measurement and for personalized ads, and sends them to Google LLC (USA). The operator does not separately receive or store this information.
         For details, please see the Google Privacy Policy (https://policies.google.com/privacy). You can reset or delete your advertising ID in your device settings. Users in regions where consent is required, such as the European Economic Area and the United Kingdom, are separately asked for consent to personalized ads and can change their choice at any time under 'Ad privacy settings' in Settings.
-        Yeoreogae ads are not shown in apps running inside a space, and AdMob does not see the screens or data of apps inside a space.
+        Multi Apps ads are not shown in apps running inside a space, and AdMob does not see the screens or data of apps inside a space.
 
         4. Error logs
         When you tap 'Send error log', a file containing recent run logs is created on the device. This file leaves the device only when you share it with an app you choose yourself (email, messenger, etc.) or tap 'Save to phone'. Logs received by the operator are used only to resolve the problem and are deleted once it is resolved.
 
         5. Permissions
         • View installed apps: Used to show the list of apps you can add to a space; only launchable apps are queried.
-        • Camera, microphone, location, contacts, etc.: When an app inside a space requests these, a permission dialog appears under the name 'Yeoreogae'. You decide whether to allow it, and Yeoreogae itself does not collect information through these permissions.
+        • Camera, microphone, location, contacts, etc.: When an app inside a space requests these, a permission dialog appears under the name 'Multi Apps'. You decide whether to allow it, and Multi Apps itself does not collect information through these permissions.
         • Notifications: Used to show notifications from apps inside spaces.
-        • Biometric authentication: When you open a locked space, it is verified with your phone's fingerprint or face recognition or screen lock. Authentication is handled by the phone; Yeoreogae receives only the verification result and does not receive biometric information.
+        • Biometric authentication: When you open a locked space, it is verified with your phone's fingerprint or face recognition or screen lock. Authentication is handled by the phone; Multi Apps receives only the verification result and does not receive biometric information.
 
         6. Apps inside spaces
         Each app run in a space processes information according to that app's own privacy policy.
@@ -201,12 +201,12 @@ object Docs {
     private val OPEN_SOURCE_EN = """
         This is an English translation. If there is any difference, the Korean version prevails.
 
-        Yeoreogae uses the following open source software.
+        Multi Apps uses the following open source software.
 
         ■ BlackBox / NewBlackbox / BlackBox Reborn (space engine)
         Copyright niunaijun, ALEX5402, fdavids77 and other contributors
         Apache License 2.0
-        Used by Yeoreogae with some modifications (such as removing external log transmission).
+        Used by Multi Apps with some modifications (such as removing external log transmission).
 
         ■ Dobby, xDL (native hooking libraries inside the engine)
         Apache License 2.0 / MIT License

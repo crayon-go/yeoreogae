@@ -125,10 +125,10 @@
 Play Console → 스토어 등록정보 → 번역 추가 → English (United States) en-US. 내용은 위 한국어 등록정보와 같게 유지한다(지원하지 않는 앱, 광고, 앱 자체의 개인정보 수집 없음 등).
 영어 개인정보처리방침: `https://crayon-go.github.io/yeoreogae-docs/privacy-en.html` (게시 후)
 
-### App name (29/30)
+### App name (30/30)
 
 ```text
-Yeoreogae - Multiple Accounts
+Multi Apps - Multiple Accounts
 ```
 
 ### Short description (80/80)
@@ -142,7 +142,7 @@ Run the same app in separate spaces. Switch work & personal accounts, no logout.
 ```text
 One app, many accounts. Use each one in its own space.
 
-Yeoreogae runs apps installed on your phone separately in "spaces". Each space keeps its own sign-in and data, so you don't have to log out every time you switch between your work and personal accounts.
+Multi Apps runs apps installed on your phone separately in "spaces". Each space keeps its own sign-in and data, so you don't have to log out every time you switch between your work and personal accounts.
 
 ■ Key features
 · Grouped by app — spaces of the same app are gathered on one card.
@@ -164,21 +164,23 @@ Yeoreogae runs apps installed on your phone separately in "spaces". Each space k
 ■ Privacy and data
 · There is no sign-up or usage statistics feature, and the operator does not collect personal information. Ads are shown by Google AdMob, which collects the advertising ID and other data (see the Privacy Policy).
 · Space data is kept only in protected storage on this device and is deleted when you delete the space.
-· All spaces run inside Yeoreogae, so please only put apps you trust into a space.
+· All spaces run inside Multi Apps, so please only put apps you trust into a space.
 
 ■ Good to know
-· Yeoreogae only uses apps that are already installed; it does not download or install apps.
+· Multi Apps only uses apps that are already installed; it does not download or install apps.
 · Some apps may not work perfectly in a space. Some features, such as sign-in through another app, push notifications, and file sharing, may be limited.
 · Apps that require a secure environment (banking and authentication apps, etc.) cannot be opened in a space.
-· The terms of service of each app you use in a space still apply, and Yeoreogae is not affiliated with the operators of those apps.
+· The terms of service of each app you use in a space still apply, and Multi Apps is not affiliated with the operators of those apps.
 ```
 
 ### Release notes 1.4.2 (16) — draft
 
 ```text
 • English is now supported. If your phone isn't set to Korean, the app shows in English.
-• Music and video playback and file uploads/downloads in spaces now keep going with the screen off (shown as 'Yeoreogae' in notifications).
+• Music and video playback and file uploads/downloads in spaces now keep going with the screen off (shown as 'Multi Apps' in notifications).
 • Fixed KakaoTalk closing when reopened from recent apps after it was stopped.
+• Kakao account sign-in now works inside a space (web sign-in opens in an in-app window and returns to the space).
+• In English, the app is now called 'Multi Apps'.
 ```
 
 ### Release notes 1.4.1 (15) (293/500)

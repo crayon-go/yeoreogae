@@ -16,7 +16,7 @@ PAGE = """<!doctype html><html lang="{lang}"><head><meta charset="utf-8"><meta n
 h1{{color:#6a4df4}}pre{{white-space:pre-wrap;font-family:inherit;background:#fff;padding:24px;border-radius:16px}}a{{color:#6a4df4}}</style></head>
 <body>{alt}<h1>{title}</h1><pre>{body}</pre><p><a href="index.html">{home}</a></p></body></html>"""
 KO = dict(lang="ko", app="여러개", home="여러개 문서 목록")
-EN = dict(lang="en", app="Yeoreogae", home="Yeoreogae documents")
+EN = dict(lang="en", app="Multi Apps", home="Multi Apps documents")
 def alt(href, label, lang):
     return f'<p><a href="{href}" hreflang="{lang}" lang="{lang}">{label}</a></p>'
 for base, name, ko_title, en_title in (("privacy", "PRIVACY", "개인정보처리방침", "Privacy Policy"), ("terms", "TERMS", "이용약관", "Terms of Service")):
@@ -27,6 +27,6 @@ for base, name, ko_title, en_title in (("privacy", "PRIVACY", "개인정보처�
 open(f"{out}/index.html", "w", encoding="utf-8").write(
     PAGE.format(title="여러개", body="", alt="", **KO).replace("<pre></pre>",
     '<p>앱 하나를 여러 계정으로 따로 쓰는 안드로이드 앱</p><ul><li><a href="privacy.html">개인정보처리방침</a></li><li><a href="terms.html">이용약관</a></li></ul>'
-    '<p lang="en">Yeoreogae (English): <a href="privacy-en.html">Privacy Policy</a> · <a href="terms-en.html">Terms of Service</a></p>'
+    '<p lang="en">Multi Apps (English): <a href="privacy-en.html">Privacy Policy</a> · <a href="terms-en.html">Terms of Service</a></p>'
     f'<p>문의: {consts["EMAIL"]} · 운영자: {consts["DEVELOPER"]}</p>'))
 print("ok")
