@@ -3,7 +3,7 @@
 - 패키지: `com.mintchoco.yeoreogae`
 - 업로드 파일: `app/build/outputs/bundle/playRelease/yeoreogae-play-release.aab` (`./gradlew :app:bundlePlayRelease`)
 - 버전: 1.4.1 (15)
-- 이미지: `store/app_icon_512.png`, `store/feature_graphic_1024x500.png`, `store/screenshots/01~05_*.png` (1080x1920)
+- 이미지: `store/app_icon_512.png`, `store/feature_graphic_1024x500.png`(ko) / `store/feature_graphic_1024x500_en.png`(en), `store/screenshots/01~05_*.png`(ko) / `store/screenshots/en/`(en) (1080x1920). 만들기: `tools/store/make_graphics.py store`, `tools/store/make_screenshots.py`
 - 개인정보처리방침 URL: (GitHub Pages 에 올린 뒤 채우기) `https://crayon-go.github.io/yeoreogae-docs/privacy.html`
 
 ## 스토어 등록정보

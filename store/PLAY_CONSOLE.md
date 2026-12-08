@@ -99,6 +99,10 @@ Play Console → 정책 → **앱 콘텐츠** 에서 아래처럼 답한다. 근
 - 국가: 프로덕션 출시 때 '모든 국가'로 넓힌다 (지금 비공개 테스트는 대한민국).
 - AdMob 개인정보 보호 및 메시지: **EU(EEA·영국·스위스) GDPR 동의 메시지**와 **미국 주 규정 메시지** 게시함. 앱의 UMP 가 지역에 맞게 띄우고, 설정의 '개인정보 보호 옵션'에서 다시 열 수 있음.
 - 영어 개인정보처리방침·약관: `https://crayon-go.github.io/yeoreogae-docs/privacy-en.html`, `terms-en.html` (한국어 페이지 위에 English 링크).
+- **2026-12-08 스토어 등록정보 임시 저장 (검토 전송 전)**: 기본 언어 en-US 로 바꿈, ko-KR 은 번역.
+  - en-US: 이름·설명(listing.md English), 스크린샷 `en_01~05`, 그래픽 이미지 `feature_graphic_1024x500_en.png`, 아이콘은 같은 `app_icon_512.png` (기본 언어는 아이콘을 직접 연결해야 오류가 안 남)
+  - ko-KR: 설명을 광고 버전으로 고침 — **그때까지 게시 중이던 한국어 설명이 '영구 이용권·광고 없음' 옛 문구였음**. 스크린샷 05 를 `ko_05_welcome_v2.png` 로 교체
+  - 화면 팁: 애셋 라이브러리에서 고른 뒤 '등록정보에 연결' 버튼으로 붙임(드래그 안 됨). 붙인 순서대로 놓임
 - 해외 앱(WhatsApp, Instagram, Facebook, Messenger, Telegram, Snapchat, Discord, TikTok) 공간 호환은 하나씩 시험해 `tools/compat/RESULTS.md` 에 쌓는다.
 
 ## 진행 상황 (2026-12-06)
