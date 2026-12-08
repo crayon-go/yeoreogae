@@ -109,12 +109,10 @@ public class ServiceConnectionDelegate extends IServiceConnection.Stub {
                 name = ComponentName.CREATOR.createFromParcel(data);
             }
             IBinder service = data.readStrongBinder();
-            // Read and discard IBinderSession (it extends IBinder internally)
-            if (data.dataAvail() > 4) { // more than a boolean left → session IBinder present
-                data.readStrongBinder();
-            }
+            // IBinderSession (IBinder 를 상속). 원래 연결에 그대로 넘긴다
+            IBinder session = data.dataAvail() > 4 ? data.readStrongBinder() : null;
             boolean dead = data.readBoolean();
-            this.connected(name, service, dead);
+            deliver(name, service, session, dead);
             if (reply != null) reply.writeNoException();
             return true;
         }
@@ -122,19 +120,42 @@ public class ServiceConnectionDelegate extends IServiceConnection.Stub {
     }
 
     public void connected(ComponentName name, IBinder service, boolean dead) throws RemoteException {
+        deliver(name, service, null, dead);
+    }
+
+    private void deliver(ComponentName name, IBinder service, IBinder session, boolean dead) throws RemoteException {
+        ComponentName target = name;
         if (mGms) {
             if (service != null) service = GmsBrokerBinder.wrap(service);
-            if (BuildCompat.isOreo()) {
-                BRIServiceConnectionO.get(mConn).connected(name, service, dead);
-            } else {
-                mConn.connected(name, service);
+        } else {
+            target = mComponentName;
+        }
+        if (Build.VERSION.SDK_INT >= 37) {
+            // [여러개 수정] Android 17 은 connected(name, service, session, dead) 4개 인자라 예전 3개 인자 리플렉션 호출이
+            // 조용히 실패해 공간 안의 bindService 가 영영 연결되지 않았다 (카카오 계정 로그인 창이 빈 채로 멈춤).
+            // 새 형식 그대로 원래 연결에 보낸다.
+            Parcel p = Parcel.obtain();
+            try {
+                p.writeInterfaceToken(DESCRIPTOR);
+                if (target != null) {
+                    p.writeInt(1);
+                    target.writeToParcel(p, 0);
+                } else {
+                    p.writeInt(0);
+                }
+                p.writeStrongBinder(service);
+                p.writeStrongBinder(session);
+                p.writeBoolean(dead);
+                mConn.asBinder().transact(IBinder.FIRST_CALL_TRANSACTION, p, null, IBinder.FLAG_ONEWAY);
+            } finally {
+                p.recycle();
             }
             return;
         }
         if (BuildCompat.isOreo()) {
-            BRIServiceConnectionO.get(mConn).connected(mComponentName, service, dead);
+            BRIServiceConnectionO.get(mConn).connected(target, service, dead);
         } else {
-            mConn.connected(name, service);
+            mConn.connected(target, service);
         }
     }
 }
