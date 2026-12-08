@@ -2,7 +2,7 @@
 
 - 패키지: `com.mintchoco.yeoreogae`
 - 업로드 파일: `app/build/outputs/bundle/playRelease/yeoreogae-play-release.aab` (`./gradlew :app:bundlePlayRelease`)
-- 버전: 1.4.0 (14)
+- 버전: 1.4.1 (15)
 - 이미지: `store/app_icon_512.png`, `store/feature_graphic_1024x500.png`, `store/screenshots/01~05_*.png` (1080x1920)
 - 개인정보처리방침 URL: (GitHub Pages 에 올린 뒤 채우기) `https://crayon-go.github.io/yeoreogae-docs/privacy.html`
 
@@ -94,6 +94,15 @@
 | 앱 활동 › 앱 상호작용(광고 상호작용) | 예 | 예(Google AdMob) | 광고, 분석, 사기 방지 | 필수 |
 | 앱 정보 및 성능 › 진단 | 예 | 예(Google AdMob) | 광고, 분석, 사기 방지 | 필수 |
 | 기기 또는 기타 ID(광고 ID) | 예 | 예(Google AdMob) | 광고, 분석, 사기 방지 | 필수 |
+
+## 출시 노트 1.4.1 (15)
+
+```text
+• 공간 잠금: 공간 옆 ⋯ → '잠금 켜기'로 지문이나 화면 잠금을 해야 열리게 할 수 있어요.
+• 카카오톡·X·쿠팡이 공간에서 바로 꺼지던 문제를 고쳤어요.
+• 공간 앱의 백그라운드 동기화가 Android 14 이상에서 다시 돌아요.
+• 공간이 갑자기 모두 멈추던 문제를 고쳤어요.
+```
 
 ## 출시 노트 1.4.0 (14)
 

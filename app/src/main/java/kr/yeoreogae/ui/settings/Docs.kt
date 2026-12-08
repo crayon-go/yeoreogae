@@ -84,7 +84,7 @@ object Docs {
         7. 문의
         개인정보 관련 문의: $EMAIL (운영자: $DEVELOPER)
 
-        시행일: 2026년 12월 7일
+        시행일: 2026년 12월 8일
     """.trimIndent()
 
     private val OPEN_SOURCE = """
