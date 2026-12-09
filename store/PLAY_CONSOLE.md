@@ -99,7 +99,7 @@ Play Console → 정책 → **앱 콘텐츠** 에서 아래처럼 답한다. 근
 - 국가: 프로덕션 출시 때 '모든 국가'로 넓힌다 (지금 비공개 테스트는 대한민국).
 - AdMob 개인정보 보호 및 메시지: **EU(EEA·영국·스위스) GDPR 동의 메시지**와 **미국 주 규정 메시지** 게시함. 앱의 UMP 가 지역에 맞게 띄우고, 설정의 '개인정보 보호 옵션'에서 다시 열 수 있음.
 - 영어 개인정보처리방침·약관: `https://crayon-go.github.io/yeoreogae-docs/privacy-en.html`, `terms-en.html` (한국어 페이지 위에 English 링크).
-- **2026-12-09 스토어 등록정보 번역 15개 임시 저장 (검토 전송 전)** — ja-JP, zh-TW, zh-HK(zh-TW 문구), es-419, es-ES·es-US(es-419 문구), pt-BR, de-DE, fr-FR, it-IT, ru-RU, id, vi, th, tr-TR.
+- **2026-12-09 스토어 등록정보 번역 15개 검토 전송 (제출 7, 사용자 '지금 보내자')** — AI 애셋 선언 '라벨 지정 안 함'. 언어 — ja-JP, zh-TW, zh-HK(zh-TW 문구), es-419, es-ES·es-US(es-419 문구), pt-BR, de-DE, fr-FR, it-IT, ru-RU, id, vi, th, tr-TR.
   - 언어마다 이름·간단한·자세한 설명(`store/i18n/<코드>.json`), 휴대전화 스크린샷 5장(`store/screenshots/<코드>/`, 업로드용 이름 `tools/screenshots/upload/<코드>_0N_*.png`). 그래픽 이미지·아이콘은 기본 언어(en-US) 것을 따름
   - 넣는 방법: `python3 -I tools/store/console/make_fill_scripts.py` → `fill_<코드>.js` 를 Playwright `browser_run_code` 로 실행(스토어 등록정보 화면에서). 새로고침 뒤 15개 모두 5장 순서 확인함
 - **2026-12-09 11:01 스토어 등록정보 검토 전송 (제출 6, 사용자 '전송하자')** — 변경 5개: en-US 추가, 기본 언어 ko→en-US, ko 간단한·자세한 설명, ko 스크린샷. AI 애셋 선언: 라벨 지정 안 함(스크립트로 만든 실제 화면).
