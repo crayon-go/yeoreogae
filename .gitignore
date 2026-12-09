@@ -42,3 +42,6 @@ tools/compat/bugreport/
 tools/compat/shots/
 tools/compat/*.log
 tools/compat/*.txt
+
+# Console 채우기 스크립트 결과물 (make_fill_scripts.py 로 다시 만듦, 절대 경로가 들어감)
+tools/store/console/fill_*.js

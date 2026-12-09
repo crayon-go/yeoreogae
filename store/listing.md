@@ -121,6 +121,12 @@
 • 광고를 한 번 끝까지 보면 10분 동안 공간을 광고 없이 열 수 있어요.
 ```
 
+## 다른 언어 (2026-12-09)
+
+- 앱 화면: 영어(기본)·한국어 + 일본어, 중국어 번체, 스페인어, 포르투갈어(브라질), 독일어, 프랑스어, 이탈리아어, 러시아어, 인도네시아어, 베트남어, 태국어, 튀르키예어 (`app/src/main/res/values-*`, 검사 `tools/i18n-verify.py`). 약관·개인정보처리방침 본문은 한국어 밖에서는 영어
+- 스토어 문구·스크린샷 문구·1.4.2 출시 노트: `store/i18n/<코드>.json` (번역 기준 `store/i18n/BRIEF.md`). 스크린샷: `tools/store/capture_raw.py` → `tools/store/make_screenshots.py raw-<코드> <코드> <코드>`
+- Console 등록정보 번역 15개(zh-HK 는 zh-TW, es-ES·es-US 는 es-419 문구): `tools/store/console/`
+
 ## English listing
 
 Play Console → 스토어 등록정보 → 번역 추가 → English (United States) en-US. 내용은 위 한국어 등록정보와 같게 유지한다(지원하지 않는 앱, 광고, 앱 자체의 개인정보 수집 없음 등).
