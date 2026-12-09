@@ -134,4 +134,4 @@
 | Facebook (com.facebook.katana) | 첫 화면(Join Facebook) 정상 |
 | Messenger (com.facebook.orca) | **고침**: 시작하자마자 꺼짐 → 원인 Credential Manager `getCredential` 이 `CREDENTIAL_MANAGER_SET_ALLOWED_PROVIDERS` 없다고 SecurityException. 메신저는 자기 매니페스트에 이 권한(normal)을 넣어 쓰는데 여러개엔 없었음 → 여러개 매니페스트에 추가 → 로그인 화면 정상 |
 | Snapchat (com.snapchat.android) | 첫 화면(Continue with Google / Sign Up / Log In) 정상 |
-| TikTok (한국: com.ss.android.ugc.trill) | Play 에서 내려받는 중 (com.zhiliaoapp.musically 는 한국 스토어에 없음) |
+| TikTok (한국: com.ss.android.ugc.trill) | 미시험: 에뮬레이터 저장 공간 부족(186 MB, 남은 1.4 GB 에서 Play 가 설치 거부). com.zhiliaoapp.musically 는 한국 스토어에 없음 |
