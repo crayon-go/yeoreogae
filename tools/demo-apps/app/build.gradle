@@ -10,6 +10,9 @@ android {
     todo { dimension "app"; applicationId "kr.yeoreogae.demo.todo"; resValue "color", "ic", "#F2933D"; buildConfigField "String", "KIND", '"todo"' }
     // 엔진 포그라운드 서비스 시험용 (스토어 자료에는 쓰지 않음)
     fgs { dimension "app"; applicationId "kr.yeoreogae.demo.fgs"; resValue "string", "app_name", "FGS 시험"; resValue "color", "ic", "#7A5CF5"; buildConfigField "String", "KIND", '"fgs"' }
+    // 포그라운드 서비스 신고 동영상용 (미디어 재생 / 데이터 동기화)
+    music { dimension "app"; applicationId "kr.yeoreogae.demo.music"; resValue "color", "ic", "#E0447A"; buildConfigField "String", "KIND", '"music"' }
+    drive { dimension "app"; applicationId "kr.yeoreogae.demo.drive"; resValue "color", "ic", "#2C8FD6"; buildConfigField "String", "KIND", '"drive"' }
   }
   buildFeatures { buildConfig true }
 }

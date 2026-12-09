@@ -192,4 +192,5 @@ def main():
         sh(serial, "shell", "am", "broadcast", "-a", "com.android.systemui.demo", "-e", "command", "exit")
 
 
-main()
+if __name__ == "__main__":
+    main()

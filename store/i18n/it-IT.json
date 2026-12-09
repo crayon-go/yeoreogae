@@ -3,13 +3,36 @@
   "title": "Multi Apps - Account multipli",
   "short": "La stessa app in spazi separati. Account di lavoro e personale, senza logout.",
   "full": "Un'app, tanti account. Usa ciascuno nel suo spazio.\n\nMulti Apps esegue separatamente, in “spazi”, le app installate sul telefono. Ogni spazio ha il suo accesso e i suoi dati, così non devi uscire dall'account ogni volta che passi dall'account di lavoro a quello personale.\n\n■ Funzioni principali\n· Raggruppati per app — gli spazi della stessa app sono riuniti in un'unica scheda.\n· Distinguili per nome e colore — aggiungi nomi ed etichette colorate come “Lavoro” e “Personale” per non confonderli mai.\n· Accessi separati — un nuovo spazio parte vuoto, e account e dati non si mescolano mai.\n· Gestione rapida — tocca ⋯ accanto a uno spazio per aggiungerlo alla schermata Home, cambiarne l'icona, svuotarne la cache, forzarne l'interruzione o eliminarlo.\n· Riordina in un colpo solo — seleziona più spazi per aggiungerli alla schermata Home, interromperli o eliminarli tutti insieme.\n· Notifiche per spazio — le notifiche mostrano il nome dello spazio e, toccandone una, entri direttamente in quello spazio.\n· Apri i link — apri un link che ti hanno condiviso nello spazio che preferisci.\n· Blocco degli spazi — richiedi l'impronta o il blocco schermo per aprire uno spazio.\n· Tema scuro, spazi aperti di recente e ricerca degli spazi.\n\n■ Gratis\n· Crea tutti gli spazi che vuoi, gratis.\n· Quando apri uno spazio viene mostrato un annuncio; chiudi l'annuncio e lo spazio si apre subito.\n· Alcune schermate hanno un piccolo banner pubblicitario in basso.\n· Guarda un annuncio fino alla fine e potrai aprire gli spazi senza pubblicità per 10 minuti.\n\n■ Privacy e dati\n· Non ci sono registrazione né statistiche di utilizzo, e lo sviluppatore non raccoglie dati personali. Gli annunci sono mostrati da Google AdMob, che raccoglie l'ID pubblicità e altri dati (vedi l'Informativa sulla privacy).\n· I dati degli spazi sono conservati solo nella memoria protetta di questo dispositivo e vengono eliminati quando elimini lo spazio.\n· Tutti gli spazi funzionano all'interno di Multi Apps, quindi metti in uno spazio solo app di cui ti fidi.\n\n■ Da sapere\n· Multi Apps usa solo app già installate; non scarica né installa app.\n· Alcune app potrebbero non funzionare perfettamente in uno spazio. Alcune funzioni, come l'accesso tramite un'altra app, le notifiche push e la condivisione di file, potrebbero essere limitate.\n· Le app che richiedono un ambiente sicuro (app bancarie, di autenticazione e simili) non si possono aprire in uno spazio.\n· I termini di servizio di ogni app che usi in uno spazio restano validi, e Multi Apps non ha alcun legame con i gestori di quelle app.",
-  "release_notes_1_4_2": "• Ora l'app è disponibile in italiano.\n• Musica, video e caricamenti/download di file negli spazi ora continuano anche a schermo spento (nelle notifiche appare “Multi Apps”).\n• Risolto un problema per cui KakaoTalk si chiudeva se riaperto dalle app recenti dopo essere stato interrotto.\n• L'accesso con l'account Kakao ora funziona all'interno di uno spazio (l'accesso web si apre in una finestra dell'app e poi torna allo spazio).\n• Ora l'app si chiama “Multi Apps”.",
+  "release_notes_1_4_2": "• Ora l'app è disponibile in italiano.\n• Musica, video e caricamenti/download di file negli spazi ora continuano anche a schermo spento (nelle notifiche appare “Multi Apps”).\n• Ora funzionano i pulsanti nelle notifiche delle app negli spazi (come Pausa).\n• Risolto un problema per cui KakaoTalk si chiudeva se riaperto dalle app recenti dopo essere stato interrotto.\n• L'accesso con l'account Kakao ora funziona all'interno di uno spazio.",
   "shots": [
-    {"id": "home", "title": "Stessa app,\naccount separati", "sub": "Niente più logout tra lavoro e vita privata"},
-    {"id": "create", "title": "Scegli un'app\ne quanti spazi", "sub": "Ogni spazio parte vuoto: accedi a parte"},
-    {"id": "sheet", "title": "Scorciatoie e avvisi\nper ogni spazio", "sub": "Apri dalla Home; gli avvisi dicono lo spazio"},
-    {"id": "home_dark", "title": "Riposante per\ngli occhi di notte", "sub": "Segui il dispositivo o scegli tu il tema"},
-    {"id": "welcome", "title": "Nessuna iscrizione.\nTutto sul telefono", "sub": "Nessun dato personale raccolto; tutto in locale"}
+    {
+      "id": "home",
+      "title": "Stessa app,\naccount separati",
+      "sub": "Niente più logout tra lavoro e vita privata"
+    },
+    {
+      "id": "create",
+      "title": "Scegli un'app\ne quanti spazi",
+      "sub": "Ogni spazio parte vuoto: accedi a parte"
+    },
+    {
+      "id": "sheet",
+      "title": "Scorciatoie e avvisi\nper ogni spazio",
+      "sub": "Apri dalla Home; gli avvisi dicono lo spazio"
+    },
+    {
+      "id": "home_dark",
+      "title": "Riposante per\ngli occhi di notte",
+      "sub": "Segui il dispositivo o scegli tu il tema"
+    },
+    {
+      "id": "welcome",
+      "title": "Nessuna iscrizione.\nTutto sul telefono",
+      "sub": "Nessun dato personale raccolto; tutto in locale"
+    }
   ],
-  "glossary": {"space": "spazio", "original app": "app originale"}
+  "glossary": {
+    "space": "spazio",
+    "original app": "app originale"
+  }
 }

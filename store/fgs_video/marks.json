@@ -1,0 +1,42 @@
+[
+ [
+  0,
+  "Multi Apps runs your apps in separate spaces"
+ ],
+ [
+  7.38,
+  "1. Open a music app in a space and start playback"
+ ],
+ [
+  21.18,
+  "2. Leave the app: playback keeps going (media playback FGS)"
+ ],
+ [
+  26.28,
+  "An ongoing notification shows while it plays"
+ ],
+ [
+  33.28,
+  "3. Pause from the notification: the service stops at once"
+ ],
+ [
+  41.78,
+  "4. Start a user-initiated photo backup in another space"
+ ],
+ [
+  58.78,
+  "5. Leave the app: the upload continues (data sync FGS)"
+ ],
+ [
+  63.88,
+  "A progress notification shows during the transfer"
+ ],
+ [
+  118.58,
+  "6. When the transfer ends, the foreground service stops"
+ ],
+ [
+  126.18,
+  ""
+ ]
+]

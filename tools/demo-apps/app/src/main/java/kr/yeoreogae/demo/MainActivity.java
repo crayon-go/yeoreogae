@@ -4,6 +4,9 @@ import android.widget.LinearLayout; import android.widget.TextView; import andro
 public class MainActivity extends Activity {
   @Override protected void onCreate(Bundle b) { super.onCreate(b);
     String kind = BuildConfig.KIND;
+    if (kind.equals("music") || kind.equals("drive")) { // 그 판의 Demo 화면 (다른 판에는 이 클래스가 없어 리플렉션으로 부른다)
+      try { Class.forName("kr.yeoreogae.demo.Demo").getMethod("show", Activity.class).invoke(null, this); return; }
+      catch (Exception e) { throw new RuntimeException(e); } }
     if (kind.equals("fgs")) { // 포그라운드 서비스 시험: 종류별로 차례로 시작해 보고 결과를 logcat(FgsTest)에 남긴다
       if (checkSelfPermission("android.permission.POST_NOTIFICATIONS") != 0) requestPermissions(new String[]{"android.permission.POST_NOTIFICATIONS"}, 1);
       String mode = getIntent().getStringExtra("mode");
