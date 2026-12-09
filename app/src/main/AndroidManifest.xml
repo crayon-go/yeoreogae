@@ -70,6 +70,9 @@
     <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" android:maxSdkVersion="32" />
     <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" android:maxSdkVersion="29" />
     <uses-permission android:name="android.permission.CALL_PHONE" />
+    <!-- 공간 앱이 저장된 로그인 정보를 요청할 때(Credential Manager) 허용 제공자를 지정하는 권한 (normal, 자동 허용).
+         메신저(Meta)가 시작할 때 이걸 쓰는데 여러개에 없으면 SecurityException 으로 공간이 꺼진다 -->
+    <uses-permission android:name="android.permission.CREDENTIAL_MANAGER_SET_ALLOWED_PROVIDERS" />
     <!-- ACTIVITY_RECOGNITION 은 Play 건강 앱 정책 대상이라 넣지 않는다 -->
 
     <!-- 공간에 넣을 앱 목록: 전체 앱 조회 권한 대신 "실행할 수 있는 앱"만 본다 -->

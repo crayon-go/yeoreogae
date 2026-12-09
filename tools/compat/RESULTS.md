@@ -126,3 +126,12 @@
   둘 다 엔진의 `Binder.getCallingUid` 후킹 안: 이 함수는 @CriticalNative 라 그 안에서 Java 를 부르면 안 되는데 NativeCore.getCallingUid 로 되물었음
   → GC·스택 훑기와 겹칠 때만 죽음(가끔). **고침**: 프로세스 초기화 때 값(호스트 uid → callingBUid)을 네이티브에 넣고, 후킹은 정수 비교만.
   에뮬레이터: 후킹 뒤 getCallingUid = 10007(바뀐 값), 공간 4개 열기 정상. 실기기 재확인: `dist/yeoreogae-personal-1.4.2-uidfix.apk`
+
+## 2026-12-09 해외 앱 — 개인용 debug (엔진 eaa7ac0), emulator-5556 (Android 17), 공간 user 20
+| 앱 | 결과 |
+|---|---|
+| WhatsApp (com.whatsapp) | 첫 화면(Welcome, Agree and continue) 정상. 가입은 전화번호 인증이 필요해 여기까지 |
+| Facebook (com.facebook.katana) | 첫 화면(Join Facebook) 정상 |
+| Messenger (com.facebook.orca) | **고침**: 시작하자마자 꺼짐 → 원인 Credential Manager `getCredential` 이 `CREDENTIAL_MANAGER_SET_ALLOWED_PROVIDERS` 없다고 SecurityException. 메신저는 자기 매니페스트에 이 권한(normal)을 넣어 쓰는데 여러개엔 없었음 → 여러개 매니페스트에 추가 → 로그인 화면 정상 |
+| Snapchat (com.snapchat.android) | 첫 화면(Continue with Google / Sign Up / Log In) 정상 |
+| TikTok (한국: com.ss.android.ugc.trill) | Play 에서 내려받는 중 (com.zhiliaoapp.musically 는 한국 스토어에 없음) |
