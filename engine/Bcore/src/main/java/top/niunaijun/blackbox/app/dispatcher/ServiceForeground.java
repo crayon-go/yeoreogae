@@ -134,6 +134,7 @@ public final class ServiceForeground {
 
     private static void stop(IBinder token, int flags) {
         Entry e = sEntries.remove(token);
+        Slog.d(TAG, "stop flags=" + flags + " known=" + (e != null) + " left=" + sEntries.size());
         if (e == null) return;
         if (!e.foreground()) {
             if ((flags & STOP_FOREGROUND_REMOVE) != 0) cancelPlain(e.id);

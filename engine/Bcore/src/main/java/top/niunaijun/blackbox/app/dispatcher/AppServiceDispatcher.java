@@ -25,7 +25,8 @@ public class AppServiceDispatcher {
 
     private static final AppServiceDispatcher sServiceDispatcher = new AppServiceDispatcher();
 
-    private Map<Intent.FilterComparison, ServiceRecord> mService = new HashMap<>();
+    /** [여러개 수정] 서비스 객체는 컴포넌트마다 하나 (예전: 인텐트마다 → 액션이 다르면 서비스가 둘 생겼다, ActiveServices 참고) */
+    private Map<Object, ServiceRecord> mService = new HashMap<>();
 
     public static AppServiceDispatcher get() {
         return sServiceDispatcher;
@@ -48,7 +49,7 @@ public class AppServiceDispatcher {
             return null;
         intent.setExtrasClassLoader(service.getClassLoader());
 
-        ServiceRecord record = findRecord(intent);
+        ServiceRecord record = findRecord(intent, serviceInfo);
         record.incrementAndGetBindCount(intent);
         if (record.hasBinder(intent)) {
             if (record.isRebind()) {
@@ -79,7 +80,7 @@ public class AppServiceDispatcher {
         if (service == null)
             return START_NOT_STICKY;
         stubRecord.mServiceIntent.setExtrasClassLoader(service.getClassLoader());
-        ServiceRecord record = findRecord(stubRecord.mServiceIntent);
+        ServiceRecord record = findRecord(stubRecord.mServiceIntent, stubRecord.mServiceInfo);
         record.setStartId(stubRecord.mStartId);
         try {
             int i = service.onStartCommand(stubRecord.mServiceIntent, flags, stubRecord.mStartId);
@@ -163,7 +164,7 @@ public class AppServiceDispatcher {
 
             stubRecord.mServiceIntent.setExtrasClassLoader(service.getClassLoader());
 
-            ServiceRecord record = findRecord(intent);
+            ServiceRecord record = findRecord(intent, stubRecord.mServiceInfo);
 
             boolean destroy = unbindRecord.getStartId() == 0;
             if (destroy || record.decreaseConnectionCount(intent)) {
@@ -172,7 +173,7 @@ public class AppServiceDispatcher {
                     service.onDestroy();
                     ServiceForeground.onServiceGone(service);
                     BlackBoxCore.getBActivityManager().onServiceDestroy(proxyIntent, BlackBoxCore.getUserId());
-                    mService.remove(new Intent.FilterComparison(intent));
+                    mService.remove(keyOf(intent, stubRecord.mServiceInfo));
                 }
                 record.setRebind(true);
 
@@ -184,7 +185,7 @@ public class AppServiceDispatcher {
     }
 
     public IBinder peekService(Intent intent) {
-        ServiceRecord record = findRecord(intent);
+        ServiceRecord record = findRecord(intent, null);
         if (record == null) {
             return null;
         }
@@ -194,7 +195,7 @@ public class AppServiceDispatcher {
     public void stopService(Intent intent) {
         if (intent == null)
             return;
-        ServiceRecord record = findRecord(intent);
+        ServiceRecord record = findRecord(intent, null);
         if (record == null)
             return;
         if (record.getService() != null) {
@@ -206,7 +207,7 @@ public class AppServiceDispatcher {
                         ServiceForeground.onServiceGone(record.getService());
                     });
                     BlackBoxCore.getBActivityManager().onServiceDestroy(intent, BlackBoxCore.getUserId());
-                    mService.remove(new Intent.FilterComparison(intent));
+                    mService.remove(keyOf(intent, null));
                 }
             } catch (Throwable e) {
                 e.printStackTrace();
@@ -214,8 +215,14 @@ public class AppServiceDispatcher {
         }
     }
 
-    private ServiceRecord findRecord(Intent intent) {
-        return mService.get(new Intent.FilterComparison(intent));
+    private ServiceRecord findRecord(Intent intent, ServiceInfo serviceInfo) {
+        return mService.get(keyOf(intent, serviceInfo));
+    }
+
+    private static Object keyOf(Intent intent, ServiceInfo serviceInfo) {
+        if (serviceInfo != null) return new android.content.ComponentName(serviceInfo.packageName, serviceInfo.name);
+        if (intent.getComponent() != null) return intent.getComponent();
+        return new Intent.FilterComparison(intent);
     }
 
     private Service getOrCreateService(ProxyServiceRecord proxyServiceRecord) {
@@ -223,7 +230,7 @@ public class AppServiceDispatcher {
         ServiceInfo serviceInfo = proxyServiceRecord.mServiceInfo;
         IBinder token = proxyServiceRecord.mToken;
 
-        ServiceRecord record = findRecord(intent);
+        ServiceRecord record = findRecord(intent, serviceInfo);
         if (record != null && record.getService() != null) {
             return record.getService();
         }
@@ -232,7 +239,7 @@ public class AppServiceDispatcher {
             return null;
         record = new ServiceRecord();
         record.setService(service);
-        mService.put(new Intent.FilterComparison(intent), record);
+        mService.put(keyOf(intent, serviceInfo), record);
         return service;
     }
 }

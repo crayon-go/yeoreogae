@@ -45,6 +45,7 @@ import top.niunaijun.blackbox.fake.hook.ProxyMethod;
 import top.niunaijun.blackbox.fake.hook.ScanClass;
 import top.niunaijun.blackbox.fake.service.base.PkgMethodProxy;
 import top.niunaijun.blackbox.fake.service.context.providers.ContentProviderStub;
+import top.niunaijun.blackbox.proxy.ProxyBroadcastReceiver;
 import top.niunaijun.blackbox.proxy.ProxyManifest;
 import top.niunaijun.blackbox.proxy.record.ProxyBroadcastRecord;
 import top.niunaijun.blackbox.proxy.record.ProxyPendingRecord;
@@ -562,14 +563,35 @@ public class IActivityManagerProxy extends ClassInvocationStub {
 
             for (int i = 0; i < intents.length; i++) {
                 Intent intent = intents[i];
+                if (intent == null) continue;
                 switch (type) {
-                    case ActivityManagerCompat.INTENT_SENDER_ACTIVITY:
+                    case ActivityManagerCompat.INTENT_SENDER_ACTIVITY: {
                         Intent shadow = new Intent();
                         shadow.setComponent(new ComponentName(BlackBoxCore.getHostPkg(), ProxyManifest.getProxyPendingActivity(BActivityThread.getAppPid())));
                         ProxyPendingRecord.saveStub(shadow, intent, BActivityThread.getUserId());
+                        shadow.setData(pendingIdentity(type, intent));
                         intents[i] = shadow;
                         break;
+                    }
+                    // [여러개 수정] 브로드캐스트·서비스 PendingIntent (알림 버튼, 알람 등)도 공간으로 잇는다.
+                    // 예전에는 공간 앱 패키지로 바로 보내져 아무 데도 닿지 않았다 (음악 알림의 일시정지 버튼이 안 먹음).
+                    // 호스트의 ProxyBroadcastReceiver 가 받아 공간의 리시버로 보내거나 공간의 서비스를 시작한다.
+                    case ActivityManagerCompat.INTENT_SENDER_BROADCAST:
+                    case ActivityManagerCompat.INTENT_SENDER_SERVICE:
+                    case ActivityManagerCompat.INTENT_SENDER_FOREGROUND_SERVICE: {
+                        Intent shadow = new Intent();
+                        shadow.setComponent(new ComponentName(BlackBoxCore.getHostPkg(), ProxyBroadcastReceiver.class.getName()));
+                        ProxyBroadcastRecord.saveStub(shadow, intent, BActivityThread.getUserId());
+                        ProxyBroadcastRecord.markPending(shadow, type == ActivityManagerCompat.INTENT_SENDER_BROADCAST ? 0
+                                : type == ActivityManagerCompat.INTENT_SENDER_FOREGROUND_SERVICE ? 2 : 1);
+                        shadow.setData(pendingIdentity(type, intent));
+                        intents[i] = shadow;
+                        break;
+                    }
                 }
+            }
+            if (type == ActivityManagerCompat.INTENT_SENDER_SERVICE || type == ActivityManagerCompat.INTENT_SENDER_FOREGROUND_SERVICE) {
+                args[0] = ActivityManagerCompat.INTENT_SENDER_BROADCAST;
             }
             IInterface invoke = (IInterface) method.invoke(who, args);
             if (invoke != null) {
@@ -580,6 +602,16 @@ public class IActivityManagerProxy extends ClassInvocationStub {
                 BlackBoxCore.getBActivityManager().getIntentSender(invoke.asBinder(), packagesForUid[0], BActivityThread.getCallingBUid());
             }
             return invoke;
+        }
+
+        /**
+         * 안드로이드는 PendingIntent 를 (종류, 액션, 데이터, 컴포넌트, 카테고리, 요청 코드)로 구분한다.
+         * 대신 보내는 인텐트가 모두 같아 보이면 공간 앱의 서로 다른 PendingIntent 가 하나로 합쳐지므로
+         * 원래 인텐트의 구분 정보를 데이터로 붙인다 (추가 정보는 넣지 않음 — FLAG_UPDATE_CURRENT 가 안드로이드처럼 동작하게).
+         */
+        static android.net.Uri pendingIdentity(int type, Intent target) {
+            String id = BActivityThread.getUserId() + "/" + type + "/" + target.cloneFilter().toUri(0);
+            return android.net.Uri.parse("yrg-pending:" + android.net.Uri.encode(id));
         }
 
         private int getIntentsIndex(Object[] args) {

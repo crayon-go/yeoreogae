@@ -33,7 +33,12 @@ import top.niunaijun.blackbox.proxy.record.ProxyServiceRecord;
 public class ActiveServices {
     public static final String TAG = "ActiveServices";
 
-    private final Map<Intent.FilterComparison, RunningServiceRecord> mRunningServiceRecords = new HashMap<>();
+    /**
+     * [여러개 수정] 실행 중인 서비스는 컴포넌트(클래스)로 구분한다 (안드로이드와 같게).
+     * 예전에는 인텐트 전체(액션 포함)로 구분해, 같은 서비스를 PLAY·STOP 처럼 다른 액션으로 시작하면 서비스가 둘 생기고
+     * 토큰도 달라져 stopForeground·stopSelf 가 처음 것을 멈추지 못했다 (음악 앱이 멈춰도 알림·포그라운드가 남음).
+     */
+    private final Map<Object, RunningServiceRecord> mRunningServiceRecords = new HashMap<>();
     private final Map<IBinder, RunningServiceRecord> mRunningTokens = new HashMap<>();
     private final Map<IBinder, ConnectedServiceRecord> mConnectedServices = new HashMap<>();
 
@@ -47,7 +52,7 @@ public class ActiveServices {
         if (processRecord == null) {
             throw new RuntimeException("Unable to create " + serviceInfo.name);
         }
-        RunningServiceRecord runningServiceRecord = getOrCreateRunningServiceRecord(intent);
+        RunningServiceRecord runningServiceRecord = getOrCreateRunningServiceRecord(intent, serviceInfo);
         runningServiceRecord.mServiceInfo = serviceInfo;
 
         runningServiceRecord.getAndIncrementStartId();
@@ -67,7 +72,11 @@ public class ActiveServices {
     public int stopService(Intent intent, String resolvedType, int userId) {
 
         synchronized (mRunningServiceRecords) {
-            RunningServiceRecord runningServiceRecord = findRunningServiceRecord(intent);
+            ResolveInfo resolveInfo = resolveService(intent, resolvedType, userId);
+            if (resolveInfo == null)
+                return 0;
+            ServiceInfo serviceInfo = resolveInfo.serviceInfo;
+            RunningServiceRecord runningServiceRecord = findRunningServiceRecord(intent, serviceInfo);
             if (runningServiceRecord == null) {
                 return 0;
             }
@@ -76,10 +85,8 @@ public class ActiveServices {
                 return 0;
             }
             runningServiceRecord.mStartId.set(0);
-            ResolveInfo resolveInfo = resolveService(intent, resolvedType, userId);
-            if (resolveInfo == null)
-                return 0;
-            ServiceInfo serviceInfo = resolveInfo.serviceInfo;
+            // 공간 프로세스도 컴포넌트로 찾도록 컴포넌트를 채워 보낸다
+            intent = new Intent(intent).setComponent(new ComponentName(serviceInfo.packageName, serviceInfo.name));
             ProcessRecord processRecord = BProcessManagerService.get().startProcessLocked(serviceInfo.packageName, serviceInfo.processName, userId, -1, Binder.getCallingPid());
             if (processRecord == null) {
                 return 0;
@@ -109,7 +116,7 @@ public class ActiveServices {
 
         RunningServiceRecord runningServiceRecord;
         synchronized (mRunningServiceRecords) {
-            runningServiceRecord = getOrCreateRunningServiceRecord(intent);
+            runningServiceRecord = getOrCreateRunningServiceRecord(intent, serviceInfo);
             runningServiceRecord.mServiceInfo = serviceInfo;
 
             if (binder != null) {
@@ -132,6 +139,7 @@ public class ActiveServices {
                     }
                     connectedService.mIBinder = binder;
                     connectedService.mIntent = intent;
+                    connectedService.mRecord = runningServiceRecord;
                     mConnectedServices.put(binder, connectedService);
                 }
 
@@ -149,7 +157,8 @@ public class ActiveServices {
         if (connectedService == null) {
             return;
         }
-        RunningServiceRecord runningServiceRecord = getOrCreateRunningServiceRecord(connectedService.mIntent);
+        RunningServiceRecord runningServiceRecord = connectedService.mRecord != null
+                ? connectedService.mRecord : getOrCreateRunningServiceRecord(connectedService.mIntent, null);
         runningServiceRecord.mConnectedServiceRecord = null;
         runningServiceRecord.mBindCount.decrementAndGet();
         mConnectedServices.remove(binder);
@@ -172,7 +181,7 @@ public class ActiveServices {
         if (proxyServiceRecord.mServiceIntent != null) {
             proxyIntent = proxyServiceRecord.mServiceIntent;
         }
-        RunningServiceRecord remove = mRunningServiceRecords.remove(new Intent.FilterComparison(proxyIntent));
+        RunningServiceRecord remove = mRunningServiceRecords.remove(keyOf(proxyIntent, proxyServiceRecord.mServiceInfo));
         if (remove != null) {
             mRunningTokens.remove(remove);
         }
@@ -184,7 +193,7 @@ public class ActiveServices {
         ProxyServiceRecord proxyServiceRecord = ProxyServiceRecord.create(proxyIntent);
         ComponentName component = proxyServiceRecord.mServiceIntent.getComponent();
 
-        RunningServiceRecord runningServiceRecord = findRunningServiceRecord(proxyServiceRecord.mServiceIntent);
+        RunningServiceRecord runningServiceRecord = findRunningServiceRecord(proxyServiceRecord.mServiceIntent, proxyServiceRecord.mServiceInfo);
         if (runningServiceRecord == null)
             return null;
         UnbindRecord record = new UnbindRecord();
@@ -203,19 +212,26 @@ public class ActiveServices {
         return stub;
     }
 
-    private RunningServiceRecord getOrCreateRunningServiceRecord(Intent intent) {
-        RunningServiceRecord runningServiceRecord = findRunningServiceRecord(intent);
+    private RunningServiceRecord getOrCreateRunningServiceRecord(Intent intent, ServiceInfo serviceInfo) {
+        RunningServiceRecord runningServiceRecord = findRunningServiceRecord(intent, serviceInfo);
         if (runningServiceRecord == null) {
             runningServiceRecord = new RunningServiceRecord();
             runningServiceRecord.mIntent = intent;
-            mRunningServiceRecords.put(new Intent.FilterComparison(intent), runningServiceRecord);
+            mRunningServiceRecords.put(keyOf(intent, serviceInfo), runningServiceRecord);
             mRunningTokens.put(runningServiceRecord, runningServiceRecord);
         }
         return runningServiceRecord;
     }
 
-    private RunningServiceRecord findRunningServiceRecord(Intent intent) {
-        return mRunningServiceRecords.get(new Intent.FilterComparison(intent));
+    private RunningServiceRecord findRunningServiceRecord(Intent intent, ServiceInfo serviceInfo) {
+        return mRunningServiceRecords.get(keyOf(intent, serviceInfo));
+    }
+
+    /** 서비스 구분 열쇠: 컴포넌트 (알 수 없으면 예전처럼 인텐트) */
+    static Object keyOf(Intent intent, ServiceInfo serviceInfo) {
+        if (serviceInfo != null) return new ComponentName(serviceInfo.packageName, serviceInfo.name);
+        if (intent.getComponent() != null) return intent.getComponent();
+        return new Intent.FilterComparison(intent);
     }
 
     private RunningServiceRecord findRunningServiceByToken(IBinder token) {
@@ -293,5 +309,6 @@ public class ActiveServices {
     public static class ConnectedServiceRecord {
         private IBinder mIBinder;
         private Intent mIntent;
+        private RunningServiceRecord mRecord;
     }
 }
