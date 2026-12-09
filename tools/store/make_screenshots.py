@@ -64,41 +64,71 @@ def fonts(size_title, size_sub):
 
 
 MAXW = W - 180
+TOOLS = Path(__file__).resolve().parent
+CHECK = TOOLS.parents[0] / "screenshots" / "check"
+
+
+def coretext(text, font, size, rgb, spacing):
+    """태국어: Pillow(raqm 없음)는 성조 부호를 잘못 놓으므로 macOS CoreText 로 그린 그림을 쓴다"""
+    import subprocess
+    CHECK.mkdir(parents=True, exist_ok=True)
+    out = CHECK / "_ct.png"
+    subprocess.run(["swift", str(TOOLS / "render_text.swift"), font, str(size), "%02X%02X%02X" % rgb, str(spacing),
+                    str(out), text.replace("\n", "\\n")], check=True)
+    im = Image.open(out).convert("RGBA")
+    return im.crop(im.getbbox())  # 줄 높이 여백을 잘라 글자만 남긴다
 
 for i, (name, title, sub, bg, dark) in enumerate(SHOTS, 1):
     c = Image.new("RGB", (W, H), bg)
     d = ImageDraw.Draw(c)
     ink = (0xF1, 0xEE, 0xF9) if dark else (0x1C, 0x18, 0x30)
     subc = (0xAA, 0xA4, 0xC0) if dark else (0x6F, 0x69, 0x87)
-    # 제목이 넓으면 글자를 줄인다
-    size = 86
-    title_f, sub_f = fonts(size, 38)
-    while max(d.textlength(t, font=title_f) for t in title.split("\n")) > MAXW and size > 56:
-        size -= 2
-        title_f, _ = fonts(size, 38)
-    d.multiline_text((90, 120), title, font=title_f, fill=ink, spacing=18)
-    # 부제: 띄어쓰기가 있으면 단어 단위로 두 줄까지, 없으면(일본어·중국어·태국어) 글자를 줄인다
-    if " " in sub.strip():
-        lines, cur = [], ""
-        for w in sub.split(" "):
-            t = (cur + " " + w).strip()
-            if d.textlength(t, font=sub_f) > MAXW and cur:
-                lines.append(cur); cur = w
-            else:
-                cur = t
-        lines.append(cur)
-    else:
+    if LANG.split("-")[0] == "th":
+        size = 86
+        while True:
+            t_img = coretext(title, "SukhumvitSet-Bold", size, ink, 0)
+            if t_img.width <= MAXW or size <= 56:
+                break
+            size -= 4
+        c.paste(t_img, (90, 130), t_img)
+        title_h = 130 + t_img.height
         ss = 38
-        while d.textlength(sub, font=sub_f) > MAXW and ss > 28:
-            ss -= 1
-            _, sub_f = fonts(size, ss)
-        lines = [sub]
-    if len(lines) > 2:
-        raise SystemExit(f"{name}: subtitle too long ({len(lines)} lines): {sub}")
-    title_h = d.multiline_textbbox((90, 120), title, font=title_f, spacing=18)[3]
-    sy = max(360, title_h + 28) if len(lines) == 1 else title_h + 22
-    for k, ln in enumerate(lines):
-        d.text((92, sy + k * 50), ln, font=sub_f, fill=subc)
+        while True:
+            s_img = coretext(sub, "SukhumvitSet-Text", ss, subc, 0)
+            if s_img.width <= MAXW or ss <= 28:
+                break
+            ss -= 2
+        c.paste(s_img, (92, max(340, title_h + 34)), s_img)
+    else:
+        # 제목이 넓으면 글자를 줄인다
+        size = 86
+        title_f, sub_f = fonts(size, 38)
+        while max(d.textlength(t, font=title_f) for t in title.split("\n")) > MAXW and size > 56:
+            size -= 2
+            title_f, _ = fonts(size, 38)
+        d.multiline_text((90, 120), title, font=title_f, fill=ink, spacing=18)
+        # 부제: 띄어쓰기가 있으면 단어 단위로 두 줄까지, 없으면(일본어·중국어·태국어) 글자를 줄인다
+        if " " in sub.strip():
+            lines, cur = [], ""
+            for w in sub.split(" "):
+                t = (cur + " " + w).strip()
+                if d.textlength(t, font=sub_f) > MAXW and cur:
+                    lines.append(cur); cur = w
+                else:
+                    cur = t
+            lines.append(cur)
+        else:
+            ss = 38
+            while d.textlength(sub, font=sub_f) > MAXW and ss > 28:
+                ss -= 1
+                _, sub_f = fonts(size, ss)
+            lines = [sub]
+        if len(lines) > 2:
+            raise SystemExit(f"{name}: subtitle too long ({len(lines)} lines): {sub}")
+        title_h = d.multiline_textbbox((90, 120), title, font=title_f, spacing=18)[3]
+        sy = max(360, title_h + 28) if len(lines) == 1 else title_h + 22
+        for k, ln in enumerate(lines):
+            d.text((92, sy + k * 50), ln, font=sub_f, fill=subc)
     shot = Image.open(f"{RAW}/{name}.png").convert("RGB")
     sw = 760
     sh = int(shot.height * sw / shot.width)

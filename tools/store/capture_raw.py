@@ -1,0 +1,195 @@
+"""언어별 스토어 스크린샷 원본(raw) 5장을 에뮬레이터에서 찍는다.
+
+사용: python3 -I tools/store/capture_raw.py <serial> <Play 언어 코드> [<Play 언어 코드> ...]
+예)   python3 -I tools/store/capture_raw.py emulator-5556 ja-JP zh-TW es-419
+
+준비 (한 번):
+- 개인판 debug(kr.yeoreogae.app)에 데모 공간 5개: 오늘 할 일 1개(이름 없음), 모아 채팅·모아 메모 각각 '업무'·'개인' 이름 2개,
+  최근에 연 공간 3개. debug 빌드여야 run-as 로 공간 이름을 언어마다 바꿀 수 있다.
+- Play 판 debug(com.mintchoco.yeoreogae): 환영 화면용. 매번 데이터를 지우고 연다(테스트 광고 ID, 광고는 환영 화면에 안 나옴).
+결과: store/screenshots/raw-<코드>/{home,create,sheet,home_dark,welcome}.png
+"""
+import html
+import json
+import re
+import subprocess
+import sys
+import time
+import xml.etree.ElementTree as ET
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+RES = ROOT / "app/src/main/res"
+PERSONAL, PLAY = "kr.yeoreogae.app", "com.mintchoco.yeoreogae"
+MAIN = "kr.yeoreogae.ui.MainActivity"
+# Play 언어 코드 → (Android 로캘, values 폴더 접미사)
+LOCALES = {
+    "ja-JP": ("ja-JP", "ja"), "zh-TW": ("zh-TW", "zh-rTW"), "es-419": ("es-419", "es"), "pt-BR": ("pt-BR", "pt-rBR"),
+    "de-DE": ("de-DE", "de"), "fr-FR": ("fr-FR", "fr"), "it-IT": ("it-IT", "it"), "ru-RU": ("ru-RU", "ru"),
+    "id": ("id-ID", "in"), "vi": ("vi-VN", "vi"), "th": ("th-TH", "th"), "tr-TR": ("tr-TR", "tr"),
+    "en-US": ("en-US", None), "ko-KR": ("ko-KR", "ko"),
+}
+
+
+def sh(serial, *args, check=False, **kw):
+    return subprocess.run(["adb", "-s", serial, *args], capture_output=True, text=True, check=check, **kw)
+
+
+def strings(q):
+    """values(영어) 위에 values-<q> 를 덮은 name → 문자열"""
+    out = {}
+    for d in ["values"] + ([f"values-{q}"] if q else []):
+        for f in (RES / d).glob("strings*.xml"):
+            for e in ET.parse(f).getroot():
+                if e.tag == "string":
+                    out[e.get("name")] = "".join(e.itertext()).replace("\\'", "'").replace('\\"', '"')
+    return out
+
+
+def nodes(serial):
+    sh(serial, "shell", "uiautomator", "dump", "/sdcard/ui.xml")
+    xml = sh(serial, "shell", "cat", "/sdcard/ui.xml").stdout
+    res = []
+    for m in re.finditer(r"<node [^>]*?>", xml):
+        n = m.group(0)
+        t = re.search(r' text="([^"]*)"', n)
+        d = re.search(r' content-desc="([^"]*)"', n)
+        b = re.search(r' bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', n)
+        if b:
+            x1, y1, x2, y2 = map(int, b.groups())
+            for v in (t, d):
+                if v and v.group(1):
+                    res.append((html.unescape(v.group(1)), (x1 + x2) // 2, (y1 + y2) // 2))
+    return res
+
+
+def tap(serial, label, idx=0, wait=2.0, tries=6):
+    for _ in range(tries):
+        hits = [(x, y) for t, x, y in nodes(serial) if t == label]
+        if len(hits) > idx:
+            sh(serial, "shell", "input", "tap", str(hits[idx][0]), str(hits[idx][1]))
+            time.sleep(wait)
+            return
+        time.sleep(1.5)
+    raise SystemExit(f"not found on screen: {label!r}")
+
+
+def wait_text(serial, label, timeout=25):
+    end = time.time() + timeout
+    while time.time() < end:
+        if any(t == label for t, _, _ in nodes(serial)):
+            return
+        time.sleep(1.5)
+    raise SystemExit(f"timeout waiting for {label!r}")
+
+
+def shot(serial, path):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with open(path, "wb") as f:
+        subprocess.run(["adb", "-s", serial, "exec-out", "screencap", "-p"], stdout=f, check=True)
+    print("  saved", path.relative_to(ROOT))
+
+
+def demo_bar(serial):
+    """상태 표시줄을 깔끔하게 (9:00, 배터리 가득, 알림 아이콘 없음)"""
+    sh(serial, "shell", "settings", "put", "global", "sysui_demo_allowed", "1")
+    for extra in (["-e", "command", "enter"],
+                  ["-e", "command", "clock", "-e", "hhmm", "0900"],
+                  ["-e", "command", "battery", "-e", "level", "100", "-e", "plugged", "false"],
+                  ["-e", "command", "network", "-e", "mobile", "show", "-e", "level", "4", "-e", "datatype", "5g"],
+                  ["-e", "command", "network", "-e", "wifi", "hide"],
+                  ["-e", "command", "notifications", "-e", "visible", "false"]):
+        sh(serial, "shell", "am", "broadcast", "-a", "com.android.systemui.demo", *extra)
+
+
+def rename_spaces(serial, work, personal):
+    raw = sh(serial, "shell", "run-as", PERSONAL, "cat", "files/spaces.json", check=True).stdout
+    spaces = json.loads(raw)
+    for s in spaces:
+        if s.get("number") == 1 and s["packageName"] != "kr.yeoreogae.demo.todo":
+            s["customName"] = work
+        elif s.get("number") == 2:
+            s["customName"] = personal
+    data = json.dumps(spaces, ensure_ascii=False, separators=(",", ":"))
+    subprocess.run(["adb", "-s", serial, "exec-in", "run-as", PERSONAL, "sh", "-c", "cat > files/spaces.json"],
+                   input=data.encode("utf-8"), check=True)
+
+
+def launch(serial, pkg, locale, night=False):
+    sh(serial, "shell", "am", "force-stop", pkg)
+    sh(serial, "shell", "cmd", "locale", "set-app-locales", pkg, "--locales", locale)
+    sh(serial, "shell", "cmd", "uimode", "night", "yes" if night else "no")
+    time.sleep(1)
+    sh(serial, "shell", "am", "start", "-n", f"{pkg}/{MAIN}")
+
+
+def capture(serial, play_lang):
+    locale, q = LOCALES[play_lang]
+    s = strings(q)
+    out = ROOT / "store/screenshots" / f"raw-{play_lang}"
+    print(play_lang, locale)
+    work, personal = s["add_preset_work"], s["add_preset_personal"]
+    sh(serial, "shell", "am", "force-stop", PERSONAL)
+    rename_spaces(serial, work, personal)
+
+    # 1) 홈
+    launch(serial, PERSONAL, locale)
+    wait_text(serial, s["home_my_spaces"])
+    time.sleep(1.5)
+    shot(serial, out / "home.png")
+
+    # 2) 공간 메뉴 (모아 메모의 첫 공간 = 두 번째 'Work' 항목 ⋯)
+    tap(serial, s["home_space_menu"].replace("%1$s", work), idx=1)
+    time.sleep(2.5)  # 시트가 다 올라온 뒤에 찍는다
+    shot(serial, out / "sheet.png")
+    sh(serial, "shell", "input", "keyevent", "BACK")
+    time.sleep(1.5)
+
+    # 3) 새 공간 → 모아 채팅 시트
+    tap(serial, s["home_new_space"], wait=3)
+    tap(serial, "Moa Chat", wait=2.5)
+    shot(serial, out / "create.png")
+
+    # 4) 어두운 홈
+    launch(serial, PERSONAL, locale, night=True)
+    wait_text(serial, s["home_my_spaces"])
+    time.sleep(1.5)
+    shot(serial, out / "home_dark.png")
+    sh(serial, "shell", "cmd", "uimode", "night", "no")
+
+    # 5) 환영 화면 (Play 판: 광고 안내가 들어간 문구)
+    for attempt in range(3):  # 데이터를 지운 직후 첫 실행이 가끔 화면에 안 뜬다
+        sh(serial, "shell", "pm", "clear", PLAY)
+        launch(serial, PLAY, locale)
+        try:
+            wait_text(serial, s["welcome_agree_start"], timeout=30)
+            break
+        except SystemExit:
+            if attempt == 2:
+                raise
+            print("  welcome not shown, retry")
+    time.sleep(1.5)
+    shot(serial, out / "welcome.png")
+    sh(serial, "shell", "am", "force-stop", PLAY)
+
+
+def main():
+    serial, langs = sys.argv[1], sys.argv[2:]
+    if not langs:
+        print(__doc__)
+        sys.exit(2)
+    demo_bar(serial)
+    try:
+        for lang in langs:
+            capture(serial, lang)
+    finally:
+        # 원래대로: 영어 이름·영어
+        en = strings(None)
+        sh(serial, "shell", "am", "force-stop", PERSONAL)
+        rename_spaces(serial, en["add_preset_work"], en["add_preset_personal"])
+        sh(serial, "shell", "cmd", "uimode", "night", "no")
+        sh(serial, "shell", "cmd", "locale", "set-app-locales", PERSONAL, "--locales", "en-US")
+        sh(serial, "shell", "am", "broadcast", "-a", "com.android.systemui.demo", "-e", "command", "exit")
+
+
+main()
