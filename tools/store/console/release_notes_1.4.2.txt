@@ -1,0 +1,119 @@
+<en-US>
+• Now in 14 languages, including English, Japanese, Chinese and Spanish, following your phone's language.
+• Music and video playback and file uploads/downloads in spaces now keep going with the screen off (shown as 'Multi Apps' in notifications).
+• Buttons in notifications from apps in spaces (like Pause) now work.
+• Fixed KakaoTalk closing when reopened from recent apps after it was stopped.
+• Kakao account sign-in now works inside a space.
+</en-US>
+<ko-KR>
+• 영어·일본어·중국어(번체)·스페인어 등 14개 언어를 지원해요. 폰 언어에 맞춰 보여요.
+• 공간 안 앱의 음악·동영상 재생과 파일 업로드·다운로드가 화면을 꺼도 계속돼요 (알림에 '여러개'로 표시).
+• 공간 앱 알림의 버튼(일시정지 등)이 이제 눌려요.
+• 공간 앱이 꺼진 뒤 최근 앱에서 다시 열 때 카카오톡이 꺼지던 문제를 고쳤어요.
+• 공간에서 카카오 계정 로그인이 돼요 (웹 로그인이 앱 안 창에서 열리고 공간으로 돌아와요).
+</ko-KR>
+<ja-JP>
+• 日本語に対応しました。端末の言語が日本語の場合、アプリは日本語で表示されます。
+• スペース内での音楽・動画の再生や、ファイルのアップロード／ダウンロードが、画面をオフにしても続くようになりました（通知には「Multi Apps」と表示されます）。
+• スペース内アプリの通知ボタン（一時停止など）が使えるようになりました。
+• 停止後に最近使ったアプリから開き直すと、カカオトークが終了する問題を修正しました。
+• スペース内で Kakao アカウントにログインできるようになりました（Web ログインはアプリ内のウィンドウで開き、スペースに戻ります）。
+</ja-JP>
+<zh-TW>
+• 現已支援繁體中文。手機語言設為繁體中文時，應用程式會以繁體中文顯示。
+• 空間中的音樂與影片播放、檔案上傳/下載，現在關閉螢幕後也能持續進行 (通知中會顯示為「Multi Apps」)。
+• 空間內應用程式通知上的按鈕（例如暫停）現在可以正常使用。
+• 修正 KakaoTalk 停止後，從最近使用的應用程式重新開啟時會關閉的問題。
+• 現在可以在空間中登入 Kakao 帳號 (網頁登入會在應用程式內的視窗開啟，完成後返回空間)。
+</zh-TW>
+<zh-HK>
+• 現已支援繁體中文。手機語言設為繁體中文時，應用程式會以繁體中文顯示。
+• 空間中的音樂與影片播放、檔案上傳/下載，現在關閉螢幕後也能持續進行 (通知中會顯示為「Multi Apps」)。
+• 空間內應用程式通知上的按鈕（例如暫停）現在可以正常使用。
+• 修正 KakaoTalk 停止後，從最近使用的應用程式重新開啟時會關閉的問題。
+• 現在可以在空間中登入 Kakao 帳號 (網頁登入會在應用程式內的視窗開啟，完成後返回空間)。
+</zh-HK>
+<es-419>
+• Ya está disponible en español.
+• La música, el video y las subidas/descargas de archivos en los espacios siguen funcionando con la pantalla apagada (aparece como "Multi Apps" en las notificaciones).
+• Ya funcionan los botones de las notificaciones de las apps en espacios (como Pausar).
+• Se corrigió el cierre de KakaoTalk al reabrirlo desde apps recientes después de detenerse.
+• Ya puedes iniciar sesión con tu cuenta de Kakao dentro de un espacio.
+</es-419>
+<es-ES>
+• Ya está disponible en español.
+• La música, el video y las subidas/descargas de archivos en los espacios siguen funcionando con la pantalla apagada (aparece como "Multi Apps" en las notificaciones).
+• Ya funcionan los botones de las notificaciones de las apps en espacios (como Pausar).
+• Se corrigió el cierre de KakaoTalk al reabrirlo desde apps recientes después de detenerse.
+• Ya puedes iniciar sesión con tu cuenta de Kakao dentro de un espacio.
+</es-ES>
+<es-US>
+• Ya está disponible en español.
+• La música, el video y las subidas/descargas de archivos en los espacios siguen funcionando con la pantalla apagada (aparece como "Multi Apps" en las notificaciones).
+• Ya funcionan los botones de las notificaciones de las apps en espacios (como Pausar).
+• Se corrigió el cierre de KakaoTalk al reabrirlo desde apps recientes después de detenerse.
+• Ya puedes iniciar sesión con tu cuenta de Kakao dentro de un espacio.
+</es-US>
+<pt-BR>
+• Agora com suporte a português.
+• A reprodução de músicas e vídeos e os uploads/downloads de arquivos nos espaços agora continuam com a tela desligada (aparece como "Multi Apps" nas notificações).
+• Os botões das notificações de apps nos espaços (como Pausar) agora funcionam.
+• Corrigido o KakaoTalk fechando ao ser reaberto pelos apps recentes depois de ter sido parado.
+• O login com conta Kakao agora funciona dentro de um espaço.
+</pt-BR>
+<de-DE>
+• Die App ist jetzt auf Deutsch verfügbar.
+• Musik, Videos sowie Datei-Up- und -Downloads in Bereichen laufen jetzt auch bei ausgeschaltetem Display weiter (als „Multi Apps“ in den Benachrichtigungen).
+• Schaltflächen in Benachrichtigungen von Apps in Bereichen (z. B. Pause) funktionieren jetzt.
+• KakaoTalk schließt sich nicht mehr, wenn es nach dem Beenden über „Letzte Apps“ wieder geöffnet wird.
+• Die Anmeldung mit einem Kakao-Konto funktioniert jetzt in Bereichen.
+</de-DE>
+<fr-FR>
+• Le français est désormais pris en charge.
+• Musique, vidéos et transferts de fichiers dans les espaces continuent désormais écran éteint (affichés « Multi Apps » dans les notifications).
+• Les boutons des notifications des applis dans les espaces (comme Pause) fonctionnent désormais.
+• KakaoTalk ne se ferme plus quand on le rouvre depuis les applis récentes après son arrêt.
+• La connexion avec un compte Kakao fonctionne désormais dans un espace.
+</fr-FR>
+<it-IT>
+• Ora l'app è disponibile in italiano.
+• Musica, video e caricamenti/download di file negli spazi ora continuano anche a schermo spento (nelle notifiche appare “Multi Apps”).
+• Ora funzionano i pulsanti nelle notifiche delle app negli spazi (come Pausa).
+• Risolto un problema per cui KakaoTalk si chiudeva se riaperto dalle app recenti dopo essere stato interrotto.
+• L'accesso con l'account Kakao ora funziona all'interno di uno spazio.
+</it-IT>
+<ru-RU>
+• Добавлен русский язык.
+• Музыка и видео, а также загрузка и скачивание файлов в пространствах продолжают работать при выключенном экране (в уведомлениях отображается «Multi Apps»).
+• Кнопки в уведомлениях приложений в пространствах (например, «Пауза») теперь работают.
+• Исправлено закрытие KakaoTalk при повторном открытии из недавних приложений после остановки.
+• Вход в аккаунт Kakao теперь работает внутри пространства.
+</ru-RU>
+<id>
+• Kini mendukung Bahasa Indonesia.
+• Pemutaran musik dan video serta upload/download file di ruang kini tetap berjalan saat layar mati (ditampilkan sebagai "Multi Apps" di notifikasi).
+• Tombol di notifikasi aplikasi dalam ruang (seperti Jeda) kini berfungsi.
+• Memperbaiki KakaoTalk yang tertutup saat dibuka kembali dari aplikasi terbaru setelah dihentikan.
+• Login akun Kakao kini berfungsi di dalam ruang.
+</id>
+<vi>
+• Đã hỗ trợ tiếng Việt.
+• Phát nhạc, video và tải lên/tải xuống tệp trong không gian giờ vẫn tiếp tục khi tắt màn hình (hiển thị là "Multi Apps" trong thông báo).
+• Các nút trong thông báo của ứng dụng trong không gian (như Tạm dừng) giờ đã hoạt động.
+• Đã sửa lỗi KakaoTalk bị đóng khi mở lại từ danh sách ứng dụng gần đây sau khi bị dừng.
+• Đăng nhập tài khoản Kakao giờ đã hoạt động trong không gian.
+</vi>
+<th>
+• รองรับภาษาไทยแล้ว
+• การเล่นเพลงและวิดีโอ รวมถึงการอัปโหลด/ดาวน์โหลดไฟล์ในพื้นที่ จะทำงานต่อแม้ปิดหน้าจอ (แสดงเป็น 'Multi Apps' ในการแจ้งเตือน)
+• ปุ่มในการแจ้งเตือนของแอปในพื้นที่ (เช่น หยุดชั่วคราว) ใช้งานได้แล้ว
+• แก้ปัญหา KakaoTalk ปิดไปเมื่อเปิดอีกครั้งจากแอปล่าสุดหลังจากถูกหยุด
+• เข้าสู่ระบบด้วยบัญชี Kakao ในพื้นที่ได้แล้ว
+</th>
+<tr-TR>
+• Türkçe desteği eklendi.
+• Alanlardaki müzik ve video oynatma ile dosya yükleme/indirme artık ekran kapalıyken de devam ediyor (bildirimlerde 'Multi Apps' olarak görünür).
+• Alanlardaki uygulamaların bildirimlerindeki düğmeler (ör. Duraklat) artık çalışıyor.
+• Durdurulduktan sonra son uygulamalardan yeniden açılan KakaoTalk'un kapanması düzeltildi.
+• Kakao hesabıyla oturum açma artık alan içinde çalışıyor.
+</tr-TR>

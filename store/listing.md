@@ -96,12 +96,14 @@
 | 앱 정보 및 성능 › 진단 | 예 | 예(Google AdMob) | 광고, 분석, 사기 방지 | 필수 |
 | 기기 또는 기타 ID(광고 ID) | 예 | 예(Google AdMob) | 광고, 분석, 사기 방지 | 필수 |
 
-## 출시 노트 1.4.2 (16) — 초안
+## 출시 노트 1.4.2 (16) (다른 언어는 `store/i18n/<코드>.json` 의 release_notes_1_4_2, Console 붙여 넣기용 `tools/store/console/release_notes_1.4.2.txt`)
 
 ```text
-• 영어를 지원해요. 폰 언어가 한국어가 아니면 영어로 보여요.
+• 영어·일본어·중국어(번체)·스페인어 등 14개 언어를 지원해요. 폰 언어에 맞춰 보여요.
 • 공간 안 앱의 음악·동영상 재생과 파일 업로드·다운로드가 화면을 꺼도 계속돼요 (알림에 '여러개'로 표시).
+• 공간 앱 알림의 버튼(일시정지 등)이 이제 눌려요.
 • 공간 앱이 꺼진 뒤 최근 앱에서 다시 열 때 카카오톡이 꺼지던 문제를 고쳤어요.
+• 공간에서 카카오 계정 로그인이 돼요 (웹 로그인이 앱 안 창에서 열리고 공간으로 돌아와요).
 ```
 
 ## 출시 노트 1.4.1 (15)
@@ -180,14 +182,14 @@ Multi Apps runs apps installed on your phone separately in "spaces". Each space 
 · The terms of service of each app you use in a space still apply, and Multi Apps is not affiliated with the operators of those apps.
 ```
 
-### Release notes 1.4.2 (16) — draft
+### Release notes 1.4.2 (16)
 
 ```text
-• English is now supported. If your phone isn't set to Korean, the app shows in English.
+• Now in 14 languages, including English, Japanese, Chinese and Spanish, following your phone's language.
 • Music and video playback and file uploads/downloads in spaces now keep going with the screen off (shown as 'Multi Apps' in notifications).
+• Buttons in notifications from apps in spaces (like Pause) now work.
 • Fixed KakaoTalk closing when reopened from recent apps after it was stopped.
-• Kakao account sign-in now works inside a space (web sign-in opens in an in-app window and returns to the space).
-• In English, the app is now called 'Multi Apps'.
+• Kakao account sign-in now works inside a space.
 ```
 
 ### Release notes 1.4.1 (15) (293/500)

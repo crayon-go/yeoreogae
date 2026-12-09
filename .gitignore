@@ -50,3 +50,4 @@ tools/store/console/fill_*.js
 store/fgs_video/*.mp4
 store/fgs_video/caption_*.txt
 __pycache__/
+tools/store/console/fill_release_notes.js
