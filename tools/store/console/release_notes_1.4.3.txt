@@ -1,0 +1,85 @@
+<en-US>
+• Push notifications from apps in spaces now arrive (for example KakaoTalk; may vary by app).
+• Fixed apps in spaces occasionally closing suddenly.
+• Fixed Messenger closing right away in a space.
+</en-US>
+<ko-KR>
+• 공간 앱의 푸시 알림이 와요 (카카오톡 등, 앱에 따라 다를 수 있어요).
+• 공간 앱이 가끔 갑자기 꺼지던 문제를 고쳤어요.
+• Messenger가 공간에서 바로 꺼지던 문제를 고쳤어요.
+</ko-KR>
+<ja-JP>
+• スペース内アプリのプッシュ通知が届くようになりました（カカオトークなど。アプリによって異なる場合があります）。
+• スペース内アプリがまれに突然終了する問題を修正しました。
+• Messenger がスペース内ですぐに終了する問題を修正しました。
+</ja-JP>
+<zh-TW>
+• 現在可以收到空間內應用程式的推播通知了（例如 KakaoTalk，實際情況可能因應用程式而異）。
+• 修正空間內應用程式偶爾突然關閉的問題。
+• 修正 Messenger 在空間中一開啟就關閉的問題。
+</zh-TW>
+<zh-HK>
+• 現在可以收到空間內應用程式的推播通知了（例如 KakaoTalk，實際情況可能因應用程式而異）。
+• 修正空間內應用程式偶爾突然關閉的問題。
+• 修正 Messenger 在空間中一開啟就關閉的問題。
+</zh-HK>
+<es-419>
+• Ahora llegan las notificaciones push de las apps en espacios (por ejemplo, KakaoTalk; puede variar según la app).
+• Se corrigió el cierre repentino ocasional de apps en espacios.
+• Se corrigió el cierre inmediato de Messenger en un espacio.
+</es-419>
+<es-ES>
+• Ahora llegan las notificaciones push de las apps en espacios (por ejemplo, KakaoTalk; puede variar según la app).
+• Se corrigió el cierre repentino ocasional de apps en espacios.
+• Se corrigió el cierre inmediato de Messenger en un espacio.
+</es-ES>
+<es-US>
+• Ahora llegan las notificaciones push de las apps en espacios (por ejemplo, KakaoTalk; puede variar según la app).
+• Se corrigió el cierre repentino ocasional de apps en espacios.
+• Se corrigió el cierre inmediato de Messenger en un espacio.
+</es-US>
+<pt-BR>
+• As notificações push dos apps nos espaços agora chegam (por exemplo, KakaoTalk; pode variar de acordo com o app).
+• Corrigido o fechamento repentino ocasional de apps nos espaços.
+• Corrigido o Messenger fechando logo ao abrir em um espaço.
+</pt-BR>
+<de-DE>
+• Push-Benachrichtigungen von Apps in Bereichen kommen jetzt an (z. B. KakaoTalk; kann je nach App variieren).
+• Apps in Bereichen schließen sich nicht mehr gelegentlich plötzlich.
+• Messenger schließt sich in einem Bereich nicht mehr sofort.
+</de-DE>
+<fr-FR>
+• Les notifications push des applis dans les espaces arrivent désormais (par exemple KakaoTalk ; peut varier selon l'appli).
+• Correction de la fermeture soudaine occasionnelle des applis dans les espaces.
+• Messenger ne se ferme plus immédiatement dans un espace.
+</fr-FR>
+<it-IT>
+• Ora arrivano le notifiche push delle app negli spazi (ad esempio KakaoTalk; può variare a seconda dell'app).
+• Risolto un problema per cui le app negli spazi a volte si chiudevano all'improvviso.
+• Risolto un problema per cui Messenger si chiudeva subito in uno spazio.
+</it-IT>
+<ru-RU>
+• Теперь приходят push-уведомления от приложений в пространствах (например, KakaoTalk; зависит от приложения).
+• Исправлено редкое внезапное закрытие приложений в пространствах.
+• Исправлено мгновенное закрытие Messenger в пространстве.
+</ru-RU>
+<id>
+• Notifikasi push dari aplikasi dalam ruang kini masuk (misalnya KakaoTalk; bisa berbeda tergantung aplikasi).
+• Memperbaiki aplikasi dalam ruang yang terkadang tertutup tiba-tiba.
+• Memperbaiki Messenger yang langsung tertutup di dalam ruang.
+</id>
+<vi>
+• Thông báo đẩy từ ứng dụng trong không gian giờ đã đến (ví dụ KakaoTalk; có thể khác nhau tùy ứng dụng).
+• Đã sửa lỗi ứng dụng trong không gian thỉnh thoảng bị đóng đột ngột.
+• Đã sửa lỗi Messenger bị đóng ngay khi mở trong không gian.
+</vi>
+<th>
+• การแจ้งเตือนพุชจากแอปในพื้นที่ส่งมาถึงแล้ว (เช่น KakaoTalk ขึ้นอยู่กับแต่ละแอป)
+• แก้ปัญหาแอปในพื้นที่ปิดไปเองกะทันหันเป็นบางครั้ง
+• แก้ปัญหา Messenger ปิดไปทันทีเมื่อเปิดในพื้นที่
+</th>
+<tr-TR>
+• Alanlardaki uygulamaların anlık bildirimleri artık geliyor (ör. KakaoTalk; uygulamaya göre değişebilir).
+• Alanlardaki uygulamaların ara sıra aniden kapanması düzeltildi.
+• Messenger'ın bir alanda hemen kapanması düzeltildi.
+</tr-TR>

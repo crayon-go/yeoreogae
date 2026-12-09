@@ -2,7 +2,7 @@
 
 - 패키지: `com.mintchoco.yeoreogae`
 - 업로드 파일: `app/build/outputs/bundle/playRelease/yeoreogae-play-release.aab` (`./gradlew :app:bundlePlayRelease`)
-- 버전: 1.4.1 (15) — Alpha 출시됨
+- 버전: 1.4.2 (16) — Alpha 출시됨 (2026-12-09). 다음: 1.4.3 (17) 준비 중
 - 이미지: `store/app_icon_512.png`, `store/feature_graphic_1024x500.png`(ko) / `store/feature_graphic_1024x500_en.png`(en), `store/screenshots/01~05_*.png`(ko) / `store/screenshots/en/`(en) (1080x1920). 만들기: `tools/store/make_graphics.py store`, `tools/store/make_screenshots.py`
 - 개인정보처리방침 URL: (GitHub Pages 에 올린 뒤 채우기) `https://crayon-go.github.io/yeoreogae-docs/privacy.html`
 
@@ -96,6 +96,14 @@
 | 앱 정보 및 성능 › 진단 | 예 | 예(Google AdMob) | 광고, 분석, 사기 방지 | 필수 |
 | 기기 또는 기타 ID(광고 ID) | 예 | 예(Google AdMob) | 광고, 분석, 사기 방지 | 필수 |
 
+## 출시 노트 1.4.3 (17) (다른 언어는 `store/i18n/<코드>.json` 의 release_notes_1_4_3, Console 붙여 넣기용 `tools/store/console/release_notes_1.4.3.txt`)
+
+```text
+• 공간 앱의 푸시 알림이 와요 (카카오톡 등, 앱에 따라 다를 수 있어요).
+• 공간 앱이 가끔 갑자기 꺼지던 문제를 고쳤어요.
+• Messenger가 공간에서 바로 꺼지던 문제를 고쳤어요.
+```
+
 ## 출시 노트 1.4.2 (16) (다른 언어는 `store/i18n/<코드>.json` 의 release_notes_1_4_2, Console 붙여 넣기용 `tools/store/console/release_notes_1.4.2.txt`)
 
 ```text
@@ -180,6 +188,14 @@ Multi Apps runs apps installed on your phone separately in "spaces". Each space 
 · Some apps may not work perfectly in a space. Some features, such as sign-in through another app, push notifications, and file sharing, may be limited.
 · Apps that require a secure environment (banking and authentication apps, etc.) cannot be opened in a space.
 · The terms of service of each app you use in a space still apply, and Multi Apps is not affiliated with the operators of those apps.
+```
+
+### Release notes 1.4.3 (17)
+
+```text
+• Push notifications from apps in spaces now arrive (for example KakaoTalk; may vary by app).
+• Fixed apps in spaces occasionally closing suddenly.
+• Fixed Messenger closing right away in a space.
 ```
 
 ### Release notes 1.4.2 (16)
