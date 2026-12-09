@@ -168,6 +168,10 @@ static jint readNativeInt(JNIEnv *env, jclass, jlong address) {
     return *reinterpret_cast<jint *>(address);
 }
 
+static void setCallingUidMapping(JNIEnv *env, jclass, jint host_uid, jint mapped_uid) {
+    BinderHook::setCallingUidMapping(host_uid, mapped_uid);
+}
+
 static JNINativeMethod gMethods[] = {
         {"disableHiddenApi",    "()Z",                               (void *) disableHiddenApi},
         {"disableResourceLoading", "()Z",                            (void *) disableResourceLoading},
@@ -177,6 +181,7 @@ static JNINativeMethod gMethods[] = {
         {"init",                "(I)V",                              (void *) init},
         {"getArtMethodPtr",     "(Ljava/lang/reflect/Method;)J",     (void *) getArtMethodPtr},
         {"readNativeInt",       "(J)I",                              (void *) readNativeInt},
+        {"setCallingUidMapping", "(II)V",                            (void *) setCallingUidMapping},
 };
 
 int registerNativeMethods(JNIEnv *env, const char *className,

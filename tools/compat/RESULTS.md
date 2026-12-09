@@ -122,3 +122,7 @@
   권한을 되돌린 뒤 adb 가짜 푸시는 막힘
 - 남은 확인: 실기기에서 실제 서버 푸시(텔레그램·디스코드 메시지)가 오는지. 토큰을 서버에 다시 올리려면 공간 앱을 한 번 열어야 할 수 있음
 - **실기기 확인 (2026-12-09, 사용자 폰, 개인용 판 pushrelay)**: 공간 카카오톡에 실제 메시지 푸시 알림이 잘 옴
+- 실기기 카카오톡 공간이 가끔 강제 종료 (사용자 오류 기록 2026-12-08 SIGABRT `existing_entry_point != nullptr`, 12-09 SIGSEGV `Binder.execTransactInternal`).
+  둘 다 엔진의 `Binder.getCallingUid` 후킹 안: 이 함수는 @CriticalNative 라 그 안에서 Java 를 부르면 안 되는데 NativeCore.getCallingUid 로 되물었음
+  → GC·스택 훑기와 겹칠 때만 죽음(가끔). **고침**: 프로세스 초기화 때 값(호스트 uid → callingBUid)을 네이티브에 넣고, 후킹은 정수 비교만.
+  에뮬레이터: 후킹 뒤 getCallingUid = 10007(바뀐 값), 공간 4개 열기 정상. 실기기 재확인: `dist/yeoreogae-personal-1.4.2-uidfix.apk`

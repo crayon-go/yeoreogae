@@ -97,6 +97,29 @@ public class NativeCore {
     public static native int readNativeInt(long address);
 
 
+    /**
+     * [여러개 수정] Binder.getCallingUid 후킹이 쓰는 값 (네이티브에서 정수 비교만 함, BinderHook.cpp 참고).
+     * 호출 uid 가 hostUid 이면 mappedUid 를 돌려준다. mappedUid <= 0 이면 바꾸지 않음.
+     */
+    public static native void setCallingUidMapping(int hostUid, int mappedUid);
+
+    /** 공간 프로세스 초기화(BActivityThread.initProcess) 때: 아래 getCallingUid 와 같은 판단을 미리 해서 넣는다 */
+    public static void updateCallingUidMapping(String packageName, int callingBUid) {
+        int mapped = -1;
+        if (packageName != null && !packageName.equals("com.google.android.gms")
+                && !packageName.equals("com.google.android.webview")
+                && callingBUid > 0 && callingBUid < Process.LAST_APPLICATION_UID) {
+            mapped = callingBUid;
+        }
+        try {
+            setCallingUidMapping(BlackBoxCore.getHostUid(), mapped);
+            Log.d(TAG, "callingUid mapping " + packageName + " -> " + mapped);
+        } catch (Throwable e) {
+            Log.e(TAG, "setCallingUidMapping failed: " + e);
+        }
+    }
+
+    /** 예전 후킹 경로(네이티브가 Java 로 되묻던 것). 이제 네이티브에서 부르지 않는다 */
     @Keep
     public static int getCallingUid(int origCallingUid) {
         // Fix 6 (API 37): Android 17 changed PropertyInvalidatedCache to call

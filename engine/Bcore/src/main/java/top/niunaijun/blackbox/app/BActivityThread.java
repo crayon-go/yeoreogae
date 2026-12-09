@@ -180,6 +180,7 @@ public class BActivityThread extends IBActivityThread.Stub {
                 throw new RuntimeException("reject init process: " + appConfig.processName + ", this process is : " + this.mAppConfig.processName);
             }
             this.mAppConfig = appConfig;
+            NativeCore.updateCallingUidMapping(appConfig.packageName, appConfig.callingBUid);
             IBinder iBinder = asBinder();
             try {
                 iBinder.linkToDeath(new DeathRecipient() {
@@ -191,6 +192,7 @@ public class BActivityThread extends IBActivityThread.Stub {
                             } catch (RemoteException ignored) {
                             }
                             mAppConfig = null;
+                            NativeCore.updateCallingUidMapping(null, -1);
                         }
                     }
                 }, 0);

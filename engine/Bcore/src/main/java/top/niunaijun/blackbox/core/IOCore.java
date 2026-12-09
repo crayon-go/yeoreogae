@@ -1,5 +1,6 @@
 package top.niunaijun.blackbox.core;
 
+import android.util.Log;
 import android.annotation.SuppressLint;
 import android.content.Context;
 import android.content.pm.ApplicationInfo;
@@ -155,6 +156,8 @@ public class IOCore {
             get().addBlackRedirect(s);
         }
         NativeCore.enableIO();
+        // [여러개 수정] getCallingUid 후킹 확인: 바인더 호출 밖에서는 원래 자기 uid(=호스트)이므로 공간 프로세스에서는 바뀐 값이 보여야 함
+        Log.d("NativeCore", "getCallingUid after hook = " + android.os.Binder.getCallingUid() + " (process uid " + android.os.Process.myUid() + ")");
     }
 
     private void hideRoot(Map<String, String> rule) {
