@@ -2,7 +2,7 @@
 
 - 패키지: `com.mintchoco.yeoreogae`
 - 업로드 파일: `app/build/outputs/bundle/playRelease/yeoreogae-play-release.aab` (`./gradlew :app:bundlePlayRelease`)
-- 버전: 1.4.1 (15)
+- 버전: 1.4.1 (15) — Alpha 출시됨
 - 이미지: `store/app_icon_512.png`, `store/feature_graphic_1024x500.png`(ko) / `store/feature_graphic_1024x500_en.png`(en), `store/screenshots/01~05_*.png`(ko) / `store/screenshots/en/`(en) (1080x1920). 만들기: `tools/store/make_graphics.py store`, `tools/store/make_screenshots.py`
 - 개인정보처리방침 URL: (GitHub Pages 에 올린 뒤 채우기) `https://crayon-go.github.io/yeoreogae-docs/privacy.html`
 
@@ -75,7 +75,7 @@
 - 관리자·심사용 코드(설정 맨 아래 '코드 입력', 원문 `.secrets/review_code.txt`)를 넣은 기기는 광고 없음. 개인용 빌드는 광고 없음.
 - 내 기기에서 실제 광고를 보거나 누르지 않는다(무효 트래픽). 시험은 debug 빌드(테스트 ID).
 - app-ads.txt: `https://crayon-go.github.io/app-ads.txt` (app_2 와 같은 게시자 ID라 이미 게시됨). Play 스토어 등록정보의 웹사이트를 `https://crayon-go.github.io` 로 둔다.
-- 인앱 상품 `lifetime` 은 앱에서 더 이상 쓰지 않는다(Console 에서 비활성화해도 됨).
+- 인앱 상품 `lifetime` 은 2026-12-09 Console 에서 삭제함 (기본 언어를 en-US 로 바꾸는 데 걸림, ID 재사용 불가).
 
 ## 앱 콘텐츠 변경 (1.4.0)
 
