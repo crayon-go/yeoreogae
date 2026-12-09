@@ -105,6 +105,7 @@ Play Console → 정책 → **앱 콘텐츠** 에서 아래처럼 답한다. 근
 - AdMob 개인정보 보호 및 메시지: **EU(EEA·영국·스위스) GDPR 동의 메시지**와 **미국 주 규정 메시지** 게시함. 앱의 UMP 가 지역에 맞게 띄우고, 설정의 '개인정보 보호 옵션'에서 다시 열 수 있음.
 - 영어 개인정보처리방침·약관: `https://crayon-go.github.io/yeoreogae-docs/privacy-en.html`, `terms-en.html` (한국어 페이지 위에 English 링크).
 - **2026-12-09 13:13 1.4.2 (16) Alpha + 포그라운드 서비스 선언 검토 전송 (제출 8, 사용자 '알아서 해줘')** — 선언: 데이터 동기화 '네트워크 처리 > 백업 및 복원'·'기타(업로드·다운로드)', 미디어 재생 '미디어 재생', 동영상 https://www.youtube.com/watch?v=hhai1HMqAsg (YouTube 일부 공개, 사용자 허락). 출시 노트 17개 언어(`tools/store/console/release_notes_1.4.2.txt`). API 우회 SDK 경고는 이번에도 '앱을 대대적으로 변경해야 함'으로 무시
+  - **2026-12-09 출시됨** (제출 활동에서 확인, 19:28 기준)
 - **2026-12-09 스토어 등록정보 번역 15개 검토 전송 (제출 7, 사용자 '지금 보내자') → 당일 출시됨** — AI 애셋 선언 '라벨 지정 안 함'. 언어 — ja-JP, zh-TW, zh-HK(zh-TW 문구), es-419, es-ES·es-US(es-419 문구), pt-BR, de-DE, fr-FR, it-IT, ru-RU, id, vi, th, tr-TR.
   - 언어마다 이름·간단한·자세한 설명(`store/i18n/<코드>.json`), 휴대전화 스크린샷 5장(`store/screenshots/<코드>/`, 업로드용 이름 `tools/screenshots/upload/<코드>_0N_*.png`). 그래픽 이미지·아이콘은 기본 언어(en-US) 것을 따름
   - 넣는 방법: `python3 -I tools/store/console/make_fill_scripts.py` → `fill_<코드>.js` 를 Playwright `browser_run_code` 로 실행(스토어 등록정보 화면에서). 새로고침 뒤 15개 모두 5장 순서 확인함
