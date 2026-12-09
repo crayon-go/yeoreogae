@@ -140,6 +140,17 @@
             android:permission="android.permission.BIND_JOB_SERVICE"
             android:process="@string/black_box_service_name" />
 
+        <!-- [여러개 수정] 공간 앱의 FCM 푸시(호스트 이름으로 등록된 토큰)를 받아 그 공간으로 넘긴다 -->
+        <receiver
+            android:name=".proxy.PushRelayReceiver"
+            android:exported="true"
+            android:permission="com.google.android.c2dm.permission.SEND"
+            android:process="@string/black_box_service_name">
+            <intent-filter>
+                <action android:name="com.google.android.c2dm.intent.RECEIVE" />
+            </intent-filter>
+        </receiver>
+
         <receiver
             android:name=".proxy.ProxyBroadcastReceiver"
             android:enabled="true"
