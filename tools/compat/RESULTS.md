@@ -100,3 +100,12 @@
   2. FCM 서버가 '여러개 패키지·서명 + 공간 앱의 Firebase 프로젝트' 조합의 토큰을 내주는지 — 서버가 앱 등록 정보(패키지·서명)와 맞춰 보면 거절될 가능성 큼. 공간 앱인 척(패키지·서명 위장) 하는 것은 하지 않는다
   3. 토큰이 나와도 푸시는 여러개 패키지로 오므로, 여러개가 받아 보낸 사람(sender)·subtype 으로 맞는 공간에 나눠 줘야 함 (같은 앱 공간 여러 개 구분 필요)
 
+### ① 결과 (같은 날)
+- 거절 원인: firebase cloudmessaging 이 GMS 메신저(IMessenger)로 보내는 Message 의 Bundle `pkg` 에 공간 앱 패키지명을 넣음.
+  `GmsBrokerBinder` 가 이 값을 호스트 이름으로 바꿔 보내게 함(정직하게 실제 호출자 이름) → `Invalid caller` 없어짐
+- **FCM 서버가 토큰을 내줌**: 공간 텔레그램·디스코드의 `com.google.android.gms.appid.xml` 에 토큰 저장됨(②도 통과)
+- 하지만 이 토큰은 여러개 패키지 앞으로 등록된 것이라, 푸시가 오면 GMS 는 `com.mintchoco.yeoreogae` 로 c2dm RECEIVE 방송을 보낸다.
+  여러개에 그걸 받을 수신기가 없어 아직은 버려짐 → **③(받아서 맞는 공간에 나눠 주기)을 해야 실제 알림이 뜸**
+- ③에서 풀 문제: 같은 앱 공간이 여럿이면 같은 sender 로 등록돼 토큰이 같을 수 있음(공간 구분), 방송 권한(c2dm.permission.SEND),
+  공간 앱의 FirebaseMessagingService/수신기 깨우기
+

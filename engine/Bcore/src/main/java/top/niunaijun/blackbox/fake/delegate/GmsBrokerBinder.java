@@ -62,11 +62,36 @@ public class GmsBrokerBinder extends Binder {
         }
     }
 
+    /**
+     * GMS 메신저(IMessenger)로 가는 요청: FCM 토큰 요청 등 cloudmessaging 은 Message 의 Bundle "pkg" 에
+     * 자기 패키지명을 넣는다. 실제 호출 uid 는 호스트라 GMS 가 "Invalid caller" 로 거절하므로 호스트 이름으로 바꾼다.
+     */
+    private Parcel rewriteMessenger(Parcel data, String guest, String host) throws RemoteException {
+        data.setDataPosition(0);
+        data.enforceInterface(MESSENGER);
+        if (data.readInt() == 0) return null;
+        android.os.Message m = android.os.Message.CREATOR.createFromParcel(data);
+        android.os.Bundle b = m.getData();
+        if (b == null || !guest.equals(b.getString("pkg"))) return null;
+        b.putString("pkg", host);
+        m.setData(b);
+        Parcel out = Parcel.obtain();
+        out.writeInterfaceToken(MESSENGER);
+        out.writeInt(1);
+        m.writeToParcel(out, 0);
+        out.setDataPosition(0);
+        Slog.d(TAG, "messenger pkg -> " + host + " what=" + m.what);
+        return out;
+    }
+
+    private static final String MESSENGER = "android.os.IMessenger";
+
     /** callingPackage 가 공간 앱 이름이면 호스트 이름으로 바꾼 새 Parcel, 아니면 null */
-    private static Parcel rewrite(Parcel data) {
+    private Parcel rewrite(Parcel data) throws RemoteException {
         String guest = BActivityThread.getAppPackageName();
         String host = BlackBoxCore.getHostPkg();
         if (guest == null || host == null || guest.equals(host)) return null;
+        if (MESSENGER.equals(mBase.getInterfaceDescriptor())) return rewriteMessenger(data, guest, host);
         int size = data.dataSize();
         int limit = Math.min(size - 8, SCAN_LIMIT);
         for (int p = 0; p <= limit; p += 4) {
