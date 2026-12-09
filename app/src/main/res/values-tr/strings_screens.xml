@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Turkish. Keys must match values/ -->
+<resources>
+    <!-- Settings -->
+    <string name="settings_title">Ayarlar</string>
+    <string name="settings_section_display">Görünüm</string>
+    <string name="settings_theme">Tema</string>
+    <string name="settings_theme_system">Cihaz ayarını kullan</string>
+    <string name="settings_theme_light">Açık</string>
+    <string name="settings_theme_dark">Koyu</string>
+    <string name="settings_section_ads">Reklamlar</string>
+    <string name="settings_section_help">Yardım</string>
+    <string name="settings_guide_faq">Kullanım kılavuzu · SSS</string>
+    <string name="settings_send_error_log">Hata kaydını gönder</string>
+    <string name="settings_send_error_log_desc">Uygulamanın neden donduğunu veya kapandığını bulmamıza yardımcı olur</string>
+    <string name="settings_email_us">Bize e-postayla ulaş</string>
+    <string name="settings_email_subject">[%1$s] Soru</string>
+    <string name="settings_no_mail_app">E-posta uygulaması bulunamadı</string>
+    <string name="settings_section_about">Hakkında</string>
+    <string name="settings_terms">Hizmet Şartları</string>
+    <string name="settings_privacy">Gizlilik Politikası</string>
+    <string name="settings_open_source">Açık kaynak lisansları</string>
+    <string name="settings_ad_privacy">Reklam gizlilik ayarları</string>
+    <string name="settings_version_disclaimer">%1$s %2$s\nAlanlarda kullanılan uygulamalar ve markaları ilgili sahiplerine aittir. %1$s bu şirketlerle bağlantılı değildir.</string>
+    <string name="settings_ad_free_active">Bu cihazda reklamsız</string>
+    <string name="settings_enter_code">Kodu gir</string>
+    <string name="settings_ok">Tamam</string>
+    <string name="settings_code_redeemed">Bu cihazda reklamlar artık kapalı</string>
+    <string name="settings_code_prompt">Yönetici veya inceleme kodu gir.</string>
+    <string name="settings_code_wrong">Bu kod geçerli değil</string>
+
+    <!-- User guide -->
+    <string name="settings_guide_title">Kullanım kılavuzu</string>
+    <string name="settings_guide_hint">Cevabı görmek için bir soruya dokun.</string>
+    <string name="settings_faq_q1">Alan nedir?</string>
+    <string name="settings_faq_a1">Alan, telefonunda yüklü bir uygulamanın bir kopyasını daha \'%1$s\' içinde çalıştırır. Her alanın kendi oturumu ve verileri olur, böylece aynı uygulamayı farklı hesaplarla kullanabilirsin.</string>
+    <string name="settings_faq_q2">Nasıl alan oluştururum?</string>
+    <string name="settings_faq_a2">Ana sayfada \'Yeni alan\' seçeneğine dokun, bir uygulama seç ve kaç tane oluşturacağını belirle. Bir uygulamanın zaten alanı varsa kartındaki \'Ekle\' düğmesine dokunarak hemen bir tane daha oluşturabilirsin.</string>
+    <string name="settings_faq_q3">Alanlarımı birbirinden ayırt etmek zor</string>
+    <string name="settings_faq_a3">Bir alanın yanındaki ⋯ simgesine dokun ve \'Adı ve rengi düzenle\' ile ona \'İş\' veya \'Kişisel\' gibi bir ad ve renk ver. Simgesi olarak bir fotoğraf da kullanabilirsin.</string>
+    <string name="settings_faq_q4">Başkaları açamasın diye bir alanı kilitleyebilir miyim?</string>
+    <string name="settings_faq_a4">Bir alanın yanındaki ⋯ → \'Kilidi etkinleştir\' seçeneğine dokun; her açtığında parmak izin veya ekran kilidinle doğrulaman gerekir. Kullanırken ekranı kapatırsan veya 30 saniyeden uzun süre ayrılırsan yeniden kilitlenir. Telefonunda ekran kilidi olmalı ve Android 10 veya üzeri gerekir.</string>
+    <string name="settings_faq_q5">Bir alanı ana ekranımdan açmak istiyorum</string>
+    <string name="settings_faq_a5">Kısayol eklemek için bir alanın yanındaki ⋯ → \'Ana ekrana ekle\' seçeneğine dokun. Simgenin sol altındaki numara hangi alan olduğunu gösterir.</string>
+    <string name="settings_faq_q6">Oturum açamıyorum</string>
+    <string name="settings_faq_a6">Kakao veya Google ile oturum açma gibi başka bir uygulama üzerinden yapılan girişler bir alanda başarısız olabilir. Bunun yerine telefon numaran veya e-postanla oturum açmayı dene.</string>
+    <string name="settings_faq_q7">Bir alanda çalışmayan uygulamalar var mı?</string>
+    <string name="settings_faq_a7">Bazı bankacılık, yatırım, ödeme, yemek siparişi ve ikinci el pazar yeri uygulamaları, güvenlik nedeniyle klonlanmış ortamlarda çalışmayı engeller. Bir uygulama \'Güvenlik tehdidi algılandı\' gibi bir mesaj gösterip kapanıyorsa bir alanda kullanılamaz. YouTube gibi Google hesabı gerektiren Google uygulamaları da bir alanda açılmayabilir.</string>
+    <string name="settings_faq_q8">Bildirim almıyorum</string>
+    <string name="settings_faq_a8">Alanın yanındaki ⋯ simgesine dokun ve bildirimlerin açık olduğunu kontrol et. Bazı uygulamalar bir alanda anlık bildirim alamayabilir.</string>
+    <string name="settings_faq_q9">Bir uygulama donuyor veya kapanıyor</string>
+    <string name="settings_faq_a9">Alanın yanındaki ⋯ → \'Durmaya zorla\' seçeneğine dokunup yeniden aç veya \'Önbelleği temizle\' seçeneğini dene. Sorun devam ederse Ayarlar → \'Hata kaydını gönder\' ile bize bildir.</string>
+    <string name="settings_faq_q10">Orijinal uygulamayı güncellersem ne olur?</string>
+    <string name="settings_faq_a10">Alanların da yeni sürümü çalıştırır. Oturumlar ve veriler olduğu gibi kalır.</string>
+    <string name="settings_faq_q11">Orijinal uygulamayı kaldırırsam ne olur?</string>
+    <string name="settings_faq_a11">Alanlar orijinal uygulama olmadan açılamaz. Yeniden yüklediğinde alanlarını tekrar açabilirsin, ancak alan verilerini güvende tutmak için orijinal uygulamayı kaldırmaman en iyisidir.</string>
+    <string name="settings_faq_q12">Reklamlar ne zaman gösterilir?</string>
+    <string name="settings_faq_a12">Bir alanı her açtığında bir kez tam ekran reklam gösterilir ve reklamı kapattığında alan açılır. Hazır reklam yoksa veya çevrimdışıysan alan reklamsız açılır. Bazı ekranların altında küçük bir banner reklam da bulunur.</string>
+    <string name="settings_faq_q13">Reklamsız kullanabilir miyim?</string>
+    <string name="settings_faq_a13">Ana sayfada veya ayarlar ekranında \'Reklam izle, 10 dk reklamsız kullan\' seçeneğine dokun ve reklamı sonuna kadar izle. Sonraki 10 dakika boyunca bir alanı açtığında reklam gösterilmez. Ekranın altındaki banner reklamlar yine görünür.</string>
+    <string name="settings_faq_q14">Verilerim nerede saklanıyor?</string>
+    <string name="settings_faq_a14">Her şey, %1$s uygulamasının bu cihazdaki korumalı depolamasında tutulur. Bir alanı sildiğinde veya %1$s uygulamasını kaldırdığında silinir ve yedeklenmez.</string>
+
+    <!-- New space -->
+    <string name="add_progress">Alanlar oluşturuluyor… (%1$d/%2$d)</string>
+    <string name="add_title">Yeni alan oluştur</string>
+    <string name="add_intro">Ayrı kullanmak istediğin bir uygulama seç. Yeni alan boş başlar, bu yüzden sıfırdan oturum açarsın.</string>
+    <string name="add_header_using">Alanı olan uygulamalar</string>
+    <plurals name="add_header_installed">
+        <item quantity="one">%1$d yüklü uygulama</item>
+        <item quantity="other">%1$d yüklü uygulama</item>
+    </plurals>
+    <string name="add_no_results">\'%1$s\' ile eşleşen uygulama yok</string>
+    <string name="add_sheet_title">%1$s alanı oluştur</string>
+    <plurals name="add_existing_count">
+        <item quantity="one">Zaten %1$d alanın var</item>
+        <item quantity="other">Zaten %1$d alanın var</item>
+    </plurals>
+    <string name="add_first_space">Bu uygulama için ilk alanın</string>
+    <string name="add_count_label">Kaç tane</string>
+    <plurals name="add_count_max">
+        <item quantity="one">Tek seferde en fazla %1$d</item>
+        <item quantity="other">Tek seferde en fazla %1$d</item>
+    </plurals>
+    <string name="add_name_label">Ad ekle (isteğe bağlı)</string>
+    <string name="add_preset_work">İş</string>
+    <string name="add_preset_personal">Kişisel</string>
+    <string name="add_preset_alt">Yan hesap</string>
+    <string name="add_create">Oluştur</string>
+    <plurals name="add_create_count">
+        <item quantity="one">%1$d alan oluştur</item>
+        <item quantity="other">%1$d alan oluştur</item>
+    </plurals>
+    <string name="add_create_failed">Alan oluşturulamadı: %1$s</string>
+    <plurals name="add_created">
+        <item quantity="one">%1$s alanı oluşturuldu</item>
+        <item quantity="other">%1$s alanları oluşturuldu</item>
+    </plurals>
+    <string name="add_search_hint">Uygulama veya paket adıyla ara</string>
+    <string name="add_clear">Temizle</string>
+    <plurals name="add_row_spaces">
+        <item quantity="one">%1$d alan · %2$s</item>
+        <item quantity="other">%1$d alan · %2$s</item>
+    </plurals>
+
+    <!-- Welcome -->
+    <string name="welcome_headline">Tek uygulama,\nbirçok hesap</string>
+    <string name="welcome_subtitle">İş ve kişisel hesapların arasında geçiş yaparken her seferinde oturumu kapatmana gerek yok.</string>
+    <string name="welcome_feature_login_title">Her alanda ayrı oturum</string>
+    <string name="welcome_feature_login_body">Aynı uygulamanın birkaç kopyasını oluştur ve her alanda farklı bir hesap kullan.</string>
+    <string name="welcome_feature_data_title">Verilerin asla karışmaz</string>
+    <string name="welcome_feature_data_body">Orijinal uygulamadaki ve diğer alanlarındaki oturumlar ve veriler olduğu gibi kalır.</string>
+    <string name="welcome_feature_local_title">Yalnızca bu cihazda saklanır</string>
+    <string name="welcome_feature_local_body_personal">Kayıt, reklam veya analiz yok. Cihazından hiçbir şey gönderilmez.</string>
+    <string name="welcome_feature_local_body">Kayıt veya analiz yok. Alanlarındaki veriler asla cihazından gönderilmez.</string>
+    <string name="welcome_notes_title">Başlamadan önce bilmen gerekenler</string>
+    <string name="welcome_note_installed_only">Bir alana yalnızca telefonunda zaten yüklü olan uygulamalar eklenebilir. Yeni bir şey indirilmez.</string>
+    <string name="welcome_note_terms">Bir alanda kullandığın uygulamaların hizmet şartları geçerli olmaya devam eder.</string>
+    <string name="welcome_note_limits">Bazı uygulamalar veya özellikler (başka bir uygulama üzerinden oturum açma ya da bildirimler gibi) bir alanda çalışmayabilir.</string>
+    <string name="welcome_note_permissions">Bir alandaki uygulama kamera, konum gibi şeyleri kullanmak istediğinde izin isteğinde \'%1$s\' adı görünür. Yalnızca güvendiğin uygulamaları ekle.</string>
+    <string name="welcome_note_ads">Alan oluşturmak ücretsizdir ve bir alanı her açtığında bir kez reklam gösterilir.</string>
+    <string name="welcome_agree_start">Kabul et ve başla</string>
+    <string name="welcome_consent">Başlayarak Hizmet Şartları ve Gizlilik Politikası\'nı kabul etmiş olursun. (Bunları Ayarlar &gt; Hakkında bölümünde görebilirsin.)</string>
+</resources>

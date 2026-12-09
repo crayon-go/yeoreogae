@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Indonesian. Keys must match values/ -->
+<resources>
+    <!-- ui/common/Components.kt -->
+    <string name="common_back">Kembali</string>
+    <string name="common_close">Tutup</string>
+    <string name="common_loading">Memuat…</string>
+    <string name="common_never_opened">Belum pernah dibuka</string>
+    <string name="common_used_just_now">Baru saja digunakan</string>
+    <plurals name="common_used_minutes_ago">
+        <item quantity="other">Digunakan %1$d menit lalu</item>
+    </plurals>
+    <plurals name="common_used_hours_ago">
+        <item quantity="other">Digunakan %1$d jam lalu</item>
+    </plurals>
+    <plurals name="common_used_days_ago">
+        <item quantity="other">Digunakan %1$d hari lalu</item>
+    </plurals>
+    <string name="common_unused_over_month">Tidak digunakan lebih dari sebulan</string>
+
+    <!-- ui/theme/Theme.kt -->
+    <string name="common_color_purple">Ungu</string>
+    <string name="common_color_blue">Biru</string>
+    <string name="common_color_teal">Toska</string>
+    <string name="common_color_green">Hijau</string>
+    <string name="common_color_yellow">Kuning</string>
+    <string name="common_color_orange">Oranye</string>
+    <string name="common_color_pink">Merah muda</string>
+    <string name="common_color_gray">Abu-abu</string>
+
+    <!-- ui/common/ErrorLogDialog.kt, support/ErrorLog.kt -->
+    <string name="errlog_title">Kirim log error</string>
+    <string name="errlog_build_failed">Tidak dapat membuat log error. Coba lagi sebentar lagi.</string>
+    <string name="errlog_collecting">Mengumpulkan log…</string>
+    <string name="errlog_ready">File log Anda sudah siap (%1$s). File ini berisi aktivitas terbaru dari aplikasi di ruang Anda, jadi kirimkan hanya kepada orang yang Anda percaya.</string>
+    <string name="errlog_share">Bagikan lewat aplikasi pesan atau email</string>
+    <string name="errlog_share_failed">Tidak dapat membuka aplikasi untuk berbagi. Coba \"Simpan ke ponsel\".</string>
+    <string name="errlog_save">Simpan ke ponsel</string>
+    <string name="errlog_saved">Disimpan: %1$s</string>
+    <string name="errlog_save_failed">Tidak dapat menyimpan</string>
+    <string name="errlog_email_subject">Log error Multi Apps</string>
+    <string name="errlog_saved_path">File Saya → Download → %1$s</string>
+
+    <!-- ads/RewardOffer.kt -->
+    <string name="ad_free_active_title">Membuka tanpa iklan</string>
+    <string name="ad_free_active_desc">Tidak ada iklan saat Anda membuka ruang</string>
+    <string name="ad_free_minutes_left">Sisa %1$d menit</string>
+    <string name="ad_reward_title">Tonton iklan, bebas iklan %1$d menit</string>
+    <string name="ad_reward_desc">Tidak ada iklan saat Anda membuka ruang selama waktu itu</string>
+    <string name="ad_watch">Tonton</string>
+    <string name="ad_reward_granted">Anda dapat membuka ruang tanpa iklan selama %1$d menit</string>
+    <string name="ad_reward_failed">Iklan tidak ditonton sampai selesai atau gagal dimuat. Coba lagi sebentar lagi.</string>
+
+    <!-- lock/SpaceLockGuard.kt -->
+    <string name="lock_fallback_label">ruang ini</string>
+    <string name="lock_prompt_title">Ruang terkunci</string>
+    <string name="lock_prompt_subtitle">Konfirmasi bahwa ini Anda untuk membuka %1$s</string>
+    <string name="lock_overlay_title">Ruang ini terkunci</string>
+    <string name="lock_overlay_desc">Verifikasi dengan sidik jari atau kunci layar untuk membukanya</string>
+    <string name="lock_unlock">Buka kunci</string>
+    <string name="lock_exit">Keluar</string>
+
+    <!-- link/LinkOpenActivity.kt -->
+    <string name="link_no_app">Tidak ada aplikasi yang dapat membuka link ini</string>
+    <string name="link_pick_title">Buka di ruang mana?</string>
+    <string name="link_no_space">Tidak ada ruang yang dapat membuka link ini.</string>
+
+    <!-- engine/SpaceEngine.kt -->
+    <string name="engine_not_ready">Mesin ruang belum siap. Coba lagi sebentar lagi.</string>
+    <string name="engine_unknown_error">Error tidak diketahui</string>
+    <string name="engine_cannot_open_app">Tidak dapat membuka aplikasi</string>
+
+    <!-- shortcut/Shortcuts.kt, shortcut/ShortcutLaunchActivity.kt -->
+    <string name="shortcut_space_deleted">Ruang ini telah dihapus</string>
+</resources>

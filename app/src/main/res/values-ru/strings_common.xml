@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Russian. Keys must match values/ -->
+<resources>
+    <!-- ui/common/Components.kt -->
+    <string name="common_back">Назад</string>
+    <string name="common_close">Закрыть</string>
+    <string name="common_loading">Загрузка…</string>
+    <string name="common_never_opened">Ещё не открывалось</string>
+    <string name="common_used_just_now">Использовалось только что</string>
+    <plurals name="common_used_minutes_ago">
+        <item quantity="one">Использовалось %1$d минуту назад</item>
+        <item quantity="few">Использовалось %1$d минуты назад</item>
+        <item quantity="many">Использовалось %1$d минут назад</item>
+        <item quantity="other">Использовалось %1$d минуты назад</item>
+    </plurals>
+    <plurals name="common_used_hours_ago">
+        <item quantity="one">Использовалось %1$d час назад</item>
+        <item quantity="few">Использовалось %1$d часа назад</item>
+        <item quantity="many">Использовалось %1$d часов назад</item>
+        <item quantity="other">Использовалось %1$d часа назад</item>
+    </plurals>
+    <plurals name="common_used_days_ago">
+        <item quantity="one">Использовалось %1$d день назад</item>
+        <item quantity="few">Использовалось %1$d дня назад</item>
+        <item quantity="many">Использовалось %1$d дней назад</item>
+        <item quantity="other">Использовалось %1$d дня назад</item>
+    </plurals>
+    <string name="common_unused_over_month">Не использовалось больше месяца</string>
+
+    <!-- ui/theme/Theme.kt -->
+    <string name="common_color_purple">Фиолетовый</string>
+    <string name="common_color_blue">Синий</string>
+    <string name="common_color_teal">Бирюзовый</string>
+    <string name="common_color_green">Зелёный</string>
+    <string name="common_color_yellow">Жёлтый</string>
+    <string name="common_color_orange">Оранжевый</string>
+    <string name="common_color_pink">Розовый</string>
+    <string name="common_color_gray">Серый</string>
+
+    <!-- ui/common/ErrorLogDialog.kt, support/ErrorLog.kt -->
+    <string name="errlog_title">Отправить журнал ошибок</string>
+    <string name="errlog_build_failed">Не удалось создать журнал ошибок. Повторите попытку чуть позже.</string>
+    <string name="errlog_collecting">Сбор журналов…</string>
+    <string name="errlog_ready">Файл журнала готов (%1$s). В нём есть недавние действия приложений в ваших пространствах, поэтому отправляйте его только тем, кому доверяете.</string>
+    <string name="errlog_share">Отправить через мессенджер или почту</string>
+    <string name="errlog_share_failed">Не удалось открыть приложение для отправки. Попробуйте «Сохранить на телефон».</string>
+    <string name="errlog_save">Сохранить на телефон</string>
+    <string name="errlog_saved">Сохранено: %1$s</string>
+    <string name="errlog_save_failed">Не удалось сохранить</string>
+    <string name="errlog_email_subject">Журнал ошибок Multi Apps</string>
+    <string name="errlog_saved_path">Мои файлы → Загрузки → %1$s</string>
+
+    <!-- ads/RewardOffer.kt -->
+    <string name="ad_free_active_title">Открытие без рекламы</string>
+    <string name="ad_free_active_desc">При открытии пространства рекламы не будет</string>
+    <string name="ad_free_minutes_left">Осталось %1$d мин</string>
+    <string name="ad_reward_title">Посмотрите рекламу — %1$d мин без рекламы</string>
+    <string name="ad_reward_desc">В это время пространства открываются без рекламы</string>
+    <string name="ad_watch">Смотреть</string>
+    <string name="ad_reward_granted">Пространства открываются без рекламы ещё %1$d мин</string>
+    <string name="ad_reward_failed">Реклама не была досмотрена до конца или не загрузилась. Повторите попытку чуть позже.</string>
+
+    <!-- lock/SpaceLockGuard.kt -->
+    <string name="lock_fallback_label">это пространство</string>
+    <string name="lock_prompt_title">Заблокированное пространство</string>
+    <string name="lock_prompt_subtitle">Подтвердите, что это вы, чтобы открыть %1$s</string>
+    <string name="lock_overlay_title">Это пространство заблокировано</string>
+    <string name="lock_overlay_desc">Чтобы открыть его, используйте отпечаток пальца или блокировку экрана</string>
+    <string name="lock_unlock">Разблокировать</string>
+    <string name="lock_exit">Выйти</string>
+
+    <!-- link/LinkOpenActivity.kt -->
+    <string name="link_no_app">Нет приложения, которое может открыть эту ссылку</string>
+    <string name="link_pick_title">В каком пространстве открыть?</string>
+    <string name="link_no_space">Нет пространства, которое может открыть эту ссылку.</string>
+
+    <!-- engine/SpaceEngine.kt -->
+    <string name="engine_not_ready">Движок пространств ещё не готов. Повторите попытку чуть позже.</string>
+    <string name="engine_unknown_error">Неизвестная ошибка</string>
+    <string name="engine_cannot_open_app">Не удалось открыть приложение</string>
+
+    <!-- shortcut/Shortcuts.kt, shortcut/ShortcutLaunchActivity.kt -->
+    <string name="shortcut_space_deleted">Это пространство удалено</string>
+</resources>

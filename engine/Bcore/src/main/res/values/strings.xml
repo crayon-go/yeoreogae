@@ -1,5 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="black_box_service_name">:black</string>
-    <string name="app_icon">default icon</string>
+    <string name="black_box_service_name" translatable="false">:black</string>
+    <string name="app_icon" translatable="false">default icon</string>
+    <!-- [여러개 수정] 엔진 알림 문구 (기본 = 영어). 언어별은 values-xx/strings.xml -->
+    <string name="yrg_daemon_channel">Space status</string>
+    <string name="yrg_daemon_channel_desc">Shown while Multi Apps is running spaces</string>
+    <string name="yrg_daemon_text">Ready to open spaces</string>
+    <string name="yrg_fgs_channel">Running</string>
 </resources>

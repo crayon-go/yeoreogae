@@ -1,0 +1,38 @@
+{
+  "lang": "vi",
+  "title": "Multi Apps - Nhiều tài khoản",
+  "short": "Một ứng dụng, nhiều không gian. Đổi tài khoản công việc, cá nhân khỏi đăng xuất.",
+  "full": "Một ứng dụng, nhiều tài khoản. Dùng mỗi tài khoản trong không gian riêng của nó.\n\nMulti Apps chạy riêng biệt các ứng dụng đã cài trên điện thoại của bạn trong các \"không gian\". Mỗi không gian có thông tin đăng nhập và dữ liệu riêng, nên bạn không phải đăng xuất mỗi lần chuyển giữa tài khoản công việc và tài khoản cá nhân.\n\n■ Tính năng chính\n· Nhóm theo ứng dụng — các không gian của cùng một ứng dụng được gom vào một thẻ.\n· Phân biệt bằng tên và màu — đặt tên và nhãn màu như \"Công việc\" và \"Cá nhân\" để không bao giờ nhầm lẫn.\n· Đăng nhập riêng — không gian mới bắt đầu trống, tài khoản và dữ liệu không bao giờ lẫn lộn.\n· Quản lý nhanh — nhấn ⋯ bên cạnh không gian để thêm vào màn hình chính, đổi biểu tượng, xóa bộ nhớ đệm, buộc dừng hoặc xóa không gian.\n· Dọn dẹp một lần — chọn nhiều không gian để thêm vào màn hình chính, dừng hoặc xóa cùng lúc.\n· Thông báo theo không gian — thông báo hiển thị tên không gian, nhấn vào sẽ đưa bạn thẳng vào không gian đó.\n· Mở đường liên kết — mở đường liên kết được chia sẻ với bạn trong không gian bạn chọn.\n· Khóa không gian — yêu cầu vân tay hoặc khóa màn hình để mở không gian.\n· Chế độ tối, không gian mở gần đây và tìm kiếm không gian.\n\n■ Sử dụng miễn phí\n· Tạo bao nhiêu không gian tùy thích, miễn phí.\n· Một quảng cáo hiện một lần khi bạn mở không gian; đóng quảng cáo là không gian mở ngay.\n· Một số màn hình có quảng cáo biểu ngữ nhỏ ở phía dưới.\n· Xem hết một quảng cáo là bạn có thể mở không gian mà không có quảng cáo trong 10 phút.\n\n■ Quyền riêng tư và dữ liệu\n· Không có tính năng đăng ký hay thống kê sử dụng, và nhà vận hành không thu thập thông tin cá nhân. Quảng cáo do Google AdMob hiển thị, và AdMob thu thập mã nhận dạng quảng cáo cùng các dữ liệu khác (xem Chính sách quyền riêng tư).\n· Dữ liệu không gian chỉ được lưu trong bộ nhớ được bảo vệ trên thiết bị này và sẽ bị xóa khi bạn xóa không gian.\n· Mọi không gian đều chạy bên trong Multi Apps, vì vậy chỉ đưa vào không gian những ứng dụng bạn tin tưởng.\n\n■ Điều cần biết\n· Multi Apps chỉ dùng các ứng dụng đã được cài sẵn; Multi Apps không tải xuống hay cài đặt ứng dụng.\n· Một số ứng dụng có thể không hoạt động hoàn hảo trong không gian. Một số tính năng như đăng nhập thông qua ứng dụng khác, thông báo đẩy và chia sẻ tệp có thể bị hạn chế.\n· Các ứng dụng yêu cầu môi trường bảo mật (ứng dụng ngân hàng, xác thực, v.v.) không thể mở trong không gian.\n· Điều khoản dịch vụ của từng ứng dụng bạn dùng trong không gian vẫn được áp dụng, và Multi Apps không liên kết với nhà vận hành của các ứng dụng đó.",
+  "release_notes_1_4_2": "• Đã hỗ trợ tiếng Việt.\n• Phát nhạc, video và tải lên/tải xuống tệp trong không gian giờ vẫn tiếp tục khi tắt màn hình (hiển thị là \"Multi Apps\" trong thông báo).\n• Đã sửa lỗi KakaoTalk bị đóng khi mở lại từ danh sách ứng dụng gần đây sau khi bị dừng.\n• Đăng nhập tài khoản Kakao giờ đã hoạt động trong không gian (trang đăng nhập web mở trong cửa sổ của ứng dụng rồi quay lại không gian).\n• Ứng dụng giờ có tên là \"Multi Apps\".",
+  "shots": [
+    {
+      "id": "home",
+      "title": "Cùng một ứng dụng,\ntài khoản riêng",
+      "sub": "Chuyển việc và cá nhân, không cần đăng xuất"
+    },
+    {
+      "id": "create",
+      "title": "Chọn ứng dụng,\nchọn số lượng",
+      "sub": "Mỗi không gian bắt đầu trống, đăng nhập riêng"
+    },
+    {
+      "id": "sheet",
+      "title": "Lối tắt & thông báo\ncho mọi không gian",
+      "sub": "Mở từ màn hình chính, thông báo ghi không gian"
+    },
+    {
+      "id": "home_dark",
+      "title": "Dịu mắt\nvào ban đêm",
+      "sub": "Theo cài đặt thiết bị hoặc tự chọn giao diện"
+    },
+    {
+      "id": "welcome",
+      "title": "Không cần đăng ký.\nChỉ trên điện thoại",
+      "sub": "Không thu thập dữ liệu cá nhân; lưu trên máy"
+    }
+  ],
+  "glossary": {
+    "space": "không gian",
+    "original app": "ứng dụng gốc"
+  }
+}

@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Japanese. Keys must match values/ -->
+<resources>
+    <!-- ui/common/Components.kt -->
+    <string name="common_back">戻る</string>
+    <string name="common_close">閉じる</string>
+    <string name="common_loading">読み込み中…</string>
+    <string name="common_never_opened">まだ開いていません</string>
+    <string name="common_used_just_now">たった今使用</string>
+    <plurals name="common_used_minutes_ago">
+        <item quantity="other">%1$d分前に使用</item>
+    </plurals>
+    <plurals name="common_used_hours_ago">
+        <item quantity="other">%1$d時間前に使用</item>
+    </plurals>
+    <plurals name="common_used_days_ago">
+        <item quantity="other">%1$d日前に使用</item>
+    </plurals>
+    <string name="common_unused_over_month">1か月以上使っていません</string>
+
+    <!-- ui/theme/Theme.kt -->
+    <string name="common_color_purple">紫</string>
+    <string name="common_color_blue">青</string>
+    <string name="common_color_teal">青緑</string>
+    <string name="common_color_green">緑</string>
+    <string name="common_color_yellow">黄</string>
+    <string name="common_color_orange">オレンジ</string>
+    <string name="common_color_pink">ピンク</string>
+    <string name="common_color_gray">グレー</string>
+
+    <!-- ui/common/ErrorLogDialog.kt, support/ErrorLog.kt -->
+    <string name="errlog_title">エラーログを送信</string>
+    <string name="errlog_build_failed">エラーログを作成できませんでした。しばらくしてからもう一度お試しください。</string>
+    <string name="errlog_collecting">ログを収集しています…</string>
+    <string name="errlog_ready">ログファイルの準備ができました（%1$s）。スペース内のアプリの最近の動作記録が含まれるため、信頼できる相手にだけ送ってください。</string>
+    <string name="errlog_share">メッセンジャーやメールで共有</string>
+    <string name="errlog_share_failed">共有するアプリを開けませんでした。代わりに「端末に保存」をお試しください。</string>
+    <string name="errlog_save">端末に保存</string>
+    <string name="errlog_saved">保存しました: %1$s</string>
+    <string name="errlog_save_failed">保存できませんでした</string>
+    <string name="errlog_email_subject">Multi Apps エラーログ</string>
+    <string name="errlog_saved_path">マイファイル → ダウンロード → %1$s</string>
+
+    <!-- ads/RewardOffer.kt -->
+    <string name="ad_free_active_title">広告なしで開けます</string>
+    <string name="ad_free_active_desc">スペースを開くときに広告が表示されません</string>
+    <string name="ad_free_minutes_left">残り%1$d分</string>
+    <string name="ad_reward_title">広告を見て%1$d分間広告なし</string>
+    <string name="ad_reward_desc">その間はスペースを開くときに広告が表示されません</string>
+    <string name="ad_watch">見る</string>
+    <string name="ad_reward_granted">%1$d分間、広告なしでスペースを開けます</string>
+    <string name="ad_reward_failed">広告が最後まで再生されなかったか、読み込めませんでした。しばらくしてからもう一度お試しください。</string>
+
+    <!-- lock/SpaceLockGuard.kt -->
+    <string name="lock_fallback_label">このスペース</string>
+    <string name="lock_prompt_title">ロック中のスペース</string>
+    <string name="lock_prompt_subtitle">%1$sを開くには本人確認をしてください</string>
+    <string name="lock_overlay_title">このスペースはロックされています</string>
+    <string name="lock_overlay_desc">指紋または画面ロックで確認すると開きます</string>
+    <string name="lock_unlock">ロック解除</string>
+    <string name="lock_exit">終了</string>
+
+    <!-- link/LinkOpenActivity.kt -->
+    <string name="link_no_app">このリンクを開けるアプリがありません</string>
+    <string name="link_pick_title">どのスペースで開きますか？</string>
+    <string name="link_no_space">このリンクを開けるスペースがありません。</string>
+
+    <!-- engine/SpaceEngine.kt -->
+    <string name="engine_not_ready">スペースエンジンの準備ができていません。しばらくしてからもう一度お試しください。</string>
+    <string name="engine_unknown_error">不明なエラー</string>
+    <string name="engine_cannot_open_app">アプリを開けませんでした</string>
+
+    <!-- shortcut/Shortcuts.kt, shortcut/ShortcutLaunchActivity.kt -->
+    <string name="shortcut_space_deleted">このスペースは削除されています</string>
+</resources>

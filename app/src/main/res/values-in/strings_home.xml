@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Indonesian. Keys must match values/ -->
+<resources>
+    <!-- Common buttons -->
+    <string name="home_cancel">Batal</string>
+    <string name="home_save">Simpan</string>
+    <string name="home_close">Tutup</string>
+    <string name="home_delete">Hapus</string>
+
+    <!-- Home -->
+    <plurals name="home_summary_apps">
+        <item quantity="other">%1$d aplikasi</item>
+    </plurals>
+    <plurals name="home_space_count">
+        <item quantity="other">%1$d ruang</item>
+    </plurals>
+    <string name="home_no_search_results">Tidak ada ruang yang cocok dengan \"%1$s\"</string>
+    <string name="home_new_space">Ruang baru</string>
+    <plurals name="home_bulk_delete_title">
+        <item quantity="other">Hapus %1$d ruang?</item>
+    </plurals>
+    <string name="home_bulk_delete_message">Semua info login dan data di ruang ini akan dihapus. Tindakan ini tidak dapat diurungkan.</string>
+    <string name="home_search">Cari</string>
+    <string name="home_select_multiple">Pilih beberapa</string>
+    <string name="home_settings">Setelan</string>
+    <plurals name="home_selected_count">
+        <item quantity="other">%1$d dipilih</item>
+    </plurals>
+    <string name="home_select_all">Pilih semua</string>
+    <string name="home_done">Selesai</string>
+    <string name="home_my_spaces">Ruang saya</string>
+    <string name="home_search_hint">Nama ruang atau aplikasi</string>
+    <string name="home_clear">Bersihkan</string>
+    <string name="home_recent_spaces">Baru dibuka</string>
+    <string name="home_source_missing">Aplikasi asli telah di-uninstal · Instal ulang untuk membuka</string>
+    <string name="home_add">Tambah</string>
+    <string name="home_locked">Terkunci</string>
+    <string name="home_notifications_off">Notifikasi nonaktif</string>
+    <string name="home_space_menu">Opsi lainnya untuk %1$s</string>
+    <string name="home_crash_title">%1$s tiba-tiba tertutup</string>
+    <string name="home_crash_message">Beberapa fitur aplikasi ini mungkin tidak berfungsi di ruang. Mengirim log error membantu kami menemukan penyebabnya.</string>
+    <string name="home_send_error_log">Kirim log error</string>
+    <string name="home_empty_title">Buat ruang pertama Anda</string>
+    <string name="home_empty_message">Pilih aplikasi yang sering Anda pakai dan buat ruang\nuntuk login dengan akun berbeda di setiap ruang.</string>
+    <string name="home_create_space">Buat ruang</string>
+    <string name="home_add_to_home_screen">Tambahkan ke layar utama</string>
+    <string name="home_stop">Hentikan</string>
+
+    <!-- Space menu -->
+    <string name="home_open">Buka</string>
+    <string name="home_to_home_screen">Ke layar utama</string>
+    <string name="home_notifications_on">Notifikasi aktif</string>
+    <string name="home_edit_name_color">Ubah nama &amp; warna</string>
+    <string name="home_change_icon">Ganti ikon</string>
+    <string name="home_duplicate">Tambah ruang lain untuk aplikasi ini</string>
+    <string name="home_space_info">Info ruang</string>
+    <string name="home_lock_off">Nonaktifkan kunci</string>
+    <string name="home_lock_on">Aktifkan kunci</string>
+    <string name="home_lock_off_desc">Saat ini meminta verifikasi saat dibuka</string>
+    <string name="home_lock_on_desc">Verifikasi dengan sidik jari atau kunci layar saat dibuka</string>
+    <string name="home_set_screen_lock_first">Siapkan kunci layar (PIN, pola, atau sidik jari) di setelan ponsel terlebih dahulu</string>
+    <string name="home_force_stop">Paksa berhenti</string>
+    <string name="home_force_stop_desc">Mulai ulang aplikasi jika macet</string>
+    <string name="home_clear_cache">Hapus cache</string>
+    <string name="home_clear_cache_desc">Login dan data Anda tetap seperti semula</string>
+    <string name="home_reset">Reset ke kondisi awal</string>
+    <string name="home_reset_desc">Anda akan logout dan data akan dihapus</string>
+    <string name="home_delete_space">Hapus ruang</string>
+    <string name="home_delete_space_desc">Menghapus ruang ini beserta semua datanya</string>
+    <string name="home_pick_from_gallery">Pilih dari galeri</string>
+    <string name="home_pick_from_gallery_desc">Gunakan foto sebagai ikon ruang ini</string>
+    <string name="home_reset_icon">Kembalikan default</string>
+    <string name="home_reset_icon_desc">Menampilkan label warna dan nomor</string>
+    <string name="home_reset_confirm_title">Reset ke kondisi awal?</string>
+    <string name="home_reset_confirm_message">Anda akan logout dari %1$s dan aplikasi akan kembali seperti saat pertama diinstal. Tindakan ini tidak dapat diurungkan.</string>
+    <string name="home_reset_confirm">Reset</string>
+    <string name="home_delete_confirm_title">Hapus ruang?</string>
+    <string name="home_delete_confirm_message">Ruang %1$s beserta semua info login dan datanya akan dihapus. Aplikasi asli dan ruang lainnya tidak akan terpengaruh.</string>
+
+    <!-- Edit name and color -->
+    <string name="home_preset_work">Kerja</string>
+    <string name="home_preset_personal">Pribadi</string>
+    <string name="home_preset_alt">Akun kedua</string>
+    <string name="home_color_label">Label warna</string>
+    <string name="home_edit_empty_hint">Kosongkan nama untuk kembali ke \"%1$s\".</string>
+
+    <!-- Space info -->
+    <string name="home_info_name">Nama ruang</string>
+    <string name="home_info_app">Aplikasi asli</string>
+    <string name="home_info_package">Paket</string>
+    <string name="home_info_created">Dibuat</string>
+    <string name="home_info_last_used">Terakhir digunakan</string>
+    <string name="home_info_storage">Penyimpanan terpakai</string>
+    <string name="home_info_calculating">Menghitung…</string>
+    <string name="home_info_notifications">Notifikasi</string>
+    <string name="home_info_notifications_on">Aktif</string>
+    <string name="home_info_notifications_off">Nonaktif</string>
+
+    <!-- Rename -->
+    <string name="home_rename">Ganti nama</string>
+    <string name="home_rename_empty_hint">Kosongkan untuk kembali ke nama asli (%1$s).</string>
+
+    <!-- Toasts and progress -->
+    <string name="home_toast_source_missing">Tidak dapat dibuka karena aplikasi asli telah di-uninstal. Instal ulang aplikasinya.</string>
+    <string name="home_busy_creating">Membuat ruang…</string>
+    <string name="home_toast_duplicated">Satu ruang %1$s lagi telah dibuat</string>
+    <string name="home_toast_shortcut_unsupported">Aplikasi layar utama Anda tidak mendukung penambahan pintasan</string>
+    <string name="home_toast_image_failed">Tidak dapat memuat gambar</string>
+    <string name="home_toast_lock_on">Kini Anda perlu verifikasi dengan sidik jari atau kunci layar untuk membuka ruang ini</string>
+    <string name="home_toast_lock_off">Kunci dinonaktifkan untuk ruang ini</string>
+    <string name="home_toast_notifications_on">Anda akan menerima notifikasi dari ruang ini</string>
+    <string name="home_toast_notifications_off">Notifikasi dinonaktifkan untuk ruang ini</string>
+    <string name="home_toast_stopped">%1$s dihentikan</string>
+    <string name="home_busy_clearing_cache">Menghapus cache…</string>
+    <string name="home_toast_cache_cleared">Cache dihapus</string>
+    <string name="home_busy_clearing_storage">Menghapus penyimpanan…</string>
+    <string name="home_toast_storage_cleared">Penyimpanan dihapus. Ruang kembali ke kondisi awal</string>
+    <string name="home_busy_deleting">Menghapus ruang…</string>
+    <string name="home_busy_deleting_multiple">Menghapus beberapa ruang…</string>
+    <string name="home_toast_deleted">Ruang dihapus</string>
+    <plurals name="home_toast_stopped_count">
+        <item quantity="other">%1$d ruang dihentikan</item>
+    </plurals>
+    <plurals name="home_toast_deleted_count">
+        <item quantity="other">%1$d ruang dihapus</item>
+    </plurals>
+</resources>

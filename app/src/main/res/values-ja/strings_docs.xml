@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Japanese. Keys must match values/ -->
+<resources>
+    <string name="doc_terms">利用規約</string>
+    <string name="doc_privacy">プライバシーポリシー</string>
+    <string name="doc_open_source">オープンソースライセンス</string>
+</resources>

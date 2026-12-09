@@ -205,7 +205,7 @@ public final class ServiceForeground {
                 ch = FALLBACK_CHANNEL;
                 if (BNotificationManager.get().getNotificationChannel(ch) == null) {
                     NotificationChannel c = new NotificationChannel(ch,
-                            "ko".equals(java.util.Locale.getDefault().getLanguage()) ? "실행 중" : "Running",
+                            BlackBoxCore.getContext().getString(top.niunaijun.blackbox.R.string.yrg_fgs_channel),
                             NotificationManager.IMPORTANCE_LOW);
                     BNotificationManager.get().createNotificationChannel(c);
                 }

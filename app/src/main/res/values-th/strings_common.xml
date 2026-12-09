@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Thai. Keys must match values/ -->
+<resources>
+    <!-- ui/common/Components.kt -->
+    <string name="common_back">กลับ</string>
+    <string name="common_close">ปิด</string>
+    <string name="common_loading">กำลังโหลด…</string>
+    <string name="common_never_opened">ยังไม่เคยเปิด</string>
+    <string name="common_used_just_now">ใช้เมื่อสักครู่</string>
+    <plurals name="common_used_minutes_ago">
+        <item quantity="other">ใช้เมื่อ %1$d นาทีที่แล้ว</item>
+    </plurals>
+    <plurals name="common_used_hours_ago">
+        <item quantity="other">ใช้เมื่อ %1$d ชั่วโมงที่แล้ว</item>
+    </plurals>
+    <plurals name="common_used_days_ago">
+        <item quantity="other">ใช้เมื่อ %1$d วันที่แล้ว</item>
+    </plurals>
+    <string name="common_unused_over_month">ไม่ได้ใช้มานานกว่า 1 เดือน</string>
+
+    <!-- ui/theme/Theme.kt -->
+    <string name="common_color_purple">ม่วง</string>
+    <string name="common_color_blue">น้ำเงิน</string>
+    <string name="common_color_teal">เขียวอมฟ้า</string>
+    <string name="common_color_green">เขียว</string>
+    <string name="common_color_yellow">เหลือง</string>
+    <string name="common_color_orange">ส้ม</string>
+    <string name="common_color_pink">ชมพู</string>
+    <string name="common_color_gray">เทา</string>
+
+    <!-- ui/common/ErrorLogDialog.kt, support/ErrorLog.kt -->
+    <string name="errlog_title">ส่งบันทึกข้อผิดพลาด</string>
+    <string name="errlog_build_failed">สร้างบันทึกข้อผิดพลาดไม่ได้ โปรดลองอีกครั้งในอีกสักครู่</string>
+    <string name="errlog_collecting">กำลังรวบรวมบันทึก…</string>
+    <string name="errlog_ready">ไฟล์บันทึกพร้อมแล้ว (%1$s) ไฟล์นี้มีกิจกรรมล่าสุดของแอปในพื้นที่ของคุณ จึงควรส่งให้เฉพาะคนที่คุณไว้ใจเท่านั้น</string>
+    <string name="errlog_share">แชร์ผ่านแอปแชทหรืออีเมล</string>
+    <string name="errlog_share_failed">เปิดแอปเพื่อแชร์ไม่ได้ ลองใช้ \'บันทึกลงโทรศัพท์\' แทน</string>
+    <string name="errlog_save">บันทึกลงโทรศัพท์</string>
+    <string name="errlog_saved">บันทึกแล้ว: %1$s</string>
+    <string name="errlog_save_failed">บันทึกไม่ได้</string>
+    <string name="errlog_email_subject">บันทึกข้อผิดพลาดของ Multi Apps</string>
+    <string name="errlog_saved_path">ไฟล์ของฉัน → ดาวน์โหลด → %1$s</string>
+
+    <!-- ads/RewardOffer.kt -->
+    <string name="ad_free_active_title">เปิดแบบไม่มีโฆษณา</string>
+    <string name="ad_free_active_desc">ไม่มีโฆษณาเมื่อเปิดพื้นที่</string>
+    <string name="ad_free_minutes_left">เหลือ %1$d นาที</string>
+    <string name="ad_reward_title">ดูโฆษณา 1 ครั้ง ไม่มีโฆษณา %1$d นาที</string>
+    <string name="ad_reward_desc">ไม่มีโฆษณาเมื่อเปิดพื้นที่ในช่วงเวลานั้น</string>
+    <string name="ad_watch">ดู</string>
+    <string name="ad_reward_granted">เปิดพื้นที่ได้โดยไม่มีโฆษณาเป็นเวลา %1$d นาที</string>
+    <string name="ad_reward_failed">ดูโฆษณาไม่จบหรือโหลดโฆษณาไม่ได้ โปรดลองอีกครั้งในอีกสักครู่</string>
+
+    <!-- lock/SpaceLockGuard.kt -->
+    <string name="lock_fallback_label">พื้นที่นี้</string>
+    <string name="lock_prompt_title">พื้นที่ที่ล็อกไว้</string>
+    <string name="lock_prompt_subtitle">ยืนยันตัวตนเพื่อเปิด %1$s</string>
+    <string name="lock_overlay_title">พื้นที่นี้ล็อกอยู่</string>
+    <string name="lock_overlay_desc">ยืนยันด้วยลายนิ้วมือหรือการล็อกหน้าจอเพื่อเปิด</string>
+    <string name="lock_unlock">ปลดล็อก</string>
+    <string name="lock_exit">ออก</string>
+
+    <!-- link/LinkOpenActivity.kt -->
+    <string name="link_no_app">ไม่มีแอปที่เปิดลิงก์นี้ได้</string>
+    <string name="link_pick_title">จะเปิดในพื้นที่ไหน</string>
+    <string name="link_no_space">ไม่มีพื้นที่ที่เปิดลิงก์นี้ได้</string>
+
+    <!-- engine/SpaceEngine.kt -->
+    <string name="engine_not_ready">เอนจินพื้นที่ยังไม่พร้อม โปรดลองอีกครั้งในอีกสักครู่</string>
+    <string name="engine_unknown_error">ข้อผิดพลาดที่ไม่รู้จัก</string>
+    <string name="engine_cannot_open_app">เปิดแอปไม่ได้</string>
+
+    <!-- shortcut/Shortcuts.kt, shortcut/ShortcutLaunchActivity.kt -->
+    <string name="shortcut_space_deleted">พื้นที่นี้ถูกลบไปแล้ว</string>
+</resources>

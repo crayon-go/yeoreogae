@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- German. Keys must match values/ -->
+<resources>
+    <!-- Common buttons -->
+    <string name="home_cancel">Abbrechen</string>
+    <string name="home_save">Speichern</string>
+    <string name="home_close">Schließen</string>
+    <string name="home_delete">Löschen</string>
+
+    <!-- Home screen -->
+    <plurals name="home_summary_apps">
+        <item quantity="one">%1$d App</item>
+        <item quantity="other">%1$d Apps</item>
+    </plurals>
+    <plurals name="home_space_count">
+        <item quantity="one">%1$d Bereich</item>
+        <item quantity="other">%1$d Bereiche</item>
+    </plurals>
+    <string name="home_no_search_results">Keine Bereiche für „%1$s“</string>
+    <string name="home_new_space">Neuer Bereich</string>
+    <plurals name="home_bulk_delete_title">
+        <item quantity="one">%1$d Bereich löschen?</item>
+        <item quantity="other">%1$d Bereiche löschen?</item>
+    </plurals>
+    <string name="home_bulk_delete_message">Alle Anmeldedaten und Daten in diesen Bereichen werden gelöscht. Das lässt sich nicht rückgängig machen.</string>
+    <string name="home_search">Suchen</string>
+    <string name="home_select_multiple">Mehrere auswählen</string>
+    <string name="home_settings">Einstellungen</string>
+    <plurals name="home_selected_count">
+        <item quantity="one">%1$d ausgewählt</item>
+        <item quantity="other">%1$d ausgewählt</item>
+    </plurals>
+    <string name="home_select_all">Alle auswählen</string>
+    <string name="home_done">Fertig</string>
+    <string name="home_my_spaces">Meine Bereiche</string>
+    <string name="home_search_hint">Bereichs- oder App-Name</string>
+    <string name="home_clear">Leeren</string>
+    <string name="home_recent_spaces">Zuletzt geöffnet</string>
+    <string name="home_source_missing">Original-App wurde deinstalliert · Zum Öffnen neu installieren</string>
+    <string name="home_add">Hinzufügen</string>
+    <string name="home_locked">Gesperrt</string>
+    <string name="home_notifications_off">Benachrichtigungen aus</string>
+    <string name="home_space_menu">Weitere Optionen für %1$s</string>
+    <string name="home_crash_title">%1$s wurde unerwartet beendet</string>
+    <string name="home_crash_message">Manche Funktionen dieser App funktionieren in einem Bereich eventuell nicht. Mit dem Fehlerprotokoll hilfst du uns, die Ursache zu finden.</string>
+    <string name="home_send_error_log">Fehlerprotokoll senden</string>
+    <string name="home_empty_title">Erstelle deinen ersten Bereich</string>
+    <string name="home_empty_message">Wähle eine App, die du oft nutzt, und erstelle einen Bereich,\num dich in jedem mit einem eigenen Konto anzumelden.</string>
+    <string name="home_create_space">Bereich erstellen</string>
+    <string name="home_add_to_home_screen">Zum Startbildschirm hinzufügen</string>
+    <string name="home_stop">Beenden</string>
+
+    <!-- Space menu -->
+    <string name="home_open">Öffnen</string>
+    <string name="home_to_home_screen">Zum Startbildschirm</string>
+    <string name="home_notifications_on">Benachrichtigungen an</string>
+    <string name="home_edit_name_color">Name &amp; Farbe ändern</string>
+    <string name="home_change_icon">Symbol ändern</string>
+    <string name="home_duplicate">Weiteren Bereich für diese App hinzufügen</string>
+    <string name="home_space_info">Bereichsinfo</string>
+    <string name="home_lock_off">Sperre ausschalten</string>
+    <string name="home_lock_on">Sperre einschalten</string>
+    <string name="home_lock_off_desc">Beim Öffnen wird derzeit eine Bestätigung verlangt</string>
+    <string name="home_lock_on_desc">Beim Öffnen mit Fingerabdruck oder Displaysperre bestätigen</string>
+    <string name="home_set_screen_lock_first">Richte zuerst in den Einstellungen deines Smartphones eine Displaysperre ein (PIN, Muster oder Fingerabdruck)</string>
+    <string name="home_force_stop">Beenden erzwingen</string>
+    <string name="home_force_stop_desc">Startet die App neu, wenn sie hängt</string>
+    <string name="home_clear_cache">Cache leeren</string>
+    <string name="home_clear_cache_desc">Anmeldung und Daten bleiben erhalten</string>
+    <string name="home_reset">Auf Anfangszustand zurücksetzen</string>
+    <string name="home_reset_desc">Meldet dich ab und löscht die Daten</string>
+    <string name="home_delete_space">Bereich löschen</string>
+    <string name="home_delete_space_desc">Löscht diesen Bereich mit allen Daten</string>
+    <string name="home_pick_from_gallery">Aus Galerie wählen</string>
+    <string name="home_pick_from_gallery_desc">Ein Foto als Symbol dieses Bereichs verwenden</string>
+    <string name="home_reset_icon">Standard wiederherstellen</string>
+    <string name="home_reset_icon_desc">Zeigt Farblabel und Nummer</string>
+    <string name="home_reset_confirm_title">Auf Anfangszustand zurücksetzen?</string>
+    <string name="home_reset_confirm_message">Du wirst von %1$s abgemeldet und die App wird auf den Zustand direkt nach der Installation zurückgesetzt. Das lässt sich nicht rückgängig machen.</string>
+    <string name="home_reset_confirm">Zurücksetzen</string>
+    <string name="home_delete_confirm_title">Bereich löschen?</string>
+    <string name="home_delete_confirm_message">Der Bereich %1$s und alle Anmeldedaten und Daten darin werden gelöscht. Die Original-App und andere Bereiche sind davon nicht betroffen.</string>
+
+    <!-- Name & color -->
+    <string name="home_preset_work">Arbeit</string>
+    <string name="home_preset_personal">Privat</string>
+    <string name="home_preset_alt">Zweitkonto</string>
+    <string name="home_color_label">Farblabel</string>
+    <string name="home_edit_empty_hint">Lass den Namen leer, um zu „%1$s“ zurückzukehren.</string>
+
+    <!-- Space info -->
+    <string name="home_info_name">Bereichsname</string>
+    <string name="home_info_app">Original-App</string>
+    <string name="home_info_package">Paket</string>
+    <string name="home_info_created">Erstellt</string>
+    <string name="home_info_last_used">Zuletzt verwendet</string>
+    <string name="home_info_storage">Belegter Speicher</string>
+    <string name="home_info_calculating">Wird berechnet…</string>
+    <string name="home_info_notifications">Benachrichtigungen</string>
+    <string name="home_info_notifications_on">An</string>
+    <string name="home_info_notifications_off">Aus</string>
+
+    <!-- Rename -->
+    <string name="home_rename">Umbenennen</string>
+    <string name="home_rename_empty_hint">Leer lassen, um den ursprünglichen Namen (%1$s) wiederherzustellen.</string>
+
+    <!-- Messages and progress -->
+    <string name="home_toast_source_missing">Öffnen nicht möglich, weil die Original-App deinstalliert wurde. Bitte installiere sie neu.</string>
+    <string name="home_busy_creating">Bereich wird erstellt…</string>
+    <string name="home_toast_duplicated">Weiterer Bereich für %1$s erstellt</string>
+    <string name="home_toast_shortcut_unsupported">Deine Startbildschirm-App unterstützt keine Verknüpfungen</string>
+    <string name="home_toast_image_failed">Das Bild konnte nicht geladen werden</string>
+    <string name="home_toast_lock_on">Zum Öffnen dieses Bereichs bestätigst du jetzt mit Fingerabdruck oder Displaysperre</string>
+    <string name="home_toast_lock_off">Sperre für diesen Bereich ausgeschaltet</string>
+    <string name="home_toast_notifications_on">Du erhältst jetzt Benachrichtigungen aus diesem Bereich</string>
+    <string name="home_toast_notifications_off">Benachrichtigungen für diesen Bereich ausgeschaltet</string>
+    <string name="home_toast_stopped">%1$s beendet</string>
+    <string name="home_busy_clearing_cache">Cache wird geleert…</string>
+    <string name="home_toast_cache_cleared">Cache geleert</string>
+    <string name="home_busy_clearing_storage">Speicher wird gelöscht…</string>
+    <string name="home_toast_storage_cleared">Speicher gelöscht. Der Bereich ist wieder im Anfangszustand</string>
+    <string name="home_busy_deleting">Bereich wird gelöscht…</string>
+    <string name="home_busy_deleting_multiple">Bereiche werden gelöscht…</string>
+    <string name="home_toast_deleted">Bereich gelöscht</string>
+    <plurals name="home_toast_stopped_count">
+        <item quantity="one">%1$d Bereich beendet</item>
+        <item quantity="other">%1$d Bereiche beendet</item>
+    </plurals>
+    <plurals name="home_toast_deleted_count">
+        <item quantity="one">%1$d Bereich gelöscht</item>
+        <item quantity="other">%1$d Bereiche gelöscht</item>
+    </plurals>
+</resources>

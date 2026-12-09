@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Japanese. Keys must match values/ (yrg_* only) -->
+<resources>
+    <string name="yrg_daemon_channel">スペースの状態</string>
+    <string name="yrg_daemon_channel_desc">Multi Apps がスペースを実行している間に表示されます</string>
+    <string name="yrg_daemon_text">スペースを開く準備ができています</string>
+    <string name="yrg_fgs_channel">実行中</string>
+</resources>

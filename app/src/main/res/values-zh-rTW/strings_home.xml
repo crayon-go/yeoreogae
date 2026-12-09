@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Traditional Chinese (Taiwan). Keys must match values/ -->
+<resources>
+    <!-- Common buttons -->
+    <string name="home_cancel">取消</string>
+    <string name="home_save">儲存</string>
+    <string name="home_close">關閉</string>
+    <string name="home_delete">刪除</string>
+
+    <!-- Home -->
+    <plurals name="home_summary_apps">
+        <item quantity="other">%1$d 個應用程式</item>
+    </plurals>
+    <plurals name="home_space_count">
+        <item quantity="other">%1$d 個空間</item>
+    </plurals>
+    <string name="home_no_search_results">沒有符合「%1$s」的空間</string>
+    <string name="home_new_space">新增空間</string>
+    <plurals name="home_bulk_delete_title">
+        <item quantity="other">要刪除 %1$d 個空間嗎？</item>
+    </plurals>
+    <string name="home_bulk_delete_message">這些空間內的所有登入資訊和資料都會清除，且無法復原。</string>
+    <string name="home_search">搜尋</string>
+    <string name="home_select_multiple">選取多個</string>
+    <string name="home_settings">設定</string>
+    <plurals name="home_selected_count">
+        <item quantity="other">已選取 %1$d 個</item>
+    </plurals>
+    <string name="home_select_all">全選</string>
+    <string name="home_done">完成</string>
+    <string name="home_my_spaces">我的空間</string>
+    <string name="home_search_hint">空間或應用程式名稱</string>
+    <string name="home_clear">清除</string>
+    <string name="home_recent_spaces">最近開啟</string>
+    <string name="home_source_missing">原始應用程式已解除安裝 · 重新安裝即可開啟</string>
+    <string name="home_add">新增</string>
+    <string name="home_locked">已鎖定</string>
+    <string name="home_notifications_off">通知已關閉</string>
+    <string name="home_space_menu">%1$s 的更多選項</string>
+    <string name="home_crash_title">%1$s 意外關閉了</string>
+    <string name="home_crash_message">這個應用程式的部分功能在空間中可能無法正常運作。傳送錯誤記錄可以幫助我們找出原因。</string>
+    <string name="home_send_error_log">傳送錯誤記錄</string>
+    <string name="home_empty_title">建立你的第一個空間</string>
+    <string name="home_empty_message">選擇常用的應用程式並建立空間，\n就能在每個空間用不同帳號登入。</string>
+    <string name="home_create_space">建立空間</string>
+    <string name="home_add_to_home_screen">新增至主畫面</string>
+    <string name="home_stop">停止</string>
+
+    <!-- Space menu -->
+    <string name="home_open">開啟</string>
+    <string name="home_to_home_screen">加到主畫面</string>
+    <string name="home_notifications_on">通知已開啟</string>
+    <string name="home_edit_name_color">編輯名稱和顏色</string>
+    <string name="home_change_icon">變更圖示</string>
+    <string name="home_duplicate">為這個應用程式再新增一個空間</string>
+    <string name="home_space_info">空間資訊</string>
+    <string name="home_lock_off">關閉鎖定</string>
+    <string name="home_lock_on">開啟鎖定</string>
+    <string name="home_lock_off_desc">目前開啟時需要驗證身分</string>
+    <string name="home_lock_on_desc">開啟時使用指紋或螢幕鎖定驗證</string>
+    <string name="home_set_screen_lock_first">請先在手機設定中設定螢幕鎖定 (PIN 碼、解鎖圖案或指紋)</string>
+    <string name="home_force_stop">強制停止</string>
+    <string name="home_force_stop_desc">應用程式沒有回應時重新啟動</string>
+    <string name="home_clear_cache">清除快取</string>
+    <string name="home_clear_cache_desc">登入資訊和資料都會保留</string>
+    <string name="home_reset">重設為初始狀態</string>
+    <string name="home_reset_desc">登出並清除資料</string>
+    <string name="home_delete_space">刪除空間</string>
+    <string name="home_delete_space_desc">清除這個空間及其所有資料</string>
+    <string name="home_pick_from_gallery">從相簿選擇</string>
+    <string name="home_pick_from_gallery_desc">使用相片作為這個空間的圖示</string>
+    <string name="home_reset_icon">恢復預設</string>
+    <string name="home_reset_icon_desc">顯示顏色標籤和編號</string>
+    <string name="home_reset_confirm_title">要重設為初始狀態嗎？</string>
+    <string name="home_reset_confirm_message">你將登出 %1$s，應用程式會回到剛安裝時的狀態。此動作無法復原。</string>
+    <string name="home_reset_confirm">重設</string>
+    <string name="home_delete_confirm_title">要刪除空間嗎？</string>
+    <string name="home_delete_confirm_message">「%1$s」空間及其中的所有登入資訊和資料都會清除。原始應用程式和其他空間不受影響。</string>
+
+    <!-- Edit name and color -->
+    <string name="home_preset_work">工作</string>
+    <string name="home_preset_personal">個人</string>
+    <string name="home_preset_alt">副帳號</string>
+    <string name="home_color_label">顏色標籤</string>
+    <string name="home_edit_empty_hint">名稱留空即會恢復為「%1$s」。</string>
+
+    <!-- Space info -->
+    <string name="home_info_name">空間名稱</string>
+    <string name="home_info_app">原始應用程式</string>
+    <string name="home_info_package">套件</string>
+    <string name="home_info_created">建立日期</string>
+    <string name="home_info_last_used">上次使用</string>
+    <string name="home_info_storage">已使用的儲存空間</string>
+    <string name="home_info_calculating">計算中…</string>
+    <string name="home_info_notifications">通知</string>
+    <string name="home_info_notifications_on">開啟</string>
+    <string name="home_info_notifications_off">關閉</string>
+
+    <!-- Rename -->
+    <string name="home_rename">重新命名</string>
+    <string name="home_rename_empty_hint">留空即會恢復為原本的名稱 (%1$s)。</string>
+
+    <!-- Toasts and progress -->
+    <string name="home_toast_source_missing">原始應用程式已解除安裝，因此無法開啟。請重新安裝。</string>
+    <string name="home_busy_creating">正在建立空間…</string>
+    <string name="home_toast_duplicated">已再建立一個 %1$s 空間</string>
+    <string name="home_toast_shortcut_unsupported">你的主畫面應用程式不支援新增捷徑</string>
+    <string name="home_toast_image_failed">無法載入圖片</string>
+    <string name="home_toast_lock_on">之後開啟這個空間時，需要使用指紋或螢幕鎖定驗證</string>
+    <string name="home_toast_lock_off">已關閉這個空間的鎖定</string>
+    <string name="home_toast_notifications_on">你會收到這個空間的通知</string>
+    <string name="home_toast_notifications_off">已關閉這個空間的通知</string>
+    <string name="home_toast_stopped">已停止 %1$s</string>
+    <string name="home_busy_clearing_cache">正在清除快取…</string>
+    <string name="home_toast_cache_cleared">已清除快取</string>
+    <string name="home_busy_clearing_storage">正在清除儲存空間…</string>
+    <string name="home_toast_storage_cleared">已清除儲存空間，空間已恢復為初始狀態</string>
+    <string name="home_busy_deleting">正在刪除空間…</string>
+    <string name="home_busy_deleting_multiple">正在刪除空間…</string>
+    <string name="home_toast_deleted">已刪除空間</string>
+    <plurals name="home_toast_stopped_count">
+        <item quantity="other">已停止 %1$d 個空間</item>
+    </plurals>
+    <plurals name="home_toast_deleted_count">
+        <item quantity="other">已刪除 %1$d 個空間</item>
+    </plurals>
+</resources>

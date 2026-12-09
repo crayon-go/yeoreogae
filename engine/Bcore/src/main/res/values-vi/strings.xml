@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Vietnamese. Keys must match values/ (yrg_* only) -->
+<resources>
+    <string name="yrg_daemon_channel">Trạng thái không gian</string>
+    <string name="yrg_daemon_channel_desc">Hiển thị khi Multi Apps đang chạy không gian</string>
+    <string name="yrg_daemon_text">Sẵn sàng mở không gian</string>
+    <string name="yrg_fgs_channel">Đang chạy</string>
+</resources>

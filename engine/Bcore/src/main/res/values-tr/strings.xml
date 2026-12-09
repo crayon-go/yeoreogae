@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Turkish. Keys must match values/ (yrg_* only) -->
+<resources>
+    <string name="yrg_daemon_channel">Alan durumu</string>
+    <string name="yrg_daemon_channel_desc">Multi Apps alanları çalıştırırken gösterilir</string>
+    <string name="yrg_daemon_text">Alanları açmaya hazır</string>
+    <string name="yrg_fgs_channel">Çalışıyor</string>
+</resources>

@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- French. Keys must match values/ -->
+<resources>
+    <!-- Settings -->
+    <string name="settings_title">Paramètres</string>
+    <string name="settings_section_display">Affichage</string>
+    <string name="settings_theme">Thème</string>
+    <string name="settings_theme_system">Paramètre de l\'appareil</string>
+    <string name="settings_theme_light">Clair</string>
+    <string name="settings_theme_dark">Sombre</string>
+    <string name="settings_section_ads">Publicités</string>
+    <string name="settings_section_help">Aide</string>
+    <string name="settings_guide_faq">Guide · FAQ</string>
+    <string name="settings_send_error_log">Envoyer le journal d\'erreurs</string>
+    <string name="settings_send_error_log_desc">Nous aide à comprendre pourquoi l\'application se bloque ou se ferme</string>
+    <string name="settings_email_us">Nous contacter par e-mail</string>
+    <string name="settings_email_subject">[%1$s] Demande</string>
+    <string name="settings_no_mail_app">Aucune application de messagerie trouvée</string>
+    <string name="settings_section_about">À propos</string>
+    <string name="settings_terms">Conditions d\'utilisation</string>
+    <string name="settings_privacy">Politique de confidentialité</string>
+    <string name="settings_open_source">Licences open source</string>
+    <string name="settings_ad_privacy">Confidentialité des publicités</string>
+    <string name="settings_version_disclaimer">%1$s %2$s\nLes applications utilisées dans les espaces et leurs marques appartiennent à leurs propriétaires respectifs. %1$s n\'est affilié à aucun d\'eux.</string>
+    <string name="settings_ad_free_active">Sans publicité sur cet appareil</string>
+    <string name="settings_enter_code">Saisir un code</string>
+    <string name="settings_ok">OK</string>
+    <string name="settings_code_redeemed">Les publicités sont désormais désactivées sur cet appareil</string>
+    <string name="settings_code_prompt">Saisissez un code administrateur ou de vérification.</string>
+    <string name="settings_code_wrong">Ce code n\'est pas valide</string>
+
+    <!-- User guide -->
+    <string name="settings_guide_title">Guide d\'utilisation</string>
+    <string name="settings_guide_hint">Touchez une question pour afficher la réponse.</string>
+    <string name="settings_faq_q1">Qu\'est-ce qu\'un espace ?</string>
+    <string name="settings_faq_a1">Un espace exécute une copie supplémentaire d\'une application installée sur votre téléphone, dans « %1$s ». Chaque espace a sa propre connexion et ses propres données : vous pouvez ainsi utiliser la même application avec des comptes différents.</string>
+    <string name="settings_faq_q2">Comment créer un espace ?</string>
+    <string name="settings_faq_a2">Touchez « Nouvel espace » sur la page d\'accueil, choisissez une application, puis le nombre d\'espaces à créer. Si une application a déjà un espace, touchez « Ajouter » sur sa carte pour en créer un autre immédiatement.</string>
+    <string name="settings_faq_q3">J\'ai du mal à distinguer mes espaces</string>
+    <string name="settings_faq_a3">Touchez ⋯ à côté d\'un espace, puis « Modifier le nom et la couleur » pour lui donner un nom et une couleur, comme « Travail » ou « Personnel ». Vous pouvez aussi utiliser une photo comme icône.</string>
+    <string name="settings_faq_q4">Puis-je verrouiller un espace pour que personne d\'autre ne puisse l\'ouvrir ?</string>
+    <string name="settings_faq_a4">Touchez ⋯ à côté d\'un espace → « Activer le verrouillage » : vous devrez confirmer avec votre empreinte digitale ou le verrouillage de l\'écran à chaque ouverture. L\'espace se verrouille à nouveau si vous éteignez l\'écran ou le quittez plus de 30 secondes pendant son utilisation. Votre téléphone doit avoir un verrouillage de l\'écran et Android 10 ou version ultérieure.</string>
+    <string name="settings_faq_q5">Je veux ouvrir un espace depuis l\'écran d\'accueil</string>
+    <string name="settings_faq_a5">Touchez ⋯ à côté d\'un espace → « Ajouter à l\'accueil » pour ajouter un raccourci. Le numéro en bas à gauche de l\'icône indique de quel espace il s\'agit.</string>
+    <string name="settings_faq_q6">Je n\'arrive pas à me connecter</string>
+    <string name="settings_faq_a6">Les connexions qui passent par une autre application, comme Kakao ou Google, peuvent échouer dans un espace. Essayez plutôt de vous connecter avec votre numéro de téléphone ou votre adresse e-mail.</string>
+    <string name="settings_faq_q7">Certaines applications ne fonctionnent-elles pas dans un espace ?</string>
+    <string name="settings_faq_a7">Certaines applications de banque, d\'investissement, de paiement, de livraison et de vente entre particuliers bloquent leur exécution dans des environnements clonés pour des raisons de sécurité. Si une application affiche un message comme « Menace de sécurité détectée » puis se ferme, elle ne peut pas être utilisée dans un espace. Les applications Google qui nécessitent un compte Google, comme YouTube, peuvent aussi ne pas s\'ouvrir dans un espace.</string>
+    <string name="settings_faq_q8">Je ne reçois pas de notifications</string>
+    <string name="settings_faq_a8">Touchez ⋯ à côté de l\'espace et vérifiez que les notifications sont activées. Certaines applications peuvent ne pas recevoir de notifications push dans un espace.</string>
+    <string name="settings_faq_q9">Une application se bloque ou se ferme</string>
+    <string name="settings_faq_a9">Touchez ⋯ à côté de l\'espace → « Forcer l\'arrêt », puis rouvrez-le, ou essayez « Vider le cache ». Si le problème persiste, signalez-le-nous via Paramètres → « Envoyer le journal d\'erreurs ».</string>
+    <string name="settings_faq_q10">Que se passe-t-il si je mets à jour l\'application d\'origine ?</string>
+    <string name="settings_faq_a10">Vos espaces utilisent aussi la nouvelle version. Leurs connexions et leurs données sont conservées.</string>
+    <string name="settings_faq_q11">Que se passe-t-il si je désinstalle l\'application d\'origine ?</string>
+    <string name="settings_faq_a11">Les espaces ne peuvent pas s\'ouvrir sans l\'application d\'origine. La réinstaller vous permet de les rouvrir, mais pour protéger les données de vos espaces, mieux vaut ne pas désinstaller l\'application d\'origine.</string>
+    <string name="settings_faq_q12">Quand les publicités s\'affichent-elles ?</string>
+    <string name="settings_faq_a12">Une publicité plein écran s\'affiche une fois à chaque ouverture d\'un espace, et l\'espace s\'ouvre dès que vous la fermez. Si aucune publicité n\'est prête ou si vous êtes hors connexion, l\'espace s\'ouvre sans publicité. Certains écrans affichent aussi une petite bannière publicitaire en bas.</string>
+    <string name="settings_faq_q13">Puis-je l\'utiliser sans publicité ?</string>
+    <string name="settings_faq_a13">Touchez « Une pub, puis 10 min sans pub » sur la page d\'accueil ou dans les paramètres, et regardez la publicité jusqu\'au bout. Pendant les 10 minutes suivantes, aucune publicité ne s\'affiche à l\'ouverture d\'un espace. Les bannières en bas de l\'écran restent affichées.</string>
+    <string name="settings_faq_q14">Où mes données sont-elles stockées ?</string>
+    <string name="settings_faq_a14">Tout est conservé dans le stockage protégé de %1$s sur cet appareil. Les données sont supprimées lorsque vous supprimez un espace ou désinstallez %1$s, et elles ne sont pas sauvegardées.</string>
+
+    <!-- New space -->
+    <string name="add_progress">Création des espaces… (%1$d/%2$d)</string>
+    <string name="add_title">Créer un espace</string>
+    <string name="add_intro">Choisissez une application à utiliser séparément. Un nouvel espace démarre vide : vous devrez vous connecter à nouveau.</string>
+    <string name="add_header_using">Applications avec espaces</string>
+    <plurals name="add_header_installed">
+        <item quantity="one">%1$d application installée</item>
+        <item quantity="many">%1$d applications installées</item>
+        <item quantity="other">%1$d applications installées</item>
+    </plurals>
+    <string name="add_no_results">Aucune application ne correspond à « %1$s »</string>
+    <string name="add_sheet_title">Créer un espace %1$s</string>
+    <plurals name="add_existing_count">
+        <item quantity="one">Vous avez déjà %1$d espace</item>
+        <item quantity="many">Vous avez déjà %1$d espaces</item>
+        <item quantity="other">Vous avez déjà %1$d espaces</item>
+    </plurals>
+    <string name="add_first_space">C\'est votre premier espace pour cette application</string>
+    <string name="add_count_label">Nombre</string>
+    <plurals name="add_count_max">
+        <item quantity="one">Jusqu\'à %1$d à la fois</item>
+        <item quantity="many">Jusqu\'à %1$d à la fois</item>
+        <item quantity="other">Jusqu\'à %1$d à la fois</item>
+    </plurals>
+    <string name="add_name_label">Ajouter un nom (facultatif)</string>
+    <string name="add_preset_work">Travail</string>
+    <string name="add_preset_personal">Personnel</string>
+    <string name="add_preset_alt">Compte secondaire</string>
+    <string name="add_create">Créer</string>
+    <plurals name="add_create_count">
+        <item quantity="one">Créer %1$d espace</item>
+        <item quantity="many">Créer %1$d espaces</item>
+        <item quantity="other">Créer %1$d espaces</item>
+    </plurals>
+    <string name="add_create_failed">Impossible de créer l\'espace : %1$s</string>
+    <plurals name="add_created">
+        <item quantity="one">%1$s espace créé</item>
+        <item quantity="many">%1$s espaces créés</item>
+        <item quantity="other">%1$s espaces créés</item>
+    </plurals>
+    <string name="add_search_hint">Rechercher une application ou un package</string>
+    <string name="add_clear">Effacer</string>
+    <plurals name="add_row_spaces">
+        <item quantity="one">%1$d espace · %2$s</item>
+        <item quantity="many">%1$d espaces · %2$s</item>
+        <item quantity="other">%1$d espaces · %2$s</item>
+    </plurals>
+
+    <!-- Welcome -->
+    <string name="welcome_headline">Une application,\nplusieurs comptes</string>
+    <string name="welcome_subtitle">Plus besoin de vous déconnecter chaque fois que vous passez du compte pro au compte perso.</string>
+    <string name="welcome_feature_login_title">Une connexion par espace</string>
+    <string name="welcome_feature_login_body">Créez plusieurs copies d\'une même application et utilisez un compte différent dans chaque espace.</string>
+    <string name="welcome_feature_data_title">Vos données ne se mélangent jamais</string>
+    <string name="welcome_feature_data_body">Les connexions et données de l\'application d\'origine et de vos autres espaces restent intactes.</string>
+    <string name="welcome_feature_local_title">Stocké uniquement sur cet appareil</string>
+    <string name="welcome_feature_local_body_personal">Ni inscription, ni publicité, ni statistiques. Rien ne quitte votre appareil.</string>
+    <string name="welcome_feature_local_body">Ni inscription, ni statistiques. Les données de vos espaces ne quittent jamais votre appareil.</string>
+    <string name="welcome_notes_title">Bon à savoir avant de commencer</string>
+    <string name="welcome_note_installed_only">Seules les applications déjà installées sur votre téléphone peuvent être placées dans un espace. Rien de nouveau n\'est téléchargé.</string>
+    <string name="welcome_note_terms">Les conditions d\'utilisation des applications que vous utilisez dans un espace continuent de s\'appliquer.</string>
+    <string name="welcome_note_limits">Certaines applications ou fonctionnalités (comme la connexion via une autre application, ou les notifications) peuvent ne pas fonctionner dans un espace.</string>
+    <string name="welcome_note_permissions">Lorsqu\'une application d\'un espace veut utiliser l\'appareil photo, la localisation, etc., la demande d\'autorisation affiche le nom « %1$s ». N\'ajoutez que des applications de confiance.</string>
+    <string name="welcome_note_ads">La création d\'espaces est gratuite, et une publicité s\'affiche une fois à chaque ouverture d\'un espace.</string>
+    <string name="welcome_agree_start">Accepter et commencer</string>
+    <string name="welcome_consent">En commençant, vous acceptez les Conditions d\'utilisation et la Politique de confidentialité. (Vous pouvez les consulter dans Paramètres &gt; À propos.)</string>
+</resources>

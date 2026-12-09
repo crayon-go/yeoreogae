@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Russian. Keys must match values/ -->
+<resources>
+    <!-- Common buttons -->
+    <string name="home_cancel">Отмена</string>
+    <string name="home_save">Сохранить</string>
+    <string name="home_close">Закрыть</string>
+    <string name="home_delete">Удалить</string>
+
+    <!-- Home screen -->
+    <plurals name="home_summary_apps">
+        <item quantity="one">%1$d приложение</item>
+        <item quantity="few">%1$d приложения</item>
+        <item quantity="many">%1$d приложений</item>
+        <item quantity="other">%1$d приложения</item>
+    </plurals>
+    <plurals name="home_space_count">
+        <item quantity="one">%1$d пространство</item>
+        <item quantity="few">%1$d пространства</item>
+        <item quantity="many">%1$d пространств</item>
+        <item quantity="other">%1$d пространства</item>
+    </plurals>
+    <string name="home_no_search_results">Нет пространств по запросу «%1$s»</string>
+    <string name="home_new_space">Новое пространство</string>
+    <plurals name="home_bulk_delete_title">
+        <item quantity="one">Удалить %1$d пространство?</item>
+        <item quantity="few">Удалить %1$d пространства?</item>
+        <item quantity="many">Удалить %1$d пространств?</item>
+        <item quantity="other">Удалить %1$d пространства?</item>
+    </plurals>
+    <string name="home_bulk_delete_message">Все данные для входа и другие данные в этих пространствах будут удалены. Это действие нельзя отменить.</string>
+    <string name="home_search">Поиск</string>
+    <string name="home_select_multiple">Выбрать несколько</string>
+    <string name="home_settings">Настройки</string>
+    <plurals name="home_selected_count">
+        <item quantity="one">Выбрано: %1$d</item>
+        <item quantity="few">Выбрано: %1$d</item>
+        <item quantity="many">Выбрано: %1$d</item>
+        <item quantity="other">Выбрано: %1$d</item>
+    </plurals>
+    <string name="home_select_all">Выбрать все</string>
+    <string name="home_done">Готово</string>
+    <string name="home_my_spaces">Мои пространства</string>
+    <string name="home_search_hint">Название пространства или приложения</string>
+    <string name="home_clear">Очистить</string>
+    <string name="home_recent_spaces">Недавно открытые</string>
+    <string name="home_source_missing">Исходное приложение удалено · Установите его снова, чтобы открыть</string>
+    <string name="home_add">Добавить</string>
+    <string name="home_locked">Заблокировано</string>
+    <string name="home_notifications_off">Уведомления отключены</string>
+    <string name="home_space_menu">Другие действия для %1$s</string>
+    <string name="home_crash_title">Приложение %1$s неожиданно закрылось</string>
+    <string name="home_crash_message">Некоторые функции этого приложения могут не работать в пространстве. Журнал ошибок поможет нам найти причину.</string>
+    <string name="home_send_error_log">Отправить журнал ошибок</string>
+    <string name="home_empty_title">Создайте первое пространство</string>
+    <string name="home_empty_message">Выберите приложение, которым часто пользуетесь, и создайте пространство,\nчтобы входить в каждое под отдельным аккаунтом.</string>
+    <string name="home_create_space">Создать пространство</string>
+    <string name="home_add_to_home_screen">Добавить на главный экран</string>
+    <string name="home_stop">Остановить</string>
+
+    <!-- Space menu -->
+    <string name="home_open">Открыть</string>
+    <string name="home_to_home_screen">На главный экран</string>
+    <string name="home_notifications_on">Уведомления включены</string>
+    <string name="home_edit_name_color">Изменить название и цвет</string>
+    <string name="home_change_icon">Изменить значок</string>
+    <string name="home_duplicate">Добавить ещё пространство для этого приложения</string>
+    <string name="home_space_info">О пространстве</string>
+    <string name="home_lock_off">Отключить блокировку</string>
+    <string name="home_lock_on">Включить блокировку</string>
+    <string name="home_lock_off_desc">Сейчас при открытии нужно подтверждение</string>
+    <string name="home_lock_on_desc">Подтверждение отпечатком пальца или блокировкой экрана при открытии</string>
+    <string name="home_set_screen_lock_first">Сначала настройте блокировку экрана (PIN-код, графический ключ или отпечаток пальца) в настройках телефона</string>
+    <string name="home_force_stop">Остановить принудительно</string>
+    <string name="home_force_stop_desc">Перезапустите приложение, если оно зависло</string>
+    <string name="home_clear_cache">Очистить кеш</string>
+    <string name="home_clear_cache_desc">Вход и данные останутся без изменений</string>
+    <string name="home_reset">Вернуть исходное состояние</string>
+    <string name="home_reset_desc">Выход из аккаунта и удаление данных</string>
+    <string name="home_delete_space">Удалить пространство</string>
+    <string name="home_delete_space_desc">Удаление пространства и всех его данных</string>
+    <string name="home_pick_from_gallery">Выбрать из галереи</string>
+    <string name="home_pick_from_gallery_desc">Сделать фото значком этого пространства</string>
+    <string name="home_reset_icon">Вернуть стандартный</string>
+    <string name="home_reset_icon_desc">Показывается цветная метка и номер</string>
+    <string name="home_reset_confirm_title">Вернуть исходное состояние?</string>
+    <string name="home_reset_confirm_message">Вы выйдете из аккаунта в %1$s, и приложение станет таким, как сразу после установки. Это действие нельзя отменить.</string>
+    <string name="home_reset_confirm">Сбросить</string>
+    <string name="home_delete_confirm_title">Удалить пространство?</string>
+    <string name="home_delete_confirm_message">Пространство %1$s и все данные для входа и другие данные в нём будут удалены. Исходное приложение и другие пространства не изменятся.</string>
+
+    <!-- Edit name and color -->
+    <string name="home_preset_work">Работа</string>
+    <string name="home_preset_personal">Личное</string>
+    <string name="home_preset_alt">Второй аккаунт</string>
+    <string name="home_color_label">Цветная метка</string>
+    <string name="home_edit_empty_hint">Оставьте название пустым, чтобы вернуть «%1$s».</string>
+
+    <!-- Space info -->
+    <string name="home_info_name">Название пространства</string>
+    <string name="home_info_app">Исходное приложение</string>
+    <string name="home_info_package">Пакет</string>
+    <string name="home_info_created">Создано</string>
+    <string name="home_info_last_used">Последнее использование</string>
+    <string name="home_info_storage">Занято в хранилище</string>
+    <string name="home_info_calculating">Вычисление…</string>
+    <string name="home_info_notifications">Уведомления</string>
+    <string name="home_info_notifications_on">Включены</string>
+    <string name="home_info_notifications_off">Отключены</string>
+
+    <!-- Rename -->
+    <string name="home_rename">Переименовать</string>
+    <string name="home_rename_empty_hint">Оставьте пустым, чтобы вернуть исходное название (%1$s).</string>
+
+    <!-- Toasts and progress -->
+    <string name="home_toast_source_missing">Не удаётся открыть: исходное приложение удалено. Установите его снова.</string>
+    <string name="home_busy_creating">Создание пространства…</string>
+    <string name="home_toast_duplicated">Создано ещё одно пространство %1$s</string>
+    <string name="home_toast_shortcut_unsupported">Ваше приложение главного экрана не поддерживает добавление ярлыков</string>
+    <string name="home_toast_image_failed">Не удалось загрузить изображение</string>
+    <string name="home_toast_lock_on">Теперь для открытия этого пространства нужен отпечаток пальца или блокировка экрана</string>
+    <string name="home_toast_lock_off">Блокировка этого пространства отключена</string>
+    <string name="home_toast_notifications_on">Вы будете получать уведомления из этого пространства</string>
+    <string name="home_toast_notifications_off">Уведомления из этого пространства отключены</string>
+    <string name="home_toast_stopped">Остановлено: %1$s</string>
+    <string name="home_busy_clearing_cache">Очистка кеша…</string>
+    <string name="home_toast_cache_cleared">Кеш очищен</string>
+    <string name="home_busy_clearing_storage">Очистка хранилища…</string>
+    <string name="home_toast_storage_cleared">Хранилище очищено. Пространство вернулось в исходное состояние</string>
+    <string name="home_busy_deleting">Удаление пространства…</string>
+    <string name="home_busy_deleting_multiple">Удаление пространств…</string>
+    <string name="home_toast_deleted">Пространство удалено</string>
+    <plurals name="home_toast_stopped_count">
+        <item quantity="one">Остановлено %1$d пространство</item>
+        <item quantity="few">Остановлено %1$d пространства</item>
+        <item quantity="many">Остановлено %1$d пространств</item>
+        <item quantity="other">Остановлено %1$d пространства</item>
+    </plurals>
+    <plurals name="home_toast_deleted_count">
+        <item quantity="one">Удалено %1$d пространство</item>
+        <item quantity="few">Удалено %1$d пространства</item>
+        <item quantity="many">Удалено %1$d пространств</item>
+        <item quantity="other">Удалено %1$d пространства</item>
+    </plurals>
+</resources>

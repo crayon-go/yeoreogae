@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- German. Keys must match values/ (yrg_* only) -->
+<resources>
+    <string name="yrg_daemon_channel">Bereichsstatus</string>
+    <string name="yrg_daemon_channel_desc">Wird angezeigt, während Multi Apps Bereiche ausführt</string>
+    <string name="yrg_daemon_text">Bereit zum Öffnen von Bereichen</string>
+    <string name="yrg_fgs_channel">Aktiv</string>
+</resources>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Indonesian. Keys must match values/ -->
+<resources>
+    <string name="app_name">Multi Apps</string>
+    <string name="link_open_label">Buka di ruang</string>
+</resources>

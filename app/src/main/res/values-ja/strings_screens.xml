@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Japanese. Keys must match values/ -->
+<resources>
+    <!-- Settings -->
+    <string name="settings_title">設定</string>
+    <string name="settings_section_display">表示</string>
+    <string name="settings_theme">テーマ</string>
+    <string name="settings_theme_system">端末の設定に合わせる</string>
+    <string name="settings_theme_light">ライト</string>
+    <string name="settings_theme_dark">ダーク</string>
+    <string name="settings_section_ads">広告</string>
+    <string name="settings_section_help">ヘルプ</string>
+    <string name="settings_guide_faq">使い方 · よくある質問</string>
+    <string name="settings_send_error_log">エラーログを送信</string>
+    <string name="settings_send_error_log_desc">アプリが固まったり終了したりする原因の特定に役立ちます</string>
+    <string name="settings_email_us">メールでお問い合わせ</string>
+    <string name="settings_email_subject">[%1$s] お問い合わせ</string>
+    <string name="settings_no_mail_app">メールアプリが見つかりません</string>
+    <string name="settings_section_about">アプリ情報</string>
+    <string name="settings_terms">利用規約</string>
+    <string name="settings_privacy">プライバシーポリシー</string>
+    <string name="settings_open_source">オープンソースライセンス</string>
+    <string name="settings_ad_privacy">広告のプライバシー設定</string>
+    <string name="settings_version_disclaimer">%1$s %2$s\nスペースで使うアプリとその商標は、それぞれの権利者に帰属します。%1$sはそれらの権利者と提携していません。</string>
+    <string name="settings_ad_free_active">この端末では広告なし</string>
+    <string name="settings_enter_code">コードを入力</string>
+    <string name="settings_ok">OK</string>
+    <string name="settings_code_redeemed">この端末で広告がオフになりました</string>
+    <string name="settings_code_prompt">管理者コードまたは審査用コードを入力してください。</string>
+    <string name="settings_code_wrong">無効なコードです</string>
+
+    <!-- User guide -->
+    <string name="settings_guide_title">使い方ガイド</string>
+    <string name="settings_guide_hint">質問をタップすると答えが表示されます。</string>
+    <string name="settings_faq_q1">スペースとは？</string>
+    <string name="settings_faq_a1">スペースは、端末にインストールされているアプリを「%1$s」の中でもう1つ動かすしくみです。スペースごとにログイン情報とデータが別々に保存されるので、同じアプリを別のアカウントで使えます。</string>
+    <string name="settings_faq_q2">スペースの作り方は？</string>
+    <string name="settings_faq_a2">ホーム画面で「新しいスペース」をタップし、アプリを選んで作成する数を決めます。すでにスペースがあるアプリは、カードの「追加」をタップするとすぐにもう1つ作成できます。</string>
+    <string name="settings_faq_q3">スペースの見分けがつきにくい</string>
+    <string name="settings_faq_a3">スペースの横の ⋯ をタップし、「名前と色を編集」で「仕事」や「プライベート」のように名前と色を付けましょう。写真をアイコンにすることもできます。</string>
+    <string name="settings_faq_q4">ほかの人に開けられないようにロックできますか？</string>
+    <string name="settings_faq_a4">スペースの横の ⋯ →「ロックをオン」をタップすると、開くたびに指紋または画面ロックで確認するようになります。使用中に画面をオフにしたり、30秒以上ほかの画面に移ったりすると、再びロックされます。端末に画面ロックが設定されていること、Android 10 以降であることが必要です。</string>
+    <string name="settings_faq_q5">ホーム画面からスペースを開きたい</string>
+    <string name="settings_faq_a5">スペースの横の ⋯ →「ホームに追加」をタップすると、ショートカットが追加されます。アイコン左下の数字で、どのスペースかがわかります。</string>
+    <string name="settings_faq_q6">ログインできない</string>
+    <string name="settings_faq_a6">Kakao や Google のログインなど、別のアプリを経由するログインはスペースでは失敗することがあります。電話番号やメールアドレスでログインしてみてください。</string>
+    <string name="settings_faq_q7">スペースで使えないアプリはありますか？</string>
+    <string name="settings_faq_a7">銀行、投資、決済、フードデリバリー、フリマなどのアプリには、セキュリティのためにクローン環境での動作を自らブロックするものがあります。「セキュリティ上の脅威を検出しました」のようなメッセージが出て終了する場合、そのアプリはスペースでは使えません。YouTube など Google アカウントが必要な Google アプリも、スペースでは開けないことがあります。</string>
+    <string name="settings_faq_q8">通知が届かない</string>
+    <string name="settings_faq_a8">スペースの横の ⋯ をタップし、通知がオンになっているか確認してください。一部のアプリは、スペースではプッシュ通知を受け取れないことがあります。</string>
+    <string name="settings_faq_q9">アプリが固まる・終了する</string>
+    <string name="settings_faq_a9">スペースの横の ⋯ →「強制停止」をしてから開き直すか、「キャッシュを削除」をお試しください。それでも続く場合は、設定 →「エラーログを送信」でお知らせください。</string>
+    <string name="settings_faq_q10">元のアプリをアップデートしたら？</string>
+    <string name="settings_faq_a10">スペースでも新しいバージョンが使われます。ログイン情報とデータはそのまま残ります。</string>
+    <string name="settings_faq_q11">元のアプリをアンインストールしたら？</string>
+    <string name="settings_faq_a11">元のアプリがないとスペースは開けません。再インストールすればまた開けますが、スペースのデータを守るため、元のアプリはアンインストールしないことをおすすめします。</string>
+    <string name="settings_faq_q12">広告はいつ表示されますか？</string>
+    <string name="settings_faq_a12">スペースを開くたびに全画面広告が1回表示され、広告を閉じるとスペースが開きます。広告の準備ができていないときやオフラインのときは、広告なしで開きます。一部の画面では、下部に小さなバナー広告も表示されます。</string>
+    <string name="settings_faq_q13">広告なしで使えますか？</string>
+    <string name="settings_faq_a13">ホーム画面または設定画面で「広告を見て10分間広告なし」をタップし、広告を最後まで見てください。その後10分間は、スペースを開くときに広告が表示されません。画面下部のバナー広告は引き続き表示されます。</string>
+    <string name="settings_faq_q14">データはどこに保存されますか？</string>
+    <string name="settings_faq_a14">すべてこの端末の%1$s専用の保護されたストレージに保存されます。スペースを削除するか%1$sをアンインストールすると削除され、バックアップはされません。</string>
+
+    <!-- New space -->
+    <string name="add_progress">スペースを作成中…（%1$d/%2$d）</string>
+    <string name="add_title">新しいスペースを作成</string>
+    <string name="add_intro">別々に使いたいアプリを選んでください。新しいスペースは空の状態から始まるので、最初からログインします。</string>
+    <string name="add_header_using">スペースがあるアプリ</string>
+    <plurals name="add_header_installed">
+        <item quantity="other">インストール済みのアプリ（%1$d個）</item>
+    </plurals>
+    <string name="add_no_results">「%1$s」に一致するアプリはありません</string>
+    <string name="add_sheet_title">%1$sのスペースを作成</string>
+    <plurals name="add_existing_count">
+        <item quantity="other">すでに%1$d個のスペースがあります</item>
+    </plurals>
+    <string name="add_first_space">このアプリの最初のスペースです</string>
+    <string name="add_count_label">作成する数</string>
+    <plurals name="add_count_max">
+        <item quantity="other">一度に%1$d個まで</item>
+    </plurals>
+    <string name="add_name_label">名前を付ける（任意）</string>
+    <string name="add_preset_work">仕事</string>
+    <string name="add_preset_personal">プライベート</string>
+    <string name="add_preset_alt">サブアカウント</string>
+    <string name="add_create">作成</string>
+    <plurals name="add_create_count">
+        <item quantity="other">%1$d個のスペースを作成</item>
+    </plurals>
+    <string name="add_create_failed">スペースを作成できませんでした: %1$s</string>
+    <plurals name="add_created">
+        <item quantity="other">%1$sのスペースを作成しました</item>
+    </plurals>
+    <string name="add_search_hint">アプリ名またはパッケージ名で検索</string>
+    <string name="add_clear">クリア</string>
+    <plurals name="add_row_spaces">
+        <item quantity="other">スペース%1$d個 · %2$s</item>
+    </plurals>
+
+    <!-- Welcome -->
+    <string name="welcome_headline">1つのアプリで\n複数のアカウント</string>
+    <string name="welcome_subtitle">仕事用とプライベート用のアカウントを切り替えるたびに、ログアウトする必要はありません。</string>
+    <string name="welcome_feature_login_title">スペースごとに別々にログイン</string>
+    <string name="welcome_feature_login_body">同じアプリをいくつも用意して、スペースごとに別のアカウントで使えます。</string>
+    <string name="welcome_feature_data_title">データが混ざることはありません</string>
+    <string name="welcome_feature_data_body">元のアプリやほかのスペースのログイン情報とデータには影響しません。</string>
+    <string name="welcome_feature_local_title">この端末にだけ保存</string>
+    <string name="welcome_feature_local_body_personal">会員登録、広告、分析はありません。端末の外には何も送信されません。</string>
+    <string name="welcome_feature_local_body">会員登録や分析はありません。スペースのデータが端末の外に送信されることはありません。</string>
+    <string name="welcome_notes_title">はじめる前に知っておきたいこと</string>
+    <string name="welcome_note_installed_only">スペースに追加できるのは、端末にインストール済みのアプリだけです。新たにダウンロードすることはありません。</string>
+    <string name="welcome_note_terms">スペースで使うアプリの利用規約は、引き続き適用されます。</string>
+    <string name="welcome_note_limits">一部のアプリや機能（別のアプリを経由するログインや通知など）は、スペースでは動作しないことがあります。</string>
+    <string name="welcome_note_permissions">スペース内のアプリがカメラや位置情報などを使おうとすると、「%1$s」という名前で許可の確認が表示されます。信頼できるアプリだけを追加してください。</string>
+    <string name="welcome_note_ads">スペースは無料で作成でき、スペースを開くたびに広告が1回表示されます。</string>
+    <string name="welcome_agree_start">同意してはじめる</string>
+    <string name="welcome_consent">はじめると、利用規約とプライバシーポリシーに同意したものとみなされます。（設定 &gt; アプリ情報 で確認できます）</string>
+</resources>

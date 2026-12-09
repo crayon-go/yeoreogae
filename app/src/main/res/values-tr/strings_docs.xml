@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Turkish. Keys must match values/ -->
+<resources>
+    <string name="doc_terms">Hizmet Şartları</string>
+    <string name="doc_privacy">Gizlilik Politikası</string>
+    <string name="doc_open_source">Açık kaynak lisansları</string>
+</resources>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Traditional Chinese (Taiwan). Keys must match values/ -->
+<resources>
+    <string name="doc_terms">服務條款</string>
+    <string name="doc_privacy">隱私權政策</string>
+    <string name="doc_open_source">開放原始碼授權</string>
+</resources>

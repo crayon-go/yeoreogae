@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Vietnamese. Keys must match values/ -->
+<resources>
+    <!-- Common buttons -->
+    <string name="home_cancel">Hủy</string>
+    <string name="home_save">Lưu</string>
+    <string name="home_close">Đóng</string>
+    <string name="home_delete">Xóa</string>
+
+    <!-- Home -->
+    <plurals name="home_summary_apps">
+        <item quantity="other">%1$d ứng dụng</item>
+    </plurals>
+    <plurals name="home_space_count">
+        <item quantity="other">%1$d không gian</item>
+    </plurals>
+    <string name="home_no_search_results">Không có không gian nào khớp với \"%1$s\"</string>
+    <string name="home_new_space">Không gian mới</string>
+    <plurals name="home_bulk_delete_title">
+        <item quantity="other">Xóa %1$d không gian?</item>
+    </plurals>
+    <string name="home_bulk_delete_message">Mọi thông tin đăng nhập và dữ liệu trong các không gian này sẽ bị xóa. Bạn không thể hoàn tác.</string>
+    <string name="home_search">Tìm kiếm</string>
+    <string name="home_select_multiple">Chọn nhiều</string>
+    <string name="home_settings">Cài đặt</string>
+    <plurals name="home_selected_count">
+        <item quantity="other">Đã chọn %1$d</item>
+    </plurals>
+    <string name="home_select_all">Chọn tất cả</string>
+    <string name="home_done">Xong</string>
+    <string name="home_my_spaces">Không gian của tôi</string>
+    <string name="home_search_hint">Tên không gian hoặc ứng dụng</string>
+    <string name="home_clear">Xóa chữ</string>
+    <string name="home_recent_spaces">Mở gần đây</string>
+    <string name="home_source_missing">Ứng dụng gốc đã bị gỡ · Cài đặt lại để mở</string>
+    <string name="home_add">Thêm</string>
+    <string name="home_locked">Đã khóa</string>
+    <string name="home_notifications_off">Thông báo tắt</string>
+    <string name="home_space_menu">Tùy chọn khác cho %1$s</string>
+    <string name="home_crash_title">%1$s đã bị đóng đột ngột</string>
+    <string name="home_crash_message">Một số tính năng của ứng dụng này có thể không hoạt động trong không gian. Gửi nhật ký lỗi sẽ giúp chúng tôi tìm ra nguyên nhân.</string>
+    <string name="home_send_error_log">Gửi nhật ký lỗi</string>
+    <string name="home_empty_title">Tạo không gian đầu tiên</string>
+    <string name="home_empty_message">Chọn một ứng dụng bạn hay dùng và tạo không gian\nđể đăng nhập bằng tài khoản riêng trong mỗi không gian.</string>
+    <string name="home_create_space">Tạo không gian</string>
+    <string name="home_add_to_home_screen">Thêm vào màn hình chính</string>
+    <string name="home_stop">Dừng</string>
+
+    <!-- Space menu -->
+    <string name="home_open">Mở</string>
+    <string name="home_to_home_screen">Thêm vào màn hình chính</string>
+    <string name="home_notifications_on">Thông báo bật</string>
+    <string name="home_edit_name_color">Sửa tên &amp; màu</string>
+    <string name="home_change_icon">Đổi biểu tượng</string>
+    <string name="home_duplicate">Thêm không gian khác cho ứng dụng này</string>
+    <string name="home_space_info">Thông tin không gian</string>
+    <string name="home_lock_off">Tắt khóa</string>
+    <string name="home_lock_on">Bật khóa</string>
+    <string name="home_lock_off_desc">Hiện đang yêu cầu xác minh khi mở</string>
+    <string name="home_lock_on_desc">Xác minh bằng vân tay hoặc khóa màn hình khi mở</string>
+    <string name="home_set_screen_lock_first">Hãy thiết lập khóa màn hình (mã PIN, hình mở khóa hoặc vân tay) trong phần cài đặt điện thoại trước</string>
+    <string name="home_force_stop">Buộc dừng</string>
+    <string name="home_force_stop_desc">Khởi động lại ứng dụng nếu bị treo</string>
+    <string name="home_clear_cache">Xóa bộ nhớ đệm</string>
+    <string name="home_clear_cache_desc">Thông tin đăng nhập và dữ liệu vẫn được giữ nguyên</string>
+    <string name="home_reset">Đặt lại về trạng thái ban đầu</string>
+    <string name="home_reset_desc">Đăng xuất và xóa dữ liệu</string>
+    <string name="home_delete_space">Xóa không gian</string>
+    <string name="home_delete_space_desc">Xóa không gian này cùng toàn bộ dữ liệu</string>
+    <string name="home_pick_from_gallery">Chọn từ thư viện</string>
+    <string name="home_pick_from_gallery_desc">Dùng ảnh làm biểu tượng cho không gian này</string>
+    <string name="home_reset_icon">Khôi phục mặc định</string>
+    <string name="home_reset_icon_desc">Hiển thị nhãn màu và số thứ tự</string>
+    <string name="home_reset_confirm_title">Đặt lại về trạng thái ban đầu?</string>
+    <string name="home_reset_confirm_message">Bạn sẽ bị đăng xuất khỏi %1$s và ứng dụng sẽ trở về như lúc mới cài đặt. Bạn không thể hoàn tác.</string>
+    <string name="home_reset_confirm">Đặt lại</string>
+    <string name="home_delete_confirm_title">Xóa không gian?</string>
+    <string name="home_delete_confirm_message">Không gian %1$s cùng mọi thông tin đăng nhập và dữ liệu trong đó sẽ bị xóa. Ứng dụng gốc và các không gian khác không bị ảnh hưởng.</string>
+
+    <!-- Edit name and color -->
+    <string name="home_preset_work">Công việc</string>
+    <string name="home_preset_personal">Cá nhân</string>
+    <string name="home_preset_alt">Tài khoản phụ</string>
+    <string name="home_color_label">Nhãn màu</string>
+    <string name="home_edit_empty_hint">Để trống tên để quay về \"%1$s\".</string>
+
+    <!-- Space info -->
+    <string name="home_info_name">Tên không gian</string>
+    <string name="home_info_app">Ứng dụng gốc</string>
+    <string name="home_info_package">Gói</string>
+    <string name="home_info_created">Ngày tạo</string>
+    <string name="home_info_last_used">Dùng lần cuối</string>
+    <string name="home_info_storage">Bộ nhớ đã dùng</string>
+    <string name="home_info_calculating">Đang tính…</string>
+    <string name="home_info_notifications">Thông báo</string>
+    <string name="home_info_notifications_on">Bật</string>
+    <string name="home_info_notifications_off">Tắt</string>
+
+    <!-- Rename -->
+    <string name="home_rename">Đổi tên</string>
+    <string name="home_rename_empty_hint">Để trống để quay về tên gốc (%1$s).</string>
+
+    <!-- Toasts and progress -->
+    <string name="home_toast_source_missing">Không thể mở vì ứng dụng gốc đã bị gỡ. Vui lòng cài đặt lại.</string>
+    <string name="home_busy_creating">Đang tạo không gian…</string>
+    <string name="home_toast_duplicated">Đã tạo thêm một không gian %1$s</string>
+    <string name="home_toast_shortcut_unsupported">Ứng dụng màn hình chính của bạn không hỗ trợ thêm lối tắt</string>
+    <string name="home_toast_image_failed">Không thể tải hình ảnh</string>
+    <string name="home_toast_lock_on">Từ giờ bạn sẽ xác minh bằng vân tay hoặc khóa màn hình để mở không gian này</string>
+    <string name="home_toast_lock_off">Đã tắt khóa cho không gian này</string>
+    <string name="home_toast_notifications_on">Bạn sẽ nhận thông báo từ không gian này</string>
+    <string name="home_toast_notifications_off">Đã tắt thông báo cho không gian này</string>
+    <string name="home_toast_stopped">Đã dừng %1$s</string>
+    <string name="home_busy_clearing_cache">Đang xóa bộ nhớ đệm…</string>
+    <string name="home_toast_cache_cleared">Đã xóa bộ nhớ đệm</string>
+    <string name="home_busy_clearing_storage">Đang xóa bộ nhớ…</string>
+    <string name="home_toast_storage_cleared">Đã xóa bộ nhớ. Không gian đã trở về trạng thái ban đầu</string>
+    <string name="home_busy_deleting">Đang xóa không gian…</string>
+    <string name="home_busy_deleting_multiple">Đang xóa các không gian…</string>
+    <string name="home_toast_deleted">Đã xóa không gian</string>
+    <plurals name="home_toast_stopped_count">
+        <item quantity="other">Đã dừng %1$d không gian</item>
+    </plurals>
+    <plurals name="home_toast_deleted_count">
+        <item quantity="other">Đã xóa %1$d không gian</item>
+    </plurals>
+</resources>

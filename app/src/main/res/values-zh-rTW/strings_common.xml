@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Traditional Chinese (Taiwan). Keys must match values/ -->
+<resources>
+    <!-- ui/common/Components.kt -->
+    <string name="common_back">返回</string>
+    <string name="common_close">關閉</string>
+    <string name="common_loading">載入中…</string>
+    <string name="common_never_opened">尚未開啟</string>
+    <string name="common_used_just_now">剛剛使用</string>
+    <plurals name="common_used_minutes_ago">
+        <item quantity="other">%1$d 分鐘前使用</item>
+    </plurals>
+    <plurals name="common_used_hours_ago">
+        <item quantity="other">%1$d 小時前使用</item>
+    </plurals>
+    <plurals name="common_used_days_ago">
+        <item quantity="other">%1$d 天前使用</item>
+    </plurals>
+    <string name="common_unused_over_month">超過一個月未使用</string>
+
+    <!-- ui/theme/Theme.kt -->
+    <string name="common_color_purple">紫色</string>
+    <string name="common_color_blue">藍色</string>
+    <string name="common_color_teal">藍綠色</string>
+    <string name="common_color_green">綠色</string>
+    <string name="common_color_yellow">黃色</string>
+    <string name="common_color_orange">橘色</string>
+    <string name="common_color_pink">粉紅色</string>
+    <string name="common_color_gray">灰色</string>
+
+    <!-- ui/common/ErrorLogDialog.kt, support/ErrorLog.kt -->
+    <string name="errlog_title">傳送錯誤記錄</string>
+    <string name="errlog_build_failed">無法建立錯誤記錄，請稍後再試。</string>
+    <string name="errlog_collecting">正在收集記錄…</string>
+    <string name="errlog_ready">記錄檔已準備好 (%1$s)。檔案包含空間內應用程式的近期活動，請只傳送給你信任的對象。</string>
+    <string name="errlog_share">透過通訊軟體或電子郵件分享</string>
+    <string name="errlog_share_failed">無法開啟可分享的應用程式，請改用「儲存到手機」。</string>
+    <string name="errlog_save">儲存到手機</string>
+    <string name="errlog_saved">已儲存：%1$s</string>
+    <string name="errlog_save_failed">無法儲存</string>
+    <string name="errlog_email_subject">Multi Apps 錯誤記錄</string>
+    <string name="errlog_saved_path">我的檔案 → 下載 → %1$s</string>
+
+    <!-- ads/RewardOffer.kt -->
+    <string name="ad_free_active_title">免廣告開啟中</string>
+    <string name="ad_free_active_desc">開啟空間時不會顯示廣告</string>
+    <string name="ad_free_minutes_left">剩下 %1$d 分鐘</string>
+    <string name="ad_reward_title">看一則廣告，%1$d 分鐘免廣告</string>
+    <string name="ad_reward_desc">這段時間內開啟空間不會顯示廣告</string>
+    <string name="ad_watch">觀看</string>
+    <string name="ad_reward_granted">接下來 %1$d 分鐘可以免廣告開啟空間</string>
+    <string name="ad_reward_failed">廣告未看完或無法載入，請稍後再試。</string>
+
+    <!-- lock/SpaceLockGuard.kt -->
+    <string name="lock_fallback_label">這個空間</string>
+    <string name="lock_prompt_title">已鎖定的空間</string>
+    <string name="lock_prompt_subtitle">請驗證身分以開啟%1$s</string>
+    <string name="lock_overlay_title">這個空間已鎖定</string>
+    <string name="lock_overlay_desc">使用指紋或螢幕鎖定驗證後即可開啟</string>
+    <string name="lock_unlock">解鎖</string>
+    <string name="lock_exit">離開</string>
+
+    <!-- link/LinkOpenActivity.kt -->
+    <string name="link_no_app">沒有可開啟這個連結的應用程式</string>
+    <string name="link_pick_title">要在哪個空間開啟？</string>
+    <string name="link_no_space">沒有可開啟這個連結的空間。</string>
+
+    <!-- engine/SpaceEngine.kt -->
+    <string name="engine_not_ready">空間引擎尚未就緒，請稍後再試。</string>
+    <string name="engine_unknown_error">不明錯誤</string>
+    <string name="engine_cannot_open_app">無法開啟應用程式</string>
+
+    <!-- shortcut/Shortcuts.kt, shortcut/ShortcutLaunchActivity.kt -->
+    <string name="shortcut_space_deleted">這個空間已刪除</string>
+</resources>

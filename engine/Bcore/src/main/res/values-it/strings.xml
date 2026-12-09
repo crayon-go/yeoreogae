@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Italian. Keys must match values/ -->
+<resources>
+    <string name="yrg_daemon_channel">Stato degli spazi</string>
+    <string name="yrg_daemon_channel_desc">Visibile mentre Multi Apps esegue gli spazi</string>
+    <string name="yrg_daemon_text">Pronto ad aprire gli spazi</string>
+    <string name="yrg_fgs_channel">In esecuzione</string>
+</resources>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Portuguese (Brazil). Keys must match values/ -->
+<resources>
+    <string name="doc_terms">Termos de Serviço</string>
+    <string name="doc_privacy">Política de Privacidade</string>
+    <string name="doc_open_source">Licenças de código aberto</string>
+</resources>

@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Vietnamese. Keys must match values/ -->
+<resources>
+    <!-- Settings -->
+    <string name="settings_title">Cài đặt</string>
+    <string name="settings_section_display">Hiển thị</string>
+    <string name="settings_theme">Giao diện</string>
+    <string name="settings_theme_system">Theo cài đặt thiết bị</string>
+    <string name="settings_theme_light">Sáng</string>
+    <string name="settings_theme_dark">Tối</string>
+    <string name="settings_section_ads">Quảng cáo</string>
+    <string name="settings_section_help">Trợ giúp</string>
+    <string name="settings_guide_faq">Hướng dẫn · Câu hỏi thường gặp</string>
+    <string name="settings_send_error_log">Gửi nhật ký lỗi</string>
+    <string name="settings_send_error_log_desc">Giúp chúng tôi tìm ra lý do ứng dụng bị treo hoặc tự đóng</string>
+    <string name="settings_email_us">Liên hệ qua email</string>
+    <string name="settings_email_subject">[%1$s] Yêu cầu hỗ trợ</string>
+    <string name="settings_no_mail_app">Không tìm thấy ứng dụng email</string>
+    <string name="settings_section_about">Giới thiệu</string>
+    <string name="settings_terms">Điều khoản dịch vụ</string>
+    <string name="settings_privacy">Chính sách quyền riêng tư</string>
+    <string name="settings_open_source">Giấy phép nguồn mở</string>
+    <string name="settings_ad_privacy">Cài đặt quyền riêng tư quảng cáo</string>
+    <string name="settings_version_disclaimer">%1$s %2$s\nCác ứng dụng dùng trong không gian và nhãn hiệu của chúng thuộc về chủ sở hữu tương ứng. %1$s không liên kết với họ.</string>
+    <string name="settings_ad_free_active">Không có quảng cáo trên thiết bị này</string>
+    <string name="settings_enter_code">Nhập mã</string>
+    <string name="settings_ok">OK</string>
+    <string name="settings_code_redeemed">Đã tắt quảng cáo trên thiết bị này</string>
+    <string name="settings_code_prompt">Nhập mã quản trị hoặc mã xét duyệt.</string>
+    <string name="settings_code_wrong">Mã này không hợp lệ</string>
+
+    <!-- User guide -->
+    <string name="settings_guide_title">Hướng dẫn sử dụng</string>
+    <string name="settings_guide_hint">Nhấn vào câu hỏi để xem câu trả lời.</string>
+    <string name="settings_faq_q1">Không gian là gì?</string>
+    <string name="settings_faq_a1">Không gian chạy thêm một bản sao của ứng dụng đã cài trên điện thoại, bên trong \"%1$s\". Mỗi không gian có thông tin đăng nhập và dữ liệu riêng, nên bạn có thể dùng cùng một ứng dụng với các tài khoản khác nhau.</string>
+    <string name="settings_faq_q2">Làm thế nào để tạo không gian?</string>
+    <string name="settings_faq_a2">Nhấn \"Không gian mới\" trên màn hình trang chủ, chọn ứng dụng rồi chọn số lượng muốn tạo. Nếu ứng dụng đã có không gian, hãy nhấn \"Thêm\" trên thẻ của ứng dụng để tạo thêm ngay.</string>
+    <string name="settings_faq_q3">Khó phân biệt các không gian của tôi</string>
+    <string name="settings_faq_a3">Nhấn ⋯ bên cạnh không gian và dùng \"Sửa tên &amp; màu\" để đặt tên và màu, như \"Công việc\" hoặc \"Cá nhân\". Bạn cũng có thể dùng ảnh làm biểu tượng.</string>
+    <string name="settings_faq_q4">Tôi có thể khóa không gian để người khác không mở được không?</string>
+    <string name="settings_faq_a4">Nhấn ⋯ bên cạnh không gian → \"Bật khóa\", sau đó mỗi lần mở bạn sẽ xác nhận bằng vân tay hoặc khóa màn hình. Không gian sẽ khóa lại nếu bạn tắt màn hình hoặc rời đi quá 30 giây khi đang dùng. Điện thoại cần có khóa màn hình và chạy Android 10 trở lên.</string>
+    <string name="settings_faq_q5">Tôi muốn mở không gian từ màn hình chính</string>
+    <string name="settings_faq_a5">Nhấn ⋯ bên cạnh không gian → \"Thêm vào màn hình chính\" để thêm lối tắt. Số ở góc dưới bên trái biểu tượng cho biết đó là không gian nào.</string>
+    <string name="settings_faq_q6">Tôi không đăng nhập được</string>
+    <string name="settings_faq_a6">Đăng nhập thông qua ứng dụng khác, như đăng nhập bằng Kakao hoặc Google, có thể không thành công trong không gian. Hãy thử đăng nhập bằng số điện thoại hoặc email.</string>
+    <string name="settings_faq_q7">Có ứng dụng nào không hoạt động trong không gian không?</string>
+    <string name="settings_faq_a7">Một số ứng dụng ngân hàng, đầu tư, thanh toán, giao hàng và mua bán đồ cũ tự chặn việc chạy trong môi trường nhân bản vì lý do bảo mật. Nếu ứng dụng hiện thông báo như \"Phát hiện mối đe dọa bảo mật\" rồi tự đóng, thì không thể dùng ứng dụng đó trong không gian. Các ứng dụng Google cần tài khoản Google, như YouTube, cũng có thể không mở được trong không gian.</string>
+    <string name="settings_faq_q8">Tôi không nhận được thông báo</string>
+    <string name="settings_faq_a8">Nhấn ⋯ bên cạnh không gian và kiểm tra xem thông báo đã bật chưa. Một số ứng dụng có thể không nhận được thông báo đẩy trong không gian.</string>
+    <string name="settings_faq_q9">Ứng dụng bị treo hoặc tự đóng</string>
+    <string name="settings_faq_a9">Nhấn ⋯ bên cạnh không gian → \"Buộc dừng\" rồi mở lại, hoặc thử \"Xóa bộ nhớ đệm\". Nếu vẫn tiếp tục xảy ra, hãy báo cho chúng tôi qua Cài đặt → \"Gửi nhật ký lỗi\".</string>
+    <string name="settings_faq_q10">Nếu tôi cập nhật ứng dụng gốc thì sao?</string>
+    <string name="settings_faq_a10">Các không gian của bạn cũng sẽ chạy phiên bản mới. Thông tin đăng nhập và dữ liệu vẫn được giữ nguyên.</string>
+    <string name="settings_faq_q11">Nếu tôi gỡ ứng dụng gốc thì sao?</string>
+    <string name="settings_faq_a11">Không gian không thể mở nếu thiếu ứng dụng gốc. Cài đặt lại ứng dụng sẽ giúp bạn mở lại không gian, nhưng để giữ an toàn cho dữ liệu trong không gian, tốt nhất là không gỡ ứng dụng gốc.</string>
+    <string name="settings_faq_q12">Khi nào quảng cáo xuất hiện?</string>
+    <string name="settings_faq_a12">Mỗi lần bạn mở không gian, một quảng cáo toàn màn hình sẽ hiện một lần, và không gian sẽ mở khi bạn đóng quảng cáo. Nếu chưa có quảng cáo sẵn sàng hoặc bạn đang ngoại tuyến, không gian sẽ mở mà không có quảng cáo. Một số màn hình cũng có quảng cáo biểu ngữ nhỏ ở phía dưới.</string>
+    <string name="settings_faq_q13">Tôi có thể dùng mà không có quảng cáo không?</string>
+    <string name="settings_faq_a13">Nhấn \"Xem quảng cáo, không quảng cáo trong 10 phút\" trên màn hình trang chủ hoặc cài đặt và xem hết quảng cáo. Trong 10 phút tiếp theo, sẽ không có quảng cáo khi bạn mở không gian. Quảng cáo biểu ngữ ở cuối màn hình vẫn xuất hiện.</string>
+    <string name="settings_faq_q14">Dữ liệu của tôi được lưu ở đâu?</string>
+    <string name="settings_faq_a14">Mọi thứ được lưu trong bộ nhớ được bảo vệ của %1$s trên thiết bị này. Dữ liệu sẽ bị xóa khi bạn xóa không gian hoặc gỡ %1$s, và không được sao lưu.</string>
+
+    <!-- New space -->
+    <string name="add_progress">Đang tạo không gian… (%1$d/%2$d)</string>
+    <string name="add_title">Tạo không gian mới</string>
+    <string name="add_intro">Chọn ứng dụng bạn muốn dùng riêng. Không gian mới bắt đầu trống, nên bạn sẽ đăng nhập lại từ đầu.</string>
+    <string name="add_header_using">Ứng dụng đã có không gian</string>
+    <plurals name="add_header_installed">
+        <item quantity="other">%1$d ứng dụng đã cài</item>
+    </plurals>
+    <string name="add_no_results">Không có ứng dụng nào khớp với \"%1$s\"</string>
+    <string name="add_sheet_title">Tạo không gian %1$s</string>
+    <plurals name="add_existing_count">
+        <item quantity="other">Bạn đã có %1$d không gian</item>
+    </plurals>
+    <string name="add_first_space">Đây là không gian đầu tiên của bạn cho ứng dụng này</string>
+    <string name="add_count_label">Số lượng</string>
+    <plurals name="add_count_max">
+        <item quantity="other">Tối đa %1$d mỗi lần</item>
+    </plurals>
+    <string name="add_name_label">Thêm tên (không bắt buộc)</string>
+    <string name="add_preset_work">Công việc</string>
+    <string name="add_preset_personal">Cá nhân</string>
+    <string name="add_preset_alt">Tài khoản phụ</string>
+    <string name="add_create">Tạo</string>
+    <plurals name="add_create_count">
+        <item quantity="other">Tạo %1$d không gian</item>
+    </plurals>
+    <string name="add_create_failed">Không thể tạo không gian: %1$s</string>
+    <plurals name="add_created">
+        <item quantity="other">Đã tạo không gian %1$s</item>
+    </plurals>
+    <string name="add_search_hint">Tìm theo tên ứng dụng hoặc tên gói</string>
+    <string name="add_clear">Xóa chữ</string>
+    <plurals name="add_row_spaces">
+        <item quantity="other">%1$d không gian · %2$s</item>
+    </plurals>
+
+    <!-- Welcome -->
+    <string name="welcome_headline">Một ứng dụng,\nnhiều tài khoản</string>
+    <string name="welcome_subtitle">Không cần đăng xuất mỗi lần chuyển giữa tài khoản công việc và cá nhân.</string>
+    <string name="welcome_feature_login_title">Đăng nhập riêng cho từng không gian</string>
+    <string name="welcome_feature_login_body">Tạo nhiều bản sao của cùng một ứng dụng và dùng tài khoản khác nhau trong mỗi không gian.</string>
+    <string name="welcome_feature_data_title">Dữ liệu không bao giờ lẫn lộn</string>
+    <string name="welcome_feature_data_body">Thông tin đăng nhập và dữ liệu trong ứng dụng gốc và các không gian khác vẫn được giữ nguyên.</string>
+    <string name="welcome_feature_local_title">Chỉ lưu trên thiết bị này</string>
+    <string name="welcome_feature_local_body_personal">Không cần đăng ký, không quảng cáo, không phân tích. Không có gì được gửi ra khỏi thiết bị của bạn.</string>
+    <string name="welcome_feature_local_body">Không cần đăng ký, không phân tích. Dữ liệu trong không gian không bao giờ được gửi ra khỏi thiết bị của bạn.</string>
+    <string name="welcome_notes_title">Điều cần biết trước khi bắt đầu</string>
+    <string name="welcome_note_installed_only">Chỉ những ứng dụng đã cài trên điện thoại mới có thể đưa vào không gian. Không có gì được tải mới về.</string>
+    <string name="welcome_note_terms">Điều khoản dịch vụ của các ứng dụng bạn dùng trong không gian vẫn được áp dụng.</string>
+    <string name="welcome_note_limits">Một số ứng dụng hoặc tính năng (như đăng nhập thông qua ứng dụng khác, hoặc thông báo) có thể không hoạt động trong không gian.</string>
+    <string name="welcome_note_permissions">Khi ứng dụng trong không gian muốn dùng máy ảnh, vị trí, v.v., lời nhắc cấp quyền sẽ hiện tên \"%1$s\". Chỉ thêm những ứng dụng bạn tin tưởng.</string>
+    <string name="welcome_note_ads">Tạo không gian hoàn toàn miễn phí, và mỗi lần bạn mở không gian sẽ có một quảng cáo hiện ra.</string>
+    <string name="welcome_agree_start">Đồng ý và bắt đầu</string>
+    <string name="welcome_consent">Khi bắt đầu, bạn đồng ý với Điều khoản dịch vụ và Chính sách quyền riêng tư. (Bạn có thể xem trong Cài đặt &gt; Giới thiệu.)</string>
+</resources>

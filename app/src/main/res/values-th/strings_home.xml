@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Thai. Keys must match values/ -->
+<resources>
+    <!-- Common buttons -->
+    <string name="home_cancel">ยกเลิก</string>
+    <string name="home_save">บันทึก</string>
+    <string name="home_close">ปิด</string>
+    <string name="home_delete">ลบ</string>
+
+    <!-- Home -->
+    <plurals name="home_summary_apps">
+        <item quantity="other">%1$d แอป</item>
+    </plurals>
+    <plurals name="home_space_count">
+        <item quantity="other">%1$d พื้นที่</item>
+    </plurals>
+    <string name="home_no_search_results">ไม่มีพื้นที่ที่ตรงกับ \"%1$s\"</string>
+    <string name="home_new_space">พื้นที่ใหม่</string>
+    <plurals name="home_bulk_delete_title">
+        <item quantity="other">ลบ %1$d พื้นที่ใช่ไหม</item>
+    </plurals>
+    <string name="home_bulk_delete_message">ข้อมูลการเข้าสู่ระบบและข้อมูลทั้งหมดในพื้นที่เหล่านี้จะถูกลบ และกู้คืนไม่ได้</string>
+    <string name="home_search">ค้นหา</string>
+    <string name="home_select_multiple">เลือกหลายรายการ</string>
+    <string name="home_settings">การตั้งค่า</string>
+    <plurals name="home_selected_count">
+        <item quantity="other">เลือกแล้ว %1$d รายการ</item>
+    </plurals>
+    <string name="home_select_all">เลือกทั้งหมด</string>
+    <string name="home_done">เสร็จสิ้น</string>
+    <string name="home_my_spaces">พื้นที่ของฉัน</string>
+    <string name="home_search_hint">ชื่อพื้นที่หรือชื่อแอป</string>
+    <string name="home_clear">ล้าง</string>
+    <string name="home_recent_spaces">เปิดล่าสุด</string>
+    <string name="home_source_missing">แอปต้นฉบับถูกถอนการติดตั้งแล้ว · ติดตั้งใหม่เพื่อเปิด</string>
+    <string name="home_add">เพิ่ม</string>
+    <string name="home_locked">ล็อกอยู่</string>
+    <string name="home_notifications_off">การแจ้งเตือนปิดอยู่</string>
+    <string name="home_space_menu">ตัวเลือกเพิ่มเติมสำหรับ %1$s</string>
+    <string name="home_crash_title">%1$s ปิดไปโดยไม่คาดคิด</string>
+    <string name="home_crash_message">ฟีเจอร์บางอย่างของแอปนี้อาจใช้ไม่ได้ในพื้นที่ การส่งบันทึกข้อผิดพลาดจะช่วยให้เราหาสาเหตุได้</string>
+    <string name="home_send_error_log">ส่งบันทึกข้อผิดพลาด</string>
+    <string name="home_empty_title">สร้างพื้นที่แรกของคุณ</string>
+    <string name="home_empty_message">เลือกแอปที่ใช้บ่อยแล้วสร้างพื้นที่\nเพื่อเข้าสู่ระบบด้วยบัญชีแยกกันในแต่ละพื้นที่</string>
+    <string name="home_create_space">สร้างพื้นที่</string>
+    <string name="home_add_to_home_screen">เพิ่มลงในหน้าจอหลัก</string>
+    <string name="home_stop">หยุด</string>
+
+    <!-- Space menu -->
+    <string name="home_open">เปิด</string>
+    <string name="home_to_home_screen">เพิ่มลงหน้าจอหลัก</string>
+    <string name="home_notifications_on">การแจ้งเตือนเปิดอยู่</string>
+    <string name="home_edit_name_color">แก้ไขชื่อและสี</string>
+    <string name="home_change_icon">เปลี่ยนไอคอน</string>
+    <string name="home_duplicate">เพิ่มอีกพื้นที่สำหรับแอปนี้</string>
+    <string name="home_space_info">ข้อมูลพื้นที่</string>
+    <string name="home_lock_off">ปิดการล็อก</string>
+    <string name="home_lock_on">เปิดการล็อก</string>
+    <string name="home_lock_off_desc">ตอนนี้ต้องยืนยันตัวตนเมื่อเปิด</string>
+    <string name="home_lock_on_desc">ยืนยันด้วยลายนิ้วมือหรือการล็อกหน้าจอเมื่อเปิด</string>
+    <string name="home_set_screen_lock_first">ตั้งค่าการล็อกหน้าจอ (PIN, รูปแบบ หรือลายนิ้วมือ) ในการตั้งค่าโทรศัพท์ก่อน</string>
+    <string name="home_force_stop">บังคับหยุด</string>
+    <string name="home_force_stop_desc">รีสตาร์ทแอปหากแอปค้าง</string>
+    <string name="home_clear_cache">ล้างแคช</string>
+    <string name="home_clear_cache_desc">การเข้าสู่ระบบและข้อมูลของคุณจะยังอยู่เหมือนเดิม</string>
+    <string name="home_reset">รีเซ็ตเป็นสถานะเริ่มต้น</string>
+    <string name="home_reset_desc">ออกจากระบบและลบข้อมูล</string>
+    <string name="home_delete_space">ลบพื้นที่</string>
+    <string name="home_delete_space_desc">ลบพื้นที่นี้และข้อมูลทั้งหมดในพื้นที่</string>
+    <string name="home_pick_from_gallery">เลือกจากแกลเลอรี</string>
+    <string name="home_pick_from_gallery_desc">ใช้รูปภาพเป็นไอคอนของพื้นที่นี้</string>
+    <string name="home_reset_icon">คืนค่าเริ่มต้น</string>
+    <string name="home_reset_icon_desc">แสดงป้ายสีและหมายเลข</string>
+    <string name="home_reset_confirm_title">รีเซ็ตเป็นสถานะเริ่มต้นใช่ไหม</string>
+    <string name="home_reset_confirm_message">คุณจะออกจากระบบ %1$s และแอปจะกลับไปเป็นเหมือนตอนติดตั้งครั้งแรก การดำเนินการนี้ย้อนกลับไม่ได้</string>
+    <string name="home_reset_confirm">รีเซ็ต</string>
+    <string name="home_delete_confirm_title">ลบพื้นที่ใช่ไหม</string>
+    <string name="home_delete_confirm_message">พื้นที่ %1$s รวมถึงข้อมูลการเข้าสู่ระบบและข้อมูลทั้งหมดในพื้นที่จะถูกลบ แอปต้นฉบับและพื้นที่อื่นจะไม่ได้รับผลกระทบ</string>
+
+    <!-- Name and color -->
+    <string name="home_preset_work">งาน</string>
+    <string name="home_preset_personal">ส่วนตัว</string>
+    <string name="home_preset_alt">บัญชีสำรอง</string>
+    <string name="home_color_label">ป้ายสี</string>
+    <string name="home_edit_empty_hint">เว้นชื่อว่างไว้เพื่อกลับไปใช้ \"%1$s\"</string>
+
+    <!-- Space info -->
+    <string name="home_info_name">ชื่อพื้นที่</string>
+    <string name="home_info_app">แอปต้นฉบับ</string>
+    <string name="home_info_package">แพ็กเกจ</string>
+    <string name="home_info_created">สร้างเมื่อ</string>
+    <string name="home_info_last_used">ใช้ล่าสุด</string>
+    <string name="home_info_storage">พื้นที่เก็บข้อมูลที่ใช้</string>
+    <string name="home_info_calculating">กำลังคำนวณ…</string>
+    <string name="home_info_notifications">การแจ้งเตือน</string>
+    <string name="home_info_notifications_on">เปิด</string>
+    <string name="home_info_notifications_off">ปิด</string>
+
+    <!-- Rename -->
+    <string name="home_rename">เปลี่ยนชื่อ</string>
+    <string name="home_rename_empty_hint">เว้นว่างไว้เพื่อกลับไปใช้ชื่อเดิม (%1$s)</string>
+
+    <!-- Toasts and progress -->
+    <string name="home_toast_source_missing">เปิดไม่ได้เพราะแอปต้นฉบับถูกถอนการติดตั้งแล้ว โปรดติดตั้งใหม่</string>
+    <string name="home_busy_creating">กำลังสร้างพื้นที่…</string>
+    <string name="home_toast_duplicated">สร้างพื้นที่ %1$s เพิ่มอีก 1 พื้นที่แล้ว</string>
+    <string name="home_toast_shortcut_unsupported">แอปหน้าจอหลักของคุณไม่รองรับการเพิ่มทางลัด</string>
+    <string name="home_toast_image_failed">โหลดรูปภาพไม่ได้</string>
+    <string name="home_toast_lock_on">จากนี้ไปต้องยืนยันด้วยลายนิ้วมือหรือการล็อกหน้าจอเพื่อเปิดพื้นที่นี้</string>
+    <string name="home_toast_lock_off">ปิดการล็อกของพื้นที่นี้แล้ว</string>
+    <string name="home_toast_notifications_on">คุณจะได้รับการแจ้งเตือนจากพื้นที่นี้</string>
+    <string name="home_toast_notifications_off">ปิดการแจ้งเตือนของพื้นที่นี้แล้ว</string>
+    <string name="home_toast_stopped">หยุด %1$s แล้ว</string>
+    <string name="home_busy_clearing_cache">กำลังล้างแคช…</string>
+    <string name="home_toast_cache_cleared">ล้างแคชแล้ว</string>
+    <string name="home_busy_clearing_storage">กำลังล้างพื้นที่เก็บข้อมูล…</string>
+    <string name="home_toast_storage_cleared">ล้างพื้นที่เก็บข้อมูลแล้ว พื้นที่นี้กลับสู่สถานะเริ่มต้น</string>
+    <string name="home_busy_deleting">กำลังลบพื้นที่…</string>
+    <string name="home_busy_deleting_multiple">กำลังลบพื้นที่ที่เลือก…</string>
+    <string name="home_toast_deleted">ลบพื้นที่แล้ว</string>
+    <plurals name="home_toast_stopped_count">
+        <item quantity="other">หยุด %1$d พื้นที่แล้ว</item>
+    </plurals>
+    <plurals name="home_toast_deleted_count">
+        <item quantity="other">ลบ %1$d พื้นที่แล้ว</item>
+    </plurals>
+</resources>

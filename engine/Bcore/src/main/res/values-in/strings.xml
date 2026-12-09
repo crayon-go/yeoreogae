@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Indonesian. Keys must match values/ (yrg_* only) -->
+<resources>
+    <string name="yrg_daemon_channel">Status ruang</string>
+    <string name="yrg_daemon_channel_desc">Ditampilkan saat Multi Apps menjalankan ruang</string>
+    <string name="yrg_daemon_text">Siap membuka ruang</string>
+    <string name="yrg_fgs_channel">Sedang berjalan</string>
+</resources>

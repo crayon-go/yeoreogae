@@ -1,7 +1,11 @@
 """raw 화면 캡처를 Play 규격(1080x1920, 9:16) 홍보용 스크린샷으로 만든다.
-사용: python3 -I tools/store/make_screenshots.py <raw 폴더> <출력 폴더> [ko|en]
+사용: python3 -I tools/store/make_screenshots.py <raw 폴더> <출력 폴더> [ko|en|<Play 언어 코드>]
+ko·en 밖의 언어는 store/i18n/<코드>.json 의 shots 문구를 쓴다 (예: ja-JP, zh-TW, es-419, pt-BR, de-DE, fr-FR, it-IT, ru-RU, id, vi, th, tr-TR)
 raw 는 Play 판(광고 있는 판) 문구로 찍는다 — 환영 화면에 '광고 없음' 이 나오는 개인판 캡처는 쓰지 않는다."""
+import glob
+import json
 import sys
+from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 
 RAW, OUT = sys.argv[1], sys.argv[2]
@@ -23,25 +27,74 @@ SHOTS_EN = [
     ("home_dark", "Easy on the eyes\nat night", "Follow your device setting or pick a theme yourself", (0x11, 0x0F, 0x17), True),
     ("welcome", "No sign-up.\nStays on your phone", "No personal data collected; spaces stay on device", (0xF7, 0xF5, 0xFC), False),
 ]
-SHOTS = SHOTS_EN if LANG == "en" else SHOTS_KO
-title_f = ImageFont.truetype(FONT, 86, index=6)
-sub_f = ImageFont.truetype(FONT, 38, index=2)
+BG, BG_DARK = (0xF7, 0xF5, 0xFC), (0x11, 0x0F, 0x17)
+if LANG == "en":
+    SHOTS = SHOTS_EN
+elif LANG == "ko":
+    SHOTS = SHOTS_KO
+else:
+    data = json.load(open(Path(__file__).resolve().parents[2] / "store/i18n" / f"{LANG}.json", encoding="utf-8"))
+    SHOTS = [(s["id"], s["title"], s["sub"], BG_DARK if s["id"] == "home_dark" else BG, s["id"] == "home_dark")
+             for s in data["shots"]]
+
+
+def fonts(size_title, size_sub):
+    """언어마다 글자가 다 있는 글꼴 (AppleSDGothicNeo 는 한국어·영어만 충분)"""
+    lang = LANG.split("-")[0]
+    if lang == "ja":
+        return (ImageFont.truetype("/System/Library/Fonts/ヒラギノ角ゴシック W7.ttc", size_title),
+                ImageFont.truetype("/System/Library/Fonts/ヒラギノ角ゴシック W4.ttc", size_sub))
+    if lang == "zh":
+        pf = glob.glob("/System/Library/AssetsV2/*/*/AssetData/PingFang.ttc")
+        if pf:  # 10 = PingFang TC Semibold, 2 = TC Regular
+            return ImageFont.truetype(pf[0], size_title, index=10), ImageFont.truetype(pf[0], size_sub, index=2)
+        return (ImageFont.truetype("/System/Library/Fonts/STHeiti Medium.ttc", size_title),
+                ImageFont.truetype("/System/Library/Fonts/STHeiti Light.ttc", size_sub))
+    if lang == "th":
+        f = "/System/Library/Fonts/Supplemental/SukhumvitSet.ttc"
+        return ImageFont.truetype(f, size_title, index=5), ImageFont.truetype(f, size_sub, index=2)
+    if lang in ("ko", "en"):
+        return ImageFont.truetype(FONT, size_title, index=6), ImageFont.truetype(FONT, size_sub, index=2)
+    # 라틴(악센트·베트남어·튀르키예어)·키릴
+    t = ImageFont.truetype("/System/Library/Fonts/SFNS.ttf", size_title)
+    t.set_variation_by_name("Bold")
+    u = ImageFont.truetype("/System/Library/Fonts/SFNS.ttf", size_sub)
+    u.set_variation_by_name("Regular")
+    return t, u
+
+
+MAXW = W - 180
 
 for i, (name, title, sub, bg, dark) in enumerate(SHOTS, 1):
     c = Image.new("RGB", (W, H), bg)
     d = ImageDraw.Draw(c)
     ink = (0xF1, 0xEE, 0xF9) if dark else (0x1C, 0x18, 0x30)
     subc = (0xAA, 0xA4, 0xC0) if dark else (0x6F, 0x69, 0x87)
+    # 제목이 넓으면 글자를 줄인다
+    size = 86
+    title_f, sub_f = fonts(size, 38)
+    while max(d.textlength(t, font=title_f) for t in title.split("\n")) > MAXW and size > 56:
+        size -= 2
+        title_f, _ = fonts(size, 38)
     d.multiline_text((90, 120), title, font=title_f, fill=ink, spacing=18)
-    # 한 줄에 안 들어가면 단어 단위로 두 줄로 (영어)
-    lines, cur = [], ""
-    for w in sub.split(" "):
-        t = (cur + " " + w).strip()
-        if d.textlength(t, font=sub_f) > W - 180 and cur:
-            lines.append(cur); cur = w
-        else:
-            cur = t
-    lines.append(cur)
+    # 부제: 띄어쓰기가 있으면 단어 단위로 두 줄까지, 없으면(일본어·중국어·태국어) 글자를 줄인다
+    if " " in sub.strip():
+        lines, cur = [], ""
+        for w in sub.split(" "):
+            t = (cur + " " + w).strip()
+            if d.textlength(t, font=sub_f) > MAXW and cur:
+                lines.append(cur); cur = w
+            else:
+                cur = t
+        lines.append(cur)
+    else:
+        ss = 38
+        while d.textlength(sub, font=sub_f) > MAXW and ss > 28:
+            ss -= 1
+            _, sub_f = fonts(size, ss)
+        lines = [sub]
+    if len(lines) > 2:
+        raise SystemExit(f"{name}: subtitle too long ({len(lines)} lines): {sub}")
     title_h = d.multiline_textbbox((90, 120), title, font=title_f, spacing=18)[3]
     sy = max(360, title_h + 28) if len(lines) == 1 else title_h + 22
     for k, ln in enumerate(lines):

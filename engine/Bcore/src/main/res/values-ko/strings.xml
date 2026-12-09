@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="yrg_daemon_channel">공간 실행 상태</string>
+    <string name="yrg_daemon_channel_desc">여러개가 공간을 실행하는 동안 표시돼요</string>
+    <string name="yrg_daemon_text">공간을 실행할 준비가 되어 있어요</string>
+    <string name="yrg_fgs_channel">실행 중</string>
+</resources>

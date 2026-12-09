@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Traditional Chinese (Taiwan). Keys must match values/ -->
+<resources>
+    <!-- Settings -->
+    <string name="settings_title">設定</string>
+    <string name="settings_section_display">顯示</string>
+    <string name="settings_theme">主題</string>
+    <string name="settings_theme_system">依照裝置設定</string>
+    <string name="settings_theme_light">淺色</string>
+    <string name="settings_theme_dark">深色</string>
+    <string name="settings_section_ads">廣告</string>
+    <string name="settings_section_help">說明</string>
+    <string name="settings_guide_faq">使用指南 · 常見問題</string>
+    <string name="settings_send_error_log">傳送錯誤記錄</string>
+    <string name="settings_send_error_log_desc">幫助我們找出應用程式沒有回應或關閉的原因</string>
+    <string name="settings_email_us">透過電子郵件聯絡我們</string>
+    <string name="settings_email_subject">[%1$s] 問題詢問</string>
+    <string name="settings_no_mail_app">找不到電子郵件應用程式</string>
+    <string name="settings_section_about">關於</string>
+    <string name="settings_terms">服務條款</string>
+    <string name="settings_privacy">隱私權政策</string>
+    <string name="settings_open_source">開放原始碼授權</string>
+    <string name="settings_ad_privacy">廣告隱私權設定</string>
+    <string name="settings_version_disclaimer">%1$s %2$s\n在空間中使用的應用程式及其商標均屬於各自的擁有者。%1$s 與這些擁有者並無合作關係。</string>
+    <string name="settings_ad_free_active">此裝置已免廣告</string>
+    <string name="settings_enter_code">輸入代碼</string>
+    <string name="settings_ok">確定</string>
+    <string name="settings_code_redeemed">此裝置的廣告已關閉</string>
+    <string name="settings_code_prompt">請輸入管理員或審查代碼。</string>
+    <string name="settings_code_wrong">代碼無效</string>
+
+    <!-- User guide -->
+    <string name="settings_guide_title">使用指南</string>
+    <string name="settings_guide_hint">輕觸問題即可查看答案。</string>
+    <string name="settings_faq_q1">什麼是空間？</string>
+    <string name="settings_faq_a1">空間可以在「%1$s」中，再多執行一份手機上已安裝的應用程式。每個空間都有各自的登入資訊和資料，因此同一個應用程式可以用不同帳號使用。</string>
+    <string name="settings_faq_q2">如何建立空間？</string>
+    <string name="settings_faq_a2">在主畫面輕觸「新增空間」，選擇應用程式並決定要建立幾個。如果應用程式已經有空間，輕觸卡片上的「新增」就能立即再建立一個。</string>
+    <string name="settings_faq_q3">很難分辨我的空間</string>
+    <string name="settings_faq_a3">輕觸空間旁的 ⋯，在「編輯名稱和顏色」中設定名稱和顏色，例如「工作」或「個人」。也可以用相片作為圖示。</string>
+    <string name="settings_faq_q4">可以鎖定空間，不讓別人開啟嗎？</string>
+    <string name="settings_faq_a4">輕觸空間旁的 ⋯ →「開啟鎖定」，之後每次開啟都需要用指紋或螢幕鎖定驗證。使用中關閉螢幕或離開超過 30 秒，就會再次鎖定。手機必須設定螢幕鎖定，且需要 Android 10 以上版本。</string>
+    <string name="settings_faq_q5">我想從主畫面開啟空間</string>
+    <string name="settings_faq_a5">輕觸空間旁的 ⋯ →「加到主畫面」即可新增捷徑。圖示左下角的數字代表是哪個空間。</string>
+    <string name="settings_faq_q6">無法登入</string>
+    <string name="settings_faq_a6">透過其他應用程式登入的方式 (例如 Kakao 或 Google 登入) 在空間中可能會失敗。請改用手機號碼或電子郵件登入。</string>
+    <string name="settings_faq_q7">有在空間中無法使用的應用程式嗎？</string>
+    <string name="settings_faq_a7">部分銀行、投資、支付、外送和二手交易應用程式基於安全考量，會阻止自己在分身環境中執行。如果應用程式顯示「偵測到安全威脅」之類的訊息後關閉，就無法在空間中使用。需要 Google 帳戶的 Google 應用程式 (例如 YouTube) 也可能無法在空間中開啟。</string>
+    <string name="settings_faq_q8">收不到通知</string>
+    <string name="settings_faq_a8">輕觸空間旁的 ⋯，確認通知已開啟。部分應用程式在空間中可能收不到推播通知。</string>
+    <string name="settings_faq_q9">應用程式沒有回應或關閉</string>
+    <string name="settings_faq_a9">輕觸空間旁的 ⋯ →「強制停止」後再重新開啟，或試試「清除快取」。如果問題持續發生，請透過「設定」→「傳送錯誤記錄」告訴我們。</string>
+    <string name="settings_faq_q10">更新原始應用程式後會怎樣？</string>
+    <string name="settings_faq_a10">空間也會執行新版本，登入資訊和資料都會保留。</string>
+    <string name="settings_faq_q11">解除安裝原始應用程式後會怎樣？</string>
+    <string name="settings_faq_a11">沒有原始應用程式就無法開啟空間。重新安裝後即可再次開啟，但為了保護空間資料，建議不要解除安裝原始應用程式。</string>
+    <string name="settings_faq_q12">什麼時候會出現廣告？</string>
+    <string name="settings_faq_a12">每次開啟空間時會顯示一次全螢幕廣告，關閉廣告後就會開啟空間。如果廣告尚未準備好或沒有網路，空間會直接開啟。部分畫面底部也有小型橫幅廣告。</string>
+    <string name="settings_faq_q13">可以免廣告使用嗎？</string>
+    <string name="settings_faq_a13">在主畫面或設定畫面輕觸「看一則廣告，10 分鐘免廣告」並看完廣告。接下來 10 分鐘內開啟空間時不會顯示廣告，但畫面底部的橫幅廣告仍會顯示。</string>
+    <string name="settings_faq_q14">我的資料儲存在哪裡？</string>
+    <string name="settings_faq_a14">所有資料都存放在這部裝置上 %1$s 專屬的受保護儲存空間。刪除空間或解除安裝 %1$s 時，資料就會一併刪除，且不會備份。</string>
+
+    <!-- New space -->
+    <string name="add_progress">正在建立空間… (%1$d/%2$d)</string>
+    <string name="add_title">建立新空間</string>
+    <string name="add_intro">選擇想分開使用的應用程式。新空間一開始是空的，需要重新登入。</string>
+    <string name="add_header_using">已有空間的應用程式</string>
+    <plurals name="add_header_installed">
+        <item quantity="other">%1$d 個已安裝的應用程式</item>
+    </plurals>
+    <string name="add_no_results">沒有符合「%1$s」的應用程式</string>
+    <string name="add_sheet_title">建立 %1$s 空間</string>
+    <plurals name="add_existing_count">
+        <item quantity="other">目前已有 %1$d 個空間</item>
+    </plurals>
+    <string name="add_first_space">這是此應用程式的第一個空間</string>
+    <string name="add_count_label">數量</string>
+    <plurals name="add_count_max">
+        <item quantity="other">一次最多 %1$d 個</item>
+    </plurals>
+    <string name="add_name_label">新增名稱 (選填)</string>
+    <string name="add_preset_work">工作</string>
+    <string name="add_preset_personal">個人</string>
+    <string name="add_preset_alt">副帳號</string>
+    <string name="add_create">建立</string>
+    <plurals name="add_create_count">
+        <item quantity="other">建立 %1$d 個空間</item>
+    </plurals>
+    <string name="add_create_failed">無法建立空間：%1$s</string>
+    <plurals name="add_created">
+        <item quantity="other">已建立 %1$s 空間</item>
+    </plurals>
+    <string name="add_search_hint">搜尋應用程式或套件名稱</string>
+    <string name="add_clear">清除</string>
+    <plurals name="add_row_spaces">
+        <item quantity="other">%1$d 個空間 · %2$s</item>
+    </plurals>
+
+    <!-- Welcome -->
+    <string name="welcome_headline">一個應用程式，\n多個帳號</string>
+    <string name="welcome_subtitle">在工作和個人帳號之間切換時，不必每次都登出。</string>
+    <string name="welcome_feature_login_title">每個空間各自登入</string>
+    <string name="welcome_feature_login_body">為同一個應用程式建立多份副本，每個空間使用不同帳號。</string>
+    <string name="welcome_feature_data_title">資料絕不混在一起</string>
+    <string name="welcome_feature_data_body">原始應用程式和其他空間的登入資訊與資料都不受影響。</string>
+    <string name="welcome_feature_local_title">只儲存在這部裝置上</string>
+    <string name="welcome_feature_local_body_personal">不需註冊，沒有廣告和分析。任何資料都不會傳出裝置。</string>
+    <string name="welcome_feature_local_body">不需註冊，沒有分析功能。空間內的資料絕不會傳出裝置。</string>
+    <string name="welcome_notes_title">開始前須知</string>
+    <string name="welcome_note_installed_only">只有手機上已安裝的應用程式才能放進空間，不會另外下載任何應用程式。</string>
+    <string name="welcome_note_terms">在空間中使用的應用程式，其服務條款仍然適用。</string>
+    <string name="welcome_note_limits">部分應用程式或功能 (例如透過其他應用程式登入或通知) 在空間中可能無法運作。</string>
+    <string name="welcome_note_permissions">空間內的應用程式要使用相機、位置資訊等功能時，權限要求會以「%1$s」的名稱顯示。請只加入你信任的應用程式。</string>
+    <string name="welcome_note_ads">建立空間完全免費，每次開啟空間時會顯示一次廣告。</string>
+    <string name="welcome_agree_start">同意並開始</string>
+    <string name="welcome_consent">開始使用即表示你同意服務條款和隱私權政策。(可在「設定」&gt;「關於」中查看)</string>
+</resources>

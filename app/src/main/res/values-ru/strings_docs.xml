@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Russian. Keys must match values/ -->
+<resources>
+    <string name="doc_terms">Условия использования</string>
+    <string name="doc_privacy">Политика конфиденциальности</string>
+    <string name="doc_open_source">Лицензии открытого ПО</string>
+</resources>

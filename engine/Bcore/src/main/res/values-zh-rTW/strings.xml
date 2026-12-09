@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Traditional Chinese (Taiwan). Keys must match values/ (yrg_* only) -->
+<resources>
+    <string name="yrg_daemon_channel">空間狀態</string>
+    <string name="yrg_daemon_channel_desc">Multi Apps 執行空間時顯示</string>
+    <string name="yrg_daemon_text">已準備好開啟空間</string>
+    <string name="yrg_fgs_channel">執行中</string>
+</resources>

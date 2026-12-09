@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Portuguese (Brazil). Keys must match values/ -->
+<resources>
+    <!-- ui/common/Components.kt -->
+    <string name="common_back">Voltar</string>
+    <string name="common_close">Fechar</string>
+    <string name="common_loading">Carregando…</string>
+    <string name="common_never_opened">Ainda não aberto</string>
+    <string name="common_used_just_now">Usado agora mesmo</string>
+    <plurals name="common_used_minutes_ago">
+        <item quantity="one">Usado há %1$d minuto</item>
+        <item quantity="many">Usado há %1$d minutos</item>
+        <item quantity="other">Usado há %1$d minutos</item>
+    </plurals>
+    <plurals name="common_used_hours_ago">
+        <item quantity="one">Usado há %1$d hora</item>
+        <item quantity="many">Usado há %1$d horas</item>
+        <item quantity="other">Usado há %1$d horas</item>
+    </plurals>
+    <plurals name="common_used_days_ago">
+        <item quantity="one">Usado há %1$d dia</item>
+        <item quantity="many">Usado há %1$d dias</item>
+        <item quantity="other">Usado há %1$d dias</item>
+    </plurals>
+    <string name="common_unused_over_month">Sem uso há mais de um mês</string>
+
+    <!-- ui/theme/Theme.kt -->
+    <string name="common_color_purple">Roxo</string>
+    <string name="common_color_blue">Azul</string>
+    <string name="common_color_teal">Turquesa</string>
+    <string name="common_color_green">Verde</string>
+    <string name="common_color_yellow">Amarelo</string>
+    <string name="common_color_orange">Laranja</string>
+    <string name="common_color_pink">Rosa</string>
+    <string name="common_color_gray">Cinza</string>
+
+    <!-- ui/common/ErrorLogDialog.kt, support/ErrorLog.kt -->
+    <string name="errlog_title">Enviar registro de erros</string>
+    <string name="errlog_build_failed">Não foi possível criar o registro de erros. Tente novamente em instantes.</string>
+    <string name="errlog_collecting">Coletando registros…</string>
+    <string name="errlog_ready">Seu arquivo de registro está pronto (%1$s). Ele inclui atividades recentes dos apps nos seus espaços, então envie só para alguém de confiança.</string>
+    <string name="errlog_share">Compartilhar por mensagem ou e-mail</string>
+    <string name="errlog_share_failed">Não foi possível abrir um app para compartilhar. Tente \"Salvar no celular\".</string>
+    <string name="errlog_save">Salvar no celular</string>
+    <string name="errlog_saved">Salvo: %1$s</string>
+    <string name="errlog_save_failed">Não foi possível salvar</string>
+    <string name="errlog_email_subject">Registro de erros do Multi Apps</string>
+    <string name="errlog_saved_path">Meus arquivos → Downloads → %1$s</string>
+
+    <!-- ads/RewardOffer.kt -->
+    <string name="ad_free_active_title">Abrindo sem anúncios</string>
+    <string name="ad_free_active_desc">Sem anúncios ao abrir um espaço</string>
+    <string name="ad_free_minutes_left">Faltam %1$d min</string>
+    <string name="ad_reward_title">Veja um anúncio: %1$d min sem anúncios</string>
+    <string name="ad_reward_desc">Sem anúncios ao abrir espaços durante esse tempo</string>
+    <string name="ad_watch">Assistir</string>
+    <string name="ad_reward_granted">Você pode abrir espaços sem anúncios por %1$d min</string>
+    <string name="ad_reward_failed">O anúncio não foi assistido até o fim ou não carregou. Tente novamente em instantes.</string>
+
+    <!-- lock/SpaceLockGuard.kt -->
+    <string name="lock_fallback_label">este espaço</string>
+    <string name="lock_prompt_title">Espaço bloqueado</string>
+    <string name="lock_prompt_subtitle">Confirme que é você para abrir %1$s</string>
+    <string name="lock_overlay_title">Este espaço está bloqueado</string>
+    <string name="lock_overlay_desc">Confirme com sua impressão digital ou bloqueio de tela para abrir</string>
+    <string name="lock_unlock">Desbloquear</string>
+    <string name="lock_exit">Sair</string>
+
+    <!-- link/LinkOpenActivity.kt -->
+    <string name="link_no_app">Nenhum app pode abrir este link</string>
+    <string name="link_pick_title">Em qual espaço você quer abrir?</string>
+    <string name="link_no_space">Nenhum espaço pode abrir este link.</string>
+
+    <!-- engine/SpaceEngine.kt -->
+    <string name="engine_not_ready">O mecanismo de espaços ainda não está pronto. Tente novamente em instantes.</string>
+    <string name="engine_unknown_error">Erro desconhecido</string>
+    <string name="engine_cannot_open_app">Não foi possível abrir o app</string>
+
+    <!-- shortcut/Shortcuts.kt, shortcut/ShortcutLaunchActivity.kt -->
+    <string name="shortcut_space_deleted">Este espaço foi excluído</string>
+</resources>

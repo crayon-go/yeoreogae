@@ -20,8 +20,6 @@ public class DaemonService extends Service {
     public static final String TAG = "DaemonService";
     private static final int NOTIFY_ID = BlackBoxCore.getHostPkg().hashCode();
     private static final String CHANNEL_ID = "blackbox_daemon_channel";
-    private static final String CHANNEL_NAME = "공간 실행 상태";
-    private static final String CHANNEL_DESCRIPTION = "여러개가 공간을 실행하는 동안 표시돼요";
 
     @Override
     public IBinder onBind(Intent intent) {
@@ -78,10 +76,10 @@ public class DaemonService extends Service {
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
                 NotificationChannel channel = new NotificationChannel(
                     CHANNEL_ID,
-                    CHANNEL_NAME,
+                    getString(top.niunaijun.blackbox.R.string.yrg_daemon_channel),
                     NotificationManager.IMPORTANCE_MIN
                 );
-                channel.setDescription(CHANNEL_DESCRIPTION);
+                channel.setDescription(getString(top.niunaijun.blackbox.R.string.yrg_daemon_channel_desc));
                 channel.setShowBadge(false);
                 channel.setSound(null, null);
                 channel.enableVibration(false);
@@ -120,8 +118,9 @@ public class DaemonService extends Service {
         try {
             NotificationCompat.Builder builder = new NotificationCompat.Builder(this, CHANNEL_ID)
                 // [여러개 수정] 이름·문구 변경, 조용한 알림으로
-                .setContentTitle("여러개")
-                .setContentText("공간을 실행할 준비가 되어 있어요")
+                // [여러개 수정] 문구는 앱 언어를 따른다 (engine res/values*/strings.xml)
+                .setContentTitle(getApplicationInfo().loadLabel(getPackageManager()))
+                .setContentText(getString(top.niunaijun.blackbox.R.string.yrg_daemon_text))
                 .setSmallIcon(android.R.drawable.ic_menu_agenda)
                 .setPriority(NotificationCompat.PRIORITY_MIN)
                 .setShowWhen(false)

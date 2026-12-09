@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Vietnamese. Keys must match values/ -->
+<resources>
+    <!-- ui/common/Components.kt -->
+    <string name="common_back">Quay lại</string>
+    <string name="common_close">Đóng</string>
+    <string name="common_loading">Đang tải…</string>
+    <string name="common_never_opened">Chưa mở lần nào</string>
+    <string name="common_used_just_now">Vừa dùng</string>
+    <plurals name="common_used_minutes_ago">
+        <item quantity="other">Đã dùng %1$d phút trước</item>
+    </plurals>
+    <plurals name="common_used_hours_ago">
+        <item quantity="other">Đã dùng %1$d giờ trước</item>
+    </plurals>
+    <plurals name="common_used_days_ago">
+        <item quantity="other">Đã dùng %1$d ngày trước</item>
+    </plurals>
+    <string name="common_unused_over_month">Không dùng hơn một tháng</string>
+
+    <!-- ui/theme/Theme.kt -->
+    <string name="common_color_purple">Tím</string>
+    <string name="common_color_blue">Xanh dương</string>
+    <string name="common_color_teal">Xanh mòng két</string>
+    <string name="common_color_green">Xanh lá</string>
+    <string name="common_color_yellow">Vàng</string>
+    <string name="common_color_orange">Cam</string>
+    <string name="common_color_pink">Hồng</string>
+    <string name="common_color_gray">Xám</string>
+
+    <!-- ui/common/ErrorLogDialog.kt, support/ErrorLog.kt -->
+    <string name="errlog_title">Gửi nhật ký lỗi</string>
+    <string name="errlog_build_failed">Không thể tạo nhật ký lỗi. Vui lòng thử lại sau giây lát.</string>
+    <string name="errlog_collecting">Đang thu thập nhật ký…</string>
+    <string name="errlog_ready">Tệp nhật ký của bạn đã sẵn sàng (%1$s). Tệp này chứa hoạt động gần đây của các ứng dụng trong không gian của bạn, vì vậy chỉ gửi cho người bạn tin tưởng.</string>
+    <string name="errlog_share">Chia sẻ qua ứng dụng nhắn tin hoặc email</string>
+    <string name="errlog_share_failed">Không thể mở ứng dụng để chia sẻ. Hãy thử \"Lưu vào điện thoại\".</string>
+    <string name="errlog_save">Lưu vào điện thoại</string>
+    <string name="errlog_saved">Đã lưu: %1$s</string>
+    <string name="errlog_save_failed">Không thể lưu</string>
+    <string name="errlog_email_subject">Nhật ký lỗi Multi Apps</string>
+    <string name="errlog_saved_path">Tệp của tôi → Tải về → %1$s</string>
+
+    <!-- ads/RewardOffer.kt -->
+    <string name="ad_free_active_title">Đang mở không có quảng cáo</string>
+    <string name="ad_free_active_desc">Không có quảng cáo khi bạn mở không gian</string>
+    <string name="ad_free_minutes_left">Còn %1$d phút</string>
+    <string name="ad_reward_title">Xem quảng cáo, không quảng cáo trong %1$d phút</string>
+    <string name="ad_reward_desc">Không có quảng cáo khi bạn mở không gian trong thời gian đó</string>
+    <string name="ad_watch">Xem</string>
+    <string name="ad_reward_granted">Bạn có thể mở không gian mà không có quảng cáo trong %1$d phút</string>
+    <string name="ad_reward_failed">Quảng cáo chưa được xem hết hoặc không tải được. Vui lòng thử lại sau giây lát.</string>
+
+    <!-- lock/SpaceLockGuard.kt -->
+    <string name="lock_fallback_label">không gian này</string>
+    <string name="lock_prompt_title">Không gian đã khóa</string>
+    <string name="lock_prompt_subtitle">Xác nhận đó là bạn để mở %1$s</string>
+    <string name="lock_overlay_title">Không gian này đã bị khóa</string>
+    <string name="lock_overlay_desc">Xác minh bằng vân tay hoặc khóa màn hình để mở</string>
+    <string name="lock_unlock">Mở khóa</string>
+    <string name="lock_exit">Thoát</string>
+
+    <!-- link/LinkOpenActivity.kt -->
+    <string name="link_no_app">Không có ứng dụng nào mở được đường liên kết này</string>
+    <string name="link_pick_title">Mở bằng không gian nào?</string>
+    <string name="link_no_space">Không có không gian nào mở được đường liên kết này.</string>
+
+    <!-- engine/SpaceEngine.kt -->
+    <string name="engine_not_ready">Bộ máy không gian chưa sẵn sàng. Vui lòng thử lại sau giây lát.</string>
+    <string name="engine_unknown_error">Lỗi không xác định</string>
+    <string name="engine_cannot_open_app">Không thể mở ứng dụng</string>
+
+    <!-- shortcut/Shortcuts.kt, shortcut/ShortcutLaunchActivity.kt -->
+    <string name="shortcut_space_deleted">Không gian này đã bị xóa</string>
+</resources>

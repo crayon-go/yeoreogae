@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Thai. Keys must match values/ -->
+<resources>
+    <!-- Settings -->
+    <string name="settings_title">การตั้งค่า</string>
+    <string name="settings_section_display">การแสดงผล</string>
+    <string name="settings_theme">ธีม</string>
+    <string name="settings_theme_system">ใช้การตั้งค่าของอุปกรณ์</string>
+    <string name="settings_theme_light">สว่าง</string>
+    <string name="settings_theme_dark">มืด</string>
+    <string name="settings_section_ads">โฆษณา</string>
+    <string name="settings_section_help">ความช่วยเหลือ</string>
+    <string name="settings_guide_faq">คู่มือการใช้งาน · คำถามที่พบบ่อย</string>
+    <string name="settings_send_error_log">ส่งบันทึกข้อผิดพลาด</string>
+    <string name="settings_send_error_log_desc">ช่วยให้เราหาสาเหตุที่แอปค้างหรือปิดไปเอง</string>
+    <string name="settings_email_us">ติดต่อเราทางอีเมล</string>
+    <string name="settings_email_subject">[%1$s] สอบถาม</string>
+    <string name="settings_no_mail_app">ไม่พบแอปอีเมล</string>
+    <string name="settings_section_about">เกี่ยวกับ</string>
+    <string name="settings_terms">ข้อกำหนดในการให้บริการ</string>
+    <string name="settings_privacy">นโยบายความเป็นส่วนตัว</string>
+    <string name="settings_open_source">ใบอนุญาตโอเพนซอร์ส</string>
+    <string name="settings_ad_privacy">การตั้งค่าความเป็นส่วนตัวของโฆษณา</string>
+    <string name="settings_version_disclaimer">%1$s %2$s\nแอปที่ใช้ในพื้นที่และเครื่องหมายการค้าของแอปเหล่านั้นเป็นของเจ้าของแต่ละราย %1$s ไม่มีส่วนเกี่ยวข้องกับเจ้าของเหล่านั้น</string>
+    <string name="settings_ad_free_active">ไม่มีโฆษณาในอุปกรณ์นี้</string>
+    <string name="settings_enter_code">ป้อนรหัส</string>
+    <string name="settings_ok">ตกลง</string>
+    <string name="settings_code_redeemed">ปิดโฆษณาในอุปกรณ์นี้แล้ว</string>
+    <string name="settings_code_prompt">ป้อนรหัสผู้ดูแลระบบหรือรหัสสำหรับการตรวจสอบ</string>
+    <string name="settings_code_wrong">รหัสนี้ไม่ถูกต้อง</string>
+
+    <!-- User guide -->
+    <string name="settings_guide_title">คู่มือการใช้งาน</string>
+    <string name="settings_guide_hint">แตะคำถามเพื่อดูคำตอบ</string>
+    <string name="settings_faq_q1">พื้นที่คืออะไร</string>
+    <string name="settings_faq_a1">พื้นที่คือการเรียกใช้แอปที่ติดตั้งในโทรศัพท์ของคุณเพิ่มอีกชุดหนึ่งภายใน \'%1$s\' แต่ละพื้นที่มีการเข้าสู่ระบบและข้อมูลของตัวเอง คุณจึงใช้แอปเดียวกันด้วยบัญชีที่ต่างกันได้</string>
+    <string name="settings_faq_q2">สร้างพื้นที่อย่างไร</string>
+    <string name="settings_faq_a2">แตะ \'พื้นที่ใหม่\' ในหน้าหลัก เลือกแอป แล้วเลือกจำนวนที่ต้องการสร้าง หากแอปมีพื้นที่อยู่แล้ว ให้แตะ \'เพิ่ม\' บนการ์ดของแอปนั้นเพื่อสร้างเพิ่มได้ทันที</string>
+    <string name="settings_faq_q3">แยกพื้นที่ไม่ออก</string>
+    <string name="settings_faq_a3">แตะ ⋯ ข้างพื้นที่ แล้วใช้ \'แก้ไขชื่อและสี\' เพื่อตั้งชื่อและสี เช่น \'งาน\' หรือ \'ส่วนตัว\' หรือจะใช้รูปภาพเป็นไอคอนก็ได้</string>
+    <string name="settings_faq_q4">ล็อกพื้นที่ไม่ให้คนอื่นเปิดได้ไหม</string>
+    <string name="settings_faq_a4">แตะ ⋯ ข้างพื้นที่ → \'เปิดการล็อก\' แล้วคุณจะต้องยืนยันด้วยลายนิ้วมือหรือการล็อกหน้าจอทุกครั้งที่เปิด ระหว่างใช้งาน พื้นที่จะล็อกอีกครั้งหากคุณปิดหน้าจอหรือออกไปนานกว่า 30 วินาที โทรศัพท์ต้องตั้งค่าการล็อกหน้าจอไว้ และต้องใช้ Android 10 ขึ้นไป</string>
+    <string name="settings_faq_q5">อยากเปิดพื้นที่จากหน้าจอหลัก</string>
+    <string name="settings_faq_a5">แตะ ⋯ ข้างพื้นที่ → \'เพิ่มลงหน้าจอหลัก\' เพื่อเพิ่มทางลัด หมายเลขที่มุมซ้ายล่างของไอคอนจะบอกว่าเป็นพื้นที่ไหน</string>
+    <string name="settings_faq_q6">เข้าสู่ระบบไม่ได้</string>
+    <string name="settings_faq_a6">การเข้าสู่ระบบผ่านแอปอื่น เช่น การเข้าสู่ระบบด้วย Kakao หรือ Google อาจใช้ไม่ได้ในพื้นที่ ลองเข้าสู่ระบบด้วยหมายเลขโทรศัพท์หรืออีเมลแทน</string>
+    <string name="settings_faq_q7">มีแอปที่ใช้ในพื้นที่ไม่ได้ไหม</string>
+    <string name="settings_faq_a7">แอปธนาคาร การลงทุน การชำระเงิน เดลิเวอรี และตลาดซื้อขายของมือสองบางแอปจะบล็อกตัวเองไม่ให้ทำงานในสภาพแวดล้อมแบบโคลนเพื่อความปลอดภัย หากแอปแสดงข้อความอย่าง \'ตรวจพบภัยคุกคามด้านความปลอดภัย\' แล้วปิดไป แอปนั้นจะใช้ในพื้นที่ไม่ได้ แอปของ Google ที่ต้องใช้บัญชี Google เช่น YouTube ก็อาจเปิดในพื้นที่ไม่ได้เช่นกัน</string>
+    <string name="settings_faq_q8">ไม่ได้รับการแจ้งเตือน</string>
+    <string name="settings_faq_a8">แตะ ⋯ ข้างพื้นที่ แล้วตรวจสอบว่าเปิดการแจ้งเตือนอยู่ บางแอปอาจไม่ได้รับการแจ้งเตือนแบบพุชในพื้นที่</string>
+    <string name="settings_faq_q9">แอปค้างหรือปิดไปเอง</string>
+    <string name="settings_faq_a9">แตะ ⋯ ข้างพื้นที่ → \'บังคับหยุด\' แล้วเปิดใหม่ หรือลอง \'ล้างแคช\' หากยังเกิดขึ้นอีก แจ้งเราได้ที่ การตั้งค่า → \'ส่งบันทึกข้อผิดพลาด\'</string>
+    <string name="settings_faq_q10">ถ้าอัปเดตแอปต้นฉบับจะเป็นอย่างไร</string>
+    <string name="settings_faq_a10">พื้นที่ของคุณจะใช้เวอร์ชันใหม่ด้วย การเข้าสู่ระบบและข้อมูลจะยังอยู่เหมือนเดิม</string>
+    <string name="settings_faq_q11">ถ้าถอนการติดตั้งแอปต้นฉบับจะเป็นอย่างไร</string>
+    <string name="settings_faq_a11">พื้นที่จะเปิดไม่ได้หากไม่มีแอปต้นฉบับ เมื่อติดตั้งใหม่ก็จะเปิดพื้นที่ได้อีกครั้ง แต่เพื่อให้ข้อมูลในพื้นที่ปลอดภัย ไม่ควรถอนการติดตั้งแอปต้นฉบับ</string>
+    <string name="settings_faq_q12">โฆษณาจะแสดงเมื่อไร</string>
+    <string name="settings_faq_a12">โฆษณาแบบเต็มหน้าจอจะแสดง 1 ครั้งทุกครั้งที่คุณเปิดพื้นที่ และพื้นที่จะเปิดเมื่อคุณปิดโฆษณา หากยังไม่มีโฆษณาพร้อมหรือคุณออฟไลน์อยู่ พื้นที่จะเปิดโดยไม่มีโฆษณา บางหน้าจอยังมีโฆษณาแบนเนอร์ขนาดเล็กที่ด้านล่างด้วย</string>
+    <string name="settings_faq_q13">ใช้แบบไม่มีโฆษณาได้ไหม</string>
+    <string name="settings_faq_a13">แตะ \'ดูโฆษณา 1 ครั้ง ไม่มีโฆษณา 10 นาที\' ในหน้าหลักหรือหน้าการตั้งค่า แล้วดูโฆษณาจนจบ ใน 10 นาทีถัดไปจะไม่มีโฆษณาเมื่อคุณเปิดพื้นที่ แต่โฆษณาแบนเนอร์ที่ด้านล่างของหน้าจอจะยังแสดงอยู่</string>
+    <string name="settings_faq_q14">ข้อมูลของฉันเก็บไว้ที่ไหน</string>
+    <string name="settings_faq_a14">ทุกอย่างเก็บไว้ในพื้นที่เก็บข้อมูลที่ได้รับการป้องกันของ %1$s ในอุปกรณ์นี้ ข้อมูลจะถูกลบเมื่อคุณลบพื้นที่หรือถอนการติดตั้ง %1$s และจะไม่มีการสำรองข้อมูล</string>
+
+    <!-- New space -->
+    <string name="add_progress">กำลังสร้างพื้นที่… (%1$d/%2$d)</string>
+    <string name="add_title">สร้างพื้นที่ใหม่</string>
+    <string name="add_intro">เลือกแอปที่ต้องการใช้แยกต่างหาก พื้นที่ใหม่จะเริ่มต้นแบบว่างเปล่า คุณจึงต้องเข้าสู่ระบบใหม่ตั้งแต่ต้น</string>
+    <string name="add_header_using">แอปที่มีพื้นที่แล้ว</string>
+    <plurals name="add_header_installed">
+        <item quantity="other">แอปที่ติดตั้งไว้ %1$d แอป</item>
+    </plurals>
+    <string name="add_no_results">ไม่มีแอปที่ตรงกับ \'%1$s\'</string>
+    <string name="add_sheet_title">สร้างพื้นที่ %1$s</string>
+    <plurals name="add_existing_count">
+        <item quantity="other">คุณมีอยู่แล้ว %1$d พื้นที่</item>
+    </plurals>
+    <string name="add_first_space">นี่คือพื้นที่แรกของแอปนี้</string>
+    <string name="add_count_label">จำนวน</string>
+    <plurals name="add_count_max">
+        <item quantity="other">สูงสุดครั้งละ %1$d</item>
+    </plurals>
+    <string name="add_name_label">เพิ่มชื่อ (ไม่บังคับ)</string>
+    <string name="add_preset_work">งาน</string>
+    <string name="add_preset_personal">ส่วนตัว</string>
+    <string name="add_preset_alt">บัญชีสำรอง</string>
+    <string name="add_create">สร้าง</string>
+    <plurals name="add_create_count">
+        <item quantity="other">สร้าง %1$d พื้นที่</item>
+    </plurals>
+    <string name="add_create_failed">สร้างพื้นที่ไม่ได้: %1$s</string>
+    <plurals name="add_created">
+        <item quantity="other">สร้างพื้นที่ %1$s แล้ว</item>
+    </plurals>
+    <string name="add_search_hint">ค้นหาด้วยชื่อแอปหรือชื่อแพ็กเกจ</string>
+    <string name="add_clear">ล้าง</string>
+    <plurals name="add_row_spaces">
+        <item quantity="other">%1$d พื้นที่ · %2$s</item>
+    </plurals>
+
+    <!-- Welcome -->
+    <string name="welcome_headline">แอปเดียว\nหลายบัญชี</string>
+    <string name="welcome_subtitle">ไม่ต้องออกจากระบบทุกครั้งที่สลับระหว่างบัญชีงานกับบัญชีส่วนตัว</string>
+    <string name="welcome_feature_login_title">เข้าสู่ระบบแยกกันในแต่ละพื้นที่</string>
+    <string name="welcome_feature_login_body">สร้างแอปเดียวกันได้หลายชุด และใช้บัญชีที่ต่างกันในแต่ละพื้นที่</string>
+    <string name="welcome_feature_data_title">ข้อมูลไม่ปะปนกัน</string>
+    <string name="welcome_feature_data_body">การเข้าสู่ระบบและข้อมูลในแอปต้นฉบับและพื้นที่อื่นจะยังอยู่เหมือนเดิม</string>
+    <string name="welcome_feature_local_title">เก็บไว้ในอุปกรณ์นี้เท่านั้น</string>
+    <string name="welcome_feature_local_body_personal">ไม่ต้องสมัครสมาชิก ไม่มีโฆษณาหรือการวิเคราะห์ ไม่มีสิ่งใดถูกส่งออกจากอุปกรณ์ของคุณ</string>
+    <string name="welcome_feature_local_body">ไม่ต้องสมัครสมาชิก ไม่มีการวิเคราะห์ ข้อมูลในพื้นที่ของคุณจะไม่ถูกส่งออกจากอุปกรณ์</string>
+    <string name="welcome_notes_title">สิ่งที่ควรรู้ก่อนเริ่มใช้งาน</string>
+    <string name="welcome_note_installed_only">ใส่ในพื้นที่ได้เฉพาะแอปที่ติดตั้งในโทรศัพท์อยู่แล้วเท่านั้น จะไม่มีการดาวน์โหลดสิ่งใดเพิ่ม</string>
+    <string name="welcome_note_terms">ข้อกำหนดในการให้บริการของแอปที่คุณใช้ในพื้นที่ยังคงมีผลบังคับใช้</string>
+    <string name="welcome_note_limits">บางแอปหรือบางฟีเจอร์ (เช่น การเข้าสู่ระบบผ่านแอปอื่น หรือการแจ้งเตือน) อาจใช้ไม่ได้ในพื้นที่</string>
+    <string name="welcome_note_permissions">เมื่อแอปในพื้นที่ต้องการใช้กล้อง ตำแหน่ง และอื่นๆ คำขอสิทธิ์จะแสดงชื่อ \'%1$s\' โปรดเพิ่มเฉพาะแอปที่คุณไว้ใจ</string>
+    <string name="welcome_note_ads">สร้างพื้นที่ได้ฟรี และจะมีโฆษณาแสดง 1 ครั้งทุกครั้งที่คุณเปิดพื้นที่</string>
+    <string name="welcome_agree_start">ยอมรับและเริ่มใช้งาน</string>
+    <string name="welcome_consent">การเริ่มใช้งานถือว่าคุณยอมรับข้อกำหนดในการให้บริการและนโยบายความเป็นส่วนตัว (ดูได้ที่ การตั้งค่า &gt; เกี่ยวกับ)</string>
+</resources>

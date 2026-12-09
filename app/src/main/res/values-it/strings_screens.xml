@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Italian. Keys must match values/ -->
+<resources>
+    <!-- Settings -->
+    <string name="settings_title">Impostazioni</string>
+    <string name="settings_section_display">Display</string>
+    <string name="settings_theme">Tema</string>
+    <string name="settings_theme_system">Usa impostazione del dispositivo</string>
+    <string name="settings_theme_light">Chiaro</string>
+    <string name="settings_theme_dark">Scuro</string>
+    <string name="settings_section_ads">Pubblicità</string>
+    <string name="settings_section_help">Assistenza</string>
+    <string name="settings_guide_faq">Guida · Domande frequenti</string>
+    <string name="settings_send_error_log">Invia log degli errori</string>
+    <string name="settings_send_error_log_desc">Ci aiuta a capire perché l\'app si blocca o si chiude</string>
+    <string name="settings_email_us">Contattaci via email</string>
+    <string name="settings_email_subject">[%1$s] Richiesta</string>
+    <string name="settings_no_mail_app">Nessuna app email trovata</string>
+    <string name="settings_section_about">Informazioni</string>
+    <string name="settings_terms">Termini di servizio</string>
+    <string name="settings_privacy">Informativa sulla privacy</string>
+    <string name="settings_open_source">Licenze open source</string>
+    <string name="settings_ad_privacy">Impostazioni privacy annunci</string>
+    <string name="settings_version_disclaimer">%1$s %2$s\nLe app usate negli spazi e i relativi marchi appartengono ai rispettivi proprietari. %1$s non ha alcun legame con loro.</string>
+    <string name="settings_ad_free_active">Senza pubblicità su questo dispositivo</string>
+    <string name="settings_enter_code">Inserisci codice</string>
+    <string name="settings_ok">OK</string>
+    <string name="settings_code_redeemed">Pubblicità disattivata su questo dispositivo</string>
+    <string name="settings_code_prompt">Inserisci un codice admin o di revisione.</string>
+    <string name="settings_code_wrong">Codice non valido</string>
+
+    <!-- User guide -->
+    <string name="settings_guide_title">Guida</string>
+    <string name="settings_guide_hint">Tocca una domanda per vedere la risposta.</string>
+    <string name="settings_faq_q1">Che cos\'è uno spazio?</string>
+    <string name="settings_faq_a1">Uno spazio esegue un\'altra copia di un\'app installata sul telefono, all\'interno di \'%1$s\'. Ogni spazio ha il suo accesso e i suoi dati, così puoi usare la stessa app con account diversi.</string>
+    <string name="settings_faq_q2">Come creo uno spazio?</string>
+    <string name="settings_faq_a2">Tocca \'Nuovo spazio\' nella schermata Home, scegli un\'app e quanti spazi creare. Se un\'app ha già uno spazio, tocca \'Aggiungi\' sulla sua scheda per crearne subito un altro.</string>
+    <string name="settings_faq_q3">Faccio fatica a distinguere i miei spazi</string>
+    <string name="settings_faq_a3">Tocca ⋯ accanto a uno spazio e usa \'Modifica nome e colore\' per dargli un nome e un colore, come \'Lavoro\' o \'Personale\'. Puoi anche usare una foto come icona.</string>
+    <string name="settings_faq_q4">Posso bloccare uno spazio in modo che altri non lo aprano?</string>
+    <string name="settings_faq_a4">Tocca ⋯ accanto a uno spazio → \'Attiva blocco\': ogni volta che lo apri dovrai confermare con l\'impronta o il blocco schermo. Si blocca di nuovo se spegni lo schermo o esci per più di 30 secondi mentre lo usi. Il telefono deve avere un blocco schermo ed è richiesto Android 10 o versioni successive.</string>
+    <string name="settings_faq_q5">Voglio aprire uno spazio dalla schermata Home</string>
+    <string name="settings_faq_a5">Tocca ⋯ accanto a uno spazio → \'Aggiungi a Home\' per aggiungere una scorciatoia. Il numero in basso a sinistra dell\'icona indica di quale spazio si tratta.</string>
+    <string name="settings_faq_q6">Non riesco ad accedere</string>
+    <string name="settings_faq_a6">Gli accessi che passano da un\'altra app, come Kakao o Google, potrebbero non riuscire in uno spazio. Prova invece ad accedere con il numero di telefono o l\'email.</string>
+    <string name="settings_faq_q7">Ci sono app che non funzionano in uno spazio?</string>
+    <string name="settings_faq_a7">Per motivi di sicurezza, alcune app di banca, investimenti, pagamenti, consegne e compravendita dell\'usato si bloccano negli ambienti clonati. Se un\'app mostra un messaggio come \'Rilevata minaccia alla sicurezza\' e si chiude, non può essere usata in uno spazio. Anche le app Google che richiedono un Account Google, come YouTube, potrebbero non aprirsi in uno spazio.</string>
+    <string name="settings_faq_q8">Non ricevo le notifiche</string>
+    <string name="settings_faq_a8">Tocca ⋯ accanto allo spazio e controlla che le notifiche siano attive. Alcune app potrebbero non ricevere notifiche push in uno spazio.</string>
+    <string name="settings_faq_q9">Un\'app si blocca o si chiude</string>
+    <string name="settings_faq_a9">Tocca ⋯ accanto allo spazio → \'Forza interruzione\' e riaprilo, oppure prova \'Svuota cache\'. Se succede ancora, avvisaci da Impostazioni → \'Invia log degli errori\'.</string>
+    <string name="settings_faq_q10">Cosa succede se aggiorno l\'app originale?</string>
+    <string name="settings_faq_a10">Anche i tuoi spazi useranno la nuova versione. Accessi e dati restano invariati.</string>
+    <string name="settings_faq_q11">Cosa succede se disinstallo l\'app originale?</string>
+    <string name="settings_faq_a11">Gli spazi non si possono aprire senza l\'app originale. Reinstallandola potrai riaprirli, ma per proteggere i dati degli spazi è meglio non disinstallare l\'app originale.</string>
+    <string name="settings_faq_q12">Quando compaiono gli annunci?</string>
+    <string name="settings_faq_a12">Ogni volta che apri uno spazio viene mostrato un annuncio a schermo intero, e lo spazio si apre quando chiudi l\'annuncio. Se nessun annuncio è pronto o sei offline, lo spazio si apre senza. Alcune schermate hanno anche un piccolo banner pubblicitario in basso.</string>
+    <string name="settings_faq_q13">Posso usarla senza pubblicità?</string>
+    <string name="settings_faq_a13">Tocca \'Guarda un annuncio, 10 min senza pubblicità\' nella schermata Home o nelle impostazioni e guarda l\'annuncio fino alla fine. Per i 10 minuti successivi non vedrai annunci quando apri uno spazio. I banner in fondo allo schermo restano visibili.</string>
+    <string name="settings_faq_q14">Dove sono archiviati i miei dati?</string>
+    <string name="settings_faq_a14">Tutto viene conservato nella memoria protetta di %1$s su questo dispositivo. Viene eliminato quando elimini uno spazio o disinstalli %1$s, e non viene incluso nei backup.</string>
+
+    <!-- New space -->
+    <string name="add_progress">Creazione degli spazi… (%1$d/%2$d)</string>
+    <string name="add_title">Crea un nuovo spazio</string>
+    <string name="add_intro">Scegli un\'app da usare separatamente. Un nuovo spazio parte vuoto, quindi dovrai accedere da zero.</string>
+    <string name="add_header_using">App con spazi</string>
+    <plurals name="add_header_installed">
+        <item quantity="one">%1$d app installata</item>
+        <item quantity="many">%1$d app installate</item>
+        <item quantity="other">%1$d app installate</item>
+    </plurals>
+    <string name="add_no_results">Nessuna app corrisponde a \'%1$s\'</string>
+    <string name="add_sheet_title">Crea uno spazio %1$s</string>
+    <plurals name="add_existing_count">
+        <item quantity="one">Hai già %1$d spazio</item>
+        <item quantity="many">Hai già %1$d spazi</item>
+        <item quantity="other">Hai già %1$d spazi</item>
+    </plurals>
+    <string name="add_first_space">Questo è il tuo primo spazio per questa app</string>
+    <string name="add_count_label">Quanti</string>
+    <plurals name="add_count_max">
+        <item quantity="one">Fino a %1$d alla volta</item>
+        <item quantity="many">Fino a %1$d alla volta</item>
+        <item quantity="other">Fino a %1$d alla volta</item>
+    </plurals>
+    <string name="add_name_label">Aggiungi un nome (facoltativo)</string>
+    <string name="add_preset_work">Lavoro</string>
+    <string name="add_preset_personal">Personale</string>
+    <string name="add_preset_alt">Secondo account</string>
+    <string name="add_create">Crea</string>
+    <plurals name="add_create_count">
+        <item quantity="one">Crea %1$d spazio</item>
+        <item quantity="many">Crea %1$d spazi</item>
+        <item quantity="other">Crea %1$d spazi</item>
+    </plurals>
+    <string name="add_create_failed">Impossibile creare lo spazio: %1$s</string>
+    <plurals name="add_created">
+        <item quantity="one">Spazio %1$s creato</item>
+        <item quantity="many">Spazi %1$s creati</item>
+        <item quantity="other">Spazi %1$s creati</item>
+    </plurals>
+    <string name="add_search_hint">Cerca per nome dell\'app o del pacchetto</string>
+    <string name="add_clear">Cancella</string>
+    <plurals name="add_row_spaces">
+        <item quantity="one">%1$d spazio · %2$s</item>
+        <item quantity="many">%1$d spazi · %2$s</item>
+        <item quantity="other">%1$d spazi · %2$s</item>
+    </plurals>
+
+    <!-- Welcome -->
+    <string name="welcome_headline">Un\'app,\ntanti account</string>
+    <string name="welcome_subtitle">Non serve uscire dall\'account ogni volta che passi da quello di lavoro a quello personale.</string>
+    <string name="welcome_feature_login_title">Accesso separato per ogni spazio</string>
+    <string name="welcome_feature_login_body">Crea più copie della stessa app e usa un account diverso in ogni spazio.</string>
+    <string name="welcome_feature_data_title">I tuoi dati non si mescolano mai</string>
+    <string name="welcome_feature_data_body">Accessi e dati dell\'app originale e degli altri spazi restano intatti.</string>
+    <string name="welcome_feature_local_title">Salvato solo su questo dispositivo</string>
+    <string name="welcome_feature_local_body_personal">Nessuna registrazione, pubblicità o analisi. Nulla esce dal tuo dispositivo.</string>
+    <string name="welcome_feature_local_body">Nessuna registrazione o analisi. I dati dei tuoi spazi non escono mai dal dispositivo.</string>
+    <string name="welcome_notes_title">Da sapere prima di iniziare</string>
+    <string name="welcome_note_installed_only">In uno spazio puoi mettere solo app già installate sul telefono. Non viene scaricato nulla di nuovo.</string>
+    <string name="welcome_note_terms">I termini di servizio delle app che usi in uno spazio restano validi.</string>
+    <string name="welcome_note_limits">Alcune app o funzioni (come l\'accesso tramite un\'altra app o le notifiche) potrebbero non funzionare in uno spazio.</string>
+    <string name="welcome_note_permissions">Quando un\'app in uno spazio vuole usare fotocamera, posizione e così via, la richiesta di autorizzazione mostra il nome \'%1$s\'. Aggiungi solo app di cui ti fidi.</string>
+    <string name="welcome_note_ads">Creare spazi è gratis, e ogni volta che apri uno spazio viene mostrato un annuncio.</string>
+    <string name="welcome_agree_start">Accetta e inizia</string>
+    <string name="welcome_consent">Iniziando, accetti i Termini di servizio e l\'Informativa sulla privacy. (Puoi consultarli in Impostazioni &gt; Informazioni.)</string>
+</resources>

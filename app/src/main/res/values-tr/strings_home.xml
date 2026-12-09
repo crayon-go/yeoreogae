@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Turkish. Keys must match values/ -->
+<resources>
+    <!-- Common buttons -->
+    <string name="home_cancel">İptal</string>
+    <string name="home_save">Kaydet</string>
+    <string name="home_close">Kapat</string>
+    <string name="home_delete">Sil</string>
+
+    <!-- Home -->
+    <plurals name="home_summary_apps">
+        <item quantity="one">%1$d uygulama</item>
+        <item quantity="other">%1$d uygulama</item>
+    </plurals>
+    <plurals name="home_space_count">
+        <item quantity="one">%1$d alan</item>
+        <item quantity="other">%1$d alan</item>
+    </plurals>
+    <string name="home_no_search_results">\"%1$s\" ile eşleşen alan yok</string>
+    <string name="home_new_space">Yeni alan</string>
+    <plurals name="home_bulk_delete_title">
+        <item quantity="one">%1$d alan silinsin mi?</item>
+        <item quantity="other">%1$d alan silinsin mi?</item>
+    </plurals>
+    <string name="home_bulk_delete_message">Bu alanlardaki tüm oturum bilgileri ve veriler silinecek. Bu işlem geri alınamaz.</string>
+    <string name="home_search">Ara</string>
+    <string name="home_select_multiple">Birden fazla seç</string>
+    <string name="home_settings">Ayarlar</string>
+    <plurals name="home_selected_count">
+        <item quantity="one">%1$d seçildi</item>
+        <item quantity="other">%1$d seçildi</item>
+    </plurals>
+    <string name="home_select_all">Tümünü seç</string>
+    <string name="home_done">Bitti</string>
+    <string name="home_my_spaces">Alanlarım</string>
+    <string name="home_search_hint">Alan veya uygulama adı</string>
+    <string name="home_clear">Temizle</string>
+    <string name="home_recent_spaces">Son açılanlar</string>
+    <string name="home_source_missing">Orijinal uygulama kaldırıldı · Açmak için yeniden yükle</string>
+    <string name="home_add">Ekle</string>
+    <string name="home_locked">Kilitli</string>
+    <string name="home_notifications_off">Bildirimler kapalı</string>
+    <string name="home_space_menu">%1$s için diğer seçenekler</string>
+    <string name="home_crash_title">%1$s beklenmedik şekilde kapandı</string>
+    <string name="home_crash_message">Bu uygulamanın bazı özellikleri bir alanda çalışmayabilir. Hata kaydını göndermen nedenini bulmamıza yardımcı olur.</string>
+    <string name="home_send_error_log">Hata kaydını gönder</string>
+    <string name="home_empty_title">İlk alanını oluştur</string>
+    <string name="home_empty_message">Sık kullandığın bir uygulamayı seçip alan oluştur,\nher birinde ayrı bir hesapla oturum aç.</string>
+    <string name="home_create_space">Alan oluştur</string>
+    <string name="home_add_to_home_screen">Ana ekrana ekle</string>
+    <string name="home_stop">Durdur</string>
+
+    <!-- Space menu -->
+    <string name="home_open">Aç</string>
+    <string name="home_to_home_screen">Ana ekrana ekle</string>
+    <string name="home_notifications_on">Bildirimler açık</string>
+    <string name="home_edit_name_color">Adı ve rengi düzenle</string>
+    <string name="home_change_icon">Simgeyi değiştir</string>
+    <string name="home_duplicate">Bu uygulama için bir alan daha ekle</string>
+    <string name="home_space_info">Alan bilgileri</string>
+    <string name="home_lock_off">Kilidi kapat</string>
+    <string name="home_lock_on">Kilidi etkinleştir</string>
+    <string name="home_lock_off_desc">Şu anda açarken doğrulama isteniyor</string>
+    <string name="home_lock_on_desc">Açarken parmak izi veya ekran kilidiyle doğrula</string>
+    <string name="home_set_screen_lock_first">Önce telefon ayarlarından bir ekran kilidi (PIN, desen veya parmak izi) ayarla</string>
+    <string name="home_force_stop">Durmaya zorla</string>
+    <string name="home_force_stop_desc">Uygulama donduysa yeniden başlat</string>
+    <string name="home_clear_cache">Önbelleği temizle</string>
+    <string name="home_clear_cache_desc">Oturumun ve verilerin olduğu gibi kalır</string>
+    <string name="home_reset">İlk duruma sıfırla</string>
+    <string name="home_reset_desc">Oturumu kapatır ve verileri siler</string>
+    <string name="home_delete_space">Alanı sil</string>
+    <string name="home_delete_space_desc">Bu alanı ve tüm verilerini siler</string>
+    <string name="home_pick_from_gallery">Galeriden seç</string>
+    <string name="home_pick_from_gallery_desc">Bu alanın simgesi olarak bir fotoğraf kullan</string>
+    <string name="home_reset_icon">Varsayılana döndür</string>
+    <string name="home_reset_icon_desc">Renk etiketini ve numarayı gösterir</string>
+    <string name="home_reset_confirm_title">İlk duruma sıfırlansın mı?</string>
+    <string name="home_reset_confirm_message">%1$s içindeki oturumun kapatılacak ve uygulama ilk yüklendiği hale dönecek. Bu işlem geri alınamaz.</string>
+    <string name="home_reset_confirm">Sıfırla</string>
+    <string name="home_delete_confirm_title">Alan silinsin mi?</string>
+    <string name="home_delete_confirm_message">%1$s alanı ve içindeki tüm oturum bilgileri ve veriler silinecek. Orijinal uygulama ve diğer alanlar etkilenmez.</string>
+
+    <!-- Name and color -->
+    <string name="home_preset_work">İş</string>
+    <string name="home_preset_personal">Kişisel</string>
+    <string name="home_preset_alt">Yan hesap</string>
+    <string name="home_color_label">Renk etiketi</string>
+    <string name="home_edit_empty_hint">\"%1$s\" adına dönmek için adı boş bırak.</string>
+
+    <!-- Space info -->
+    <string name="home_info_name">Alan adı</string>
+    <string name="home_info_app">Orijinal uygulama</string>
+    <string name="home_info_package">Paket</string>
+    <string name="home_info_created">Oluşturulma</string>
+    <string name="home_info_last_used">Son kullanım</string>
+    <string name="home_info_storage">Kullanılan depolama</string>
+    <string name="home_info_calculating">Hesaplanıyor…</string>
+    <string name="home_info_notifications">Bildirimler</string>
+    <string name="home_info_notifications_on">Açık</string>
+    <string name="home_info_notifications_off">Kapalı</string>
+
+    <!-- Rename -->
+    <string name="home_rename">Yeniden adlandır</string>
+    <string name="home_rename_empty_hint">Orijinal ada (%1$s) dönmek için boş bırak.</string>
+
+    <!-- Toasts and progress -->
+    <string name="home_toast_source_missing">Orijinal uygulama kaldırıldığı için açılamıyor. Lütfen yeniden yükle.</string>
+    <string name="home_busy_creating">Alan oluşturuluyor…</string>
+    <string name="home_toast_duplicated">Bir %1$s alanı daha oluşturuldu</string>
+    <string name="home_toast_shortcut_unsupported">Ana ekran uygulaman kısayol eklemeyi desteklemiyor</string>
+    <string name="home_toast_image_failed">Görsel yüklenemedi</string>
+    <string name="home_toast_lock_on">Artık bu alanı açmak için parmak izi veya ekran kilidiyle doğrulama yapacaksın</string>
+    <string name="home_toast_lock_off">Bu alanın kilidi kapatıldı</string>
+    <string name="home_toast_notifications_on">Bu alandan bildirim alacaksın</string>
+    <string name="home_toast_notifications_off">Bu alanın bildirimleri kapatıldı</string>
+    <string name="home_toast_stopped">%1$s durduruldu</string>
+    <string name="home_busy_clearing_cache">Önbellek temizleniyor…</string>
+    <string name="home_toast_cache_cleared">Önbellek temizlendi</string>
+    <string name="home_busy_clearing_storage">Depolama temizleniyor…</string>
+    <string name="home_toast_storage_cleared">Depolama temizlendi. Alan ilk durumuna döndü</string>
+    <string name="home_busy_deleting">Alan siliniyor…</string>
+    <string name="home_busy_deleting_multiple">Alanlar siliniyor…</string>
+    <string name="home_toast_deleted">Alan silindi</string>
+    <plurals name="home_toast_stopped_count">
+        <item quantity="one">%1$d alan durduruldu</item>
+        <item quantity="other">%1$d alan durduruldu</item>
+    </plurals>
+    <plurals name="home_toast_deleted_count">
+        <item quantity="one">%1$d alan silindi</item>
+        <item quantity="other">%1$d alan silindi</item>
+    </plurals>
+</resources>

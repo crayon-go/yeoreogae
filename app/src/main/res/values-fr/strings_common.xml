@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- French. Keys must match values/ -->
+<resources>
+    <!-- ui/common/Components.kt -->
+    <string name="common_back">Retour</string>
+    <string name="common_close">Fermer</string>
+    <string name="common_loading">Chargement…</string>
+    <string name="common_never_opened">Pas encore ouvert</string>
+    <string name="common_used_just_now">Utilisé à l\'instant</string>
+    <plurals name="common_used_minutes_ago">
+        <item quantity="one">Utilisé il y a %1$d minute</item>
+        <item quantity="many">Utilisé il y a %1$d minutes</item>
+        <item quantity="other">Utilisé il y a %1$d minutes</item>
+    </plurals>
+    <plurals name="common_used_hours_ago">
+        <item quantity="one">Utilisé il y a %1$d heure</item>
+        <item quantity="many">Utilisé il y a %1$d heures</item>
+        <item quantity="other">Utilisé il y a %1$d heures</item>
+    </plurals>
+    <plurals name="common_used_days_ago">
+        <item quantity="one">Utilisé il y a %1$d jour</item>
+        <item quantity="many">Utilisé il y a %1$d jours</item>
+        <item quantity="other">Utilisé il y a %1$d jours</item>
+    </plurals>
+    <string name="common_unused_over_month">Inutilisé depuis plus d\'un mois</string>
+
+    <!-- ui/theme/Theme.kt -->
+    <string name="common_color_purple">Violet</string>
+    <string name="common_color_blue">Bleu</string>
+    <string name="common_color_teal">Turquoise</string>
+    <string name="common_color_green">Vert</string>
+    <string name="common_color_yellow">Jaune</string>
+    <string name="common_color_orange">Orange</string>
+    <string name="common_color_pink">Rose</string>
+    <string name="common_color_gray">Gris</string>
+
+    <!-- ui/common/ErrorLogDialog.kt, support/ErrorLog.kt -->
+    <string name="errlog_title">Envoyer le journal d\'erreurs</string>
+    <string name="errlog_build_failed">Impossible de créer le journal d\'erreurs. Veuillez réessayer dans un instant.</string>
+    <string name="errlog_collecting">Collecte des journaux…</string>
+    <string name="errlog_ready">Votre fichier journal est prêt (%1$s). Il contient l\'activité récente des applications de vos espaces : ne l\'envoyez qu\'à une personne de confiance.</string>
+    <string name="errlog_share">Partager par messagerie ou e-mail</string>
+    <string name="errlog_share_failed">Impossible d\'ouvrir une application de partage. Essayez plutôt « Enregistrer sur le téléphone ».</string>
+    <string name="errlog_save">Enregistrer sur le téléphone</string>
+    <string name="errlog_saved">Enregistré : %1$s</string>
+    <string name="errlog_save_failed">Échec de l\'enregistrement</string>
+    <string name="errlog_email_subject">Journal d\'erreurs Multi Apps</string>
+    <string name="errlog_saved_path">Mes fichiers → Téléchargements → %1$s</string>
+
+    <!-- ads/RewardOffer.kt -->
+    <string name="ad_free_active_title">Ouverture sans publicité</string>
+    <string name="ad_free_active_desc">Aucune publicité à l\'ouverture d\'un espace</string>
+    <string name="ad_free_minutes_left">Encore %1$d min</string>
+    <string name="ad_reward_title">Une pub, puis %1$d min sans pub</string>
+    <string name="ad_reward_desc">Aucune publicité à l\'ouverture des espaces pendant ce temps</string>
+    <string name="ad_watch">Regarder</string>
+    <string name="ad_reward_granted">Vous pouvez ouvrir vos espaces sans publicité pendant %1$d min</string>
+    <string name="ad_reward_failed">La publicité n\'a pas été regardée jusqu\'au bout ou n\'a pas pu se charger. Veuillez réessayer dans un instant.</string>
+
+    <!-- lock/SpaceLockGuard.kt -->
+    <string name="lock_fallback_label">cet espace</string>
+    <string name="lock_prompt_title">Espace verrouillé</string>
+    <string name="lock_prompt_subtitle">Confirmez votre identité pour ouvrir %1$s</string>
+    <string name="lock_overlay_title">Cet espace est verrouillé</string>
+    <string name="lock_overlay_desc">Utilisez votre empreinte digitale ou le verrouillage de l\'écran pour l\'ouvrir</string>
+    <string name="lock_unlock">Déverrouiller</string>
+    <string name="lock_exit">Quitter</string>
+
+    <!-- link/LinkOpenActivity.kt -->
+    <string name="link_no_app">Aucune application ne peut ouvrir ce lien</string>
+    <string name="link_pick_title">Dans quel espace l\'ouvrir ?</string>
+    <string name="link_no_space">Aucun espace ne peut ouvrir ce lien.</string>
+
+    <!-- engine/SpaceEngine.kt -->
+    <string name="engine_not_ready">Le moteur des espaces n\'est pas encore prêt. Veuillez réessayer dans un instant.</string>
+    <string name="engine_unknown_error">Erreur inconnue</string>
+    <string name="engine_cannot_open_app">Impossible d\'ouvrir l\'application</string>
+
+    <!-- shortcut/Shortcuts.kt, shortcut/ShortcutLaunchActivity.kt -->
+    <string name="shortcut_space_deleted">Cet espace a été supprimé</string>
+</resources>

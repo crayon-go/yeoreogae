@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Italian. Keys must match values/ -->
+<resources>
+    <!-- Common buttons -->
+    <string name="home_cancel">Annulla</string>
+    <string name="home_save">Salva</string>
+    <string name="home_close">Chiudi</string>
+    <string name="home_delete">Elimina</string>
+
+    <!-- Home screen -->
+    <plurals name="home_summary_apps">
+        <item quantity="one">%1$d app</item>
+        <item quantity="many">%1$d app</item>
+        <item quantity="other">%1$d app</item>
+    </plurals>
+    <plurals name="home_space_count">
+        <item quantity="one">%1$d spazio</item>
+        <item quantity="many">%1$d spazi</item>
+        <item quantity="other">%1$d spazi</item>
+    </plurals>
+    <string name="home_no_search_results">Nessuno spazio corrisponde a \"%1$s\"</string>
+    <string name="home_new_space">Nuovo spazio</string>
+    <plurals name="home_bulk_delete_title">
+        <item quantity="one">Eliminare %1$d spazio?</item>
+        <item quantity="many">Eliminare %1$d spazi?</item>
+        <item quantity="other">Eliminare %1$d spazi?</item>
+    </plurals>
+    <string name="home_bulk_delete_message">Tutti i dati di accesso e gli altri dati in questi spazi verranno cancellati. L\'operazione non può essere annullata.</string>
+    <string name="home_search">Cerca</string>
+    <string name="home_select_multiple">Selezione multipla</string>
+    <string name="home_settings">Impostazioni</string>
+    <plurals name="home_selected_count">
+        <item quantity="one">%1$d selezionato</item>
+        <item quantity="many">%1$d selezionati</item>
+        <item quantity="other">%1$d selezionati</item>
+    </plurals>
+    <string name="home_select_all">Seleziona tutto</string>
+    <string name="home_done">Fine</string>
+    <string name="home_my_spaces">I miei spazi</string>
+    <string name="home_search_hint">Nome dello spazio o dell\'app</string>
+    <string name="home_clear">Cancella</string>
+    <string name="home_recent_spaces">Aperti di recente</string>
+    <string name="home_source_missing">L\'app originale è stata disinstallata · Reinstallala per aprire</string>
+    <string name="home_add">Aggiungi</string>
+    <string name="home_locked">Bloccato</string>
+    <string name="home_notifications_off">Notifiche disattivate</string>
+    <string name="home_space_menu">Altre opzioni per %1$s</string>
+    <string name="home_crash_title">L\'app %1$s si è chiusa inaspettatamente</string>
+    <string name="home_crash_message">Alcune funzioni di questa app potrebbero non funzionare in uno spazio. Inviare il log degli errori ci aiuta a trovare la causa.</string>
+    <string name="home_send_error_log">Invia log degli errori</string>
+    <string name="home_empty_title">Crea il tuo primo spazio</string>
+    <string name="home_empty_message">Scegli un\'app che usi spesso e crea uno spazio\nper accedere con un account diverso in ognuno.</string>
+    <string name="home_create_space">Crea spazio</string>
+    <string name="home_add_to_home_screen">Aggiungi alla schermata Home</string>
+    <string name="home_stop">Interrompi</string>
+
+    <!-- Space menu -->
+    <string name="home_open">Apri</string>
+    <string name="home_to_home_screen">Aggiungi a Home</string>
+    <string name="home_notifications_on">Notifiche attive</string>
+    <string name="home_edit_name_color">Modifica nome e colore</string>
+    <string name="home_change_icon">Cambia icona</string>
+    <string name="home_duplicate">Aggiungi un altro spazio per questa app</string>
+    <string name="home_space_info">Info spazio</string>
+    <string name="home_lock_off">Disattiva blocco</string>
+    <string name="home_lock_on">Attiva blocco</string>
+    <string name="home_lock_off_desc">Al momento chiede la verifica all\'apertura</string>
+    <string name="home_lock_on_desc">Verifica con impronta o blocco schermo all\'apertura</string>
+    <string name="home_set_screen_lock_first">Prima configura un blocco schermo (PIN, sequenza o impronta) nelle impostazioni del telefono</string>
+    <string name="home_force_stop">Forza interruzione</string>
+    <string name="home_force_stop_desc">Riavvia l\'app se è bloccata</string>
+    <string name="home_clear_cache">Svuota cache</string>
+    <string name="home_clear_cache_desc">Accesso e dati restano invariati</string>
+    <string name="home_reset">Ripristina stato iniziale</string>
+    <string name="home_reset_desc">Esce dall\'account e cancella i dati</string>
+    <string name="home_delete_space">Elimina spazio</string>
+    <string name="home_delete_space_desc">Cancella questo spazio e tutti i suoi dati</string>
+    <string name="home_pick_from_gallery">Scegli dalla galleria</string>
+    <string name="home_pick_from_gallery_desc">Usa una foto come icona dello spazio</string>
+    <string name="home_reset_icon">Ripristina predefinita</string>
+    <string name="home_reset_icon_desc">Mostra l\'etichetta colore e il numero</string>
+    <string name="home_reset_confirm_title">Ripristinare lo stato iniziale?</string>
+    <string name="home_reset_confirm_message">Uscirai dall\'account di %1$s e l\'app tornerà com\'era alla prima installazione. L\'operazione non può essere annullata.</string>
+    <string name="home_reset_confirm">Ripristina</string>
+    <string name="home_delete_confirm_title">Eliminare lo spazio?</string>
+    <string name="home_delete_confirm_message">Lo spazio %1$s e tutti i dati di accesso e gli altri dati al suo interno verranno cancellati. L\'app originale e gli altri spazi non verranno toccati.</string>
+
+    <!-- Edit name and color -->
+    <string name="home_preset_work">Lavoro</string>
+    <string name="home_preset_personal">Personale</string>
+    <string name="home_preset_alt">Secondo account</string>
+    <string name="home_color_label">Etichetta colore</string>
+    <string name="home_edit_empty_hint">Lascia vuoto il nome per tornare a \"%1$s\".</string>
+
+    <!-- Space info -->
+    <string name="home_info_name">Nome dello spazio</string>
+    <string name="home_info_app">App originale</string>
+    <string name="home_info_package">Pacchetto</string>
+    <string name="home_info_created">Creato il</string>
+    <string name="home_info_last_used">Ultimo utilizzo</string>
+    <string name="home_info_storage">Memoria utilizzata</string>
+    <string name="home_info_calculating">Calcolo in corso…</string>
+    <string name="home_info_notifications">Notifiche</string>
+    <string name="home_info_notifications_on">Attive</string>
+    <string name="home_info_notifications_off">Disattivate</string>
+
+    <!-- Rename -->
+    <string name="home_rename">Rinomina</string>
+    <string name="home_rename_empty_hint">Lascia vuoto per tornare al nome originale (%1$s).</string>
+
+    <!-- Toasts and progress -->
+    <string name="home_toast_source_missing">Impossibile aprire perché l\'app originale è stata disinstallata. Reinstallala.</string>
+    <string name="home_busy_creating">Creazione dello spazio…</string>
+    <string name="home_toast_duplicated">Creato un altro spazio %1$s</string>
+    <string name="home_toast_shortcut_unsupported">La tua app della schermata Home non supporta l\'aggiunta di scorciatoie</string>
+    <string name="home_toast_image_failed">Impossibile caricare l\'immagine</string>
+    <string name="home_toast_lock_on">Da ora per aprire questo spazio dovrai verificare con impronta o blocco schermo</string>
+    <string name="home_toast_lock_off">Blocco disattivato per questo spazio</string>
+    <string name="home_toast_notifications_on">Riceverai le notifiche da questo spazio</string>
+    <string name="home_toast_notifications_off">Notifiche disattivate per questo spazio</string>
+    <string name="home_toast_stopped">Interrotto: %1$s</string>
+    <string name="home_busy_clearing_cache">Svuotamento della cache…</string>
+    <string name="home_toast_cache_cleared">Cache svuotata</string>
+    <string name="home_busy_clearing_storage">Cancellazione dei dati…</string>
+    <string name="home_toast_storage_cleared">Dati cancellati. Lo spazio è tornato allo stato iniziale</string>
+    <string name="home_busy_deleting">Eliminazione dello spazio…</string>
+    <string name="home_busy_deleting_multiple">Eliminazione degli spazi…</string>
+    <string name="home_toast_deleted">Spazio eliminato</string>
+    <plurals name="home_toast_stopped_count">
+        <item quantity="one">%1$d spazio interrotto</item>
+        <item quantity="many">%1$d spazi interrotti</item>
+        <item quantity="other">%1$d spazi interrotti</item>
+    </plurals>
+    <plurals name="home_toast_deleted_count">
+        <item quantity="one">%1$d spazio eliminato</item>
+        <item quantity="many">%1$d spazi eliminati</item>
+        <item quantity="other">%1$d spazi eliminati</item>
+    </plurals>
+</resources>

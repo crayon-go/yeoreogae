@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Russian. Keys must match values/ -->
+<resources>
+    <!-- Settings -->
+    <string name="settings_title">Настройки</string>
+    <string name="settings_section_display">Экран</string>
+    <string name="settings_theme">Тема</string>
+    <string name="settings_theme_system">Как в настройках устройства</string>
+    <string name="settings_theme_light">Светлая</string>
+    <string name="settings_theme_dark">Тёмная</string>
+    <string name="settings_section_ads">Реклама</string>
+    <string name="settings_section_help">Помощь</string>
+    <string name="settings_guide_faq">Руководство · Вопросы и ответы</string>
+    <string name="settings_send_error_log">Отправить журнал ошибок</string>
+    <string name="settings_send_error_log_desc">Поможет понять, почему приложение зависает или закрывается</string>
+    <string name="settings_email_us">Написать нам на почту</string>
+    <string name="settings_email_subject">[%1$s] Вопрос</string>
+    <string name="settings_no_mail_app">Не найдено почтовое приложение</string>
+    <string name="settings_section_about">О приложении</string>
+    <string name="settings_terms">Условия использования</string>
+    <string name="settings_privacy">Политика конфиденциальности</string>
+    <string name="settings_open_source">Лицензии открытого ПО</string>
+    <string name="settings_ad_privacy">Настройки конфиденциальности рекламы</string>
+    <string name="settings_version_disclaimer">%1$s %2$s\nПриложения, используемые в пространствах, и их товарные знаки принадлежат их владельцам. %1$s никак с ними не связано.</string>
+    <string name="settings_ad_free_active">Без рекламы на этом устройстве</string>
+    <string name="settings_enter_code">Ввести код</string>
+    <string name="settings_ok">ОК</string>
+    <string name="settings_code_redeemed">Теперь на этом устройстве нет рекламы</string>
+    <string name="settings_code_prompt">Введите код администратора или код проверки.</string>
+    <string name="settings_code_wrong">Неверный код</string>
+
+    <!-- User guide -->
+    <string name="settings_guide_title">Руководство</string>
+    <string name="settings_guide_hint">Нажмите на вопрос, чтобы увидеть ответ.</string>
+    <string name="settings_faq_q1">Что такое пространство?</string>
+    <string name="settings_faq_a1">Пространство запускает ещё одну копию приложения, установленного на телефоне, внутри «%1$s». В каждом пространстве свой вход и свои данные, поэтому одно и то же приложение можно использовать с разными аккаунтами.</string>
+    <string name="settings_faq_q2">Как создать пространство?</string>
+    <string name="settings_faq_a2">Нажмите «Новое пространство» на главном экране, выберите приложение и укажите, сколько пространств создать. Если у приложения уже есть пространство, нажмите «Добавить» на его карточке, чтобы сразу создать ещё одно.</string>
+    <string name="settings_faq_q3">Трудно различать пространства</string>
+    <string name="settings_faq_a3">Нажмите ⋯ рядом с пространством и выберите «Изменить название и цвет», чтобы задать название и цвет, например «Работа» или «Личное». Также можно сделать значком фото.</string>
+    <string name="settings_faq_q4">Можно ли заблокировать пространство от других?</string>
+    <string name="settings_faq_a4">Нажмите ⋯ рядом с пространством → «Включить блокировку», и при каждом открытии нужно будет подтверждать вход отпечатком пальца или блокировкой экрана. Пространство снова блокируется, если во время работы вы выключите экран или уйдёте из него больше чем на 30 секунд. На телефоне должна быть настроена блокировка экрана, нужен Android 10 или более поздняя версия.</string>
+    <string name="settings_faq_q5">Хочу открывать пространство с главного экрана</string>
+    <string name="settings_faq_a5">Нажмите ⋯ рядом с пространством → «На главный экран», чтобы добавить ярлык. Номер в левом нижнем углу значка показывает, какое это пространство.</string>
+    <string name="settings_faq_q6">Не получается войти</string>
+    <string name="settings_faq_a6">Вход через другое приложение, например через Kakao или Google, может не сработать в пространстве. Попробуйте войти по номеру телефона или адресу электронной почты.</string>
+    <string name="settings_faq_q7">Есть ли приложения, которые не работают в пространстве?</string>
+    <string name="settings_faq_a7">Некоторые приложения банков, инвестиций, платежей, доставки и площадок для продажи б/у вещей из соображений безопасности не запускаются в клонированной среде. Если приложение показывает сообщение вроде «Обнаружена угроза безопасности» и закрывается, его нельзя использовать в пространстве. Приложения Google, которым нужен аккаунт Google, например YouTube, тоже могут не открываться в пространстве.</string>
+    <string name="settings_faq_q8">Не приходят уведомления</string>
+    <string name="settings_faq_a8">Нажмите ⋯ рядом с пространством и проверьте, включены ли уведомления. Некоторые приложения могут не получать push-уведомления в пространстве.</string>
+    <string name="settings_faq_q9">Приложение зависает или закрывается</string>
+    <string name="settings_faq_a9">Нажмите ⋯ рядом с пространством → «Остановить принудительно» и откройте его снова или попробуйте «Очистить кеш». Если проблема повторяется, сообщите нам через Настройки → «Отправить журнал ошибок».</string>
+    <string name="settings_faq_q10">Что будет, если обновить исходное приложение?</string>
+    <string name="settings_faq_a10">В пространствах тоже будет работать новая версия. Вход и данные останутся без изменений.</string>
+    <string name="settings_faq_q11">Что будет, если удалить исходное приложение?</string>
+    <string name="settings_faq_a11">Без исходного приложения пространства не открываются. Если установить его снова, пространства опять будут открываться, но чтобы сохранить их данные, лучше не удалять исходное приложение.</string>
+    <string name="settings_faq_q12">Когда показывается реклама?</string>
+    <string name="settings_faq_a12">При каждом открытии пространства один раз показывается полноэкранная реклама, и пространство открывается, когда вы её закроете. Если реклама не готова или нет подключения к интернету, пространство откроется без неё. На некоторых экранах внизу также есть небольшой рекламный баннер.</string>
+    <string name="settings_faq_q13">Можно ли пользоваться без рекламы?</string>
+    <string name="settings_faq_a13">Нажмите «Посмотрите рекламу — 10 мин без рекламы» на главном экране или в настройках и досмотрите рекламу до конца. Следующие 10 минут при открытии пространств реклама показываться не будет. Баннеры внизу экрана останутся.</string>
+    <string name="settings_faq_q14">Где хранятся мои данные?</string>
+    <string name="settings_faq_a14">Всё хранится в защищённом хранилище %1$s на этом устройстве. Данные удаляются, когда вы удаляете пространство или само приложение %1$s, и не попадают в резервные копии.</string>
+
+    <!-- New space -->
+    <string name="add_progress">Создание пространств… (%1$d/%2$d)</string>
+    <string name="add_title">Новое пространство</string>
+    <string name="add_intro">Выберите приложение, которым хотите пользоваться отдельно. Новое пространство создаётся пустым, поэтому войти нужно будет заново.</string>
+    <string name="add_header_using">Приложения с пространствами</string>
+    <plurals name="add_header_installed">
+        <item quantity="one">%1$d установленное приложение</item>
+        <item quantity="few">%1$d установленных приложения</item>
+        <item quantity="many">%1$d установленных приложений</item>
+        <item quantity="other">%1$d установленных приложения</item>
+    </plurals>
+    <string name="add_no_results">Нет приложений по запросу «%1$s»</string>
+    <string name="add_sheet_title">Создать пространство %1$s</string>
+    <plurals name="add_existing_count">
+        <item quantity="one">У вас уже есть %1$d пространство</item>
+        <item quantity="few">У вас уже есть %1$d пространства</item>
+        <item quantity="many">У вас уже есть %1$d пространств</item>
+        <item quantity="other">У вас уже есть %1$d пространства</item>
+    </plurals>
+    <string name="add_first_space">Это первое пространство для этого приложения</string>
+    <string name="add_count_label">Количество</string>
+    <plurals name="add_count_max">
+        <item quantity="one">Не более %1$d за раз</item>
+        <item quantity="few">Не более %1$d за раз</item>
+        <item quantity="many">Не более %1$d за раз</item>
+        <item quantity="other">Не более %1$d за раз</item>
+    </plurals>
+    <string name="add_name_label">Название (необязательно)</string>
+    <string name="add_preset_work">Работа</string>
+    <string name="add_preset_personal">Личное</string>
+    <string name="add_preset_alt">Второй аккаунт</string>
+    <string name="add_create">Создать</string>
+    <plurals name="add_create_count">
+        <item quantity="one">Создать %1$d пространство</item>
+        <item quantity="few">Создать %1$d пространства</item>
+        <item quantity="many">Создать %1$d пространств</item>
+        <item quantity="other">Создать %1$d пространства</item>
+    </plurals>
+    <string name="add_create_failed">Не удалось создать пространство: %1$s</string>
+    <plurals name="add_created">
+        <item quantity="one">Пространство %1$s создано</item>
+        <item quantity="few">Пространства %1$s созданы</item>
+        <item quantity="many">Пространства %1$s созданы</item>
+        <item quantity="other">Пространства %1$s созданы</item>
+    </plurals>
+    <string name="add_search_hint">Поиск по названию приложения или пакета</string>
+    <string name="add_clear">Очистить</string>
+    <plurals name="add_row_spaces">
+        <item quantity="one">%1$d пространство · %2$s</item>
+        <item quantity="few">%1$d пространства · %2$s</item>
+        <item quantity="many">%1$d пространств · %2$s</item>
+        <item quantity="other">%1$d пространства · %2$s</item>
+    </plurals>
+
+    <!-- Welcome -->
+    <string name="welcome_headline">Одно приложение,\nмного аккаунтов</string>
+    <string name="welcome_subtitle">Не нужно выходить из аккаунта каждый раз, когда переключаетесь между рабочим и личным.</string>
+    <string name="welcome_feature_login_title">Отдельный вход в каждом пространстве</string>
+    <string name="welcome_feature_login_body">Создайте несколько копий одного приложения и используйте в каждом пространстве свой аккаунт.</string>
+    <string name="welcome_feature_data_title">Данные никогда не смешиваются</string>
+    <string name="welcome_feature_data_body">Вход и данные в исходном приложении и других пространствах остаются нетронутыми.</string>
+    <string name="welcome_feature_local_title">Хранится только на этом устройстве</string>
+    <string name="welcome_feature_local_body_personal">Без регистрации, рекламы и аналитики. Ничего не покидает ваше устройство.</string>
+    <string name="welcome_feature_local_body">Без регистрации и аналитики. Данные ваших пространств никогда не покидают устройство.</string>
+    <string name="welcome_notes_title">Что важно знать перед началом</string>
+    <string name="welcome_note_installed_only">В пространство можно добавить только приложения, которые уже установлены на телефоне. Ничего нового не скачивается.</string>
+    <string name="welcome_note_terms">Условия использования приложений в пространстве продолжают действовать.</string>
+    <string name="welcome_note_limits">Некоторые приложения или функции (например, вход через другое приложение или уведомления) могут не работать в пространстве.</string>
+    <string name="welcome_note_permissions">Когда приложению в пространстве нужен доступ к камере, местоположению и т. д., в запросе разрешения будет указано название «%1$s». Добавляйте только приложения, которым доверяете.</string>
+    <string name="welcome_note_ads">Пространства создаются бесплатно, а при каждом открытии пространства один раз показывается реклама.</string>
+    <string name="welcome_agree_start">Принять и начать</string>
+    <string name="welcome_consent">Начиная, вы принимаете Условия использования и Политику конфиденциальности. (Их можно посмотреть в разделе Настройки &gt; О приложении.)</string>
+</resources>

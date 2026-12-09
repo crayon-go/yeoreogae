@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Indonesian. Keys must match values/ -->
+<resources>
+    <!-- Settings -->
+    <string name="settings_title">Setelan</string>
+    <string name="settings_section_display">Tampilan</string>
+    <string name="settings_theme">Tema</string>
+    <string name="settings_theme_system">Ikuti setelan perangkat</string>
+    <string name="settings_theme_light">Terang</string>
+    <string name="settings_theme_dark">Gelap</string>
+    <string name="settings_section_ads">Iklan</string>
+    <string name="settings_section_help">Bantuan</string>
+    <string name="settings_guide_faq">Panduan · FAQ</string>
+    <string name="settings_send_error_log">Kirim log error</string>
+    <string name="settings_send_error_log_desc">Membantu kami mencari tahu mengapa aplikasi macet atau tertutup</string>
+    <string name="settings_email_us">Hubungi kami lewat email</string>
+    <string name="settings_email_subject">[%1$s] Pertanyaan</string>
+    <string name="settings_no_mail_app">Aplikasi email tidak ditemukan</string>
+    <string name="settings_section_about">Tentang</string>
+    <string name="settings_terms">Persyaratan Layanan</string>
+    <string name="settings_privacy">Kebijakan Privasi</string>
+    <string name="settings_open_source">Lisensi open source</string>
+    <string name="settings_ad_privacy">Setelan privasi iklan</string>
+    <string name="settings_version_disclaimer">%1$s %2$s\nAplikasi yang digunakan di ruang beserta mereknya adalah milik pemiliknya masing-masing. %1$s tidak berafiliasi dengan mereka.</string>
+    <string name="settings_ad_free_active">Bebas iklan di perangkat ini</string>
+    <string name="settings_enter_code">Masukkan kode</string>
+    <string name="settings_ok">OK</string>
+    <string name="settings_code_redeemed">Iklan kini dinonaktifkan di perangkat ini</string>
+    <string name="settings_code_prompt">Masukkan kode admin atau kode peninjauan.</string>
+    <string name="settings_code_wrong">Kode tersebut tidak valid</string>
+
+    <!-- User guide -->
+    <string name="settings_guide_title">Panduan pengguna</string>
+    <string name="settings_guide_hint">Ketuk pertanyaan untuk melihat jawabannya.</string>
+    <string name="settings_faq_q1">Apa itu ruang?</string>
+    <string name="settings_faq_a1">Ruang menjalankan satu salinan lagi dari aplikasi yang terinstal di ponsel Anda, di dalam \"%1$s\". Setiap ruang punya login dan data sendiri, jadi Anda bisa memakai aplikasi yang sama dengan akun berbeda.</string>
+    <string name="settings_faq_q2">Bagaimana cara membuat ruang?</string>
+    <string name="settings_faq_a2">Ketuk \"Ruang baru\" di layar beranda, pilih aplikasi, lalu tentukan berapa banyak yang ingin dibuat. Jika aplikasi sudah punya ruang, ketuk \"Tambah\" di kartunya untuk langsung membuat ruang lain.</string>
+    <string name="settings_faq_q3">Ruang saya sulit dibedakan</string>
+    <string name="settings_faq_a3">Ketuk ⋯ di samping ruang dan gunakan \"Ubah nama &amp; warna\" untuk memberinya nama dan warna, seperti \"Kerja\" atau \"Pribadi\". Anda juga bisa memakai foto sebagai ikonnya.</string>
+    <string name="settings_faq_q4">Bisakah saya mengunci ruang agar tidak dibuka orang lain?</string>
+    <string name="settings_faq_a4">Ketuk ⋯ di samping ruang → \"Aktifkan kunci\", lalu Anda perlu konfirmasi dengan sidik jari atau kunci layar setiap kali membukanya. Ruang akan terkunci lagi jika Anda mematikan layar atau meninggalkannya lebih dari 30 detik saat digunakan. Ponsel Anda harus memiliki kunci layar dan menggunakan Android 10 atau yang lebih baru.</string>
+    <string name="settings_faq_q5">Saya ingin membuka ruang dari layar utama</string>
+    <string name="settings_faq_a5">Ketuk ⋯ di samping ruang → \"Ke layar utama\" untuk menambahkan pintasan. Angka di kiri bawah ikon menunjukkan ruang yang mana.</string>
+    <string name="settings_faq_q6">Saya tidak bisa login</string>
+    <string name="settings_faq_a6">Login yang melalui aplikasi lain, seperti login Kakao atau Google, mungkin gagal di ruang. Coba login dengan nomor telepon atau email.</string>
+    <string name="settings_faq_q7">Apakah ada aplikasi yang tidak berfungsi di ruang?</string>
+    <string name="settings_faq_a7">Beberapa aplikasi bank, investasi, pembayaran, pesan antar, dan jual-beli barang bekas memblokir dirinya agar tidak berjalan di lingkungan kloning demi keamanan. Jika aplikasi menampilkan pesan seperti \"Ancaman keamanan terdeteksi\" lalu tertutup, aplikasi itu tidak dapat digunakan di ruang. Aplikasi Google yang memerlukan akun Google, seperti YouTube, juga mungkin tidak terbuka di ruang.</string>
+    <string name="settings_faq_q8">Saya tidak menerima notifikasi</string>
+    <string name="settings_faq_a8">Ketuk ⋯ di samping ruang dan pastikan notifikasi aktif. Beberapa aplikasi mungkin tidak menerima notifikasi push di ruang.</string>
+    <string name="settings_faq_q9">Aplikasi macet atau tertutup</string>
+    <string name="settings_faq_a9">Ketuk ⋯ di samping ruang → \"Paksa berhenti\" lalu buka lagi, atau coba \"Hapus cache\". Jika terus terjadi, beri tahu kami melalui Setelan → \"Kirim log error\".</string>
+    <string name="settings_faq_q10">Bagaimana jika saya mengupdate aplikasi asli?</string>
+    <string name="settings_faq_a10">Ruang Anda juga akan menjalankan versi baru. Login dan datanya tetap seperti semula.</string>
+    <string name="settings_faq_q11">Bagaimana jika saya meng-uninstal aplikasi asli?</string>
+    <string name="settings_faq_a11">Ruang tidak dapat dibuka tanpa aplikasi asli. Setelah aplikasi itu diinstal ulang, Anda dapat membuka ruang lagi, tetapi agar data ruang tetap aman, sebaiknya jangan uninstal aplikasi asli.</string>
+    <string name="settings_faq_q12">Kapan iklan muncul?</string>
+    <string name="settings_faq_a12">Iklan layar penuh muncul satu kali setiap kali Anda membuka ruang, dan ruang akan terbuka setelah Anda menutup iklan. Jika tidak ada iklan yang siap atau Anda sedang offline, ruang terbuka tanpa iklan. Beberapa layar juga memiliki iklan banner kecil di bagian bawah.</string>
+    <string name="settings_faq_q13">Bisakah saya menggunakannya tanpa iklan?</string>
+    <string name="settings_faq_a13">Ketuk \"Tonton iklan, bebas iklan 10 menit\" di layar beranda atau setelan, lalu tonton iklan sampai selesai. Selama 10 menit berikutnya, tidak ada iklan saat Anda membuka ruang. Iklan banner di bagian bawah layar tetap muncul.</string>
+    <string name="settings_faq_q14">Di mana data saya disimpan?</string>
+    <string name="settings_faq_a14">Semua data disimpan di penyimpanan terlindungi milik %1$s di perangkat ini. Data akan dihapus saat Anda menghapus ruang atau meng-uninstal %1$s, dan tidak dicadangkan.</string>
+
+    <!-- New space -->
+    <string name="add_progress">Membuat ruang… (%1$d/%2$d)</string>
+    <string name="add_title">Buat ruang baru</string>
+    <string name="add_intro">Pilih aplikasi yang ingin Anda gunakan secara terpisah. Ruang baru dimulai dalam keadaan kosong, jadi Anda perlu login dari awal.</string>
+    <string name="add_header_using">Aplikasi yang punya ruang</string>
+    <plurals name="add_header_installed">
+        <item quantity="other">%1$d aplikasi terinstal</item>
+    </plurals>
+    <string name="add_no_results">Tidak ada aplikasi yang cocok dengan \"%1$s\"</string>
+    <string name="add_sheet_title">Buat ruang %1$s</string>
+    <plurals name="add_existing_count">
+        <item quantity="other">Anda sudah punya %1$d ruang</item>
+    </plurals>
+    <string name="add_first_space">Ini ruang pertama Anda untuk aplikasi ini</string>
+    <string name="add_count_label">Jumlah</string>
+    <plurals name="add_count_max">
+        <item quantity="other">Maksimal %1$d sekaligus</item>
+    </plurals>
+    <string name="add_name_label">Tambahkan nama (opsional)</string>
+    <string name="add_preset_work">Kerja</string>
+    <string name="add_preset_personal">Pribadi</string>
+    <string name="add_preset_alt">Akun kedua</string>
+    <string name="add_create">Buat</string>
+    <plurals name="add_create_count">
+        <item quantity="other">Buat %1$d ruang</item>
+    </plurals>
+    <string name="add_create_failed">Tidak dapat membuat ruang: %1$s</string>
+    <plurals name="add_created">
+        <item quantity="other">Ruang %1$s telah dibuat</item>
+    </plurals>
+    <string name="add_search_hint">Cari nama aplikasi atau paket</string>
+    <string name="add_clear">Bersihkan</string>
+    <plurals name="add_row_spaces">
+        <item quantity="other">%1$d ruang · %2$s</item>
+    </plurals>
+
+    <!-- Welcome -->
+    <string name="welcome_headline">Satu aplikasi,\nbanyak akun</string>
+    <string name="welcome_subtitle">Tak perlu logout setiap kali beralih antara akun kerja dan pribadi.</string>
+    <string name="welcome_feature_login_title">Login terpisah di setiap ruang</string>
+    <string name="welcome_feature_login_body">Buat beberapa salinan dari aplikasi yang sama dan gunakan akun berbeda di setiap ruang.</string>
+    <string name="welcome_feature_data_title">Data Anda tidak akan tercampur</string>
+    <string name="welcome_feature_data_body">Login dan data di aplikasi asli dan di ruang Anda yang lain tetap utuh.</string>
+    <string name="welcome_feature_local_title">Hanya disimpan di perangkat ini</string>
+    <string name="welcome_feature_local_body_personal">Tanpa pendaftaran, iklan, atau analitik. Tidak ada yang dikirim keluar dari perangkat Anda.</string>
+    <string name="welcome_feature_local_body">Tanpa pendaftaran atau analitik. Data di ruang Anda tidak pernah dikirim keluar dari perangkat Anda.</string>
+    <string name="welcome_notes_title">Yang perlu diketahui sebelum mulai</string>
+    <string name="welcome_note_installed_only">Hanya aplikasi yang sudah terinstal di ponsel Anda yang bisa dimasukkan ke ruang. Tidak ada yang diunduh.</string>
+    <string name="welcome_note_terms">Persyaratan layanan aplikasi yang Anda gunakan di ruang tetap berlaku.</string>
+    <string name="welcome_note_limits">Beberapa aplikasi atau fitur (seperti login melalui aplikasi lain, atau notifikasi) mungkin tidak berfungsi di ruang.</string>
+    <string name="welcome_note_permissions">Saat aplikasi di ruang ingin menggunakan kamera, lokasi, dan lainnya, permintaan izin akan menampilkan nama \"%1$s\". Tambahkan hanya aplikasi yang Anda percaya.</string>
+    <string name="welcome_note_ads">Membuat ruang itu gratis, dan iklan muncul satu kali setiap kali Anda membuka ruang.</string>
+    <string name="welcome_agree_start">Setuju dan mulai</string>
+    <string name="welcome_consent">Dengan memulai, Anda menyetujui Persyaratan Layanan dan Kebijakan Privasi. (Anda dapat melihatnya di Setelan &gt; Tentang.)</string>
+</resources>

@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Japanese. Keys must match values/ -->
+<resources>
+    <!-- Common buttons -->
+    <string name="home_cancel">キャンセル</string>
+    <string name="home_save">保存</string>
+    <string name="home_close">閉じる</string>
+    <string name="home_delete">削除</string>
+
+    <!-- Home -->
+    <plurals name="home_summary_apps">
+        <item quantity="other">アプリ%1$d個</item>
+    </plurals>
+    <plurals name="home_space_count">
+        <item quantity="other">スペース%1$d個</item>
+    </plurals>
+    <string name="home_no_search_results">「%1$s」に一致するスペースはありません</string>
+    <string name="home_new_space">新しいスペース</string>
+    <plurals name="home_bulk_delete_title">
+        <item quantity="other">%1$d個のスペースを削除しますか？</item>
+    </plurals>
+    <string name="home_bulk_delete_message">これらのスペースのログイン情報とデータはすべて消去されます。元に戻すことはできません。</string>
+    <string name="home_search">検索</string>
+    <string name="home_select_multiple">複数選択</string>
+    <string name="home_settings">設定</string>
+    <plurals name="home_selected_count">
+        <item quantity="other">%1$d個を選択中</item>
+    </plurals>
+    <string name="home_select_all">すべて選択</string>
+    <string name="home_done">完了</string>
+    <string name="home_my_spaces">マイスペース</string>
+    <string name="home_search_hint">スペース名またはアプリ名</string>
+    <string name="home_clear">クリア</string>
+    <string name="home_recent_spaces">最近開いたスペース</string>
+    <string name="home_source_missing">元のアプリがアンインストールされました · 再インストールすると開けます</string>
+    <string name="home_add">追加</string>
+    <string name="home_locked">ロック中</string>
+    <string name="home_notifications_off">通知オフ</string>
+    <string name="home_space_menu">%1$sのその他のオプション</string>
+    <string name="home_crash_title">%1$sが予期せず終了しました</string>
+    <string name="home_crash_message">このアプリの一部の機能は、スペースでは動作しないことがあります。エラーログを送っていただくと、原因の特定に役立ちます。</string>
+    <string name="home_send_error_log">エラーログを送信</string>
+    <string name="home_empty_title">最初のスペースを作成しましょう</string>
+    <string name="home_empty_message">よく使うアプリを選んでスペースを作成すると、\nスペースごとに別のアカウントでログインできます。</string>
+    <string name="home_create_space">スペースを作成</string>
+    <string name="home_add_to_home_screen">ホーム画面に追加</string>
+    <string name="home_stop">停止</string>
+
+    <!-- Space menu -->
+    <string name="home_open">開く</string>
+    <string name="home_to_home_screen">ホームに追加</string>
+    <string name="home_notifications_on">通知オン</string>
+    <string name="home_edit_name_color">名前と色を編集</string>
+    <string name="home_change_icon">アイコンを変更</string>
+    <string name="home_duplicate">このアプリのスペースをもう1つ追加</string>
+    <string name="home_space_info">スペース情報</string>
+    <string name="home_lock_off">ロックをオフ</string>
+    <string name="home_lock_on">ロックをオン</string>
+    <string name="home_lock_off_desc">現在は開くときに本人確認が必要です</string>
+    <string name="home_lock_on_desc">開くときに指紋または画面ロックで確認します</string>
+    <string name="home_set_screen_lock_first">先に端末の設定で画面ロック（PIN、パターン、指紋）を設定してください</string>
+    <string name="home_force_stop">強制停止</string>
+    <string name="home_force_stop_desc">アプリが固まったときに再起動します</string>
+    <string name="home_clear_cache">キャッシュを削除</string>
+    <string name="home_clear_cache_desc">ログイン情報とデータはそのまま残ります</string>
+    <string name="home_reset">初期状態に戻す</string>
+    <string name="home_reset_desc">ログアウトしてデータを消去します</string>
+    <string name="home_delete_space">スペースを削除</string>
+    <string name="home_delete_space_desc">このスペースとすべてのデータを消去します</string>
+    <string name="home_pick_from_gallery">ギャラリーから選択</string>
+    <string name="home_pick_from_gallery_desc">写真をこのスペースのアイコンにします</string>
+    <string name="home_reset_icon">デフォルトに戻す</string>
+    <string name="home_reset_icon_desc">色ラベルと番号で表示します</string>
+    <string name="home_reset_confirm_title">初期状態に戻しますか？</string>
+    <string name="home_reset_confirm_message">%1$sからログアウトされ、アプリはインストール直後の状態に戻ります。元に戻すことはできません。</string>
+    <string name="home_reset_confirm">リセット</string>
+    <string name="home_delete_confirm_title">スペースを削除しますか？</string>
+    <string name="home_delete_confirm_message">スペース「%1$s」と、その中のログイン情報とデータがすべて消去されます。元のアプリやほかのスペースには影響しません。</string>
+
+    <!-- Edit name and color -->
+    <string name="home_preset_work">仕事</string>
+    <string name="home_preset_personal">プライベート</string>
+    <string name="home_preset_alt">サブアカウント</string>
+    <string name="home_color_label">色ラベル</string>
+    <string name="home_edit_empty_hint">名前を空欄にすると「%1$s」に戻ります。</string>
+
+    <!-- Space info -->
+    <string name="home_info_name">スペース名</string>
+    <string name="home_info_app">元のアプリ</string>
+    <string name="home_info_package">パッケージ</string>
+    <string name="home_info_created">作成日</string>
+    <string name="home_info_last_used">最終使用</string>
+    <string name="home_info_storage">ストレージ使用量</string>
+    <string name="home_info_calculating">計算中…</string>
+    <string name="home_info_notifications">通知</string>
+    <string name="home_info_notifications_on">オン</string>
+    <string name="home_info_notifications_off">オフ</string>
+
+    <!-- Rename -->
+    <string name="home_rename">名前を変更</string>
+    <string name="home_rename_empty_hint">空欄にすると元の名前（%1$s）に戻ります。</string>
+
+    <!-- Toasts and progress -->
+    <string name="home_toast_source_missing">元のアプリがアンインストールされたため開けません。再インストールしてください。</string>
+    <string name="home_busy_creating">スペースを作成中…</string>
+    <string name="home_toast_duplicated">%1$sのスペースをもう1つ作成しました</string>
+    <string name="home_toast_shortcut_unsupported">お使いのホームアプリはショートカットの追加に対応していません</string>
+    <string name="home_toast_image_failed">画像を読み込めませんでした</string>
+    <string name="home_toast_lock_on">今後このスペースを開くときは、指紋または画面ロックで確認します</string>
+    <string name="home_toast_lock_off">このスペースのロックをオフにしました</string>
+    <string name="home_toast_notifications_on">このスペースの通知を受け取ります</string>
+    <string name="home_toast_notifications_off">このスペースの通知をオフにしました</string>
+    <string name="home_toast_stopped">%1$sを停止しました</string>
+    <string name="home_busy_clearing_cache">キャッシュを削除中…</string>
+    <string name="home_toast_cache_cleared">キャッシュを削除しました</string>
+    <string name="home_busy_clearing_storage">ストレージを消去中…</string>
+    <string name="home_toast_storage_cleared">ストレージを消去しました。スペースは初期状態に戻りました</string>
+    <string name="home_busy_deleting">スペースを削除中…</string>
+    <string name="home_busy_deleting_multiple">スペースを削除中…</string>
+    <string name="home_toast_deleted">スペースを削除しました</string>
+    <plurals name="home_toast_stopped_count">
+        <item quantity="other">%1$d個のスペースを停止しました</item>
+    </plurals>
+    <plurals name="home_toast_deleted_count">
+        <item quantity="other">%1$d個のスペースを削除しました</item>
+    </plurals>
+</resources>

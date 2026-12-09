@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Thai. Keys must match values/ (yrg_* only) -->
+<resources>
+    <string name="yrg_daemon_channel">สถานะพื้นที่</string>
+    <string name="yrg_daemon_channel_desc">แสดงขณะที่ Multi Apps กำลังเรียกใช้พื้นที่</string>
+    <string name="yrg_daemon_text">พร้อมเปิดพื้นที่</string>
+    <string name="yrg_fgs_channel">กำลังทำงาน</string>
+</resources>

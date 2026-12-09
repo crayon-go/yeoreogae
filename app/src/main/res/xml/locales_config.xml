@@ -1,5 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- 앱 언어 목록 (설정 > 앱 > 언어). values-<q>/ 폴더와 맞춘다. 인도네시아어 폴더는 values-in -->
 <locale-config xmlns:android="http://schemas.android.com/apk/res/android">
-    <locale android:name="ko" />
     <locale android:name="en" />
+    <locale android:name="ko" />
+    <locale android:name="ja" />
+    <locale android:name="zh-TW" />
+    <locale android:name="es" />
+    <locale android:name="pt-BR" />
+    <locale android:name="de" />
+    <locale android:name="fr" />
+    <locale android:name="it" />
+    <locale android:name="ru" />
+    <locale android:name="id" />
+    <locale android:name="vi" />
+    <locale android:name="th" />
+    <locale android:name="tr" />
 </locale-config>

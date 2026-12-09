@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Italian. Keys must match values/ -->
+<resources>
+    <string name="doc_terms">Termini di servizio</string>
+    <string name="doc_privacy">Informativa sulla privacy</string>
+    <string name="doc_open_source">Licenze open source</string>
+</resources>

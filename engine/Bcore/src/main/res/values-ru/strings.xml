@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Russian. Keys must match values/ -->
+<resources>
+    <string name="yrg_daemon_channel">Состояние пространств</string>
+    <string name="yrg_daemon_channel_desc">Показывается, пока Multi Apps запускает пространства</string>
+    <string name="yrg_daemon_text">Пространства готовы к запуску</string>
+    <string name="yrg_fgs_channel">Работает</string>
+</resources>

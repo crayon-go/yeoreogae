@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- German. Keys must match values/ -->
+<resources>
+    <!-- ui/common/Components.kt -->
+    <string name="common_back">Zurück</string>
+    <string name="common_close">Schließen</string>
+    <string name="common_loading">Wird geladen…</string>
+    <string name="common_never_opened">Noch nicht geöffnet</string>
+    <string name="common_used_just_now">Gerade eben verwendet</string>
+    <plurals name="common_used_minutes_ago">
+        <item quantity="one">Vor %1$d Minute verwendet</item>
+        <item quantity="other">Vor %1$d Minuten verwendet</item>
+    </plurals>
+    <plurals name="common_used_hours_ago">
+        <item quantity="one">Vor %1$d Stunde verwendet</item>
+        <item quantity="other">Vor %1$d Stunden verwendet</item>
+    </plurals>
+    <plurals name="common_used_days_ago">
+        <item quantity="one">Vor %1$d Tag verwendet</item>
+        <item quantity="other">Vor %1$d Tagen verwendet</item>
+    </plurals>
+    <string name="common_unused_over_month">Seit über einem Monat nicht verwendet</string>
+
+    <!-- ui/theme/Theme.kt -->
+    <string name="common_color_purple">Lila</string>
+    <string name="common_color_blue">Blau</string>
+    <string name="common_color_teal">Türkis</string>
+    <string name="common_color_green">Grün</string>
+    <string name="common_color_yellow">Gelb</string>
+    <string name="common_color_orange">Orange</string>
+    <string name="common_color_pink">Pink</string>
+    <string name="common_color_gray">Grau</string>
+
+    <!-- ui/common/ErrorLogDialog.kt, support/ErrorLog.kt -->
+    <string name="errlog_title">Fehlerprotokoll senden</string>
+    <string name="errlog_build_failed">Das Fehlerprotokoll konnte nicht erstellt werden. Bitte versuche es gleich noch einmal.</string>
+    <string name="errlog_collecting">Protokolle werden gesammelt…</string>
+    <string name="errlog_ready">Deine Protokolldatei ist fertig (%1$s). Sie enthält die letzten Aktivitäten der Apps in deinen Bereichen. Sende sie also nur an jemanden, dem du vertraust.</string>
+    <string name="errlog_share">Per Messenger oder E-Mail teilen</string>
+    <string name="errlog_share_failed">Es konnte keine App zum Teilen geöffnet werden. Versuche stattdessen „Auf dem Gerät speichern“.</string>
+    <string name="errlog_save">Auf dem Gerät speichern</string>
+    <string name="errlog_saved">Gespeichert: %1$s</string>
+    <string name="errlog_save_failed">Speichern fehlgeschlagen</string>
+    <string name="errlog_email_subject">Multi Apps – Fehlerprotokoll</string>
+    <string name="errlog_saved_path">Eigene Dateien → Downloads → %1$s</string>
+
+    <!-- ads/RewardOffer.kt -->
+    <string name="ad_free_active_title">Öffnen ohne Werbung</string>
+    <string name="ad_free_active_desc">Keine Werbung beim Öffnen eines Bereichs</string>
+    <string name="ad_free_minutes_left">Noch %1$d Min.</string>
+    <string name="ad_reward_title">Werbung ansehen, %1$d Min. werbefrei</string>
+    <string name="ad_reward_desc">In dieser Zeit keine Werbung beim Öffnen von Bereichen</string>
+    <string name="ad_watch">Ansehen</string>
+    <string name="ad_reward_granted">Du kannst Bereiche jetzt %1$d Min. ohne Werbung öffnen</string>
+    <string name="ad_reward_failed">Die Werbung wurde nicht bis zum Ende angesehen oder konnte nicht geladen werden. Bitte versuche es gleich noch einmal.</string>
+
+    <!-- lock/SpaceLockGuard.kt -->
+    <string name="lock_fallback_label">diesen Bereich</string>
+    <string name="lock_prompt_title">Gesperrter Bereich</string>
+    <string name="lock_prompt_subtitle">Bestätige deine Identität, um %1$s zu öffnen</string>
+    <string name="lock_overlay_title">Dieser Bereich ist gesperrt</string>
+    <string name="lock_overlay_desc">Zum Öffnen mit Fingerabdruck oder Displaysperre bestätigen</string>
+    <string name="lock_unlock">Entsperren</string>
+    <string name="lock_exit">Beenden</string>
+
+    <!-- link/LinkOpenActivity.kt -->
+    <string name="link_no_app">Keine App kann diesen Link öffnen</string>
+    <string name="link_pick_title">In welchem Bereich öffnen?</string>
+    <string name="link_no_space">Kein Bereich kann diesen Link öffnen.</string>
+
+    <!-- engine/SpaceEngine.kt -->
+    <string name="engine_not_ready">Die Bereichs-Engine ist noch nicht bereit. Bitte versuche es gleich noch einmal.</string>
+    <string name="engine_unknown_error">Unbekannter Fehler</string>
+    <string name="engine_cannot_open_app">Die App konnte nicht geöffnet werden</string>
+
+    <!-- shortcut/Shortcuts.kt, shortcut/ShortcutLaunchActivity.kt -->
+    <string name="shortcut_space_deleted">Dieser Bereich wurde gelöscht</string>
+</resources>

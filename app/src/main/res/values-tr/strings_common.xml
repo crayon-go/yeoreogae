@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Turkish. Keys must match values/ -->
+<resources>
+    <!-- ui/common/Components.kt -->
+    <string name="common_back">Geri</string>
+    <string name="common_close">Kapat</string>
+    <string name="common_loading">Yükleniyor…</string>
+    <string name="common_never_opened">Henüz açılmadı</string>
+    <string name="common_used_just_now">Az önce kullanıldı</string>
+    <plurals name="common_used_minutes_ago">
+        <item quantity="one">%1$d dakika önce kullanıldı</item>
+        <item quantity="other">%1$d dakika önce kullanıldı</item>
+    </plurals>
+    <plurals name="common_used_hours_ago">
+        <item quantity="one">%1$d saat önce kullanıldı</item>
+        <item quantity="other">%1$d saat önce kullanıldı</item>
+    </plurals>
+    <plurals name="common_used_days_ago">
+        <item quantity="one">%1$d gün önce kullanıldı</item>
+        <item quantity="other">%1$d gün önce kullanıldı</item>
+    </plurals>
+    <string name="common_unused_over_month">Bir aydan uzun süredir kullanılmadı</string>
+
+    <!-- ui/theme/Theme.kt -->
+    <string name="common_color_purple">Mor</string>
+    <string name="common_color_blue">Mavi</string>
+    <string name="common_color_teal">Turkuaz</string>
+    <string name="common_color_green">Yeşil</string>
+    <string name="common_color_yellow">Sarı</string>
+    <string name="common_color_orange">Turuncu</string>
+    <string name="common_color_pink">Pembe</string>
+    <string name="common_color_gray">Gri</string>
+
+    <!-- ui/common/ErrorLogDialog.kt, support/ErrorLog.kt -->
+    <string name="errlog_title">Hata kaydını gönder</string>
+    <string name="errlog_build_failed">Hata kaydı oluşturulamadı. Biraz sonra tekrar dene.</string>
+    <string name="errlog_collecting">Kayıtlar toplanıyor…</string>
+    <string name="errlog_ready">Kayıt dosyan hazır (%1$s). Alanlarındaki uygulamaların son etkinliklerini içerdiği için yalnızca güvendiğin birine gönder.</string>
+    <string name="errlog_share">Mesajlaşma uygulaması veya e-postayla paylaş</string>
+    <string name="errlog_share_failed">Paylaşmak için bir uygulama açılamadı. Bunun yerine \'Telefona kaydet\' seçeneğini dene.</string>
+    <string name="errlog_save">Telefona kaydet</string>
+    <string name="errlog_saved">Kaydedildi: %1$s</string>
+    <string name="errlog_save_failed">Kaydedilemedi</string>
+    <string name="errlog_email_subject">Multi Apps hata kaydı</string>
+    <string name="errlog_saved_path">Dosyalarım → İndirilenler → %1$s</string>
+
+    <!-- ads/RewardOffer.kt -->
+    <string name="ad_free_active_title">Reklamsız açılıyor</string>
+    <string name="ad_free_active_desc">Bir alanı açtığında reklam yok</string>
+    <string name="ad_free_minutes_left">%1$d dk kaldı</string>
+    <string name="ad_reward_title">Reklam izle, %1$d dk reklamsız kullan</string>
+    <string name="ad_reward_desc">Bu süre boyunca alanları açarken reklam gösterilmez</string>
+    <string name="ad_watch">İzle</string>
+    <string name="ad_reward_granted">Alanları %1$d dk boyunca reklamsız açabilirsin</string>
+    <string name="ad_reward_failed">Reklam sonuna kadar izlenmedi veya yüklenemedi. Biraz sonra tekrar dene.</string>
+
+    <!-- lock/SpaceLockGuard.kt -->
+    <string name="lock_fallback_label">bu alan</string>
+    <string name="lock_prompt_title">Kilitli alan</string>
+    <string name="lock_prompt_subtitle">Açmak için kimliğini doğrula: %1$s</string>
+    <string name="lock_overlay_title">Bu alan kilitli</string>
+    <string name="lock_overlay_desc">Açmak için parmak izin veya ekran kilidinle doğrula</string>
+    <string name="lock_unlock">Kilidi aç</string>
+    <string name="lock_exit">Çık</string>
+
+    <!-- link/LinkOpenActivity.kt -->
+    <string name="link_no_app">Bu bağlantıyı açabilecek uygulama yok</string>
+    <string name="link_pick_title">Hangi alanda açılsın?</string>
+    <string name="link_no_space">Bu bağlantıyı açabilecek alan yok.</string>
+
+    <!-- engine/SpaceEngine.kt -->
+    <string name="engine_not_ready">Alan motoru henüz hazır değil. Biraz sonra tekrar dene.</string>
+    <string name="engine_unknown_error">Bilinmeyen hata</string>
+    <string name="engine_cannot_open_app">Uygulama açılamadı</string>
+
+    <!-- shortcut/Shortcuts.kt, shortcut/ShortcutLaunchActivity.kt -->
+    <string name="shortcut_space_deleted">Bu alan silinmiş</string>
+</resources>

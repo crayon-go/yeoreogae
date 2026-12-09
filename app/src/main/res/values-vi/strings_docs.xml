@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Vietnamese. Keys must match values/ -->
+<resources>
+    <string name="doc_terms">Điều khoản dịch vụ</string>
+    <string name="doc_privacy">Chính sách quyền riêng tư</string>
+    <string name="doc_open_source">Giấy phép nguồn mở</string>
+</resources>
