@@ -154,4 +154,8 @@
     <string name="hours_everyday">ทุกวัน</string>
     <string name="hours_toast_always">พื้นที่นี้จะแจ้งเตือนได้ตลอดเวลาแล้ว</string>
     <string name="hours_toast_set">แจ้งเตือนเฉพาะ: %1$s</string>
+    <string name="widget_name">พื้นที่ล่าสุด</string>
+    <string name="widget_desc">เปิด 4 พื้นที่ล่าสุดได้ในแตะเดียว</string>
+    <string name="widget_empty">พื้นที่ที่คุณเปิดจะแสดงที่นี่</string>
+    <string name="tile_label">พื้นที่ล่าสุด</string>
 </resources>

@@ -153,4 +153,8 @@
     <string name="hours_everyday">매일</string>
     <string name="hours_toast_always">이제 이 공간 알림을 언제나 받아요</string>
     <string name="hours_toast_set">이제 이 시간에만 알림을 받아요: %1$s</string>
+    <string name="widget_name">최근 공간</string>
+    <string name="widget_desc">최근에 연 공간 4개를 한 번에 열어요</string>
+    <string name="widget_empty">공간을 열면 여기에 나타나요</string>
+    <string name="tile_label">최근 공간</string>
 </resources>

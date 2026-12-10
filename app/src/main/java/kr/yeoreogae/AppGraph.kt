@@ -28,14 +28,14 @@ object AppGraph {
         kr.yeoreogae.data.AdFree.init(app)
         kr.yeoreogae.ads.AdPacing.init(app)
         repo.syncLocks()
-        // 공간 목록(최근 연 순서·이름·잠금)이 바뀌면 런처 길게 누르기 메뉴를 맞춘다 (D1)
+        // 공간 목록(최근 연 순서·이름·잠금)이 바뀌면 런처 길게 누르기 메뉴(D1)·홈 화면 위젯(D6)을 맞춘다
         @OptIn(kotlinx.coroutines.FlowPreview::class)
         kotlinx.coroutines.MainScope().launch {
             repo.spaces
                 .map { list -> list.map { listOf(it.id, it.lastUsedAt, it.displayName, it.locked, it.colorTag, it.customIconPath) } to list }
                 .distinctUntilChangedBy { it.first }
                 .debounce(1_000)
-                .collect { (_, list) -> withContext(Dispatchers.Default) { Shortcuts.setRecent(app, list) } }
+                .collect { (_, list) -> withContext(Dispatchers.Default) { Shortcuts.setRecent(app, list); kr.yeoreogae.widget.RecentWidget.refresh(app, list) } }
         }
     }
 }

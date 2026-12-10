@@ -3,4 +3,7 @@
     <color name="bg">#F7F5FC</color>
     <color name="brand">#6A4DF4</color>
     <color name="ic_bg">#FFFFFF</color>
+    <color name="widget_bg">#F2FFFFFF</color>
+    <color name="widget_text">#1A1726</color>
+    <color name="widget_sub">#6F6987</color>
 </resources>

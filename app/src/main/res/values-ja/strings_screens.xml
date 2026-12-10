@@ -154,4 +154,8 @@
     <string name="hours_everyday">毎日</string>
     <string name="hours_toast_always">このスペースの通知をいつでも受け取ります</string>
     <string name="hours_toast_set">この時間だけ通知を受け取ります: %1$s</string>
+    <string name="widget_name">最近のスペース</string>
+    <string name="widget_desc">最近開いたスペース4個をワンタップで</string>
+    <string name="widget_empty">開いたスペースがここに表示されます</string>
+    <string name="tile_label">最近のスペース</string>
 </resources>

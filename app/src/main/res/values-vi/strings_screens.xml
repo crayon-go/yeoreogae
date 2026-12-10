@@ -154,4 +154,8 @@
     <string name="hours_everyday">Hằng ngày</string>
     <string name="hours_toast_always">Không gian này giờ sẽ thông báo mọi lúc</string>
     <string name="hours_toast_set">Chỉ thông báo: %1$s</string>
+    <string name="widget_name">Không gian gần đây</string>
+    <string name="widget_desc">Mở 4 không gian gần đây chỉ với một chạm</string>
+    <string name="widget_empty">Không gian bạn mở sẽ hiện ở đây</string>
+    <string name="tile_label">Không gian gần nhất</string>
 </resources>

@@ -154,4 +154,8 @@
     <string name="hours_everyday">Setiap hari</string>
     <string name="hours_toast_always">Ruang ini sekarang memberi notifikasi kapan saja</string>
     <string name="hours_toast_set">Notifikasi hanya: %1$s</string>
+    <string name="widget_name">Ruang terbaru</string>
+    <string name="widget_desc">Buka 4 ruang terbaru dengan sekali ketuk</string>
+    <string name="widget_empty">Ruang yang Anda buka akan muncul di sini</string>
+    <string name="tile_label">Ruang terakhir</string>
 </resources>

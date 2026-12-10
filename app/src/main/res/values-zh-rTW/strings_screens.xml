@@ -154,4 +154,8 @@
     <string name="hours_everyday">每天</string>
     <string name="hours_toast_always">此空間現在隨時通知你</string>
     <string name="hours_toast_set">只在這些時間通知：%1$s</string>
+    <string name="widget_name">最近的空間</string>
+    <string name="widget_desc">一鍵開啟最近的 4 個空間</string>
+    <string name="widget_empty">開啟過的空間會顯示在這裡</string>
+    <string name="tile_label">最近的空間</string>
 </resources>

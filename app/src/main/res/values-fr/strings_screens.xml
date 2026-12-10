@@ -166,4 +166,8 @@
     <string name="hours_everyday">Tous les jours</string>
     <string name="hours_toast_always">Cet espace vous notifie désormais à tout moment</string>
     <string name="hours_toast_set">Notifications seulement : %1$s</string>
+    <string name="widget_name">Espaces récents</string>
+    <string name="widget_desc">Ouvrez vos 4 espaces récents en un geste</string>
+    <string name="widget_empty">Les espaces ouverts apparaîtront ici</string>
+    <string name="tile_label">Dernier espace</string>
 </resources>

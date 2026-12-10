@@ -135,6 +135,31 @@
             android:taskAffinity=""
             android:theme="@style/Theme.Yeoreogae.Transparent" />
 
+        <!-- 홈 화면 위젯: 최근에 연 공간 (D6). 시스템이 보내는 위젯 갱신을 받아야 해서 내보낸다(받으면 다시 그리기만 함) -->
+        <receiver
+            android:name=".widget.RecentWidget"
+            android:exported="true"
+            android:label="@string/widget_name">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_recent_info" />
+        </receiver>
+
+        <!-- 빠른 설정 타일: 마지막 공간 열기 (D6). 시스템만 붙을 수 있다(BIND_QUICK_SETTINGS_TILE) -->
+        <service
+            android:name=".widget.RecentTile"
+            android:exported="true"
+            android:icon="@drawable/ic_tile"
+            android:label="@string/tile_label"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE" />
+            </intent-filter>
+        </service>
+
         <!-- 링크 열기: 공유받은 링크를 원하는 공간에서 연다 -->
         <activity
             android:name=".link.LinkOpenActivity"

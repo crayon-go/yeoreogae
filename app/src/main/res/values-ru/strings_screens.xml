@@ -174,4 +174,8 @@
     <string name="hours_everyday">Каждый день</string>
     <string name="hours_toast_always">Теперь это пространство уведомляет в любое время</string>
     <string name="hours_toast_set">Уведомления только: %1$s</string>
+    <string name="widget_name">Недавние пространства</string>
+    <string name="widget_desc">4 недавних пространства в одно касание</string>
+    <string name="widget_empty">Открытые пространства появятся здесь</string>
+    <string name="tile_label">Последнее пространство</string>
 </resources>

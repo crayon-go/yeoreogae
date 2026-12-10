@@ -160,4 +160,8 @@
     <string name="hours_everyday">Every day</string>
     <string name="hours_toast_always">This space now notifies you anytime</string>
     <string name="hours_toast_set">Notifications only: %1$s</string>
+    <string name="widget_name">Recent spaces</string>
+    <string name="widget_desc">Open your 4 most recent spaces in one tap</string>
+    <string name="widget_empty">Spaces you open will show up here</string>
+    <string name="tile_label">Last space</string>
 </resources>

@@ -160,4 +160,8 @@
     <string name="hours_everyday">Her gün</string>
     <string name="hours_toast_always">Bu alan artık her zaman bildirim gönderir</string>
     <string name="hours_toast_set">Bildirimler yalnızca: %1$s</string>
+    <string name="widget_name">Son alanlar</string>
+    <string name="widget_desc">Son 4 alanı tek dokunuşla aç</string>
+    <string name="widget_empty">Açtığın alanlar burada görünür</string>
+    <string name="tile_label">Son alan</string>
 </resources>

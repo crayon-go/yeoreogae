@@ -160,4 +160,8 @@
     <string name="hours_everyday">Jeden Tag</string>
     <string name="hours_toast_always">Dieser Bereich benachrichtigt dich jetzt jederzeit</string>
     <string name="hours_toast_set">Benachrichtigungen nur: %1$s</string>
+    <string name="widget_name">Letzte Bereiche</string>
+    <string name="widget_desc">Deine 4 zuletzt geöffneten Bereiche mit einem Tipp</string>
+    <string name="widget_empty">Geöffnete Bereiche erscheinen hier</string>
+    <string name="tile_label">Letzter Bereich</string>
 </resources>
