@@ -89,4 +89,7 @@
     <string name="home_notif_off_body">เปิดเพื่อรับการแจ้งเตือนจากแอปในพื้นที่ของคุณ</string>
     <string name="home_notif_off_action">เปิด</string>
     <string name="home_opening">กำลังเปิด…</string>
+    <string name="add_compat_ok">ใช้ในพื้นที่ได้</string>
+    <string name="add_compat_blocked">เปิดในพื้นที่ไม่ได้</string>
+    <string name="add_compat_blocked_note">แอปนี้ป้องกันตัวเองไม่ให้ทำงานในพื้นที่เพื่อความปลอดภัย แม้จะสร้างพื้นที่แล้วก็อาจเปิดไม่ได้</string>
 </resources>

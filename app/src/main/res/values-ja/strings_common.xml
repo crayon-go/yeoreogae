@@ -89,4 +89,7 @@
     <string name="home_notif_off_body">スペース内のアプリの通知を受け取るにはオンにしてください。</string>
     <string name="home_notif_off_action">オンにする</string>
     <string name="home_opening">開いています…</string>
+    <string name="add_compat_ok">スペースで使えます</string>
+    <string name="add_compat_blocked">スペースでは開けません</string>
+    <string name="add_compat_blocked_note">このアプリはセキュリティのため、スペースでの実行を自ら防いでいます。作成しても開けない場合があります。</string>
 </resources>

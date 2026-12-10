@@ -98,4 +98,7 @@
     <string name="home_notif_off_body">Включите их, чтобы получать уведомления приложений в ваших пространствах.</string>
     <string name="home_notif_off_action">Включить</string>
     <string name="home_opening">Открывается…</string>
+    <string name="add_compat_ok">Работает в пространствах</string>
+    <string name="add_compat_blocked">Не открывается в пространстве</string>
+    <string name="add_compat_blocked_note">Это приложение из соображений безопасности само запрещает запуск в пространстве. Даже если вы его создадите, оно может не открыться.</string>
 </resources>

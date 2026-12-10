@@ -89,4 +89,7 @@
     <string name="home_notif_off_body">Aktifkan untuk menerima notifikasi dari aplikasi di ruang Anda.</string>
     <string name="home_notif_off_action">Aktifkan</string>
     <string name="home_opening">Membuka…</string>
+    <string name="add_compat_ok">Berfungsi di ruang</string>
+    <string name="add_compat_blocked">Tidak bisa dibuka di ruang</string>
+    <string name="add_compat_blocked_note">Demi keamanan, aplikasi ini memblokir dirinya agar tidak berjalan di ruang. Meski Anda membuatnya, aplikasi mungkin tidak terbuka.</string>
 </resources>

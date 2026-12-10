@@ -92,4 +92,7 @@
     <string name="home_notif_off_body">Turn them on to get notifications from apps in your spaces.</string>
     <string name="home_notif_off_action">Turn on</string>
     <string name="home_opening">Opening…</string>
+    <string name="add_compat_ok">Works in spaces</string>
+    <string name="add_compat_blocked">Won\'t open in a space</string>
+    <string name="add_compat_blocked_note">This app blocks itself from running in a space for security reasons. Even if you create one, it may not open.</string>
 </resources>

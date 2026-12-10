@@ -92,4 +92,7 @@
     <string name="home_notif_off_body">Alanlarındaki uygulamaların bildirimlerini almak için aç.</string>
     <string name="home_notif_off_action">Aç</string>
     <string name="home_opening">Açılıyor…</string>
+    <string name="add_compat_ok">Alanlarda çalışır</string>
+    <string name="add_compat_blocked">Alanda açılmaz</string>
+    <string name="add_compat_blocked_note">Bu uygulama güvenlik nedeniyle alanda çalışmasını kendisi engeller. Oluştursan bile açılmayabilir.</string>
 </resources>

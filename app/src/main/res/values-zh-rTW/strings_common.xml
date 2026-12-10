@@ -89,4 +89,7 @@
     <string name="home_notif_off_body">開啟後即可接收空間內應用程式的通知。</string>
     <string name="home_notif_off_action">開啟</string>
     <string name="home_opening">正在開啟…</string>
+    <string name="add_compat_ok">可在空間中使用</string>
+    <string name="add_compat_blocked">無法在空間中開啟</string>
+    <string name="add_compat_blocked_note">這個應用程式基於安全考量，會自行阻止在空間中執行。即使建立了空間，也可能無法開啟。</string>
 </resources>

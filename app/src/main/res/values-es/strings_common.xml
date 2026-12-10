@@ -95,4 +95,7 @@
     <string name="home_notif_off_body">Actívalas para recibir notificaciones de las apps de tus espacios.</string>
     <string name="home_notif_off_action">Activar</string>
     <string name="home_opening">Abriendo…</string>
+    <string name="add_compat_ok">Funciona en espacios</string>
+    <string name="add_compat_blocked">No se abre en un espacio</string>
+    <string name="add_compat_blocked_note">Esta app impide por seguridad que se ejecute en un espacio. Aunque lo crees, es posible que no se abra.</string>
 </resources>

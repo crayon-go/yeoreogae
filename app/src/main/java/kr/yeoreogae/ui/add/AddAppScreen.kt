@@ -125,7 +125,14 @@ fun AddAppScreen(onBack: () -> Unit, onCreated: () -> Unit, vm: AddAppViewModel 
                 it.label.contains(q, ignoreCase = true) || it.packageName.contains(q, ignoreCase = true)
             }
             val using = filtered.filter { (countByPkg[it.packageName] ?: 0) > 0 }
-            val others = filtered.filter { (countByPkg[it.packageName] ?: 0) == 0 }
+            // 잘 되는 앱을 위로, 공간에서 안 열리는 앱은 맨 아래로 (C3, data/Compat.kt)
+            val others = filtered.filter { (countByPkg[it.packageName] ?: 0) == 0 }.sortedBy {
+                when (kr.yeoreogae.data.Compat.of(it.packageName)) {
+                    kr.yeoreogae.data.Compat.Status.OK -> 0
+                    null -> 1
+                    kr.yeoreogae.data.Compat.Status.BLOCKED -> 2
+                }
+            }
             LazyColumn(contentPadding = PaddingValues(bottom = 24.dp), modifier = Modifier.weight(1f)) {
                 if (using.isNotEmpty()) {
                     item { Header(stringResource(R.string.add_header_using)) }
@@ -169,6 +176,14 @@ fun AddAppScreen(onBack: () -> Unit, onCreated: () -> Unit, vm: AddAppViewModel 
                         Text(stringResource(R.string.add_sheet_title, app.label), style = Yt.Title)
                         Text(if (existing > 0) pluralStringResource(R.plurals.add_existing_count, existing, existing) else stringResource(R.string.add_first_space), style = Yt.Caption)
                     }
+                }
+                if (kr.yeoreogae.data.Compat.of(app.packageName) == kr.yeoreogae.data.Compat.Status.BLOCKED) {
+                    VSpace(16.dp)
+                    Text(
+                        stringResource(R.string.add_compat_blocked_note),
+                        style = Yt.BodySub.copy(color = Yc.Danger),
+                        modifier = Modifier.fillMaxWidth().clip(Ys.Card).background(Yc.Danger.copy(alpha = 0.08f)).padding(14.dp),
+                    )
                 }
                 VSpace(24.dp)
                 Row(
@@ -260,7 +275,15 @@ private fun AppRow(app: InstalledApp, existing: Int, divider: Boolean, onClick: 
         Spacer(Modifier.width(14.dp))
         Column(Modifier.weight(1f)) {
             EllipsisText(app.label, Yt.Body.copy(fontWeight = FontWeight.SemiBold))
-            EllipsisText(if (existing > 0) pluralStringResource(R.plurals.add_row_spaces, existing, existing, app.packageName) else app.packageName, Yt.Caption)
+            // 패키지 이름 대신: 공간 수, 또는 시험해 본 앱이면 잘 되는지 (C3)
+            val compat = kr.yeoreogae.data.Compat.of(app.packageName)
+            when {
+                existing > 0 -> EllipsisText(pluralStringResource(R.plurals.home_space_count, existing, existing), Yt.Caption)
+                compat == kr.yeoreogae.data.Compat.Status.OK ->
+                    EllipsisText(stringResource(R.string.add_compat_ok), Yt.Caption.copy(color = Yc.Brand))
+                compat == kr.yeoreogae.data.Compat.Status.BLOCKED ->
+                    EllipsisText(stringResource(R.string.add_compat_blocked), Yt.Caption.copy(color = Yc.Danger))
+            }
         }
         Icon(Icons.AutoMirrored.Rounded.KeyboardArrowRight, null, tint = Yc.Hint, modifier = Modifier.size(22.dp))
     }

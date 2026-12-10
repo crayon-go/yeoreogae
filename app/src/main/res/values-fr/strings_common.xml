@@ -95,4 +95,7 @@
     <string name="home_notif_off_body">Activez-les pour recevoir les notifications des applications de vos espaces.</string>
     <string name="home_notif_off_action">Activer</string>
     <string name="home_opening">Ouverture…</string>
+    <string name="add_compat_ok">Fonctionne dans les espaces</string>
+    <string name="add_compat_blocked">Ne s\'ouvre pas dans un espace</string>
+    <string name="add_compat_blocked_note">Cette application empêche, par sécurité, son exécution dans un espace. Même si vous en créez un, elle risque de ne pas s\'ouvrir.</string>
 </resources>

@@ -92,4 +92,7 @@
     <string name="home_notif_off_body">Schalte sie ein, um Benachrichtigungen der Apps in deinen Bereichen zu erhalten.</string>
     <string name="home_notif_off_action">Einschalten</string>
     <string name="home_opening">Wird geöffnet…</string>
+    <string name="add_compat_ok">Funktioniert in Bereichen</string>
+    <string name="add_compat_blocked">Öffnet sich nicht in einem Bereich</string>
+    <string name="add_compat_blocked_note">Diese App verhindert aus Sicherheitsgründen, dass sie in einem Bereich läuft. Auch wenn du einen erstellst, öffnet sie sich eventuell nicht.</string>
 </resources>
