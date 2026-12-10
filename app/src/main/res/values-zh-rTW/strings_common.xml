@@ -78,4 +78,14 @@
 
     <!-- shortcut/Shortcuts.kt, shortcut/ShortcutLaunchActivity.kt -->
     <string name="shortcut_space_deleted">這個空間已刪除</string>
+    <string name="add_created_partial">已建立 %2$d 個空間 (共 %1$d 個)。其餘無法建立：%3$s</string>
+    <string name="home_created_title">已建立「%1$s」</string>
+    <string name="home_created_open">立即開啟</string>
+    <string name="notif_ask_title">要接收通知嗎？</string>
+    <string name="notif_ask_message">如要顯示空間內應用程式收到的訊息等通知，請允許通知。</string>
+    <string name="notif_ask_allow">允許</string>
+    <string name="notif_ask_later">稍後</string>
+    <string name="home_notif_off_title">通知已關閉</string>
+    <string name="home_notif_off_body">開啟後即可接收空間內應用程式的通知。</string>
+    <string name="home_notif_off_action">開啟</string>
 </resources>

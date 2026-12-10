@@ -81,4 +81,14 @@
 
     <!-- shortcut/Shortcuts.kt, shortcut/ShortcutLaunchActivity.kt -->
     <string name="shortcut_space_deleted">Dieser Bereich wurde gelöscht</string>
+    <string name="add_created_partial">%2$d von %1$d Bereichen erstellt. Der Rest konnte nicht erstellt werden: %3$s</string>
+    <string name="home_created_title">%1$s ist bereit</string>
+    <string name="home_created_open">Jetzt öffnen</string>
+    <string name="notif_ask_title">Benachrichtigungen erhalten?</string>
+    <string name="notif_ask_message">Erlaube Benachrichtigungen, damit Benachrichtigungen der Apps in deinen Bereichen, etwa neue Nachrichten, angezeigt werden.</string>
+    <string name="notif_ask_allow">Erlauben</string>
+    <string name="notif_ask_later">Später</string>
+    <string name="home_notif_off_title">Benachrichtigungen sind aus</string>
+    <string name="home_notif_off_body">Schalte sie ein, um Benachrichtigungen der Apps in deinen Bereichen zu erhalten.</string>
+    <string name="home_notif_off_action">Einschalten</string>
 </resources>

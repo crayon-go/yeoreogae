@@ -89,9 +89,10 @@ fun ConfirmDialog(
     message: String,
     confirm: String,
     danger: Boolean = false,
+    dismissLabel: String = stringResource(R.string.home_cancel),
     onConfirm: () -> Unit,
     onDismiss: () -> Unit,
-) = BaseDialog(title, onDismiss, confirm, danger, onConfirm = onConfirm) {
+) = BaseDialog(title, onDismiss, confirm, danger, dismissLabel, onConfirm = onConfirm) {
     Text(message, style = Yt.BodySub)
 }
 

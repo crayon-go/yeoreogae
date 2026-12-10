@@ -21,6 +21,11 @@ class Prefs(context: Context) {
         get() = sp.getBoolean("askedNotifications", false)
         set(v) = sp.edit().putBoolean("askedNotifications", v).apply()
 
+    /** 홈의 '알림이 꺼져 있어요' 배너를 닫았는지 */
+    var notifBannerHidden: Boolean
+        get() = sp.getBoolean("notifBannerHidden", false)
+        set(v) = sp.edit().putBoolean("notifBannerHidden", v).apply()
+
     /** 홈 화면에서 마지막으로 확인한 비정상 종료 기록 시각 */
     var crashSeenAt: Long
         get() = sp.getLong("crashSeenAt", 0L)

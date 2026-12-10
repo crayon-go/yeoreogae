@@ -84,4 +84,14 @@
 
     <!-- shortcut/Shortcuts.kt, shortcut/ShortcutLaunchActivity.kt -->
     <string name="shortcut_space_deleted">Este espaço foi excluído</string>
+    <string name="add_created_partial">%2$d de %1$d espaços foram criados. O restante não pôde ser criado: %3$s</string>
+    <string name="home_created_title">%1$s está pronto</string>
+    <string name="home_created_open">Abrir agora</string>
+    <string name="notif_ask_title">Receber notificações?</string>
+    <string name="notif_ask_message">Para mostrar notificações dos apps nos seus espaços, como novas mensagens, permita as notificações.</string>
+    <string name="notif_ask_allow">Permitir</string>
+    <string name="notif_ask_later">Depois</string>
+    <string name="home_notif_off_title">As notificações estão desativadas</string>
+    <string name="home_notif_off_body">Ative para receber notificações dos apps nos seus espaços.</string>
+    <string name="home_notif_off_action">Ativar</string>
 </resources>

@@ -81,4 +81,14 @@
 
     <!-- shortcut/Shortcuts.kt, shortcut/ShortcutLaunchActivity.kt -->
     <string name="shortcut_space_deleted">This space has been deleted</string>
+    <string name="add_created_partial">Created %2$d of %1$d spaces. The rest couldn\'t be created: %3$s</string>
+    <string name="home_created_title">%1$s is ready</string>
+    <string name="home_created_open">Open now</string>
+    <string name="notif_ask_title">Get notifications?</string>
+    <string name="notif_ask_message">To show notifications from apps in your spaces, such as new messages, allow notifications.</string>
+    <string name="notif_ask_allow">Allow</string>
+    <string name="notif_ask_later">Later</string>
+    <string name="home_notif_off_title">Notifications are off</string>
+    <string name="home_notif_off_body">Turn them on to get notifications from apps in your spaces.</string>
+    <string name="home_notif_off_action">Turn on</string>
 </resources>

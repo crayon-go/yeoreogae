@@ -1,6 +1,8 @@
 package kr.yeoreogae.data
 
 import android.content.Context
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.asStateFlow
 import kr.yeoreogae.engine.SpaceEngine
 import kr.yeoreogae.shortcut.Shortcuts
 
@@ -13,27 +15,41 @@ class SpaceRepository(
 
     fun get(id: Long) = store.get(id)
 
+    /** 만든 공간 수와, 중간에 멈췄으면 그 오류 */
+    data class CreateResult(val created: List<Space>, val error: String?)
+
+    /** 방금 만든 공간 (홈이 '지금 열기'를 보여 주거나, 첫 공간이면 바로 연다) */
+    data class JustCreated(val spaceId: Long, val firstEver: Boolean)
+    private val _justCreated = MutableStateFlow<JustCreated?>(null)
+    val justCreated = _justCreated.asStateFlow()
+    fun consumeJustCreated() { _justCreated.value = null }
+
     /**
-     * [packageName] 앱의 공간을 [count]개 만든다. 하나라도 실패하면 거기서 멈추고 오류를 돌려준다.
-     * @return 실패 메시지, 모두 성공하면 null
+     * [packageName] 앱의 공간을 [count]개 만든다. 하나라도 실패하면 거기서 멈춘다 (그 전까지 만든 것은 남는다).
      */
     suspend fun create(
         packageName: String,
         count: Int,
         firstName: String? = null,
         onProgress: (done: Int) -> Unit = {},
-    ): String? {
+    ): CreateResult {
         val label = InstalledApps.label(context, packageName) ?: packageName
+        val firstEver = store.spaces.value.isEmpty()
+        val made = mutableListOf<Space>()
+        fun finish(error: String?): CreateResult {
+            made.firstOrNull()?.let { _justCreated.value = JustCreated(it.id, firstEver) }
+            return CreateResult(made, error)
+        }
         repeat(count) { i ->
             val userId = store.nextUserId()
             val number = store.nextNumber(packageName)
             when (val r = SpaceEngine.install(packageName, userId, fresh = true)) {
                 is SpaceEngine.Result.Fail -> {
                     SpaceEngine.delete(packageName, userId)
-                    return r.message
+                    return finish(r.message)
                 }
-                SpaceEngine.Result.Ok -> store.add(
-                    Space(
+                SpaceEngine.Result.Ok -> {
+                    val s = Space(
                         id = store.nextId(),
                         userId = userId,
                         packageName = packageName,
@@ -41,11 +57,13 @@ class SpaceRepository(
                         appLabel = label,
                         customName = if (i == 0) firstName else null,
                     )
-                )
+                    store.add(s)
+                    made += s
+                }
             }
             onProgress(i + 1)
         }
-        return null
+        return finish(null)
     }
 
     suspend fun open(space: Space): String? {

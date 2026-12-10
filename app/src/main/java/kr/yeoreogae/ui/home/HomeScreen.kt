@@ -34,6 +34,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Settings
 import androidx.compose.material.icons.rounded.Add
 import androidx.compose.material.icons.rounded.Check
+import androidx.compose.material.icons.rounded.CheckCircle
 import androidx.compose.material.icons.rounded.Checklist
 import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.MoreHoriz
@@ -124,18 +125,56 @@ fun HomeScreen(
 
     LaunchedEffect(Unit) { vm.messages.collect { Toast.makeText(ctx, it, Toast.LENGTH_SHORT).show() } }
 
-    // Android 13+: 공간 안 앱의 알림을 보여 주려면 '여러개'가 알림 권한을 받아야 한다 (처음 한 번만 물어봄)
+    val prefs = kr.yeoreogae.AppGraph.prefs
+    // 공간 열기: Play 빌드는 전면 광고를 보고 나서 열린다 (ads/Ads.kt)
+    val activity = ctx.findActivity()
+    fun open(s: Space) = vm.open(s, activity)
+
+    // 알림 (C4): 처음부터 묻지 않고, 첫 공간을 만든 뒤 이유와 함께 묻는다. 꺼져 있으면 홈에 배너
+    var notifOn by remember { mutableStateOf(notificationsOn(ctx)) }
+    var askNotifThenOpen by remember { mutableStateOf<Space?>(null) }
     val notifPermission = androidx.activity.compose.rememberLauncherForActivityResult(
         androidx.activity.result.contract.ActivityResultContracts.RequestPermission(),
-    ) { }
-    LaunchedEffect(Unit) {
-        if (android.os.Build.VERSION.SDK_INT >= 33 && !kr.yeoreogae.AppGraph.prefs.askedNotifications &&
-            androidx.core.content.ContextCompat.checkSelfPermission(ctx, android.Manifest.permission.POST_NOTIFICATIONS) !=
-            android.content.pm.PackageManager.PERMISSION_GRANTED
+    ) { granted ->
+        notifOn = granted || notificationsOn(ctx)
+        askNotifThenOpen?.let { open(it) }
+        askNotifThenOpen = null
+    }
+    fun requestNotifications() {
+        if (android.os.Build.VERSION.SDK_INT >= 33 && (!prefs.askedNotifications ||
+                activity?.shouldShowRequestPermissionRationale(android.Manifest.permission.POST_NOTIFICATIONS) == true)
         ) {
-            kr.yeoreogae.AppGraph.prefs.askedNotifications = true
+            prefs.askedNotifications = true
             notifPermission.launch(android.Manifest.permission.POST_NOTIFICATIONS)
+        } else {
+            // 두 번 거절했거나 Android 12 이하: 시스템이 더 묻지 않으므로 알림 설정 화면으로
+            runCatching {
+                ctx.startActivity(android.content.Intent(android.provider.Settings.ACTION_APP_NOTIFICATION_SETTINGS)
+                    .putExtra(android.provider.Settings.EXTRA_APP_PACKAGE, ctx.packageName))
+            }
         }
+    }
+
+    // 방금 만든 공간 (C1): 첫 공간이면 바로 연다(알림 권한이 필요하면 먼저 묻고), 아니면 위에 '지금 열기' 카드
+    val justCreated by vm.justCreated.collectAsStateWithLifecycle()
+    val createdSpace = justCreated?.let { jc -> spaces.firstOrNull { it.id == jc.spaceId } }
+    LaunchedEffect(justCreated, createdSpace) {
+        val jc = justCreated ?: return@LaunchedEffect
+        val s = createdSpace ?: return@LaunchedEffect
+        if (!jc.firstEver) return@LaunchedEffect
+        vm.consumeJustCreated()
+        if (android.os.Build.VERSION.SDK_INT >= 33 && !notifOn && !prefs.askedNotifications) askNotifThenOpen = s
+        else open(s)
+    }
+    askNotifThenOpen?.let { s ->
+        if (!prefs.askedNotifications) ConfirmDialog(
+            title = stringResource(R.string.notif_ask_title),
+            message = stringResource(R.string.notif_ask_message),
+            confirm = stringResource(R.string.notif_ask_allow),
+            dismissLabel = stringResource(R.string.notif_ask_later),
+            onConfirm = { requestNotifications() },
+            onDismiss = { prefs.askedNotifications = true; askNotifThenOpen = null; open(s) },
+        )
     }
     BackHandler(enabled = selecting) { vm.stopSelecting() }
     BackHandler(enabled = searching && !selecting) { searching = false; query = "" }
@@ -146,6 +185,7 @@ fun HomeScreen(
         lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
             vm.checkCrashes()
             while (true) {
+                notifOn = notificationsOn(ctx)
                 SpaceNotifications.refresh(ctx, spaces)
                 delay(3000)
             }
@@ -168,9 +208,7 @@ fun HomeScreen(
     }
 
     fun addOne(pkg: String) = vm.duplicate(spaces.first { it.packageName == pkg })
-    // 공간 열기: Play 빌드는 전면 광고를 보고 나서 열린다 (ads/Ads.kt)
-    val activity = ctx.findActivity()
-    fun open(s: Space) = vm.open(s, activity)
+    var notifBannerHidden by remember { mutableStateOf(prefs.notifBannerHidden) }
 
     // 홈 맨 아래에 배너(Play 빌드), 그 위가 공간 목록
     androidx.compose.foundation.layout.Column(Modifier.fillMaxSize().background(Yc.Bg).navigationBarsPadding()) {
@@ -205,6 +243,28 @@ fun HomeScreen(
                         onDismiss = vm::dismissCrash,
                     )
                 }
+            }
+            if (!selecting && createdSpace != null && justCreated?.firstEver == false) item {
+                NoticeCard(
+                    icon = Icons.Rounded.CheckCircle,
+                    tint = Yc.Brand,
+                    title = stringResource(R.string.home_created_title, createdSpace.displayName),
+                    body = null,
+                    action = stringResource(R.string.home_created_open),
+                    onAction = { vm.consumeJustCreated(); open(createdSpace) },
+                    onDismiss = vm::consumeJustCreated,
+                )
+            }
+            if (!selecting && spaces.isNotEmpty() && !notifOn && !notifBannerHidden && askNotifThenOpen == null) item {
+                NoticeCard(
+                    icon = Icons.Rounded.NotificationsOff,
+                    tint = Yc.Sub,
+                    title = stringResource(R.string.home_notif_off_title),
+                    body = stringResource(R.string.home_notif_off_body),
+                    action = stringResource(R.string.home_notif_off_action),
+                    onAction = { requestNotifications() },
+                    onDismiss = { prefs.notifBannerHidden = true; notifBannerHidden = true },
+                )
             }
             if (spaces.isEmpty()) {
                 item { EmptyState(onAddApp) }
@@ -469,6 +529,37 @@ private fun CrashBanner(name: String, onSendLog: () -> Unit, onDismiss: () -> Un
                 PillButton(stringResource(R.string.home_close), onClick = onDismiss)
             }
         }
+    }
+}
+
+private fun notificationsOn(ctx: android.content.Context) =
+    androidx.core.app.NotificationManagerCompat.from(ctx).areNotificationsEnabled()
+
+/** 홈 위쪽의 알림 카드: 방금 만든 공간 '지금 열기', 알림 꺼짐 등 */
+@Composable
+private fun NoticeCard(
+    icon: androidx.compose.ui.graphics.vector.ImageVector,
+    tint: Color,
+    title: String,
+    body: String?,
+    action: String,
+    onAction: () -> Unit,
+    onDismiss: () -> Unit,
+) {
+    Row(
+        Modifier.padding(horizontal = 20.dp).padding(bottom = 14.dp).fillMaxWidth().clip(Ys.Card)
+            .background(Yc.Card).padding(start = 16.dp, top = 14.dp, bottom = 14.dp, end = 4.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Icon(icon, null, tint = tint, modifier = Modifier.size(24.dp))
+        Spacer(Modifier.width(12.dp))
+        Column(Modifier.weight(1f)) {
+            Text(title, style = Yt.Body.copy(fontWeight = FontWeight.SemiBold))
+            if (body != null) { VSpace(2.dp); Text(body, style = Yt.Caption) }
+        }
+        Spacer(Modifier.width(8.dp))
+        PillButton(action, filled = true, onClick = onAction)
+        RoundIconButton(Icons.Rounded.Close, stringResource(R.string.common_close), onDismiss, size = 44.dp, tint = Yc.Sub)
     }
 }
 

@@ -22,6 +22,8 @@ import kr.yeoreogae.ui.common.josaKo
 class HomeViewModel(app: Application) : AndroidViewModel(app) {
     private val repo = AppGraph.repo
     val spaces: StateFlow<List<Space>> = repo.spaces
+    val justCreated = repo.justCreated
+    fun consumeJustCreated() = repo.consumeJustCreated()
     val compact: StateFlow<Boolean> = AppGraph.prefs.compact
     val notificationCounts = SpaceNotifications.counts
 
@@ -94,9 +96,10 @@ class HomeViewModel(app: Application) : AndroidViewModel(app) {
 
     fun duplicate(space: Space) = viewModelScope.launch {
         _busy.value = str(R.string.home_busy_creating)
-        val err = repo.create(space.packageName, 1)
+        val r = repo.create(space.packageName, 1)
         _busy.value = null
-        toast(err ?: str(R.string.home_toast_duplicated, space.appLabel))
+        // 성공하면 홈 위쪽의 '지금 열기' 카드가 알려 준다
+        r.error?.let { toast(it) }
     }
 
     fun pinShortcut(space: Space) {

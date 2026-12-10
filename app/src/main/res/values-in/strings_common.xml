@@ -78,4 +78,14 @@
 
     <!-- shortcut/Shortcuts.kt, shortcut/ShortcutLaunchActivity.kt -->
     <string name="shortcut_space_deleted">Ruang ini telah dihapus</string>
+    <string name="add_created_partial">%2$d dari %1$d ruang berhasil dibuat. Sisanya tidak dapat dibuat: %3$s</string>
+    <string name="home_created_title">%1$s sudah siap</string>
+    <string name="home_created_open">Buka sekarang</string>
+    <string name="notif_ask_title">Terima notifikasi?</string>
+    <string name="notif_ask_message">Untuk menampilkan notifikasi dari aplikasi di ruang Anda, seperti pesan baru, izinkan notifikasi.</string>
+    <string name="notif_ask_allow">Izinkan</string>
+    <string name="notif_ask_later">Nanti</string>
+    <string name="home_notif_off_title">Notifikasi nonaktif</string>
+    <string name="home_notif_off_body">Aktifkan untuk menerima notifikasi dari aplikasi di ruang Anda.</string>
+    <string name="home_notif_off_action">Aktifkan</string>
 </resources>

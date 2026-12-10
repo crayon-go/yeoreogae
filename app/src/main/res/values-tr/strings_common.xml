@@ -81,4 +81,14 @@
 
     <!-- shortcut/Shortcuts.kt, shortcut/ShortcutLaunchActivity.kt -->
     <string name="shortcut_space_deleted">Bu alan silinmiş</string>
+    <string name="add_created_partial">%1$d alandan %2$d tanesi oluşturuldu. Diğerleri oluşturulamadı: %3$s</string>
+    <string name="home_created_title">%1$s hazır</string>
+    <string name="home_created_open">Şimdi aç</string>
+    <string name="notif_ask_title">Bildirim almak ister misin?</string>
+    <string name="notif_ask_message">Alanlarındaki uygulamalardan gelen yeni mesaj gibi bildirimleri göstermek için bildirimlere izin ver.</string>
+    <string name="notif_ask_allow">İzin ver</string>
+    <string name="notif_ask_later">Sonra</string>
+    <string name="home_notif_off_title">Bildirimler kapalı</string>
+    <string name="home_notif_off_body">Alanlarındaki uygulamaların bildirimlerini almak için aç.</string>
+    <string name="home_notif_off_action">Aç</string>
 </resources>

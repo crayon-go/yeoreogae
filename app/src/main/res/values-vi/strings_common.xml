@@ -78,4 +78,14 @@
 
     <!-- shortcut/Shortcuts.kt, shortcut/ShortcutLaunchActivity.kt -->
     <string name="shortcut_space_deleted">Không gian này đã bị xóa</string>
+    <string name="add_created_partial">Đã tạo %2$d/%1$d không gian. Không thể tạo phần còn lại: %3$s</string>
+    <string name="home_created_title">%1$s đã sẵn sàng</string>
+    <string name="home_created_open">Mở ngay</string>
+    <string name="notif_ask_title">Nhận thông báo?</string>
+    <string name="notif_ask_message">Để hiện thông báo từ các ứng dụng trong không gian của bạn, như tin nhắn mới, hãy cho phép thông báo.</string>
+    <string name="notif_ask_allow">Cho phép</string>
+    <string name="notif_ask_later">Để sau</string>
+    <string name="home_notif_off_title">Thông báo đang tắt</string>
+    <string name="home_notif_off_body">Hãy bật để nhận thông báo từ các ứng dụng trong không gian của bạn.</string>
+    <string name="home_notif_off_action">Bật</string>
 </resources>

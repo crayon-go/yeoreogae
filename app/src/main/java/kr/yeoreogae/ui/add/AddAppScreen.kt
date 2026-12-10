@@ -84,13 +84,13 @@ class AddAppViewModel(app: Application) : AndroidViewModel(app) {
         viewModelScope.launch { _apps.value = InstalledApps.load(getApplication()) }
     }
 
-    fun create(app: InstalledApp, count: Int, name: String?, onDone: (error: String?) -> Unit) = viewModelScope.launch {
+    fun create(app: InstalledApp, count: Int, name: String?, onDone: (kr.yeoreogae.data.SpaceRepository.CreateResult) -> Unit) = viewModelScope.launch {
         _progress.value = getApplication<Application>().getString(R.string.add_progress, 0, count)
-        val err = AppGraph.repo.create(app.packageName, count, firstName = name) { done ->
+        val r = AppGraph.repo.create(app.packageName, count, firstName = name) { done ->
             _progress.value = getApplication<Application>().getString(R.string.add_progress, done, count)
         }
         _progress.value = null
-        onDone(err)
+        onDone(r)
     }
 }
 
@@ -206,12 +206,16 @@ fun AddAppScreen(onBack: () -> Unit, onCreated: () -> Unit, vm: AddAppViewModel 
                 VSpace(24.dp)
                 PrimaryButton(if (count == 1) stringResource(R.string.add_create) else pluralStringResource(R.plurals.add_create_count, count, count)) {
                     picked = null
-                    vm.create(app, count, name) { err ->
-                        if (err != null) Toast.makeText(ctx, ctx.getString(R.string.add_create_failed, err), Toast.LENGTH_LONG).show()
-                        else {
-                            Toast.makeText(ctx, ctx.resources.getQuantityString(R.plurals.add_created, count, app.label), Toast.LENGTH_SHORT).show()
-                            onCreated()
+                    vm.create(app, count, name) { r ->
+                        val made = r.created.size
+                        when {
+                            made == 0 -> Toast.makeText(ctx, ctx.getString(R.string.add_create_failed, r.error ?: ""), Toast.LENGTH_LONG).show()
+                            // 여러 개 중 일부만 만들어졌으면 몇 개인지 알려 준다 (C11)
+                            r.error != null -> Toast.makeText(ctx, ctx.getString(R.string.add_created_partial, count, made, r.error), Toast.LENGTH_LONG).show()
+                            // 다 만들었으면 홈의 '지금 열기' 카드(첫 공간이면 바로 열림)가 알려 준다
+                            count > 1 -> Toast.makeText(ctx, ctx.resources.getQuantityString(R.plurals.add_created, count, app.label), Toast.LENGTH_SHORT).show()
                         }
+                        if (made > 0) onCreated()
                     }
                 }
             }

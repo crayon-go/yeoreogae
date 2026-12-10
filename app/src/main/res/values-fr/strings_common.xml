@@ -84,4 +84,14 @@
 
     <!-- shortcut/Shortcuts.kt, shortcut/ShortcutLaunchActivity.kt -->
     <string name="shortcut_space_deleted">Cet espace a été supprimé</string>
+    <string name="add_created_partial">%2$d espaces créés sur %1$d. Les autres n’ont pas pu être créés : %3$s</string>
+    <string name="home_created_title">%1$s est prêt</string>
+    <string name="home_created_open">Ouvrir</string>
+    <string name="notif_ask_title">Recevoir les notifications ?</string>
+    <string name="notif_ask_message">Pour afficher les notifications des applications de vos espaces, comme les nouveaux messages, autorisez les notifications.</string>
+    <string name="notif_ask_allow">Autoriser</string>
+    <string name="notif_ask_later">Plus tard</string>
+    <string name="home_notif_off_title">Les notifications sont désactivées</string>
+    <string name="home_notif_off_body">Activez-les pour recevoir les notifications des applications de vos espaces.</string>
+    <string name="home_notif_off_action">Activer</string>
 </resources>
