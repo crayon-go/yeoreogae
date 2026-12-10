@@ -19,5 +19,13 @@ public class MainActivity extends Activity {
       : kind.equals("todo") ? new String[]{"☐ 보고서 초안 보내기", "☐ 장보기", "☑ 운동 30분"} : new String[]{"회의 메모", "읽을 책 목록", "여행 준비물"};
     for (String s : items) { TextView t = new TextView(this); t.setText(s); t.setTextSize(17); t.setTextColor(Color.parseColor("#222222"));
       t.setBackgroundColor(Color.WHITE); t.setPadding(40, 36, 40, 36); LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-1, -2); lp.setMargins(32, 24, 32, 0); root.addView(t, lp); }
-    setContentView(root); }
+    setContentView(root);
+    // 엔진 시험: files/crash_loop 가 있으면 코루틴처럼 '잡지 못한 오류'를 메인 스레드에서 처리기에 되풀이해 보고한다
+    // (스레드는 안 죽음). 엔진이 되풀이를 알아채고 앱을 끝내는지 본다 (CrashMonitor.isReportLoop)
+    if (new java.io.File(getFilesDir(), "crash_loop").exists()) {
+      final RuntimeException e = new RuntimeException("demo crash loop");
+      final android.os.Handler h = new android.os.Handler();
+      h.postDelayed(new Runnable() { public void run() {
+        Thread t = Thread.currentThread(); android.util.Log.w("CrashLoopTest", "report");
+        t.getUncaughtExceptionHandler().uncaughtException(t, e); h.postDelayed(this, 50); } }, 1500); } }
 }

@@ -45,6 +45,8 @@ object ErrorLog {
                     runCatching { w.appendLine(Redact.text(f.readText().take(20_000))) }
                 }
                 w.appendLine()
+                pushRegistrations(context, w)
+                w.appendLine()
                 w.appendLine("===== Logcat (last ${MAX_LOG_LINES} lines) =====")
                 val p = ProcessBuilder("logcat", "-d", "-v", "threadtime", "-t", MAX_LOG_LINES.toString())
                     .redirectErrorStream(true).start()
@@ -53,6 +55,26 @@ object ErrorLog {
             }
             file
         }.getOrNull()
+    }
+
+    /**
+     * 공간 앱마다 푸시(FCM)를 어느 보낸 사람 번호로 등록했는지 (엔진 PushRelayReceiver 가 이 표시로 공간을 찾는다).
+     * '보냈는데 0개 공간에 전달' 이 나올 때 어느 앱이 다른 곳에 등록을 저장하는지 보려고. 토큰은 적지 않고 번호만.
+     */
+    private fun pushRegistrations(context: Context, w: java.io.Writer) {
+        val users = File(context.dataDir, "blackbox/data/user").listFiles().orEmpty().sortedBy { it.name }
+        val sender = Regex("\\|T\\|(\\d+)\\|")
+        w.appendLine("===== Push registrations =====")
+        users.forEach { u ->
+            u.listFiles().orEmpty().sortedBy { it.name }.forEach { pkg ->
+                val found = File(pkg, "shared_prefs").listFiles().orEmpty().mapNotNull { f ->
+                    if (!f.isFile || f.length() > 512 * 1024) return@mapNotNull null
+                    val ids = runCatching { sender.findAll(f.readText()).map { it.groupValues[1] }.toSortedSet() }.getOrNull()
+                    if (ids.isNullOrEmpty()) null else "${f.name}: ${ids.joinToString(",")}"
+                }
+                if (found.isNotEmpty()) w.appendLine("space ${u.name} ${pkg.name} -> ${found.joinToString("; ")}")
+            }
+        }
     }
 
     /** 카카오톡·메일 등으로 공유하는 창 */

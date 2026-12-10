@@ -124,6 +124,21 @@ public class BProcessManagerService implements ISystemService {
             if (app == null) {
                 String stubProcessName = getProcessName(BlackBoxCore.getContext(), callingPid);
                 int bpid = parseBPid(stubProcessName);
+                // [여러개 수정] 최근 앱·화면 복원으로 시스템이 다른 빈 프록시 프로세스에 이 앱을 띄우면, 이미 다른
+                // 프록시에서 돌고 있는 같은 공간·같은 프로세스가 있어도 하나 더 만들었다. 같은 앱이 두 프로세스로 돌면
+                // WebView 데이터 폴더 잠금이 부딪혀 죽고(피클: "Using WebView from more than one process"),
+                // 같은 파일·DB 를 동시에 써 데이터가 깨질 수 있다. 안드로이드처럼 하나만 남긴다: 사용자가 지금 연
+                // 쪽(새 프로세스)을 쓰고 예전 것은 끝낸다.
+                ProcessRecord old = findProcessRecord(packageName, processName, userId);
+                if (old != null && old.bpid != bpid) {
+                    Slog.w(TAG, "duplicate process " + processName + " u" + userId + ": p" + old.bpid
+                            + " (pid " + old.pid + ") still alive, ending it for p" + bpid);
+                    forgetLocked(old);
+                    // 이미 죽은 기록이면 그 pid 를 다른 공간 프로세스가 물려받았을 수 있다: 그 프록시 이름으로 아직 살아 있을 때만 끈다
+                    if (old.pid > 0 && old.pid == getPid(BlackBoxCore.getContext(), ProxyManifest.getProcessName(old.bpid))) {
+                        old.kill();
+                    }
+                }
                 startProcessLocked(packageName, processName, userId, bpid, callingPid);
             }
         }
@@ -192,18 +207,33 @@ public class BProcessManagerService implements ISystemService {
     public void onProcessDie(ProcessRecord record) {
         synchronized (mProcessLock) {
             record.kill();
-            Map<String, ProcessRecord> process = mProcessMap.get(record.buid);
-            if (process != null) {
+            // [여러개 수정] 같은 이름의 새 프로세스가 이미 자리를 이어받았으면(restartAppProcess) 그 기록·알림은 건드리지 않는다
+            boolean current = forgetLocked(record);
+            removeProc(record);
+            if (current) BNotificationManagerService.get().deletePackageNotification(record.getPackageName(), record.userId);
+        }
+    }
+
+    /** 기록에서 뺀다. 지도에 이 기록이 (같은 이름의 다른 기록이 아니라) 그대로 있었으면 true */
+    private boolean forgetLocked(ProcessRecord record) {
+        boolean current = false;
+        // [여러개 수정] 지도의 열쇠는 (사용자, 앱) uid 인데 record.buid 는 앱 번호뿐이라, 원래 코드는 공간 1번부터
+        // 죽은 프로세스 기록을 못 지웠다 (다음에 열 때 죽은 기록을 돌려받아 안 열림)
+        int key = BUserHandle.getUid(record.userId, record.buid);
+        synchronized (mProcessMap) {
+            Map<String, ProcessRecord> process = mProcessMap.get(key);
+            if (process != null && process.get(record.processName) == record) {
                 process.remove(record.processName);
                 if (process.isEmpty()) {
-                    mProcessMap.remove(record.buid);
+                    mProcessMap.remove(key);
                 }
+                current = true;
             }
-            mPidsSelfLocked.remove(record);
-
-            removeProc(record);
-            BNotificationManagerService.get().deletePackageNotification(record.getPackageName(), record.userId);
         }
+        synchronized (mPidsSelfLocked) {
+            mPidsSelfLocked.remove(record);
+        }
+        return current;
     }
 
     public ProcessRecord findProcessRecord(String packageName, String processName, int userId) {
@@ -225,7 +255,7 @@ public class BProcessManagerService implements ISystemService {
                 for (ProcessRecord processRecord : mPidsSelfLocked) {
                     int appId1 = BUserHandle.getAppId(processRecord.buid);
                     if (appId == appId1) {
-                        mProcessMap.remove(processRecord.buid);
+                        mProcessMap.remove(BUserHandle.getUid(processRecord.userId, processRecord.buid));
                         tmp.remove(processRecord);
                         processRecord.kill();
                     }

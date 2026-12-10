@@ -221,7 +221,31 @@ public class CrashMonitor {
     }
     
     
+    // [여러개 추가] 같은 오류가 메인 스레드에서 짧은 시간에 되풀이되는지 (아래 handleCrash)
+    private static final long LOOP_WINDOW_MS = 10_000;
+    private static final int LOOP_LIMIT = 3;
+    private static String sLoopSig;
+    private static int sLoopCount;
+    private static long sLoopStart;
+    /** 이미 끝내는 중이면 다시 기록·종료하지 않는다 (같은 크래시가 10번씩 기록되던 것) */
+    private static volatile boolean sEnding;
+
+    /** 메인 스레드의 '보고만 한' 오류가 같은 것으로 LOOP_LIMIT 번 넘게 되풀이되면 true */
+    private static synchronized boolean isReportLoop(Throwable t) {
+        String sig = t == null ? "?" : t.getClass().getName() + ":" + t.getMessage();
+        long now = android.os.SystemClock.uptimeMillis();
+        if (sig.equals(sLoopSig) && now - sLoopStart < LOOP_WINDOW_MS) {
+            sLoopCount++;
+        } else {
+            sLoopSig = sig;
+            sLoopStart = now;
+            sLoopCount = 1;
+        }
+        return sLoopCount >= LOOP_LIMIT;
+    }
+
     public static void handleCrash(String crashType, Thread thread, Throwable throwable) {
+        if (sEnding) return;
         try {
             sTotalCrashes.incrementAndGet();
             
@@ -268,8 +292,13 @@ public class CrashMonitor {
             if (BlackBoxCore.get().isBlackProcess()) {
                 boolean mainThread = thread == android.os.Looper.getMainLooper().getThread();
                 boolean threadDying = isThreadDying();
-                Slog.w(TAG, "space crash: main=" + mainThread + " dying=" + threadDying);
-                if (mainThread && threadDying) {
+                // [여러개 수정] 코루틴은 잡지 못한 오류를 처리기에 '보고'만 한다 (스레드는 살아 있음). 일반 안드로이드는 이때
+                // 앱을 끝내는데 우리는 살려 두므로, 앱이 같은 일을 다시 해 같은 오류가 끝없이 되풀이됐다
+                // (피클: 52초 동안 6만 줄, 그동안 화면 멈춤). 짧은 시간에 같은 오류가 되풀이되면 죽는 것으로 본다.
+                boolean loop = mainThread && !threadDying && isReportLoop(throwable);
+                Slog.w(TAG, "space crash: main=" + mainThread + " dying=" + threadDying + " loop=" + loop);
+                if (mainThread && (threadDying || loop)) {
+                    sEnding = true;
                     recordSpaceCrash(crashInfo);
                     // [여러개 수정] 그냥 죽이면 시스템은 '크래시'가 아니라 '프로세스 사라짐'으로 보고 맨 위 화면을
                     // 계속 다시 띄워, 복원 중에 죽는 앱(카카오톡 등)이 2초마다 죽고 살아나기를 반복했다.
@@ -285,6 +314,7 @@ public class CrashMonitor {
                     System.exit(10);
                 }
             } else if (thread == android.os.Looper.getMainLooper().getThread() && isThreadDying()) {
+                sEnding = true;
                 // [여러개 수정] 여러개 본체·엔진 서버도 메인 스레드가 죽으면 '복구'할 수 없다.
                 // 그냥 두면 프로세스가 살아 있는 채 시작 화면(빈 창)에서 영원히 멈춘다.
                 // 안드로이드 원래 처리기에 넘겨 평소처럼 종료되게 한다 (다시 켜면 정상 시작).
