@@ -88,4 +88,5 @@
     <string name="home_notif_off_title">การแจ้งเตือนปิดอยู่</string>
     <string name="home_notif_off_body">เปิดเพื่อรับการแจ้งเตือนจากแอปในพื้นที่ของคุณ</string>
     <string name="home_notif_off_action">เปิด</string>
+    <string name="home_opening">กำลังเปิด…</string>
 </resources>

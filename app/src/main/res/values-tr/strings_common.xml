@@ -91,4 +91,5 @@
     <string name="home_notif_off_title">Bildirimler kapalı</string>
     <string name="home_notif_off_body">Alanlarındaki uygulamaların bildirimlerini almak için aç.</string>
     <string name="home_notif_off_action">Aç</string>
+    <string name="home_opening">Açılıyor…</string>
 </resources>

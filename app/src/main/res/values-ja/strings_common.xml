@@ -88,4 +88,5 @@
     <string name="home_notif_off_title">通知がオフになっています</string>
     <string name="home_notif_off_body">スペース内のアプリの通知を受け取るにはオンにしてください。</string>
     <string name="home_notif_off_action">オンにする</string>
+    <string name="home_opening">開いています…</string>
 </resources>

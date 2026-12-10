@@ -94,4 +94,5 @@
     <string name="home_notif_off_title">Le notifiche sono disattivate</string>
     <string name="home_notif_off_body">Attivale per ricevere le notifiche delle app nei tuoi spazi.</string>
     <string name="home_notif_off_action">Attiva</string>
+    <string name="home_opening">Apertura…</string>
 </resources>

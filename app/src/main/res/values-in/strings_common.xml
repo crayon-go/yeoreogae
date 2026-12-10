@@ -88,4 +88,5 @@
     <string name="home_notif_off_title">Notifikasi nonaktif</string>
     <string name="home_notif_off_body">Aktifkan untuk menerima notifikasi dari aplikasi di ruang Anda.</string>
     <string name="home_notif_off_action">Aktifkan</string>
+    <string name="home_opening">Membuka…</string>
 </resources>

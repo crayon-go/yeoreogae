@@ -114,6 +114,7 @@ fun HomeScreen(
     val busy by vm.busy.collectAsStateWithLifecycle()
     val counts by vm.notificationCounts.collectAsStateWithLifecycle()
     val crash by vm.crash.collectAsStateWithLifecycle()
+    val opening by vm.opening.collectAsStateWithLifecycle()
     var sheetSpaceId by remember { mutableStateOf<Long?>(null) }
     var confirmBulkDelete by remember { mutableStateOf(false) }
     var showLog by remember { mutableStateOf(false) }
@@ -279,6 +280,7 @@ fun HomeScreen(
                         counts = counts,
                         selecting = selecting,
                         selected = selected,
+                        opening = opening,
                         onOpen = { open(it) },
                         onMenu = { sheetSpaceId = it.id },
                         onToggle = { vm.toggle(it.id) },
@@ -445,6 +447,7 @@ private fun AppGroupCard(
     counts: Map<Long, Int>,
     selecting: Boolean,
     selected: Set<Long>,
+    opening: Long?,
     onOpen: (Space) -> Unit,
     onMenu: (Space) -> Unit,
     onToggle: (Space) -> Unit,
@@ -484,7 +487,11 @@ private fun AppGroupCard(
                 Spacer(Modifier.width(14.dp))
                 Column(Modifier.weight(1f)) {
                     EllipsisText(s.displayName, Yt.Body.copy(fontWeight = FontWeight.SemiBold))
-                    Text(relativeTime(s.lastUsedAt), style = Yt.Caption)
+                    if (opening == s.id) Row(verticalAlignment = Alignment.CenterVertically) {
+                        CircularProgressIndicator(Modifier.size(12.dp), color = Yc.Brand, strokeWidth = 2.dp)
+                        Spacer(Modifier.width(6.dp))
+                        Text(stringResource(R.string.home_opening), style = Yt.Caption.copy(color = Yc.Brand))
+                    } else Text(relativeTime(s.lastUsedAt), style = Yt.Caption)
                 }
                 if (s.locked) {
                     Icon(androidx.compose.material.icons.Icons.Outlined.Lock, stringResource(R.string.home_locked), tint = Yc.Hint, modifier = Modifier.size(18.dp))

@@ -97,4 +97,5 @@
     <string name="home_notif_off_title">Уведомления выключены</string>
     <string name="home_notif_off_body">Включите их, чтобы получать уведомления приложений в ваших пространствах.</string>
     <string name="home_notif_off_action">Включить</string>
+    <string name="home_opening">Открывается…</string>
 </resources>

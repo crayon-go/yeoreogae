@@ -75,22 +75,36 @@ class HomeViewModel(app: Application) : AndroidViewModel(app) {
      * 공간 열기. [activity]가 있으면 Play 빌드는 광고를 보여 준 뒤에 연다(ads/Ads.kt).
      * 원본 앱이 지워졌으면 광고 없이 안내만 한다.
      */
+    /** 지금 여는 중인 공간 (C2): 목록에 '여는 중' 표시, 그동안 다른 공간을 눌러도 무시 */
+    private val _opening = MutableStateFlow<Long?>(null)
+    val opening = _opening.asStateFlow()
+    private var openingTimeout: kotlinx.coroutines.Job? = null
+    private fun doneOpening() { openingTimeout?.cancel(); _opening.value = null }
+
     fun open(space: Space, activity: android.app.Activity? = null) = viewModelScope.launch {
+        if (_opening.value != null) return@launch
         if (repo.isSourceMissing(space)) {
             toast(str(R.string.home_toast_source_missing))
             return@launch
         }
+        _opening.value = space.id
+        // 혹시 어디선가 끝을 못 받아도 표시가 남지 않게
+        openingTimeout = viewModelScope.launch { kotlinx.coroutines.delay(60_000); _opening.value = null }
         val go: () -> Unit = {
             viewModelScope.launch {
                 SpaceNotifications.clear(space.id)
                 repo.open(space)?.let { toast(it) }
+                // 공간 화면이 뜰 시간을 조금 두고 표시를 지운다
+                kotlinx.coroutines.delay(1500)
+                doneOpening()
             }
         }
         val unread = (notificationCounts.value[space.id] ?: 0) > 0
         if (activity == null) { go(); return@launch }
         // 잠근 공간은 본인 확인을 먼저 하고, 그다음 광고 → 열기
-        kr.yeoreogae.lock.LockGate.confirmOpen(activity, space) {
-            kr.yeoreogae.ads.Ads.beforeOpen(activity, space.id, unread, go)
+        kr.yeoreogae.lock.LockGate.confirmOpen(activity, space, cancel = { doneOpening() }) {
+            // 광고가 이미 떠 있어 무시된 경우(false)에는 열기가 오지 않으므로 표시를 바로 지운다
+            if (!kr.yeoreogae.ads.Ads.beforeOpen(activity, space.id, unread, go)) doneOpening()
         }
     }
 

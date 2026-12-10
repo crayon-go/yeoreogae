@@ -87,4 +87,5 @@
     <string name="home_notif_off_title">알림이 꺼져 있어요</string>
     <string name="home_notif_off_body">공간 안 앱의 알림을 받으려면 켜 주세요.</string>
     <string name="home_notif_off_action">켜기</string>
+    <string name="home_opening">여는 중…</string>
 </resources>

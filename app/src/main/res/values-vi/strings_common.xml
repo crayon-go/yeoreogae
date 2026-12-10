@@ -88,4 +88,5 @@
     <string name="home_notif_off_title">Thông báo đang tắt</string>
     <string name="home_notif_off_body">Hãy bật để nhận thông báo từ các ứng dụng trong không gian của bạn.</string>
     <string name="home_notif_off_action">Bật</string>
+    <string name="home_opening">Đang mở…</string>
 </resources>

@@ -91,4 +91,5 @@
     <string name="home_notif_off_title">Notifications are off</string>
     <string name="home_notif_off_body">Turn them on to get notifications from apps in your spaces.</string>
     <string name="home_notif_off_action">Turn on</string>
+    <string name="home_opening">Opening…</string>
 </resources>
