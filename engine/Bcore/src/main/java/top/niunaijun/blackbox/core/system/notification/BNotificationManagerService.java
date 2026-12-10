@@ -182,7 +182,8 @@ public class BNotificationManagerService extends IBNotificationManagerService.St
 
         // [여러개 추가] 공간별 알림 끄기 + 어느 공간의 알림인지 표시
         SpaceMeta.Entry meta = SpaceMeta.get(userId);
-        if (meta != null && meta.muted) {
+        // 꺼 둔 공간, 또는 알림 받는 시간(근무 시간 등) 밖이면 띄우지 않는다
+        if (meta != null && meta.mutedNow()) {
             return;
         }
         try {

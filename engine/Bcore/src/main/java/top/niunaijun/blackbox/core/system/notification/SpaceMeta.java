@@ -25,13 +25,36 @@ public final class SpaceMeta {
         /** 잠근 공간: 잠금 화면에 알림 내용을 보이지 않는다 */
         public final boolean locked;
         public final String lockedText;
+        /** 알림 받는 시간: 요일 비트(일=1 … 토=64, 0 = 항상), 시작·끝(0시부터 분, 끝 < 시작이면 다음 날까지) */
+        public final int hoursDays;
+        public final int hoursStart;
+        public final int hoursEnd;
 
-        Entry(String name, boolean muted, boolean locked, String lockedText) {
+        Entry(String name, boolean muted, boolean locked, String lockedText, int hoursDays, int hoursStart, int hoursEnd) {
             this.name = name;
             this.muted = muted;
             this.locked = locked;
             this.lockedText = lockedText;
+            this.hoursDays = hoursDays;
+            this.hoursStart = hoursStart;
+            this.hoursEnd = hoursEnd;
         }
+
+        /** 지금 알림을 띄우면 안 되는지 (꺼 뒀거나, 알림 받는 시간 밖) */
+        public boolean mutedNow() {
+            return muted || (hoursDays != 0 && !inHours(hoursDays, hoursStart, hoursEnd, java.util.Calendar.getInstance()));
+        }
+    }
+
+    /** [now]가 알림 받는 시간 안인지. 야간(끝 < 시작)은 시작한 날의 요일로 본다 */
+    public static boolean inHours(int days, int start, int end, java.util.Calendar now) {
+        int dow = now.get(java.util.Calendar.DAY_OF_WEEK) - 1; // 일=0 … 토=6
+        int prev = (dow + 6) % 7;
+        int t = now.get(java.util.Calendar.HOUR_OF_DAY) * 60 + now.get(java.util.Calendar.MINUTE);
+        boolean today = (days & (1 << dow)) != 0;
+        if (start == end) return today;
+        if (start < end) return today && t >= start && t < end;
+        return (today && t >= start) || ((days & (1 << prev)) != 0 && t < end);
     }
 
     private static long sLoadedAt = -1;
@@ -57,7 +80,8 @@ public final class SpaceMeta {
                         String k = keys.next();
                         JSONObject o = root.getJSONObject(k);
                         map.put(Integer.parseInt(k), new Entry(o.optString("name", null), o.optBoolean("muted", false),
-                                o.optBoolean("locked", false), o.optString("lockedText", null)));
+                                o.optBoolean("locked", false), o.optString("lockedText", null),
+                                o.optInt("hoursDays", 0), o.optInt("hoursStart", 0), o.optInt("hoursEnd", 0)));
                     }
                 }
                 sCache = map;
