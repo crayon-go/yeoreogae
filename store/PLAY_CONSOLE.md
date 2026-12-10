@@ -108,6 +108,13 @@ Play Console → 정책 → **앱 콘텐츠** 에서 아래처럼 답한다. 근
   - **2026-12-09 출시됨** (제출 활동에서 확인, 19:28 기준)
 - **2026-12-09 20:36 1.4.3 (17) Alpha 검토 전송 (제출 9, 사용자 '1.4.3 올리자')** — 푸시 넘겨 주기(PushRelayReceiver), getCallingUid 후킹 크래시 수정, Messenger 수정(CREDENTIAL_MANAGER_SET_ALLOWED_PROVIDERS, normal 권한이라 신고 없음). AAB `dist/yeoreogae-play-1.4.3-17.aab`, 출시 노트 17개 언어 `tools/store/console/release_notes_1.4.3.txt`. 기기 수 변화 없음(전화 8,390·태블릿 2,000). API 우회 SDK 경고는 '앱을 대대적으로 변경해야 함'으로 무시. 빠른 검사(최대 14분) 끝나면 자동 전송
   - **출시됨** (2026-12-10 오전 확인)
+- **2026-12-10 16:21 1.4.4 (18) Alpha + 등록정보 그래픽 교체 검토 전송 (제출 10, 사용자 '바로 올리자')** — 변경 52개 = 버전 1 + 17개 언어 × (앱 아이콘·그래픽 이미지·휴대전화 스크린샷)
+  - 버전: AAB `dist/yeoreogae-play-1.4.4-18.aab`, 출시 노트 17개 언어 `tools/store/console/release_notes_1.4.4.txt`, 출시율 100%. 기기 수 전화 8,375·태블릿 1,999(변화 0). API 우회 SDK 경고는 '앱을 대대적으로 변경해야 함'으로 무시
+  - 그래픽(E1·E2 새 아이콘·새 화면): `python3 -I tools/store/console/make_asset_scripts.py` → `assets_<코드>.js` 를 `browser_run_code` 로 실행. 올린 파일 이름은 `*_144.png`(`tools/screenshots/upload/`, 옛 파일과 구분). 아이콘 `store/app_icon_512.png` 은 모든 언어, 그래픽 이미지는 ko-KR 만 한국어판 나머지는 `_en`
+  - **번역 언어도 아이콘·그래픽 이미지가 따로 붙어 있었다** (기본 언어 것을 따르지 않음) → 언어마다 바꿔야 함. 새로고침 뒤 17개 모두 새 파일만 붙은 것 확인
+  - 등록정보는 '임시보관함에 저장'만으로는 게시 개요에 안 올라감(초안 변경사항): 편집 화면 '다음' → AI 애셋 선언 '애셋 라벨 지정 안함' → '저장' 해야 올라감
+  - 빠른 검사(최대 14분) 끝나면 자동 전송
+- 콘솔 앱 ID: **Multi Apps = 4973842081525926916** (`…/developers/7603412383658057510/app/4973842081525926916/`). 4974680632001054521 은 모두의 구내식당, 4973064249544505091 은 너와 나의 운세 — 헷갈리지 말 것. 등록정보 편집 `…/store-listings/default/edit`, 게시 개요 `…/publishing`, Alpha `…/tracks/4700548000837457972`
 - **2026-12-09 스토어 등록정보 번역 15개 검토 전송 (제출 7, 사용자 '지금 보내자') → 당일 출시됨** — AI 애셋 선언 '라벨 지정 안 함'. 언어 — ja-JP, zh-TW, zh-HK(zh-TW 문구), es-419, es-ES·es-US(es-419 문구), pt-BR, de-DE, fr-FR, it-IT, ru-RU, id, vi, th, tr-TR.
   - 언어마다 이름·간단한·자세한 설명(`store/i18n/<코드>.json`), 휴대전화 스크린샷 5장(`store/screenshots/<코드>/`, 업로드용 이름 `tools/screenshots/upload/<코드>_0N_*.png`). 그래픽 이미지·아이콘은 기본 언어(en-US) 것을 따름
   - 넣는 방법: `python3 -I tools/store/console/make_fill_scripts.py` → `fill_<코드>.js` 를 Playwright `browser_run_code` 로 실행(스토어 등록정보 화면에서). 새로고침 뒤 15개 모두 5장 순서 확인함
