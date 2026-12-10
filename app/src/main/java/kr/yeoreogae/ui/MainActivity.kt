@@ -10,6 +10,7 @@ import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.foundation.background
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
@@ -75,7 +76,8 @@ private fun AppNavHost(nav: NavHostController, start: String) {
     NavHost(
         navController = nav,
         startDestination = start,
-        modifier = Modifier.fillMaxSize().background(Yc.Bg),
+        // 상태 표시줄 자리는 모든 화면에서 비워 둔다 (화면 안 TopBar 가 스크롤되며 내용이 시계·배터리 아래로 비치지 않게)
+        modifier = Modifier.fillMaxSize().background(Yc.Bg).statusBarsPadding(),
         enterTransition = { slideInHorizontally { it / 4 } + fadeIn() },
         exitTransition = { fadeOut() },
         popEnterTransition = { fadeIn() },
