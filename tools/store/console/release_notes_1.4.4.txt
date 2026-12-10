@@ -1,0 +1,119 @@
+<en-US>
+• New app icon and a cleaner home screen.
+• Add another app to a space so they share the account sign-in (for example a messenger and its maps app).
+• Share photos and files into a space, and set a site to always open in a space.
+• Back up space settings to a file. Home screen widget and quick settings tile for recent spaces.
+• Fixed an app in a space running twice and freezing.
+</en-US>
+<ko-KR>
+• 새 앱 아이콘과 더 깔끔해진 홈 화면.
+• 공간에 앱을 더 넣어 계정 로그인을 함께 써요 (예: 메신저 + 그 회사 지도 앱).
+• 사진·파일을 공간 앱으로 공유하고, 사이트마다 '항상 이 공간에서 열기'를 정할 수 있어요.
+• 공간 설정을 파일로 백업해요. 최근 공간 홈 화면 위젯과 빠른 설정 타일도 생겼어요.
+• 공간 앱이 두 번 실행되며 멈추던 문제를 고쳤어요.
+</ko-KR>
+<ja-JP>
+• 新しいアプリアイコンと、すっきりしたホーム画面。
+• スペースにアプリを追加して、アカウントのログインを共有できます（例：メッセンジャーと同じ会社の地図アプリ）。
+• 写真やファイルをスペースのアプリに共有し、サイトごとに「常にこのスペースで開く」を設定できます。
+• スペース設定をファイルにバックアップ。最近のスペースのホーム画面ウィジェットとクイック設定タイルも追加。
+• スペース内アプリが二重に起動して固まる問題を修正しました。
+</ja-JP>
+<zh-TW>
+• 全新的應用程式圖示，主畫面也更簡潔。
+• 可在空間中加入更多應用程式，共用帳號登入（例如通訊軟體與同公司的地圖應用程式）。
+• 可將相片和檔案分享到空間中的應用程式，並為網站設定「一律在此空間開啟」。
+• 可將空間設定備份成檔案。新增最近空間的主畫面小工具與快速設定圖塊。
+• 修正空間內應用程式重複執行而卡住的問題。
+</zh-TW>
+<zh-HK>
+• 全新的應用程式圖示，主畫面也更簡潔。
+• 可在空間中加入更多應用程式，共用帳號登入（例如通訊軟體與同公司的地圖應用程式）。
+• 可將相片和檔案分享到空間中的應用程式，並為網站設定「一律在此空間開啟」。
+• 可將空間設定備份成檔案。新增最近空間的主畫面小工具與快速設定圖塊。
+• 修正空間內應用程式重複執行而卡住的問題。
+</zh-HK>
+<es-419>
+• Nuevo ícono y una pantalla principal más limpia.
+• Agrega otra app a un espacio para compartir el inicio de sesión (por ejemplo, un mensajero y su app de mapas).
+• Comparte fotos y archivos con un espacio y haz que un sitio se abra siempre en un espacio.
+• Copia de seguridad de los ajustes de espacios. Widget y botón de ajustes rápidos para espacios recientes.
+• Se corrigió una app que se ejecutaba dos veces en un espacio y se congelaba.
+</es-419>
+<es-ES>
+• Nuevo icono y una pantalla de inicio más limpia.
+• Añade otra app a un espacio para compartir el inicio de sesión (por ejemplo, un mensajero y su app de mapas).
+• Comparte fotos y archivos con un espacio y haz que un sitio se abra siempre en un espacio.
+• Copia de seguridad de los ajustes de espacios. Widget y botón de ajustes rápidos para espacios recientes.
+• Se ha corregido una app que se ejecutaba dos veces en un espacio y se bloqueaba.
+</es-ES>
+<es-US>
+• Nuevo ícono y una pantalla principal más limpia.
+• Agrega otra app a un espacio para compartir el inicio de sesión (por ejemplo, un mensajero y su app de mapas).
+• Comparte fotos y archivos con un espacio y haz que un sitio se abra siempre en un espacio.
+• Copia de seguridad de los ajustes de espacios. Widget y botón de ajustes rápidos para espacios recientes.
+• Se corrigió una app que se ejecutaba dos veces en un espacio y se congelaba.
+</es-US>
+<pt-BR>
+• Novo ícone e uma tela inicial mais limpa.
+• Adicione outro app a um espaço para compartilhar o login da conta (por exemplo, um mensageiro e o app de mapas dele).
+• Compartilhe fotos e arquivos com um espaço e faça um site abrir sempre em um espaço.
+• Backup das configurações dos espaços. Widget e bloco de configurações rápidas para espaços recentes.
+• Corrigido um app que rodava duas vezes em um espaço e travava.
+</pt-BR>
+<de-DE>
+• Neues App-Symbol und ein aufgeräumter Startbildschirm.
+• Weitere App zu einem Bereich hinzufügen, um die Konto-Anmeldung zu teilen (z. B. Messenger und Karten-App desselben Anbieters).
+• Fotos und Dateien in einen Bereich teilen und eine Website immer in einem Bereich öffnen.
+• Bereichseinstellungen in einer Datei sichern. Widget und Schnelleinstellung für zuletzt genutzte Bereiche.
+• Behoben: Eine App lief in einem Bereich doppelt und fror ein.
+</de-DE>
+<fr-FR>
+• Nouvelle icône et écran d'accueil épuré.
+• Ajoutez une autre appli à un espace pour partager la connexion au compte (par exemple une messagerie et son appli de cartes).
+• Partagez photos et fichiers vers un espace et ouvrez toujours un site dans un espace.
+• Sauvegarde des réglages des espaces dans un fichier. Widget et réglage rapide pour les espaces récents.
+• Correction d'une appli qui tournait deux fois dans un espace et se figeait.
+</fr-FR>
+<it-IT>
+• Nuova icona e schermata principale più pulita.
+• Aggiungi un'altra app a uno spazio per condividere l'accesso all'account (ad esempio un messenger e la sua app di mappe).
+• Condividi foto e file con uno spazio e apri sempre un sito in uno spazio.
+• Backup delle impostazioni degli spazi su file. Widget e riquadro rapido per gli spazi recenti.
+• Risolto un problema per cui un'app girava due volte in uno spazio e si bloccava.
+</it-IT>
+<ru-RU>
+• Новый значок и более аккуратный главный экран.
+• Добавляйте ещё одно приложение в пространство, чтобы использовать общий вход в аккаунт (например, мессенджер и карты той же компании).
+• Делитесь фото и файлами в пространство и открывайте сайт всегда в нужном пространстве.
+• Резервная копия настроек пространств в файл. Виджет и плитка быстрых настроек для недавних пространств.
+• Исправлен двойной запуск приложения в пространстве с зависанием.
+</ru-RU>
+<id>
+• Ikon aplikasi baru dan layar utama yang lebih rapi.
+• Tambahkan aplikasi lain ke ruang agar berbagi login akun (misalnya messenger dan aplikasi peta dari perusahaan yang sama).
+• Bagikan foto dan file ke ruang, dan atur situs agar selalu terbuka di sebuah ruang.
+• Cadangkan setelan ruang ke file. Widget layar utama dan ubin setelan cepat untuk ruang terbaru.
+• Memperbaiki aplikasi di ruang yang berjalan dua kali lalu macet.
+</id>
+<vi>
+• Biểu tượng ứng dụng mới và màn hình chính gọn gàng hơn.
+• Thêm ứng dụng khác vào không gian để dùng chung đăng nhập tài khoản (ví dụ ứng dụng nhắn tin và ứng dụng bản đồ cùng hãng).
+• Chia sẻ ảnh và tệp vào không gian, đặt trang web luôn mở trong một không gian.
+• Sao lưu cài đặt không gian ra tệp. Tiện ích màn hình chính và ô cài đặt nhanh cho không gian gần đây.
+• Đã sửa lỗi ứng dụng trong không gian chạy hai lần rồi bị treo.
+</vi>
+<th>
+• ไอคอนแอปใหม่และหน้าหลักที่เรียบร้อยขึ้น
+• เพิ่มแอปอื่นลงในพื้นที่เพื่อใช้การเข้าสู่ระบบบัญชีร่วมกัน (เช่น แอปแชทกับแอปแผนที่ของบริษัทเดียวกัน)
+• แชร์รูปภาพและไฟล์ไปยังพื้นที่ และตั้งให้เว็บไซต์เปิดในพื้นที่นั้นเสมอ
+• สำรองการตั้งค่าพื้นที่เป็นไฟล์ มีวิดเจ็ตหน้าจอหลักและไทล์การตั้งค่าด่วนสำหรับพื้นที่ล่าสุด
+• แก้ปัญหาแอปในพื้นที่ทำงานซ้อนสองครั้งแล้วค้าง
+</th>
+<tr-TR>
+• Yeni uygulama simgesi ve daha sade ana ekran.
+• Hesap girişini paylaşmak için bir alana başka bir uygulama ekleyin (ör. bir mesajlaşma uygulaması ve aynı şirketin harita uygulaması).
+• Fotoğraf ve dosyaları bir alana paylaşın, bir siteyi hep bir alanda açın.
+• Alan ayarlarını dosyaya yedekleyin. Son alanlar için ana ekran widget'ı ve hızlı ayar kutucuğu.
+• Bir alandaki uygulamanın iki kez çalışıp donması düzeltildi.
+</tr-TR>
