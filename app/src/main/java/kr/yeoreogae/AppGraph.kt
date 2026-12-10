@@ -1,6 +1,13 @@
 package kr.yeoreogae
 
 import android.app.Application
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.debounce
+import kotlinx.coroutines.flow.distinctUntilChangedBy
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import kr.yeoreogae.shortcut.Shortcuts
 import kr.yeoreogae.data.Prefs
 import kr.yeoreogae.data.SpaceRepository
 import kr.yeoreogae.data.SpaceStore
@@ -21,5 +28,14 @@ object AppGraph {
         kr.yeoreogae.data.AdFree.init(app)
         kr.yeoreogae.ads.AdPacing.init(app)
         repo.syncLocks()
+        // 공간 목록(최근 연 순서·이름·잠금)이 바뀌면 런처 길게 누르기 메뉴를 맞춘다 (D1)
+        @OptIn(kotlinx.coroutines.FlowPreview::class)
+        kotlinx.coroutines.MainScope().launch {
+            repo.spaces
+                .map { list -> list.map { listOf(it.id, it.lastUsedAt, it.displayName, it.locked, it.colorTag, it.customIconPath) } to list }
+                .distinctUntilChangedBy { it.first }
+                .debounce(1_000)
+                .collect { (_, list) -> withContext(Dispatchers.Default) { Shortcuts.setRecent(app, list) } }
+        }
     }
 }

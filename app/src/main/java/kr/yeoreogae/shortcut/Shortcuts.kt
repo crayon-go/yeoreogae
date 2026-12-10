@@ -13,7 +13,7 @@ import kr.yeoreogae.data.Space
 object Shortcuts {
     private fun id(space: Space) = "space_${space.id}"
 
-    private fun build(context: Context, space: Space): ShortcutInfoCompat {
+    private fun build(context: Context, space: Space, rank: Int = 0): ShortcutInfoCompat {
         val intent = Intent(context, ShortcutLaunchActivity::class.java)
             .setAction(ShortcutLaunchActivity.ACTION)
             .putExtra(ShortcutLaunchActivity.EXTRA_SPACE_ID, space.id)
@@ -23,6 +23,7 @@ object Shortcuts {
             .setLongLabel(space.displayName)
             .setIcon(IconCompat.createWithBitmap(Icons.badgedIcon(context, space)))
             .setIntent(intent)
+            .setRank(rank)
             .build()
     }
 
@@ -34,10 +35,29 @@ object Shortcuts {
         return ShortcutManagerCompat.requestPinShortcut(context, build(context, space), null)
     }
 
+    /** 런처 아이콘을 길게 누르면 나오는 최근 공간 수 (D1) */
+    private const val RECENT_MAX = 4
+
+    /**
+     * 런처 아이콘 길게 누르기 메뉴: 최근에 연 공간 [RECENT_MAX]개 (D1).
+     * 잠근 공간은 이름이 런처에 보이지 않게 뺀다. 고정 바로가기와 같은 id 라 이름·아이콘이 같이 바뀐다.
+     */
+    fun setRecent(context: Context, spaces: List<Space>) {
+        runCatching {
+            val max = minOf(RECENT_MAX, ShortcutManagerCompat.getMaxShortcutCountPerActivity(context))
+            val recent = spaces.filter { (it.lastUsedAt ?: 0) > 0 && !it.locked }
+                .sortedByDescending { it.lastUsedAt ?: 0 }.take(max)
+            val list = recent.mapIndexed { i, sp -> build(context, sp, i) }
+            ShortcutManagerCompat.setDynamicShortcuts(context, list)
+        }
+    }
+
     fun update(context: Context, space: Space) {
         runCatching {
-            val pinned = ShortcutManagerCompat.getShortcuts(context, ShortcutManagerCompat.FLAG_MATCH_PINNED)
-            if (pinned.any { it.id == id(space) }) {
+            val existing = ShortcutManagerCompat.getShortcuts(
+                context, ShortcutManagerCompat.FLAG_MATCH_PINNED or ShortcutManagerCompat.FLAG_MATCH_DYNAMIC,
+            )
+            if (existing.any { it.id == id(space) }) {
                 ShortcutManagerCompat.updateShortcuts(context, listOf(build(context, space)))
             }
         }
