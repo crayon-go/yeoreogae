@@ -39,15 +39,15 @@
     <string name="settings_faq_q3">Me cuesta distinguir mis espacios</string>
     <string name="settings_faq_a3">Toca ⋯ junto a un espacio y usa \"Editar nombre y color\" para darle un nombre y un color, como \"Trabajo\" o \"Personal\". También puedes usar una foto como ícono.</string>
     <string name="settings_faq_q4">¿Puedo bloquear un espacio para que nadie más lo abra?</string>
-    <string name="settings_faq_a4">Toca ⋯ junto a un espacio → \"Activar bloqueo\" y tendrás que confirmar con tu huella digital o bloqueo de pantalla cada vez que lo abras. Se vuelve a bloquear si apagas la pantalla o sales durante más de 30 segundos mientras lo usas. Tu teléfono necesita un bloqueo de pantalla y se requiere Android 10 o una versión posterior.</string>
+    <string name="settings_faq_a4">Toca ⋯ junto a un espacio → \'Activar bloqueo\' y tendrás que confirmar con tu huella digital o bloqueo de pantalla cada vez que lo abras, lo elimines o lo restablezcas. Se vuelve a bloquear si apagas la pantalla o sales durante más de 30 segundos, y en la pantalla de bloqueo sus notificaciones solo muestran \'Tienes una notificación nueva\' en lugar del contenido. Tu teléfono necesita un bloqueo de pantalla y se requiere Android 10 o una versión posterior.</string>
     <string name="settings_faq_q5">Quiero abrir un espacio desde la pantalla principal</string>
     <string name="settings_faq_a5">Toca ⋯ junto a un espacio → \"Agregar a inicio\" para crear un acceso directo. El número en la esquina inferior izquierda del ícono indica qué espacio es.</string>
     <string name="settings_faq_q6">No puedo iniciar sesión</string>
-    <string name="settings_faq_a6">Los inicios de sesión que pasan por otra app, como Kakao o Google, pueden fallar en un espacio. Intenta iniciar sesión con tu número de teléfono o correo.</string>
+    <string name="settings_faq_a6">Iniciar sesión con una cuenta de Kakao funciona en los espacios. Algunos inicios de sesión que pasan por otra app, como el de Google, pueden fallar en un espacio. Si pasa, prueba con tu número de teléfono o tu correo.</string>
     <string name="settings_faq_q7">¿Hay apps que no funcionan en un espacio?</string>
     <string name="settings_faq_a7">Algunas apps de bancos, inversiones, pagos, envíos a domicilio y compraventa de segunda mano no se dejan ejecutar en entornos clonados por motivos de seguridad. Si una app muestra un mensaje como \"Se detectó una amenaza de seguridad\" y se cierra, no se puede usar en un espacio. Las apps de Google que requieren una Cuenta de Google, como YouTube, también podrían no abrirse en un espacio.</string>
     <string name="settings_faq_q8">No recibo notificaciones</string>
-    <string name="settings_faq_a8">Toca ⋯ junto al espacio y comprueba que las notificaciones estén activadas. Algunas apps podrían no recibir notificaciones push en un espacio.</string>
+    <string name="settings_faq_a8">Comprueba en el menú ⋯ del espacio que las notificaciones estén activadas. La mayoría de las apps que usan notificaciones push, como las de mensajería, también te avisan desde un espacio. Si no llegan bien, ve a Ajustes del teléfono → Apps → %1$s → Batería y elige \'Sin restricciones\'. Algunas apps pueden no enviar notificaciones desde un espacio.</string>
     <string name="settings_faq_q9">Una app se congela o se cierra</string>
     <string name="settings_faq_a9">Toca ⋯ junto al espacio → \"Forzar detención\" y vuelve a abrirlo, o prueba con \"Borrar caché\". Si sigue pasando, avísanos desde Configuración → \"Enviar registro de errores\".</string>
     <string name="settings_faq_q10">¿Qué pasa si actualizo la app original?</string>
@@ -55,11 +55,13 @@
     <string name="settings_faq_q11">¿Qué pasa si desinstalo la app original?</string>
     <string name="settings_faq_a11">Los espacios no se pueden abrir sin la app original. Si la vuelves a instalar, podrás abrirlos otra vez, pero para proteger los datos de tus espacios, es mejor no desinstalar la app original.</string>
     <string name="settings_faq_q12">¿Cuándo aparecen anuncios?</string>
-    <string name="settings_faq_a12">Se muestra un anuncio de pantalla completa cada vez que abres un espacio, y el espacio se abre al cerrar el anuncio. Si no hay ningún anuncio listo o no tienes conexión, el espacio se abre sin anuncio. Algunas pantallas también tienen un pequeño banner en la parte inferior.</string>
+    <string name="settings_faq_a12">A veces aparece un anuncio de pantalla completa al abrir un espacio, y el espacio se abre al cerrarlo. No aparecen anuncios durante tu primer día (o tus primeras 5 aperturas), cuando el espacio tiene notificaciones nuevas ni cuando vuelves a abrir el mismo espacio antes de 5 minutos. Entre anuncios pasan al menos 3 minutos y se muestran como máximo 15 al día. Algunas pantallas tienen un pequeño banner en la parte inferior.</string>
     <string name="settings_faq_q13">¿Puedo usarla sin anuncios?</string>
-    <string name="settings_faq_a13">Toca \"Mira un anuncio: 10 min sin anuncios\" en la pantalla de inicio de la app o en Configuración, y mira el anuncio hasta el final. Durante los siguientes 10 minutos, no se mostrarán anuncios al abrir un espacio. Los banners de la parte inferior de la pantalla seguirán apareciendo.</string>
+    <string name="settings_faq_a13">Mira un anuncio hasta el final y durante 1 hora no verás anuncios al abrir espacios. Si ves un segundo ese mismo día, no tendrás anuncios hasta la medianoche. Lo encontrarás debajo de tus espacios en la pantalla de inicio (con 2 o más espacios) y en Configuración. Los banners de la parte inferior de la pantalla seguirán apareciendo.</string>
     <string name="settings_faq_q14">¿Dónde se guardan mis datos?</string>
     <string name="settings_faq_a14">Todo se guarda en el almacenamiento protegido de %1$s en este dispositivo. Se borra cuando eliminas un espacio o desinstalas %1$s, y no se incluye en copias de seguridad.</string>
+    <string name="settings_faq_q15">¿Los espacios están totalmente separados?</string>
+    <string name="settings_faq_a15">La información de inicio de sesión y los datos de las apps se guardan por separado en cada espacio. Pero para tu teléfono todos los espacios forman parte de la app %1$s, así que el almacenamiento compartido (fotos, descargas), el portapapeles y la información del dispositivo se comparten entre espacios y con la app original. Si necesitas una separación total, como al compartir el teléfono con otra persona, usa \'Añadir usuario\' en los ajustes del teléfono.</string>
 
     <!-- New space -->
     <string name="add_progress">Creando espacios… (%1$d/%2$d)</string>
@@ -118,7 +120,7 @@
     <string name="welcome_feature_data_body">Los inicios de sesión y los datos de la app original y de tus otros espacios no se modifican.</string>
     <string name="welcome_feature_local_title">Guardado solo en este dispositivo</string>
     <string name="welcome_feature_local_body_personal">Sin registro, anuncios ni estadísticas. Nada sale de tu dispositivo.</string>
-    <string name="welcome_feature_local_body">Sin registro ni estadísticas. Los datos de tus espacios nunca salen de tu dispositivo.</string>
+    <string name="welcome_feature_local_body">Sin registro ni analíticas. Nunca recopilamos los chats, fotos ni datos de inicio de sesión de tus espacios.</string>
     <string name="welcome_notes_title">Antes de empezar, ten en cuenta</string>
     <string name="welcome_note_installed_only">Solo las apps ya instaladas en tu teléfono pueden ir en un espacio. No se descarga nada nuevo.</string>
     <string name="welcome_note_terms">Las condiciones del servicio de las apps que uses en un espacio siguen aplicándose.</string>

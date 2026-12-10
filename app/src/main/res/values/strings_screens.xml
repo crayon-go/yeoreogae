@@ -39,15 +39,15 @@
     <string name="settings_faq_q3">It\'s hard to tell my spaces apart</string>
     <string name="settings_faq_a3">Tap ⋯ next to a space and use \'Edit name &amp; color\' to give it a name and color, like \'Work\' or \'Personal\'. You can also use a photo as its icon.</string>
     <string name="settings_faq_q4">Can I lock a space so others can\'t open it?</string>
-    <string name="settings_faq_a4">Tap ⋯ next to a space → \'Turn on lock\', and you\'ll confirm with your fingerprint or screen lock every time you open it. It locks again if you turn off the screen or leave for more than 30 seconds while using it. Your phone needs a screen lock, and Android 10 or later is required.</string>
+    <string name="settings_faq_a4">Tap ⋯ next to a space → \'Turn on lock\', and you\'ll confirm with your fingerprint or screen lock whenever you open, delete or reset that space. It locks again if you turn off the screen or leave for more than 30 seconds, and lock-screen notifications show only \'New notification\' instead of their content. Your phone needs a screen lock, and Android 10 or later is required.</string>
     <string name="settings_faq_q5">I want to open a space from my home screen</string>
     <string name="settings_faq_a5">Tap ⋯ next to a space → \'Add to Home\' to add a shortcut. The number at the bottom left of the icon tells you which space it is.</string>
     <string name="settings_faq_q6">I can\'t log in</string>
-    <string name="settings_faq_a6">Logins that go through another app, like Kakao or Google sign-in, may fail in a space. Try logging in with your phone number or email instead.</string>
+    <string name="settings_faq_a6">Signing in with a Kakao account works in spaces. Some sign-ins that go through another app, such as Google sign-in, may fail in a space. If that happens, try signing in with your phone number or email.</string>
     <string name="settings_faq_q7">Are there apps that don\'t work in a space?</string>
     <string name="settings_faq_a7">Some banking, investing, payment, delivery, and secondhand marketplace apps block themselves from running in cloned environments for security. If an app shows a message like \'Security threat detected\' and closes, it can\'t be used in a space. Google apps that require a Google account, like YouTube, may also not open in a space.</string>
     <string name="settings_faq_q8">I\'m not getting notifications</string>
-    <string name="settings_faq_a8">Tap ⋯ next to the space and check that notifications are on. Some apps may not receive push notifications in a space.</string>
+    <string name="settings_faq_a8">Check that notifications are on in the ⋯ menu next to the space. Most apps that use push notifications, such as messengers, also notify you from a space. If they don\'t arrive reliably, go to phone Settings → Apps → %1$s → Battery and choose \'Unrestricted\'. Some apps may not send notifications from a space.</string>
     <string name="settings_faq_q9">An app freezes or closes</string>
     <string name="settings_faq_a9">Tap ⋯ next to the space → \'Force stop\' and open it again, or try \'Clear cache\'. If it keeps happening, let us know with Settings → \'Send error log\'.</string>
     <string name="settings_faq_q10">What if I update the original app?</string>
@@ -55,11 +55,13 @@
     <string name="settings_faq_q11">What if I uninstall the original app?</string>
     <string name="settings_faq_a11">Spaces can\'t open without the original app. Reinstalling it lets you open your spaces again, but to keep your space data safe, it\'s best not to uninstall the original app.</string>
     <string name="settings_faq_q12">When do ads appear?</string>
-    <string name="settings_faq_a12">A full-screen ad shows once each time you open a space, and the space opens when you close the ad. If no ad is ready or you\'re offline, the space opens without one. Some screens also have a small banner ad at the bottom.</string>
+    <string name="settings_faq_a12">A full-screen ad sometimes appears when you open a space, and the space opens when you close it. No ad appears during your first day (or first 5 opens), when the space has new notifications, or when you reopen the same space within 5 minutes. Ads are at least 3 minutes apart and shown at most 15 times a day. Some screens have a small banner ad at the bottom.</string>
     <string name="settings_faq_q13">Can I use it without ads?</string>
-    <string name="settings_faq_a13">Tap \'Watch an ad, go ad-free for 10 min\' on the home or settings screen and watch the ad to the end. For the next 10 minutes, no ads show when you open a space. Banner ads at the bottom of the screen still appear.</string>
+    <string name="settings_faq_a13">Watch an ad to the end and no ads appear when you open spaces for 1 hour. Watch a second one that day and you\'re ad-free until midnight. You\'ll find it below your spaces on the home screen (with 2 or more spaces) and in settings. Banner ads at the bottom of the screen still appear.</string>
     <string name="settings_faq_q14">Where is my data stored?</string>
     <string name="settings_faq_a14">Everything is kept in %1$s\'s protected storage on this device. It\'s deleted when you delete a space or uninstall %1$s, and it isn\'t backed up.</string>
+    <string name="settings_faq_q15">Are spaces completely separate?</string>
+    <string name="settings_faq_a15">Sign-in info and app data are kept separately for each space. To your phone, though, every space is part of the single %1$s app, so shared storage such as photos and downloads, the clipboard, and device info are shared between spaces and with the original app. If you need full separation, like sharing a phone with someone else, use \'Add user\' in your phone\'s settings.</string>
 
     <!-- New space -->
     <string name="add_progress">Creating spaces… (%1$d/%2$d)</string>
@@ -112,7 +114,7 @@
     <string name="welcome_feature_data_body">Logins and data in the original app and your other spaces stay untouched.</string>
     <string name="welcome_feature_local_title">Stored only on this device</string>
     <string name="welcome_feature_local_body_personal">No sign-up, ads, or analytics. Nothing is sent off your device.</string>
-    <string name="welcome_feature_local_body">No sign-up or analytics. Data in your spaces is never sent off your device.</string>
+    <string name="welcome_feature_local_body">No sign-up or analytics. We never collect the chats, photos or sign-in info in your spaces.</string>
     <string name="welcome_notes_title">Good to know before you start</string>
     <string name="welcome_note_installed_only">Only apps already installed on your phone can go in a space. Nothing new is downloaded.</string>
     <string name="welcome_note_terms">The terms of service of apps you use in a space still apply.</string>

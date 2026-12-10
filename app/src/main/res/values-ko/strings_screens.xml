@@ -38,15 +38,15 @@
     <string name="settings_faq_q3">공간을 구분하기 어려워요</string>
     <string name="settings_faq_a3">공간 옆 ⋯ 를 눌러 \'이름·색 바꾸기\'에서 \'업무\', \'개인\'처럼 이름과 색을 정해 보세요. 아이콘도 사진으로 바꿀 수 있어요.</string>
     <string name="settings_faq_q4">다른 사람이 못 열게 잠글 수 있어요?</string>
-    <string name="settings_faq_a4">공간 옆 ⋯ → \'잠금 켜기\'를 누르면, 그 공간을 열 때마다 지문이나 휴대폰 화면 잠금으로 확인해요. 공간을 쓰다가 화면을 끄거나 30초 넘게 다른 곳에 있다 돌아오면 다시 잠겨요. 휴대폰에 화면 잠금이 설정돼 있어야 하고 Android 10 이상에서 쓸 수 있어요.</string>
+    <string name="settings_faq_a4">공간 옆 ⋯ → \'잠금 켜기\'를 누르면, 그 공간을 열거나 지우거나 처음 상태로 되돌릴 때 지문이나 휴대폰 화면 잠금으로 확인해요. 쓰다가 화면을 끄거나 30초 넘게 다른 곳에 있다 돌아오면 다시 잠기고, 잠금 화면의 알림에는 내용 대신 \'새 알림이 있어요\'만 보여요. 휴대폰에 화면 잠금이 설정돼 있어야 하고 Android 10 이상에서 쓸 수 있어요.</string>
     <string name="settings_faq_q5">홈 화면에서 바로 열고 싶어요</string>
     <string name="settings_faq_a5">공간 옆 ⋯ → \'홈 화면에\'를 누르면 바로가기가 생겨요. 아이콘 왼쪽 아래의 숫자로 공간을 구분할 수 있어요.</string>
     <string name="settings_faq_q6">로그인이 안 돼요</string>
-    <string name="settings_faq_a6">카카오·구글 로그인처럼 다른 앱을 거치는 로그인은 공간에서 실패할 수 있어요. 전화번호나 이메일로 로그인해 보세요.</string>
+    <string name="settings_faq_a6">카카오 계정 로그인은 공간에서도 돼요. 구글 로그인처럼 다른 앱을 거치는 일부 로그인은 공간에서 실패할 수 있으니, 그럴 땐 전화번호나 이메일로 로그인해 보세요.</string>
     <string name="settings_faq_q7">공간에서 안 되는 앱도 있어요?</string>
     <string name="settings_faq_a7">은행·증권·간편결제 앱이나 배달·중고거래 앱 중에는 보안을 위해 복제 환경에서 실행을 스스로 막는 앱이 있어요. \'보안 위협이 감지됐어요\' 같은 안내가 뜨고 꺼진다면 그 앱은 공간에서 쓸 수 없어요. 유튜브처럼 구글 계정이 꼭 필요한 구글 앱도 공간에서는 열리지 않을 수 있어요.</string>
     <string name="settings_faq_q8">알림이 안 와요</string>
-    <string name="settings_faq_a8">공간 옆 ⋯ 에서 알림이 켜져 있는지 확인해 주세요. 일부 앱은 공간에서 푸시 알림이 오지 않을 수 있어요.</string>
+    <string name="settings_faq_a8">공간 옆 ⋯ 에서 알림이 켜져 있는지 확인해 주세요. 메신저처럼 푸시 알림을 쓰는 앱은 대부분 공간에서도 알림이 와요. 잘 안 오면 휴대폰 설정 → 앱 → %1$s → 배터리를 \'제한 없음\'으로 바꿔 보세요. 일부 앱은 공간에서 알림이 오지 않을 수 있어요.</string>
     <string name="settings_faq_q9">앱이 멈추거나 꺼져요</string>
     <string name="settings_faq_a9">공간 옆 ⋯ → \'강제 종료\' 후 다시 열거나 \'캐시 지우기\'를 해 보세요. 계속되면 설정 → \'오류 기록 보내기\'로 알려 주세요.</string>
     <string name="settings_faq_q10">원본 앱을 업데이트하면요?</string>
@@ -54,11 +54,13 @@
     <string name="settings_faq_q11">원본 앱을 지우면요?</string>
     <string name="settings_faq_a11">원본 앱이 없으면 공간을 열 수 없어요. 다시 설치하면 공간도 다시 열 수 있지만, 공간 데이터를 지키려면 원본 앱은 지우지 않는 게 안전해요.</string>
     <string name="settings_faq_q12">광고는 언제 나와요?</string>
-    <string name="settings_faq_a12">공간을 열 때마다 전면 광고가 한 번 나오고, 광고를 닫으면 공간이 열려요. 광고가 준비되지 않았거나 인터넷이 없으면 광고 없이 열려요. 몇몇 화면 아래에는 작은 배너 광고가 있어요.</string>
+    <string name="settings_faq_a12">공간을 열 때 가끔 전면 광고가 나오고, 광고를 닫으면 공간이 열려요. 처음 쓰는 하루(또는 처음 5번), 새 알림이 온 공간을 열 때, 같은 공간을 5분 안에 다시 열 때는 광고가 나오지 않아요. 광고 사이는 3분 넘게 띄우고 하루 15번까지만 보여요. 몇몇 화면 아래에는 작은 배너 광고가 있어요.</string>
     <string name="settings_faq_q13">광고 없이 쓸 수는 없어요?</string>
-    <string name="settings_faq_a13">홈이나 설정의 \'광고 보고 10분 동안 광고 없이\'를 눌러 광고를 한 번 끝까지 보면, 10분 동안 공간을 열 때 광고가 나오지 않아요. 화면 아래 배너는 그대로 보여요.</string>
+    <string name="settings_faq_a13">광고를 한 번 끝까지 보면 1시간 동안 공간을 열 때 광고가 나오지 않아요. 그날 두 번째로 보면 밤 12시까지 광고 없이 쓸 수 있어요. 공간이 2개 이상이면 홈 아래에, 설정에도 있어요. 화면 아래 배너는 그대로 보여요.</string>
     <string name="settings_faq_q14">데이터는 어디에 저장돼요?</string>
     <string name="settings_faq_a14">모두 이 기기의 \'%1$s\' 전용 보호 저장소에 있어요. 공간을 삭제하거나 %1$s를 지우면 함께 지워지고, 백업되지 않아요.</string>
+    <string name="settings_faq_q15">공간끼리 완전히 분리돼요?</string>
+    <string name="settings_faq_a15">로그인 정보와 앱 데이터는 공간마다 따로 보관돼요. 다만 휴대폰 입장에서는 모든 공간이 \'%1$s\' 앱 하나라서, 사진·다운로드 같은 공용 저장공간과 클립보드, 기기 정보는 공간끼리, 그리고 원본 앱과 함께 써요. 다른 사람과 휴대폰을 나눠 쓰듯 완전히 분리해야 한다면 휴대폰 설정의 \'사용자 추가\'를 써 주세요.</string>
 
     <!-- 새 공간 만들기 -->
     <string name="add_progress">공간을 만드는 중이에요 (%1$d/%2$d)</string>
@@ -105,7 +107,7 @@
     <string name="welcome_feature_data_body">원본 앱과 다른 공간의 로그인·데이터는 그대로예요.</string>
     <string name="welcome_feature_local_title">이 기기 안에만 저장</string>
     <string name="welcome_feature_local_body_personal">회원가입·광고·통계 없이, 정보를 밖으로 보내지 않아요.</string>
-    <string name="welcome_feature_local_body">회원가입·통계 없이, 공간의 데이터는 밖으로 보내지 않아요.</string>
+    <string name="welcome_feature_local_body">회원가입·통계 없이 써요. 공간 안의 대화·사진·로그인 정보는 운영자가 수집하지 않아요.</string>
     <string name="welcome_notes_title">시작하기 전에 알아 둘 점</string>
     <string name="welcome_note_installed_only">폰에 이미 설치된 앱만 공간에 넣을 수 있어요. 앱을 새로 내려받지 않아요.</string>
     <string name="welcome_note_terms">공간에서 쓰는 앱의 이용약관은 그대로 적용돼요.</string>

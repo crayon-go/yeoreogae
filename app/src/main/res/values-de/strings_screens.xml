@@ -39,15 +39,15 @@
     <string name="settings_faq_q3">Ich kann meine Bereiche schwer auseinanderhalten</string>
     <string name="settings_faq_a3">Tippe neben einem Bereich auf ⋯ und gib ihm mit „Name &amp; Farbe ändern“ einen Namen und eine Farbe, z. B. „Arbeit“ oder „Privat“. Du kannst auch ein Foto als Symbol verwenden.</string>
     <string name="settings_faq_q4">Kann ich einen Bereich sperren, damit andere ihn nicht öffnen können?</string>
-    <string name="settings_faq_a4">Tippe neben einem Bereich auf ⋯ → „Sperre einschalten“. Danach bestätigst du bei jedem Öffnen mit Fingerabdruck oder Displaysperre. Der Bereich wird wieder gesperrt, wenn du während der Nutzung das Display ausschaltest oder ihn länger als 30 Sekunden verlässt. Dein Smartphone braucht eine Displaysperre und Android 10 oder höher.</string>
+    <string name="settings_faq_a4">Tippe neben einem Bereich auf ⋯ → „Sperre einschalten“. Danach bestätigst du mit Fingerabdruck oder Displaysperre, wenn du den Bereich öffnest, löschst oder zurücksetzt. Er wird wieder gesperrt, wenn du das Display ausschaltest oder ihn länger als 30 Sekunden verlässt, und auf dem Sperrbildschirm zeigen seine Benachrichtigungen nur „Neue Benachrichtigung“ statt des Inhalts. Dein Smartphone braucht eine Displaysperre und Android 10 oder höher.</string>
     <string name="settings_faq_q5">Ich möchte einen Bereich vom Startbildschirm aus öffnen</string>
     <string name="settings_faq_a5">Tippe neben einem Bereich auf ⋯ → „Zum Startbildschirm“, um eine Verknüpfung hinzuzufügen. Die Zahl unten links am Symbol zeigt, welcher Bereich es ist.</string>
     <string name="settings_faq_q6">Ich kann mich nicht anmelden</string>
-    <string name="settings_faq_a6">Anmeldungen über eine andere App, z. B. mit Kakao oder Google, können in einem Bereich fehlschlagen. Melde dich stattdessen mit deiner Telefonnummer oder E-Mail-Adresse an.</string>
+    <string name="settings_faq_a6">Die Anmeldung mit einem Kakao-Konto funktioniert in Bereichen. Manche Anmeldungen, die über eine andere App laufen, etwa die Google-Anmeldung, können in einem Bereich fehlschlagen. Melde dich dann mit deiner Telefonnummer oder E-Mail-Adresse an.</string>
     <string name="settings_faq_q7">Gibt es Apps, die in einem Bereich nicht funktionieren?</string>
     <string name="settings_faq_a7">Manche Banking-, Investment-, Bezahl-, Liefer- und Second-Hand-Apps verhindern aus Sicherheitsgründen, dass sie in geklonten Umgebungen laufen. Wenn eine App eine Meldung wie „Sicherheitsbedrohung erkannt“ zeigt und sich schließt, kann sie nicht in einem Bereich genutzt werden. Auch Google-Apps, die ein Google-Konto benötigen, wie YouTube, öffnen sich in einem Bereich eventuell nicht.</string>
     <string name="settings_faq_q8">Ich erhalte keine Benachrichtigungen</string>
-    <string name="settings_faq_a8">Tippe neben dem Bereich auf ⋯ und prüfe, ob die Benachrichtigungen an sind. Manche Apps erhalten in einem Bereich eventuell keine Push-Benachrichtigungen.</string>
+    <string name="settings_faq_a8">Prüfe im ⋯-Menü neben dem Bereich, ob Benachrichtigungen eingeschaltet sind. Die meisten Apps mit Push-Benachrichtigungen, etwa Messenger, benachrichtigen dich auch aus einem Bereich. Kommen sie unzuverlässig an, öffne Einstellungen → Apps → %1$s → Akku und wähle „Uneingeschränkt“. Manche Apps senden aus einem Bereich keine Benachrichtigungen.</string>
     <string name="settings_faq_q9">Eine App hängt oder schließt sich</string>
     <string name="settings_faq_a9">Tippe neben dem Bereich auf ⋯ → „Beenden erzwingen“ und öffne ihn erneut, oder versuche es mit „Cache leeren“. Wenn es weiter passiert, gib uns über Einstellungen → „Fehlerprotokoll senden“ Bescheid.</string>
     <string name="settings_faq_q10">Was passiert, wenn ich die Original-App aktualisiere?</string>
@@ -55,11 +55,13 @@
     <string name="settings_faq_q11">Was passiert, wenn ich die Original-App deinstalliere?</string>
     <string name="settings_faq_a11">Ohne die Original-App lassen sich Bereiche nicht öffnen. Nach einer Neuinstallation kannst du sie wieder öffnen. Damit deine Bereichsdaten sicher bleiben, deinstallierst du die Original-App aber am besten nicht.</string>
     <string name="settings_faq_q12">Wann wird Werbung angezeigt?</string>
-    <string name="settings_faq_a12">Bei jedem Öffnen eines Bereichs wird einmal eine Vollbildwerbung angezeigt. Sobald du sie schließt, öffnet sich der Bereich. Ist keine Werbung bereit oder bist du offline, öffnet sich der Bereich ohne Werbung. Auf manchen Bildschirmen gibt es außerdem unten ein kleines Werbebanner.</string>
+    <string name="settings_faq_a12">Beim Öffnen eines Bereichs erscheint manchmal eine Vollbildwerbung. Schließt du sie, öffnet sich der Bereich. Keine Werbung gibt es am ersten Tag (oder bei den ersten 5 Öffnungen), wenn der Bereich neue Benachrichtigungen hat oder wenn du denselben Bereich innerhalb von 5 Minuten wieder öffnest. Zwischen zwei Werbungen liegen mindestens 3 Minuten, höchstens 15 pro Tag. Manche Bildschirme haben unten ein kleines Werbebanner.</string>
     <string name="settings_faq_q13">Kann ich die App ohne Werbung nutzen?</string>
-    <string name="settings_faq_a13">Tippe auf der Startseite oder in den Einstellungen auf „Werbung ansehen, 10 Min. werbefrei“ und sieh dir die Werbung bis zum Ende an. In den nächsten 10 Minuten wird beim Öffnen eines Bereichs keine Werbung angezeigt. Werbebanner unten auf dem Bildschirm erscheinen weiterhin.</string>
+    <string name="settings_faq_a13">Sieh dir eine Werbung bis zum Ende an, dann erscheint 1 Stunde lang keine Werbung beim Öffnen von Bereichen. Siehst du am selben Tag eine zweite, bist du bis Mitternacht werbefrei. Du findest das unter deinen Bereichen auf der Startseite (ab 2 Bereichen) und in den Einstellungen. Werbebanner unten auf dem Bildschirm erscheinen weiterhin.</string>
     <string name="settings_faq_q14">Wo werden meine Daten gespeichert?</string>
     <string name="settings_faq_a14">Alles liegt im geschützten Speicher von %1$s auf diesem Gerät. Die Daten werden gelöscht, wenn du einen Bereich löschst oder %1$s deinstallierst, und sie werden nicht gesichert.</string>
+    <string name="settings_faq_q15">Sind Bereiche vollständig getrennt?</string>
+    <string name="settings_faq_a15">Anmeldedaten und App-Daten werden für jeden Bereich getrennt gespeichert. Für dein Smartphone gehören aber alle Bereiche zur App %1$s. Daher werden gemeinsamer Speicher wie Fotos und Downloads, die Zwischenablage und Geräteinformationen zwischen Bereichen und mit der Original-App geteilt. Brauchst du eine vollständige Trennung, etwa wenn du das Smartphone mit jemandem teilst, nutze „Nutzer hinzufügen“ in den Einstellungen des Smartphones.</string>
 
     <!-- New space -->
     <string name="add_progress">Bereiche werden erstellt… (%1$d/%2$d)</string>
@@ -112,7 +114,7 @@
     <string name="welcome_feature_data_body">Anmeldungen und Daten in der Original-App und in deinen anderen Bereichen bleiben unberührt.</string>
     <string name="welcome_feature_local_title">Nur auf diesem Gerät gespeichert</string>
     <string name="welcome_feature_local_body_personal">Keine Registrierung, keine Werbung, keine Analyse. Nichts verlässt dein Gerät.</string>
-    <string name="welcome_feature_local_body">Keine Registrierung, keine Analyse. Daten in deinen Bereichen verlassen nie dein Gerät.</string>
+    <string name="welcome_feature_local_body">Ohne Anmeldung und ohne Analyse. Chats, Fotos und Anmeldedaten in deinen Bereichen erfassen wir nie.</string>
     <string name="welcome_notes_title">Gut zu wissen, bevor du startest</string>
     <string name="welcome_note_installed_only">Nur Apps, die schon auf deinem Smartphone installiert sind, können in einen Bereich. Es wird nichts neu heruntergeladen.</string>
     <string name="welcome_note_terms">Die Nutzungsbedingungen der Apps, die du in einem Bereich nutzt, gelten weiterhin.</string>

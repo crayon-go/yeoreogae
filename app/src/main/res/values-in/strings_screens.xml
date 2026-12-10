@@ -39,15 +39,15 @@
     <string name="settings_faq_q3">Ruang saya sulit dibedakan</string>
     <string name="settings_faq_a3">Ketuk ⋯ di samping ruang dan gunakan \"Ubah nama &amp; warna\" untuk memberinya nama dan warna, seperti \"Kerja\" atau \"Pribadi\". Anda juga bisa memakai foto sebagai ikonnya.</string>
     <string name="settings_faq_q4">Bisakah saya mengunci ruang agar tidak dibuka orang lain?</string>
-    <string name="settings_faq_a4">Ketuk ⋯ di samping ruang → \"Aktifkan kunci\", lalu Anda perlu konfirmasi dengan sidik jari atau kunci layar setiap kali membukanya. Ruang akan terkunci lagi jika Anda mematikan layar atau meninggalkannya lebih dari 30 detik saat digunakan. Ponsel Anda harus memiliki kunci layar dan menggunakan Android 10 atau yang lebih baru.</string>
+    <string name="settings_faq_a4">Ketuk ⋯ di samping ruang → \'Aktifkan kunci\', lalu Anda perlu konfirmasi dengan sidik jari atau kunci layar setiap kali membuka, menghapus, atau mereset ruang itu. Ruang akan terkunci lagi jika Anda mematikan layar atau meninggalkannya lebih dari 30 detik, dan notifikasinya di layar kunci hanya menampilkan \'Ada notifikasi baru\' tanpa isinya. Ponsel Anda harus memiliki kunci layar dan menggunakan Android 10 atau yang lebih baru.</string>
     <string name="settings_faq_q5">Saya ingin membuka ruang dari layar utama</string>
     <string name="settings_faq_a5">Ketuk ⋯ di samping ruang → \"Ke layar utama\" untuk menambahkan pintasan. Angka di kiri bawah ikon menunjukkan ruang yang mana.</string>
     <string name="settings_faq_q6">Saya tidak bisa login</string>
-    <string name="settings_faq_a6">Login yang melalui aplikasi lain, seperti login Kakao atau Google, mungkin gagal di ruang. Coba login dengan nomor telepon atau email.</string>
+    <string name="settings_faq_a6">Masuk dengan akun Kakao bisa dilakukan di ruang. Beberapa cara masuk yang melewati aplikasi lain, seperti masuk dengan Google, mungkin gagal di ruang. Jika begitu, coba masuk dengan nomor telepon atau email.</string>
     <string name="settings_faq_q7">Apakah ada aplikasi yang tidak berfungsi di ruang?</string>
     <string name="settings_faq_a7">Beberapa aplikasi bank, investasi, pembayaran, pesan antar, dan jual-beli barang bekas memblokir dirinya agar tidak berjalan di lingkungan kloning demi keamanan. Jika aplikasi menampilkan pesan seperti \"Ancaman keamanan terdeteksi\" lalu tertutup, aplikasi itu tidak dapat digunakan di ruang. Aplikasi Google yang memerlukan akun Google, seperti YouTube, juga mungkin tidak terbuka di ruang.</string>
     <string name="settings_faq_q8">Saya tidak menerima notifikasi</string>
-    <string name="settings_faq_a8">Ketuk ⋯ di samping ruang dan pastikan notifikasi aktif. Beberapa aplikasi mungkin tidak menerima notifikasi push di ruang.</string>
+    <string name="settings_faq_a8">Periksa di menu ⋯ ruang apakah notifikasi aktif. Sebagian besar aplikasi yang memakai notifikasi push, seperti aplikasi pesan, juga mengirim notifikasi dari ruang. Jika notifikasi tidak lancar, buka Setelan ponsel → Aplikasi → %1$s → Baterai lalu pilih \'Tidak dibatasi\'. Beberapa aplikasi mungkin tidak mengirim notifikasi dari ruang.</string>
     <string name="settings_faq_q9">Aplikasi macet atau tertutup</string>
     <string name="settings_faq_a9">Ketuk ⋯ di samping ruang → \"Paksa berhenti\" lalu buka lagi, atau coba \"Hapus cache\". Jika terus terjadi, beri tahu kami melalui Setelan → \"Kirim log error\".</string>
     <string name="settings_faq_q10">Bagaimana jika saya mengupdate aplikasi asli?</string>
@@ -55,11 +55,13 @@
     <string name="settings_faq_q11">Bagaimana jika saya meng-uninstal aplikasi asli?</string>
     <string name="settings_faq_a11">Ruang tidak dapat dibuka tanpa aplikasi asli. Setelah aplikasi itu diinstal ulang, Anda dapat membuka ruang lagi, tetapi agar data ruang tetap aman, sebaiknya jangan uninstal aplikasi asli.</string>
     <string name="settings_faq_q12">Kapan iklan muncul?</string>
-    <string name="settings_faq_a12">Iklan layar penuh muncul satu kali setiap kali Anda membuka ruang, dan ruang akan terbuka setelah Anda menutup iklan. Jika tidak ada iklan yang siap atau Anda sedang offline, ruang terbuka tanpa iklan. Beberapa layar juga memiliki iklan banner kecil di bagian bawah.</string>
+    <string name="settings_faq_a12">Kadang iklan layar penuh muncul saat Anda membuka ruang, dan ruang terbuka setelah iklan ditutup. Tidak ada iklan pada hari pertama (atau 5 kali pertama membuka), saat ruang punya notifikasi baru, atau saat Anda membuka ruang yang sama lagi dalam 5 menit. Jarak antar-iklan minimal 3 menit, maksimal 15 kali sehari. Beberapa layar memiliki iklan banner kecil di bagian bawah.</string>
     <string name="settings_faq_q13">Bisakah saya menggunakannya tanpa iklan?</string>
-    <string name="settings_faq_a13">Ketuk \"Tonton iklan, bebas iklan 10 menit\" di layar beranda atau setelan, lalu tonton iklan sampai selesai. Selama 10 menit berikutnya, tidak ada iklan saat Anda membuka ruang. Iklan banner di bagian bawah layar tetap muncul.</string>
+    <string name="settings_faq_a13">Tonton satu iklan sampai selesai dan tidak ada iklan saat membuka ruang selama 1 jam. Tonton yang kedua pada hari yang sama dan Anda bebas iklan sampai tengah malam. Pilihan ini ada di bawah daftar ruang di beranda (jika ada 2 ruang atau lebih) dan di setelan. Iklan banner di bagian bawah layar tetap muncul.</string>
     <string name="settings_faq_q14">Di mana data saya disimpan?</string>
     <string name="settings_faq_a14">Semua data disimpan di penyimpanan terlindungi milik %1$s di perangkat ini. Data akan dihapus saat Anda menghapus ruang atau meng-uninstal %1$s, dan tidak dicadangkan.</string>
+    <string name="settings_faq_q15">Apakah ruang benar-benar terpisah?</string>
+    <string name="settings_faq_a15">Info masuk dan data aplikasi disimpan terpisah untuk setiap ruang. Namun bagi ponsel, semua ruang adalah bagian dari satu aplikasi %1$s, sehingga penyimpanan bersama seperti foto dan unduhan, papan klip, serta info perangkat dipakai bersama antar-ruang dan dengan aplikasi aslinya. Jika Anda butuh pemisahan penuh, seperti saat berbagi ponsel dengan orang lain, gunakan \'Tambahkan pengguna\' di setelan ponsel.</string>
 
     <!-- New space -->
     <string name="add_progress">Membuat ruang… (%1$d/%2$d)</string>
@@ -106,7 +108,7 @@
     <string name="welcome_feature_data_body">Login dan data di aplikasi asli dan di ruang Anda yang lain tetap utuh.</string>
     <string name="welcome_feature_local_title">Hanya disimpan di perangkat ini</string>
     <string name="welcome_feature_local_body_personal">Tanpa pendaftaran, iklan, atau analitik. Tidak ada yang dikirim keluar dari perangkat Anda.</string>
-    <string name="welcome_feature_local_body">Tanpa pendaftaran atau analitik. Data di ruang Anda tidak pernah dikirim keluar dari perangkat Anda.</string>
+    <string name="welcome_feature_local_body">Tanpa daftar dan tanpa analitik. Kami tidak pernah mengumpulkan chat, foto, atau info masuk di ruang Anda.</string>
     <string name="welcome_notes_title">Yang perlu diketahui sebelum mulai</string>
     <string name="welcome_note_installed_only">Hanya aplikasi yang sudah terinstal di ponsel Anda yang bisa dimasukkan ke ruang. Tidak ada yang diunduh.</string>
     <string name="welcome_note_terms">Persyaratan layanan aplikasi yang Anda gunakan di ruang tetap berlaku.</string>

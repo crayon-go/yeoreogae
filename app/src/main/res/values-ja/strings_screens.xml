@@ -39,15 +39,15 @@
     <string name="settings_faq_q3">スペースの見分けがつきにくい</string>
     <string name="settings_faq_a3">スペースの横の ⋯ をタップし、「名前と色を編集」で「仕事」や「プライベート」のように名前と色を付けましょう。写真をアイコンにすることもできます。</string>
     <string name="settings_faq_q4">ほかの人に開けられないようにロックできますか？</string>
-    <string name="settings_faq_a4">スペースの横の ⋯ →「ロックをオン」をタップすると、開くたびに指紋または画面ロックで確認するようになります。使用中に画面をオフにしたり、30秒以上ほかの画面に移ったりすると、再びロックされます。端末に画面ロックが設定されていること、Android 10 以降であることが必要です。</string>
+    <string name="settings_faq_a4">スペースの横の ⋯ →「ロックをオン」をタップすると、そのスペースを開く・削除する・初期状態に戻すときに指紋または画面ロックで確認します。使用中に画面をオフにしたり、30秒以上ほかの画面に移ったりすると再びロックされ、ロック画面の通知には内容の代わりに「新しい通知があります」だけが表示されます。端末に画面ロックが設定されていること、Android 10 以降であることが必要です。</string>
     <string name="settings_faq_q5">ホーム画面からスペースを開きたい</string>
     <string name="settings_faq_a5">スペースの横の ⋯ →「ホームに追加」をタップすると、ショートカットが追加されます。アイコン左下の数字で、どのスペースかがわかります。</string>
     <string name="settings_faq_q6">ログインできない</string>
-    <string name="settings_faq_a6">Kakao や Google のログインなど、別のアプリを経由するログインはスペースでは失敗することがあります。電話番号やメールアドレスでログインしてみてください。</string>
+    <string name="settings_faq_a6">カカオアカウントでのログインはスペースでも使えます。Google ログインなど、別のアプリを経由する一部のログインはスペースで失敗することがあります。その場合は電話番号またはメールアドレスでログインしてみてください。</string>
     <string name="settings_faq_q7">スペースで使えないアプリはありますか？</string>
     <string name="settings_faq_a7">銀行、投資、決済、フードデリバリー、フリマなどのアプリには、セキュリティのためにクローン環境での動作を自らブロックするものがあります。「セキュリティ上の脅威を検出しました」のようなメッセージが出て終了する場合、そのアプリはスペースでは使えません。YouTube など Google アカウントが必要な Google アプリも、スペースでは開けないことがあります。</string>
     <string name="settings_faq_q8">通知が届かない</string>
-    <string name="settings_faq_a8">スペースの横の ⋯ をタップし、通知がオンになっているか確認してください。一部のアプリは、スペースではプッシュ通知を受け取れないことがあります。</string>
+    <string name="settings_faq_a8">スペースの横の ⋯ で通知がオンになっているか確認してください。メッセンジャーなどプッシュ通知を使うアプリの多くは、スペースでも通知が届きます。届きにくい場合は、端末の設定 → アプリ → %1$s → バッテリーを「制限なし」にしてください。一部のアプリはスペースで通知が届かないことがあります。</string>
     <string name="settings_faq_q9">アプリが固まる・終了する</string>
     <string name="settings_faq_a9">スペースの横の ⋯ →「強制停止」をしてから開き直すか、「キャッシュを削除」をお試しください。それでも続く場合は、設定 →「エラーログを送信」でお知らせください。</string>
     <string name="settings_faq_q10">元のアプリをアップデートしたら？</string>
@@ -55,11 +55,13 @@
     <string name="settings_faq_q11">元のアプリをアンインストールしたら？</string>
     <string name="settings_faq_a11">元のアプリがないとスペースは開けません。再インストールすればまた開けますが、スペースのデータを守るため、元のアプリはアンインストールしないことをおすすめします。</string>
     <string name="settings_faq_q12">広告はいつ表示されますか？</string>
-    <string name="settings_faq_a12">スペースを開くたびに全画面広告が1回表示され、広告を閉じるとスペースが開きます。広告の準備ができていないときやオフラインのときは、広告なしで開きます。一部の画面では、下部に小さなバナー広告も表示されます。</string>
+    <string name="settings_faq_a12">スペースを開くときにときどき全画面広告が表示され、閉じるとスペースが開きます。使い始めの1日間（または最初の5回）、新しい通知があるスペースを開くとき、同じスペースを5分以内に開き直すときは広告が出ません。広告の間隔は3分以上あけ、1日15回までです。一部の画面の下部には小さなバナー広告があります。</string>
     <string name="settings_faq_q13">広告なしで使えますか？</string>
-    <string name="settings_faq_a13">ホーム画面または設定画面で「広告を見て10分間広告なし」をタップし、広告を最後まで見てください。その後10分間は、スペースを開くときに広告が表示されません。画面下部のバナー広告は引き続き表示されます。</string>
+    <string name="settings_faq_a13">広告を最後まで見ると、1時間スペースを開くときに広告が表示されません。その日2回目に見ると、深夜0時まで広告なしで使えます。スペースが2つ以上あるとホームの下部に、設定にもあります。画面下部のバナー広告は引き続き表示されます。</string>
     <string name="settings_faq_q14">データはどこに保存されますか？</string>
     <string name="settings_faq_a14">すべてこの端末の%1$s専用の保護されたストレージに保存されます。スペースを削除するか%1$sをアンインストールすると削除され、バックアップはされません。</string>
+    <string name="settings_faq_q15">スペース同士は完全に分かれていますか？</string>
+    <string name="settings_faq_a15">ログイン情報とアプリのデータはスペースごとに別々に保存されます。ただし端末から見るとすべてのスペースが「%1$s」アプリ1つなので、写真・ダウンロードなどの共有ストレージ、クリップボード、端末情報はスペース同士、そして元のアプリと共有されます。ほかの人と端末を分けて使うように完全に分けたい場合は、端末の設定の「ユーザーを追加」を使ってください。</string>
 
     <!-- New space -->
     <string name="add_progress">スペースを作成中…（%1$d/%2$d）</string>
@@ -106,7 +108,7 @@
     <string name="welcome_feature_data_body">元のアプリやほかのスペースのログイン情報とデータには影響しません。</string>
     <string name="welcome_feature_local_title">この端末にだけ保存</string>
     <string name="welcome_feature_local_body_personal">会員登録、広告、分析はありません。端末の外には何も送信されません。</string>
-    <string name="welcome_feature_local_body">会員登録や分析はありません。スペースのデータが端末の外に送信されることはありません。</string>
+    <string name="welcome_feature_local_body">会員登録・分析なし。スペース内のトーク・写真・ログイン情報を運営者が収集することはありません。</string>
     <string name="welcome_notes_title">はじめる前に知っておきたいこと</string>
     <string name="welcome_note_installed_only">スペースに追加できるのは、端末にインストール済みのアプリだけです。新たにダウンロードすることはありません。</string>
     <string name="welcome_note_terms">スペースで使うアプリの利用規約は、引き続き適用されます。</string>

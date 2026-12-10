@@ -39,15 +39,15 @@
     <string name="settings_faq_q3">Alanlarımı birbirinden ayırt etmek zor</string>
     <string name="settings_faq_a3">Bir alanın yanındaki ⋯ simgesine dokun ve \'Adı ve rengi düzenle\' ile ona \'İş\' veya \'Kişisel\' gibi bir ad ve renk ver. Simgesi olarak bir fotoğraf da kullanabilirsin.</string>
     <string name="settings_faq_q4">Başkaları açamasın diye bir alanı kilitleyebilir miyim?</string>
-    <string name="settings_faq_a4">Bir alanın yanındaki ⋯ → \'Kilidi etkinleştir\' seçeneğine dokun; her açtığında parmak izin veya ekran kilidinle doğrulaman gerekir. Kullanırken ekranı kapatırsan veya 30 saniyeden uzun süre ayrılırsan yeniden kilitlenir. Telefonunda ekran kilidi olmalı ve Android 10 veya üzeri gerekir.</string>
+    <string name="settings_faq_a4">Bir alanın yanındaki ⋯ → \'Kilidi etkinleştir\' seçeneğine dokun; o alanı her açtığında, sildiğinde veya sıfırladığında parmak izin ya da ekran kilidinle doğrulaman gerekir. Ekranı kapatırsan veya 30 saniyeden uzun süre ayrılırsan yeniden kilitlenir; kilit ekranında bildirimleri içerik yerine yalnızca \'Yeni bildirim var\' gösterir. Telefonunda ekran kilidi olmalı ve Android 10 veya üzeri gerekir.</string>
     <string name="settings_faq_q5">Bir alanı ana ekranımdan açmak istiyorum</string>
     <string name="settings_faq_a5">Kısayol eklemek için bir alanın yanındaki ⋯ → \'Ana ekrana ekle\' seçeneğine dokun. Simgenin sol altındaki numara hangi alan olduğunu gösterir.</string>
     <string name="settings_faq_q6">Oturum açamıyorum</string>
-    <string name="settings_faq_a6">Kakao veya Google ile oturum açma gibi başka bir uygulama üzerinden yapılan girişler bir alanda başarısız olabilir. Bunun yerine telefon numaran veya e-postanla oturum açmayı dene.</string>
+    <string name="settings_faq_a6">Kakao hesabıyla giriş alanlarda çalışır. Google ile giriş gibi başka bir uygulama üzerinden yapılan bazı girişler alanda başarısız olabilir. Böyle olursa telefon numaran veya e-postanla giriş yapmayı dene.</string>
     <string name="settings_faq_q7">Bir alanda çalışmayan uygulamalar var mı?</string>
     <string name="settings_faq_a7">Bazı bankacılık, yatırım, ödeme, yemek siparişi ve ikinci el pazar yeri uygulamaları, güvenlik nedeniyle klonlanmış ortamlarda çalışmayı engeller. Bir uygulama \'Güvenlik tehdidi algılandı\' gibi bir mesaj gösterip kapanıyorsa bir alanda kullanılamaz. YouTube gibi Google hesabı gerektiren Google uygulamaları da bir alanda açılmayabilir.</string>
     <string name="settings_faq_q8">Bildirim almıyorum</string>
-    <string name="settings_faq_a8">Alanın yanındaki ⋯ simgesine dokun ve bildirimlerin açık olduğunu kontrol et. Bazı uygulamalar bir alanda anlık bildirim alamayabilir.</string>
+    <string name="settings_faq_a8">Alanın yanındaki ⋯ menüsünden bildirimlerin açık olduğunu kontrol et. Mesajlaşma uygulamaları gibi anlık bildirim kullanan uygulamaların çoğu alandan da bildirim gönderir. Bildirimler düzgün gelmiyorsa telefon Ayarlar → Uygulamalar → %1$s → Pil bölümünden \'Kısıtlamasız\'ı seç. Bazı uygulamalar alandan bildirim göndermeyebilir.</string>
     <string name="settings_faq_q9">Bir uygulama donuyor veya kapanıyor</string>
     <string name="settings_faq_a9">Alanın yanındaki ⋯ → \'Durmaya zorla\' seçeneğine dokunup yeniden aç veya \'Önbelleği temizle\' seçeneğini dene. Sorun devam ederse Ayarlar → \'Hata kaydını gönder\' ile bize bildir.</string>
     <string name="settings_faq_q10">Orijinal uygulamayı güncellersem ne olur?</string>
@@ -55,11 +55,13 @@
     <string name="settings_faq_q11">Orijinal uygulamayı kaldırırsam ne olur?</string>
     <string name="settings_faq_a11">Alanlar orijinal uygulama olmadan açılamaz. Yeniden yüklediğinde alanlarını tekrar açabilirsin, ancak alan verilerini güvende tutmak için orijinal uygulamayı kaldırmaman en iyisidir.</string>
     <string name="settings_faq_q12">Reklamlar ne zaman gösterilir?</string>
-    <string name="settings_faq_a12">Bir alanı her açtığında bir kez tam ekran reklam gösterilir ve reklamı kapattığında alan açılır. Hazır reklam yoksa veya çevrimdışıysan alan reklamsız açılır. Bazı ekranların altında küçük bir banner reklam da bulunur.</string>
+    <string name="settings_faq_a12">Bir alanı açtığında bazen tam ekran reklam çıkar; reklamı kapatınca alan açılır. İlk gününde (veya ilk 5 açılışta), alanda yeni bildirim olduğunda ya da aynı alanı 5 dakika içinde yeniden açtığında reklam çıkmaz. Reklamlar arasında en az 3 dakika olur ve günde en fazla 15 kez gösterilir. Bazı ekranların altında küçük bir banner reklam vardır.</string>
     <string name="settings_faq_q13">Reklamsız kullanabilir miyim?</string>
-    <string name="settings_faq_a13">Ana sayfada veya ayarlar ekranında \'Reklam izle, 10 dk reklamsız kullan\' seçeneğine dokun ve reklamı sonuna kadar izle. Sonraki 10 dakika boyunca bir alanı açtığında reklam gösterilmez. Ekranın altındaki banner reklamlar yine görünür.</string>
+    <string name="settings_faq_a13">Bir reklamı sonuna kadar izle, 1 saat boyunca alanları açarken reklam çıkmaz. Aynı gün ikincisini izlersen gece yarısına kadar reklamsız kullanırsın. Bunu ana sayfada alanlarının altında (2 veya daha fazla alan varsa) ve ayarlarda bulabilirsin. Ekranın altındaki banner reklamlar yine görünür.</string>
     <string name="settings_faq_q14">Verilerim nerede saklanıyor?</string>
     <string name="settings_faq_a14">Her şey, %1$s uygulamasının bu cihazdaki korumalı depolamasında tutulur. Bir alanı sildiğinde veya %1$s uygulamasını kaldırdığında silinir ve yedeklenmez.</string>
+    <string name="settings_faq_q15">Alanlar birbirinden tamamen ayrı mı?</string>
+    <string name="settings_faq_a15">Giriş bilgileri ve uygulama verileri her alan için ayrı saklanır. Ancak telefon açısından tüm alanlar tek bir %1$s uygulamasıdır; bu yüzden fotoğraflar ve indirilenler gibi ortak depolama, pano ve cihaz bilgileri alanlar arasında ve orijinal uygulamayla paylaşılır. Telefonu başka biriyle paylaşır gibi tam ayrım istiyorsan telefon ayarlarındaki \'Kullanıcı ekle\'yi kullan.</string>
 
     <!-- New space -->
     <string name="add_progress">Alanlar oluşturuluyor… (%1$d/%2$d)</string>
@@ -112,7 +114,7 @@
     <string name="welcome_feature_data_body">Orijinal uygulamadaki ve diğer alanlarındaki oturumlar ve veriler olduğu gibi kalır.</string>
     <string name="welcome_feature_local_title">Yalnızca bu cihazda saklanır</string>
     <string name="welcome_feature_local_body_personal">Kayıt, reklam veya analiz yok. Cihazından hiçbir şey gönderilmez.</string>
-    <string name="welcome_feature_local_body">Kayıt veya analiz yok. Alanlarındaki veriler asla cihazından gönderilmez.</string>
+    <string name="welcome_feature_local_body">Üyelik yok, analiz yok. Alanlarındaki sohbetleri, fotoğrafları ve giriş bilgilerini asla toplamayız.</string>
     <string name="welcome_notes_title">Başlamadan önce bilmen gerekenler</string>
     <string name="welcome_note_installed_only">Bir alana yalnızca telefonunda zaten yüklü olan uygulamalar eklenebilir. Yeni bir şey indirilmez.</string>
     <string name="welcome_note_terms">Bir alanda kullandığın uygulamaların hizmet şartları geçerli olmaya devam eder.</string>

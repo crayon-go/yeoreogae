@@ -41,9 +41,9 @@
 
 ■ 무료로 써요
 · 공간은 개수 제한 없이 무료로 만들 수 있어요.
-· 공간을 열 때 광고가 한 번 나오고, 광고를 닫으면 바로 공간이 열려요.
+· 공간을 열 때 가끔 광고가 나오고, 닫으면 바로 열려요. 처음 하루와 새 알림이 온 공간, 방금 연 공간은 광고 없이 열려요.
 · 몇몇 화면 아래에는 작은 배너 광고가 있어요.
-· 광고를 한 번 끝까지 보면 10분 동안 공간을 광고 없이 열 수 있어요.
+· 광고를 한 번 끝까지 보면 1시간, 그날 두 번째부터는 밤 12시까지 광고 없이 열 수 있어요.
 
 ■ 개인정보와 데이터
 · 회원가입과 이용 통계 기능이 없고, 운영자는 개인정보를 수집하지 않아요. 광고는 Google AdMob 이 보여 주며 광고 ID 등을 수집해요(개인정보처리방침 참고).
@@ -52,7 +52,7 @@
 
 ■ 알아 두세요
 · 여러개는 이미 설치된 앱만 사용하며, 앱을 내려받거나 설치하지 않아요.
-· 일부 앱은 공간에서 완벽하게 작동하지 않을 수 있어요. 다른 앱을 거치는 로그인, 푸시 알림, 파일 공유 등 일부 기능이 제한될 수 있어요.
+· 일부 앱은 공간에서 완벽하게 작동하지 않을 수 있어요. 다른 앱을 거치는 로그인, 파일 공유 등 일부 기능이 제한될 수 있어요.
 · 보안 환경을 요구하는 앱(금융·인증 앱 등)은 공간에서 열 수 없어요.
 · 공간에서 쓰는 각 앱의 이용약관은 그대로 적용되며, 여러개는 해당 앱 운영자와 제휴 관계가 없어요.
 ```
@@ -70,8 +70,8 @@
   - 전면 `…/9669615531`: 앱 안에서 공간을 열 때(홈, ⋯ 메뉴, 링크 열기)
   - 앱 오프닝 `…/2118428578`: 홈 화면 바로가기로 공간을 열 때(앱을 켜는 순간이라 전면 광고 금지 → 앱 오프닝)
   - 배너 `…/1345557905` 홈 하단, `…/8181274041` 설정 하단, `…/6746717539` 새 공간 하단, `…/8045542671` 도움말·문서(가이드, 약관 등) 하단. 화면 아래 고정, 홈에서 여러 개 고르는 중에는 숨김
-  - 보상형 `…/4893920673` (AdMob 리워드 설정은 30 '분 광고 없이'로 만들었지만 코드는 이 값을 쓰지 않음): 홈 목록 위·설정 '광고' 의 "광고 보고 10분 동안 광고 없이". 끝까지 보면 10분 동안 공간 열기 광고(전면·앱 오프닝) 쉼, 배너는 그대로. 기기에 저장(`AdFree.pausedUntil`)
-- 간격 없음: 여러개에서 공간을 열 때마다 전면(운영자 결정 2026-12-07, AdMob 은 동작마다 전면을 권하지 않음 → 광고 제한 경고가 오면 간격을 다시 검토). 보상형 10분(처음 30분 → 10분). 광고가 3초 안에 준비되지 않으면 광고 없이 연다.
+  - 보상형 `…/4893920673` (AdMob 리워드 설정 값은 코드에서 안 씀): 홈 공간 목록 아래(공간 2개 이상)·설정 '광고'. 끝까지 보면 1시간, 그날 두 번째부터 자정까지 공간 열기 광고(전면·앱 오프닝) 쉼(최대 24시간), 배너는 그대로 (`AdFree.kt`)
+- 간격 (2026-12-10, `ads/AdPacing.kt`): 설치 후 24시간 또는 처음 5번 열기는 광고 없음 · 새 알림이 있는 공간 없음 · 같은 공간 5분 안 재열기 없음 · 전면·앱 오프닝 공통 3분 간격 · 하루 15번. 잠근 공간은 본인 확인 뒤 광고. 광고가 3초 안에 준비되지 않으면 광고 없이 연다.
 - 관리자·심사용 코드(설정 맨 아래 '코드 입력', 원문 `.secrets/review_code.txt`)를 넣은 기기는 광고 없음. 개인용 빌드는 광고 없음.
 - 내 기기에서 실제 광고를 보거나 누르지 않는다(무효 트래픽). 시험은 debug 빌드(테스트 ID).
 - app-ads.txt: `https://crayon-go.github.io/app-ads.txt` (app_2 와 같은 게시자 ID라 이미 게시됨). Play 스토어 등록정보의 웹사이트를 `https://crayon-go.github.io` 로 둔다.
@@ -174,9 +174,9 @@ Multi Apps runs apps installed on your phone separately in "spaces". Each space 
 
 ■ Free to use
 · Create as many spaces as you like, for free.
-· An ad is shown once when you open a space; close the ad and the space opens right away.
+· An ad sometimes appears when you open a space; close it and the space opens right away. No ads on your first day, for spaces with new notifications, or for a space you just opened.
 · Some screens have a small banner ad at the bottom.
-· Watch one ad to the end and you can open spaces without ads for 10 minutes.
+· Watch one ad to the end to go ad-free for 1 hour, or until midnight from your second one that day.
 
 ■ Privacy and data
 · There is no sign-up or usage statistics feature, and the operator does not collect personal information. Ads are shown by Google AdMob, which collects the advertising ID and other data (see the Privacy Policy).
@@ -185,7 +185,7 @@ Multi Apps runs apps installed on your phone separately in "spaces". Each space 
 
 ■ Good to know
 · Multi Apps only uses apps that are already installed; it does not download or install apps.
-· Some apps may not work perfectly in a space. Some features, such as sign-in through another app, push notifications, and file sharing, may be limited.
+· Some apps may not work perfectly in a space. Some features, such as sign-in through another app and file sharing, may be limited.
 · Apps that require a secure environment (banking and authentication apps, etc.) cannot be opened in a space.
 · The terms of service of each app you use in a space still apply, and Multi Apps is not affiliated with the operators of those apps.
 ```

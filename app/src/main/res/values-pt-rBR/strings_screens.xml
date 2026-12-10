@@ -39,15 +39,15 @@
     <string name="settings_faq_q3">Está difícil diferenciar meus espaços</string>
     <string name="settings_faq_a3">Toque em ⋯ ao lado de um espaço e use \"Editar nome e cor\" para dar um nome e uma cor, como \"Trabalho\" ou \"Pessoal\". Você também pode usar uma foto como ícone.</string>
     <string name="settings_faq_q4">Posso bloquear um espaço para que outras pessoas não abram?</string>
-    <string name="settings_faq_a4">Toque em ⋯ ao lado de um espaço → \"Ativar bloqueio\" e você vai confirmar com sua impressão digital ou bloqueio de tela sempre que abrir o espaço. Ele é bloqueado de novo se você desligar a tela ou sair por mais de 30 segundos durante o uso. Seu celular precisa ter um bloqueio de tela, e é necessário o Android 10 ou mais recente.</string>
+    <string name="settings_faq_a4">Toque em ⋯ ao lado de um espaço → \'Ativar bloqueio\' e você vai confirmar com sua impressão digital ou bloqueio de tela sempre que abrir, excluir ou redefinir esse espaço. Ele é bloqueado de novo se você desligar a tela ou sair por mais de 30 segundos, e na tela de bloqueio as notificações mostram só \'Você tem uma nova notificação\' em vez do conteúdo. Seu celular precisa ter um bloqueio de tela, e é necessário o Android 10 ou mais recente.</string>
     <string name="settings_faq_q5">Quero abrir um espaço pela tela inicial</string>
     <string name="settings_faq_a5">Toque em ⋯ ao lado de um espaço → \"Tela inicial\" para adicionar um atalho. O número no canto inferior esquerdo do ícone mostra qual espaço é.</string>
     <string name="settings_faq_q6">Não consigo fazer login</string>
-    <string name="settings_faq_a6">Logins feitos por outro app, como Kakao ou Google, podem falhar em um espaço. Tente fazer login com seu número de telefone ou e-mail.</string>
+    <string name="settings_faq_a6">O login com conta Kakao funciona nos espaços. Alguns logins que passam por outro app, como o do Google, podem falhar em um espaço. Nesse caso, tente entrar com seu número de telefone ou e-mail.</string>
     <string name="settings_faq_q7">Há apps que não funcionam em um espaço?</string>
     <string name="settings_faq_a7">Alguns apps de banco, investimentos, pagamentos, delivery e compra e venda de usados bloqueiam a execução em ambientes clonados por segurança. Se um app mostrar uma mensagem como \"Ameaça de segurança detectada\" e fechar, ele não pode ser usado em um espaço. Apps do Google que exigem uma Conta do Google, como o YouTube, também podem não abrir em um espaço.</string>
     <string name="settings_faq_q8">Não estou recebendo notificações</string>
-    <string name="settings_faq_a8">Toque em ⋯ ao lado do espaço e confira se as notificações estão ativadas. Alguns apps podem não receber notificações push em um espaço.</string>
+    <string name="settings_faq_a8">Confira no menu ⋯ do espaço se as notificações estão ativadas. A maioria dos apps que usam notificações push, como mensageiros, também avisa a partir de um espaço. Se elas não chegarem direito, vá em Configurações do celular → Apps → %1$s → Bateria e escolha \'Sem restrições\'. Alguns apps podem não enviar notificações a partir de um espaço.</string>
     <string name="settings_faq_q9">Um app trava ou fecha</string>
     <string name="settings_faq_a9">Toque em ⋯ ao lado do espaço → \"Forçar parada\" e abra de novo, ou tente \"Limpar cache\". Se continuar acontecendo, avise a gente em Configurações → \"Enviar registro de erros\".</string>
     <string name="settings_faq_q10">E se eu atualizar o app original?</string>
@@ -55,11 +55,13 @@
     <string name="settings_faq_q11">E se eu desinstalar o app original?</string>
     <string name="settings_faq_a11">Os espaços não abrem sem o app original. Se você reinstalar o app, poderá abrir seus espaços de novo, mas para manter os dados dos espaços seguros, é melhor não desinstalar o app original.</string>
     <string name="settings_faq_q12">Quando os anúncios aparecem?</string>
-    <string name="settings_faq_a12">Um anúncio em tela cheia aparece uma vez sempre que você abre um espaço, e o espaço abre quando você fecha o anúncio. Se não houver anúncio pronto ou você estiver off-line, o espaço abre sem anúncio. Algumas telas também têm um pequeno banner na parte de baixo.</string>
+    <string name="settings_faq_a12">Às vezes aparece um anúncio em tela cheia quando você abre um espaço, e o espaço abre quando você fecha o anúncio. Não aparecem anúncios no seu primeiro dia (ou nas 5 primeiras aberturas), quando o espaço tem notificações novas ou quando você reabre o mesmo espaço em até 5 minutos. Os anúncios têm pelo menos 3 minutos de intervalo e aparecem no máximo 15 vezes por dia. Algumas telas têm um pequeno banner na parte de baixo.</string>
     <string name="settings_faq_q13">Posso usar sem anúncios?</string>
-    <string name="settings_faq_a13">Toque em \"Veja um anúncio: 10 min sem anúncios\" na tela principal do app ou em Configurações e assista ao anúncio até o fim. Nos próximos 10 minutos, nenhum anúncio aparece quando você abre um espaço. Os banners na parte de baixo da tela continuam aparecendo.</string>
+    <string name="settings_faq_a13">Assista a um anúncio até o fim e nenhum anúncio aparece ao abrir espaços por 1 hora. Assista a um segundo no mesmo dia e fique sem anúncios até a meia-noite. A opção fica abaixo dos seus espaços na tela principal (com 2 ou mais espaços) e em Configurações. Os banners na parte de baixo da tela continuam aparecendo.</string>
     <string name="settings_faq_q14">Onde meus dados ficam armazenados?</string>
     <string name="settings_faq_a14">Tudo fica no armazenamento protegido do %1$s neste dispositivo. Os dados são apagados quando você exclui um espaço ou desinstala o %1$s, e não entram em backup.</string>
+    <string name="settings_faq_q15">Os espaços são totalmente separados?</string>
+    <string name="settings_faq_a15">As informações de login e os dados dos apps ficam guardados separadamente em cada espaço. Mas, para o celular, todos os espaços fazem parte do app %1$s, então o armazenamento compartilhado (fotos, downloads), a área de transferência e as informações do dispositivo são compartilhados entre os espaços e com o app original. Se você precisa de separação total, como ao dividir o celular com outra pessoa, use \'Adicionar usuário\' nas configurações do celular.</string>
 
     <!-- New space -->
     <string name="add_progress">Criando espaços… (%1$d/%2$d)</string>
@@ -118,7 +120,7 @@
     <string name="welcome_feature_data_body">Os logins e dados do app original e dos seus outros espaços ficam intactos.</string>
     <string name="welcome_feature_local_title">Armazenado só neste dispositivo</string>
     <string name="welcome_feature_local_body_personal">Sem cadastro, anúncios ou estatísticas. Nada sai do seu dispositivo.</string>
-    <string name="welcome_feature_local_body">Sem cadastro ou estatísticas. Os dados dos seus espaços nunca saem do seu dispositivo.</string>
+    <string name="welcome_feature_local_body">Sem cadastro e sem análises. Nunca coletamos as conversas, fotos ou dados de login dos seus espaços.</string>
     <string name="welcome_notes_title">Bom saber antes de começar</string>
     <string name="welcome_note_installed_only">Só apps já instalados no seu celular podem ir para um espaço. Nada novo é baixado.</string>
     <string name="welcome_note_terms">Os termos de serviço dos apps que você usa em um espaço continuam valendo.</string>

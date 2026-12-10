@@ -39,15 +39,15 @@
     <string name="settings_faq_q3">很難分辨我的空間</string>
     <string name="settings_faq_a3">輕觸空間旁的 ⋯，在「編輯名稱和顏色」中設定名稱和顏色，例如「工作」或「個人」。也可以用相片作為圖示。</string>
     <string name="settings_faq_q4">可以鎖定空間，不讓別人開啟嗎？</string>
-    <string name="settings_faq_a4">輕觸空間旁的 ⋯ →「開啟鎖定」，之後每次開啟都需要用指紋或螢幕鎖定驗證。使用中關閉螢幕或離開超過 30 秒，就會再次鎖定。手機必須設定螢幕鎖定，且需要 Android 10 以上版本。</string>
+    <string name="settings_faq_a4">輕觸空間旁的 ⋯ →「開啟鎖定」，之後開啟、刪除或重設該空間時，都需要用指紋或螢幕鎖定驗證。使用中關閉螢幕或離開超過 30 秒就會再次鎖定，鎖定畫面上的通知也只會顯示「有新通知」而不顯示內容。手機必須設定螢幕鎖定，且需要 Android 10 以上版本。</string>
     <string name="settings_faq_q5">我想從主畫面開啟空間</string>
     <string name="settings_faq_a5">輕觸空間旁的 ⋯ →「加到主畫面」即可新增捷徑。圖示左下角的數字代表是哪個空間。</string>
     <string name="settings_faq_q6">無法登入</string>
-    <string name="settings_faq_a6">透過其他應用程式登入的方式 (例如 Kakao 或 Google 登入) 在空間中可能會失敗。請改用手機號碼或電子郵件登入。</string>
+    <string name="settings_faq_a6">在空間中也能用 Kakao 帳號登入。部分需透過其他應用程式的登入方式 (例如 Google 登入) 可能會在空間中失敗，這時請改用電話號碼或電子郵件登入。</string>
     <string name="settings_faq_q7">有在空間中無法使用的應用程式嗎？</string>
     <string name="settings_faq_a7">部分銀行、投資、支付、外送和二手交易應用程式基於安全考量，會阻止自己在分身環境中執行。如果應用程式顯示「偵測到安全威脅」之類的訊息後關閉，就無法在空間中使用。需要 Google 帳戶的 Google 應用程式 (例如 YouTube) 也可能無法在空間中開啟。</string>
     <string name="settings_faq_q8">收不到通知</string>
-    <string name="settings_faq_a8">輕觸空間旁的 ⋯，確認通知已開啟。部分應用程式在空間中可能收不到推播通知。</string>
+    <string name="settings_faq_a8">請在空間旁的 ⋯ 確認通知已開啟。大多數使用推播通知的應用程式 (例如通訊軟體) 在空間中也會收到通知。若通知不穩定，請到手機設定 → 應用程式 → %1$s → 電池，改為「不受限制」。部分應用程式在空間中可能收不到通知。</string>
     <string name="settings_faq_q9">應用程式沒有回應或關閉</string>
     <string name="settings_faq_a9">輕觸空間旁的 ⋯ →「強制停止」後再重新開啟，或試試「清除快取」。如果問題持續發生，請透過「設定」→「傳送錯誤記錄」告訴我們。</string>
     <string name="settings_faq_q10">更新原始應用程式後會怎樣？</string>
@@ -55,11 +55,13 @@
     <string name="settings_faq_q11">解除安裝原始應用程式後會怎樣？</string>
     <string name="settings_faq_a11">沒有原始應用程式就無法開啟空間。重新安裝後即可再次開啟，但為了保護空間資料，建議不要解除安裝原始應用程式。</string>
     <string name="settings_faq_q12">什麼時候會出現廣告？</string>
-    <string name="settings_faq_a12">每次開啟空間時會顯示一次全螢幕廣告，關閉廣告後就會開啟空間。如果廣告尚未準備好或沒有網路，空間會直接開啟。部分畫面底部也有小型橫幅廣告。</string>
+    <string name="settings_faq_a12">開啟空間時偶爾會出現全螢幕廣告，關閉廣告後空間就會開啟。使用的第一天 (或前 5 次)、開啟有新通知的空間，或 5 分鐘內再次開啟同一個空間時，都不會出現廣告。廣告之間至少間隔 3 分鐘，每天最多 15 次。部分畫面底部有小型橫幅廣告。</string>
     <string name="settings_faq_q13">可以免廣告使用嗎？</string>
-    <string name="settings_faq_a13">在主畫面或設定畫面輕觸「看一則廣告，10 分鐘免廣告」並看完廣告。接下來 10 分鐘內開啟空間時不會顯示廣告，但畫面底部的橫幅廣告仍會顯示。</string>
+    <string name="settings_faq_a13">看完一則廣告後，1 小時內開啟空間都不會出現廣告。當天看第二次，就能免廣告到午夜 12 點。空間有 2 個以上時可在主畫面下方找到，設定中也有。畫面底部的橫幅廣告仍會顯示。</string>
     <string name="settings_faq_q14">我的資料儲存在哪裡？</string>
     <string name="settings_faq_a14">所有資料都存放在這部裝置上 %1$s 專屬的受保護儲存空間。刪除空間或解除安裝 %1$s 時，資料就會一併刪除，且不會備份。</string>
+    <string name="settings_faq_q15">空間之間是完全分開的嗎？</string>
+    <string name="settings_faq_a15">登入資訊和應用程式資料會依空間分開保存。不過對手機來說，所有空間都屬於同一個「%1$s」應用程式，因此相片、下載等共用儲存空間、剪貼簿和裝置資訊，會在空間之間以及與原本的應用程式共用。如果需要像與他人共用手機那樣完全分開，請使用手機設定中的「新增使用者」。</string>
 
     <!-- New space -->
     <string name="add_progress">正在建立空間… (%1$d/%2$d)</string>
@@ -106,7 +108,7 @@
     <string name="welcome_feature_data_body">原始應用程式和其他空間的登入資訊與資料都不受影響。</string>
     <string name="welcome_feature_local_title">只儲存在這部裝置上</string>
     <string name="welcome_feature_local_body_personal">不需註冊，沒有廣告和分析。任何資料都不會傳出裝置。</string>
-    <string name="welcome_feature_local_body">不需註冊，沒有分析功能。空間內的資料絕不會傳出裝置。</string>
+    <string name="welcome_feature_local_body">免註冊、無數據分析。我們不會收集空間內的聊天、相片或登入資訊。</string>
     <string name="welcome_notes_title">開始前須知</string>
     <string name="welcome_note_installed_only">只有手機上已安裝的應用程式才能放進空間，不會另外下載任何應用程式。</string>
     <string name="welcome_note_terms">在空間中使用的應用程式，其服務條款仍然適用。</string>

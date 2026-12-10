@@ -185,7 +185,9 @@ private val faqs = listOf(
     R.string.settings_faq_q12 to R.string.settings_faq_a12,
     R.string.settings_faq_q13 to R.string.settings_faq_a13,
     R.string.settings_faq_q14 to R.string.settings_faq_a14,
+    R.string.settings_faq_q15 to R.string.settings_faq_a15,
 )
+private val adFaqs = setOf(R.string.settings_faq_q12, R.string.settings_faq_q13)
 
 @Composable
 fun GuideScreen(onBack: () -> Unit) {
@@ -198,7 +200,8 @@ fun GuideScreen(onBack: () -> Unit) {
             modifier = Modifier.padding(horizontal = 26.dp, vertical = 4.dp),
         )
         Section(null, Modifier.padding(top = 10.dp)) {
-            faqs.forEachIndexed { i, (q, a) ->
+            // 개인용 판에는 광고가 없어 광고 질문은 뺀다
+            faqs.filter { !BuildConfig.PERSONAL_BUILD || it.first !in adFaqs }.forEachIndexed { i, (q, a) ->
                 if (i > 0) SectionDivider()
                 Column(Modifier.fillMaxWidth().clickable { open = if (open == i) -1 else i }.padding(18.dp)) {
                     Row(verticalAlignment = Alignment.CenterVertically) {

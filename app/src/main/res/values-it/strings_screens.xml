@@ -39,15 +39,15 @@
     <string name="settings_faq_q3">Faccio fatica a distinguere i miei spazi</string>
     <string name="settings_faq_a3">Tocca ⋯ accanto a uno spazio e usa \'Modifica nome e colore\' per dargli un nome e un colore, come \'Lavoro\' o \'Personale\'. Puoi anche usare una foto come icona.</string>
     <string name="settings_faq_q4">Posso bloccare uno spazio in modo che altri non lo aprano?</string>
-    <string name="settings_faq_a4">Tocca ⋯ accanto a uno spazio → \'Attiva blocco\': ogni volta che lo apri dovrai confermare con l\'impronta o il blocco schermo. Si blocca di nuovo se spegni lo schermo o esci per più di 30 secondi mentre lo usi. Il telefono deve avere un blocco schermo ed è richiesto Android 10 o versioni successive.</string>
+    <string name="settings_faq_a4">Tocca ⋯ accanto a uno spazio → \'Attiva blocco\': dovrai confermare con l\'impronta o il blocco schermo ogni volta che apri, elimini o ripristini quello spazio. Si blocca di nuovo se spegni lo schermo o esci per più di 30 secondi, e nella schermata di blocco le sue notifiche mostrano solo \'Nuova notifica\' invece del contenuto. Il telefono deve avere un blocco schermo ed è richiesto Android 10 o versioni successive.</string>
     <string name="settings_faq_q5">Voglio aprire uno spazio dalla schermata Home</string>
     <string name="settings_faq_a5">Tocca ⋯ accanto a uno spazio → \'Aggiungi a Home\' per aggiungere una scorciatoia. Il numero in basso a sinistra dell\'icona indica di quale spazio si tratta.</string>
     <string name="settings_faq_q6">Non riesco ad accedere</string>
-    <string name="settings_faq_a6">Gli accessi che passano da un\'altra app, come Kakao o Google, potrebbero non riuscire in uno spazio. Prova invece ad accedere con il numero di telefono o l\'email.</string>
+    <string name="settings_faq_a6">L\'accesso con un account Kakao funziona negli spazi. Alcuni accessi che passano da un\'altra app, come quello con Google, possono non riuscire in uno spazio. In quel caso prova ad accedere con il numero di telefono o l\'email.</string>
     <string name="settings_faq_q7">Ci sono app che non funzionano in uno spazio?</string>
     <string name="settings_faq_a7">Per motivi di sicurezza, alcune app di banca, investimenti, pagamenti, consegne e compravendita dell\'usato si bloccano negli ambienti clonati. Se un\'app mostra un messaggio come \'Rilevata minaccia alla sicurezza\' e si chiude, non può essere usata in uno spazio. Anche le app Google che richiedono un Account Google, come YouTube, potrebbero non aprirsi in uno spazio.</string>
     <string name="settings_faq_q8">Non ricevo le notifiche</string>
-    <string name="settings_faq_a8">Tocca ⋯ accanto allo spazio e controlla che le notifiche siano attive. Alcune app potrebbero non ricevere notifiche push in uno spazio.</string>
+    <string name="settings_faq_a8">Controlla nel menu ⋯ dello spazio che le notifiche siano attive. La maggior parte delle app che usano le notifiche push, come quelle di messaggistica, ti avvisa anche da uno spazio. Se non arrivano bene, vai in Impostazioni → App → %1$s → Batteria e scegli \'Senza restrizioni\'. Alcune app potrebbero non inviare notifiche da uno spazio.</string>
     <string name="settings_faq_q9">Un\'app si blocca o si chiude</string>
     <string name="settings_faq_a9">Tocca ⋯ accanto allo spazio → \'Forza interruzione\' e riaprilo, oppure prova \'Svuota cache\'. Se succede ancora, avvisaci da Impostazioni → \'Invia log degli errori\'.</string>
     <string name="settings_faq_q10">Cosa succede se aggiorno l\'app originale?</string>
@@ -55,11 +55,13 @@
     <string name="settings_faq_q11">Cosa succede se disinstallo l\'app originale?</string>
     <string name="settings_faq_a11">Gli spazi non si possono aprire senza l\'app originale. Reinstallandola potrai riaprirli, ma per proteggere i dati degli spazi è meglio non disinstallare l\'app originale.</string>
     <string name="settings_faq_q12">Quando compaiono gli annunci?</string>
-    <string name="settings_faq_a12">Ogni volta che apri uno spazio viene mostrato un annuncio a schermo intero, e lo spazio si apre quando chiudi l\'annuncio. Se nessun annuncio è pronto o sei offline, lo spazio si apre senza. Alcune schermate hanno anche un piccolo banner pubblicitario in basso.</string>
+    <string name="settings_faq_a12">A volte, quando apri uno spazio, compare un annuncio a schermo intero e lo spazio si apre quando lo chiudi. Nessun annuncio il primo giorno (o le prime 5 aperture), quando lo spazio ha nuove notifiche o quando riapri lo stesso spazio entro 5 minuti. Tra un annuncio e l\'altro passano almeno 3 minuti, al massimo 15 al giorno. Alcune schermate hanno un piccolo banner in basso.</string>
     <string name="settings_faq_q13">Posso usarla senza pubblicità?</string>
-    <string name="settings_faq_a13">Tocca \'Guarda un annuncio, 10 min senza pubblicità\' nella schermata Home o nelle impostazioni e guarda l\'annuncio fino alla fine. Per i 10 minuti successivi non vedrai annunci quando apri uno spazio. I banner in fondo allo schermo restano visibili.</string>
+    <string name="settings_faq_a13">Guarda un annuncio fino alla fine e per 1 ora non vedrai annunci quando apri gli spazi. Guardane un secondo nello stesso giorno e resti senza annunci fino a mezzanotte. Lo trovi sotto i tuoi spazi nella schermata Home (con 2 o più spazi) e nelle impostazioni. I banner in fondo allo schermo restano visibili.</string>
     <string name="settings_faq_q14">Dove sono archiviati i miei dati?</string>
     <string name="settings_faq_a14">Tutto viene conservato nella memoria protetta di %1$s su questo dispositivo. Viene eliminato quando elimini uno spazio o disinstalli %1$s, e non viene incluso nei backup.</string>
+    <string name="settings_faq_q15">Gli spazi sono completamente separati?</string>
+    <string name="settings_faq_a15">Le informazioni di accesso e i dati delle app sono conservati separatamente per ogni spazio. Per il telefono, però, tutti gli spazi fanno parte dell\'unica app %1$s: lo spazio di archiviazione condiviso (foto, download), gli appunti e le informazioni del dispositivo sono quindi condivisi tra gli spazi e con l\'app originale. Se ti serve una separazione completa, come quando condividi il telefono con un\'altra persona, usa \'Aggiungi utente\' nelle impostazioni del telefono.</string>
 
     <!-- New space -->
     <string name="add_progress">Creazione degli spazi… (%1$d/%2$d)</string>
@@ -118,7 +120,7 @@
     <string name="welcome_feature_data_body">Accessi e dati dell\'app originale e degli altri spazi restano intatti.</string>
     <string name="welcome_feature_local_title">Salvato solo su questo dispositivo</string>
     <string name="welcome_feature_local_body_personal">Nessuna registrazione, pubblicità o analisi. Nulla esce dal tuo dispositivo.</string>
-    <string name="welcome_feature_local_body">Nessuna registrazione o analisi. I dati dei tuoi spazi non escono mai dal dispositivo.</string>
+    <string name="welcome_feature_local_body">Nessuna registrazione né statistiche. Non raccogliamo mai chat, foto o dati di accesso dei tuoi spazi.</string>
     <string name="welcome_notes_title">Da sapere prima di iniziare</string>
     <string name="welcome_note_installed_only">In uno spazio puoi mettere solo app già installate sul telefono. Non viene scaricato nulla di nuovo.</string>
     <string name="welcome_note_terms">I termini di servizio delle app che usi in uno spazio restano validi.</string>

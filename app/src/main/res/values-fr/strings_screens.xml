@@ -39,15 +39,15 @@
     <string name="settings_faq_q3">J\'ai du mal à distinguer mes espaces</string>
     <string name="settings_faq_a3">Touchez ⋯ à côté d\'un espace, puis « Modifier le nom et la couleur » pour lui donner un nom et une couleur, comme « Travail » ou « Personnel ». Vous pouvez aussi utiliser une photo comme icône.</string>
     <string name="settings_faq_q4">Puis-je verrouiller un espace pour que personne d\'autre ne puisse l\'ouvrir ?</string>
-    <string name="settings_faq_a4">Touchez ⋯ à côté d\'un espace → « Activer le verrouillage » : vous devrez confirmer avec votre empreinte digitale ou le verrouillage de l\'écran à chaque ouverture. L\'espace se verrouille à nouveau si vous éteignez l\'écran ou le quittez plus de 30 secondes pendant son utilisation. Votre téléphone doit avoir un verrouillage de l\'écran et Android 10 ou version ultérieure.</string>
+    <string name="settings_faq_a4">Touchez ⋯ à côté d\'un espace → « Activer le verrouillage » : vous devrez confirmer avec votre empreinte digitale ou le verrouillage de l\'écran pour ouvrir, supprimer ou réinitialiser cet espace. Il se verrouille à nouveau si vous éteignez l\'écran ou le quittez plus de 30 secondes, et sur l\'écran de verrouillage ses notifications n\'affichent que « Nouvelle notification » au lieu de leur contenu. Votre téléphone doit avoir un verrouillage de l\'écran et Android 10 ou version ultérieure.</string>
     <string name="settings_faq_q5">Je veux ouvrir un espace depuis l\'écran d\'accueil</string>
     <string name="settings_faq_a5">Touchez ⋯ à côté d\'un espace → « Ajouter à l\'accueil » pour ajouter un raccourci. Le numéro en bas à gauche de l\'icône indique de quel espace il s\'agit.</string>
     <string name="settings_faq_q6">Je n\'arrive pas à me connecter</string>
-    <string name="settings_faq_a6">Les connexions qui passent par une autre application, comme Kakao ou Google, peuvent échouer dans un espace. Essayez plutôt de vous connecter avec votre numéro de téléphone ou votre adresse e-mail.</string>
+    <string name="settings_faq_a6">La connexion avec un compte Kakao fonctionne dans les espaces. Certaines connexions qui passent par une autre application, comme Google, peuvent échouer dans un espace. Dans ce cas, connectez-vous avec votre numéro de téléphone ou votre adresse e-mail.</string>
     <string name="settings_faq_q7">Certaines applications ne fonctionnent-elles pas dans un espace ?</string>
     <string name="settings_faq_a7">Certaines applications de banque, d\'investissement, de paiement, de livraison et de vente entre particuliers bloquent leur exécution dans des environnements clonés pour des raisons de sécurité. Si une application affiche un message comme « Menace de sécurité détectée » puis se ferme, elle ne peut pas être utilisée dans un espace. Les applications Google qui nécessitent un compte Google, comme YouTube, peuvent aussi ne pas s\'ouvrir dans un espace.</string>
     <string name="settings_faq_q8">Je ne reçois pas de notifications</string>
-    <string name="settings_faq_a8">Touchez ⋯ à côté de l\'espace et vérifiez que les notifications sont activées. Certaines applications peuvent ne pas recevoir de notifications push dans un espace.</string>
+    <string name="settings_faq_a8">Vérifiez dans le menu ⋯ de l\'espace que les notifications sont activées. La plupart des applications qui utilisent les notifications push, comme les messageries, vous préviennent aussi depuis un espace. Si elles arrivent mal, ouvrez Paramètres → Applications → %1$s → Batterie et choisissez « Non restreinte ». Certaines applications peuvent ne pas envoyer de notifications depuis un espace.</string>
     <string name="settings_faq_q9">Une application se bloque ou se ferme</string>
     <string name="settings_faq_a9">Touchez ⋯ à côté de l\'espace → « Forcer l\'arrêt », puis rouvrez-le, ou essayez « Vider le cache ». Si le problème persiste, signalez-le-nous via Paramètres → « Envoyer le journal d\'erreurs ».</string>
     <string name="settings_faq_q10">Que se passe-t-il si je mets à jour l\'application d\'origine ?</string>
@@ -55,11 +55,13 @@
     <string name="settings_faq_q11">Que se passe-t-il si je désinstalle l\'application d\'origine ?</string>
     <string name="settings_faq_a11">Les espaces ne peuvent pas s\'ouvrir sans l\'application d\'origine. La réinstaller vous permet de les rouvrir, mais pour protéger les données de vos espaces, mieux vaut ne pas désinstaller l\'application d\'origine.</string>
     <string name="settings_faq_q12">Quand les publicités s\'affichent-elles ?</string>
-    <string name="settings_faq_a12">Une publicité plein écran s\'affiche une fois à chaque ouverture d\'un espace, et l\'espace s\'ouvre dès que vous la fermez. Si aucune publicité n\'est prête ou si vous êtes hors connexion, l\'espace s\'ouvre sans publicité. Certains écrans affichent aussi une petite bannière publicitaire en bas.</string>
+    <string name="settings_faq_a12">Une publicité plein écran s\'affiche parfois à l\'ouverture d\'un espace, qui s\'ouvre quand vous la fermez. Aucune publicité pendant votre premier jour (ou vos 5 premières ouvertures), quand l\'espace a de nouvelles notifications ou quand vous rouvrez le même espace dans les 5 minutes. Les publicités sont espacées d\'au moins 3 minutes, 15 par jour au maximum. Certains écrans ont une petite bannière en bas.</string>
     <string name="settings_faq_q13">Puis-je l\'utiliser sans publicité ?</string>
-    <string name="settings_faq_a13">Touchez « Une pub, puis 10 min sans pub » sur la page d\'accueil ou dans les paramètres, et regardez la publicité jusqu\'au bout. Pendant les 10 minutes suivantes, aucune publicité ne s\'affiche à l\'ouverture d\'un espace. Les bannières en bas de l\'écran restent affichées.</string>
+    <string name="settings_faq_a13">Regardez une publicité jusqu\'au bout et aucune publicité ne s\'affiche à l\'ouverture des espaces pendant 1 heure. Regardez-en une deuxième le même jour et vous êtes tranquille jusqu\'à minuit. L\'option se trouve sous vos espaces sur la page d\'accueil (à partir de 2 espaces) et dans les paramètres. Les bannières en bas de l\'écran restent affichées.</string>
     <string name="settings_faq_q14">Où mes données sont-elles stockées ?</string>
     <string name="settings_faq_a14">Tout est conservé dans le stockage protégé de %1$s sur cet appareil. Les données sont supprimées lorsque vous supprimez un espace ou désinstallez %1$s, et elles ne sont pas sauvegardées.</string>
+    <string name="settings_faq_q15">Les espaces sont-ils totalement séparés ?</string>
+    <string name="settings_faq_a15">Les informations de connexion et les données des applications sont conservées séparément pour chaque espace. Mais pour votre téléphone, tous les espaces font partie de la seule application %1$s : le stockage partagé (photos, téléchargements), le presse-papiers et les informations de l\'appareil sont donc partagés entre les espaces et avec l\'application d\'origine. Si vous avez besoin d\'une séparation totale, comme pour partager le téléphone avec quelqu\'un, utilisez « Ajouter un utilisateur » dans les paramètres du téléphone.</string>
 
     <!-- New space -->
     <string name="add_progress">Création des espaces… (%1$d/%2$d)</string>
@@ -118,7 +120,7 @@
     <string name="welcome_feature_data_body">Les connexions et données de l\'application d\'origine et de vos autres espaces restent intactes.</string>
     <string name="welcome_feature_local_title">Stocké uniquement sur cet appareil</string>
     <string name="welcome_feature_local_body_personal">Ni inscription, ni publicité, ni statistiques. Rien ne quitte votre appareil.</string>
-    <string name="welcome_feature_local_body">Ni inscription, ni statistiques. Les données de vos espaces ne quittent jamais votre appareil.</string>
+    <string name="welcome_feature_local_body">Sans inscription ni statistiques. Nous ne collectons jamais les discussions, photos ou identifiants de vos espaces.</string>
     <string name="welcome_notes_title">Bon à savoir avant de commencer</string>
     <string name="welcome_note_installed_only">Seules les applications déjà installées sur votre téléphone peuvent être placées dans un espace. Rien de nouveau n\'est téléchargé.</string>
     <string name="welcome_note_terms">Les conditions d\'utilisation des applications que vous utilisez dans un espace continuent de s\'appliquer.</string>

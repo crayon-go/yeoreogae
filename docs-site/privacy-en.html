@@ -11,7 +11,8 @@ The App has no account sign-up or usage statistics features, and the App does no
 2. Information stored only on the device
 • The list of spaces (space name, color, icon, package name of the original app, time last used)
 • Data created by the apps run inside each space (sign-in information, etc.)
-This information is stored only in the App&#x27;s private protected storage on this device and is deleted when you delete the space or uninstall the App. The operator cannot see this information.
+This information is stored only in the App&#x27;s private protected storage on this device and is deleted when you delete the space or uninstall the App. It is also excluded from cloud backup and transfer to a new device. The operator cannot see this information.
+Sign-in information and app data are kept separately for each space, but to your phone every space is part of the single Multi Apps app. Shared storage such as photos and downloads, the clipboard, and device information are therefore shared between spaces and with the original app.
 
 3. Advertising and behavioral information
 The App downloaded from Google Play shows Google AdMob ads when you open a space, at the bottom of App screens, and in rewarded ads that you choose to watch. AdMob, which is included in the App, directly collects the advertising ID, IP address and the approximate location estimated from it, device and app information, and ad interactions for ad delivery and measurement and for personalized ads, and sends them to Google LLC (USA). The operator does not separately receive or store this information.
@@ -19,12 +20,13 @@ For details, please see the Google Privacy Policy (https://policies.google.com/p
 Multi Apps ads are not shown in apps running inside a space, and AdMob does not see the screens or data of apps inside a space.
 
 4. Error logs
-When you tap &#x27;Send error log&#x27;, a file containing recent run logs is created on the device. This file leaves the device only when you share it with an app you choose yourself (email, messenger, etc.) or tap &#x27;Save to phone&#x27;. Logs received by the operator are used only to resolve the problem and are deleted once it is resolved.
+When you tap &#x27;Send error log&#x27;, a file containing recent run logs is created on the device. Values that look like email addresses, phone numbers or sign-in tokens are masked when the file is created. This file leaves the device only when you share it with an app you choose yourself (email, messenger, etc.) or tap &#x27;Save to phone&#x27;. Logs received by the operator are used only to resolve the problem and are deleted once it is resolved.
 
 5. Permissions
 • View installed apps: Used to show the list of apps you can add to a space; only launchable apps are queried.
 • Camera, microphone, location, contacts, etc.: When an app inside a space requests these, a permission dialog appears under the name &#x27;Multi Apps&#x27;. You decide whether to allow it, and Multi Apps itself does not collect information through these permissions.
-• Notifications: Used to show notifications from apps inside spaces.
+• Notifications: Used to show notifications from apps inside spaces. Notifications from locked spaces are shown without their content on the lock screen.
+• Receiving push notifications: Push notifications for apps inside spaces arrive addressed to Multi Apps through Google&#x27;s Firebase Cloud Messaging, and Multi Apps passes them on, on the device, directly to the app in the right space. Notification content is not logged or sent off the device.
 • Biometric authentication: When you open a locked space, it is verified with your phone&#x27;s fingerprint or face recognition or screen lock. Authentication is handled by the phone; Multi Apps receives only the verification result and does not receive biometric information.
 
 6. Apps inside spaces
@@ -33,4 +35,4 @@ Each app run in a space processes information according to that app&#x27;s own p
 7. Contact
 Privacy inquiries: mintchoco.biz@gmail.com (Operator: 민트초코맛꼬깔콘)
 
-Effective date: December 8, 2026</pre><p><a href="index.html">Multi Apps documents</a></p></body></html>
+Effective date: December 10, 2026</pre><p><a href="index.html">Multi Apps documents</a></p></body></html>
