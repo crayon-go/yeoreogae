@@ -61,6 +61,8 @@
     <string name="lock_fallback_label">this space</string>
     <string name="lock_prompt_title">Locked space</string>
     <string name="lock_prompt_subtitle">Confirm it\'s you to open %1$s</string>
+    <string name="lock_prompt_manage">Confirm it\'s you to change %1$s</string>
+    <string name="lock_notification_hidden">New notification (locked space)</string>
     <string name="lock_overlay_title">This space is locked</string>
     <string name="lock_overlay_desc">Verify with your fingerprint or screen lock to open it</string>
     <string name="lock_unlock">Unlock</string>

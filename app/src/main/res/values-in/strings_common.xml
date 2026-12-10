@@ -58,6 +58,8 @@
     <string name="lock_fallback_label">ruang ini</string>
     <string name="lock_prompt_title">Ruang terkunci</string>
     <string name="lock_prompt_subtitle">Konfirmasi bahwa ini Anda untuk membuka %1$s</string>
+    <string name="lock_prompt_manage">Konfirmasi bahwa ini kamu untuk mengubah %1$s</string>
+    <string name="lock_notification_hidden">Notifikasi baru (ruang terkunci)</string>
     <string name="lock_overlay_title">Ruang ini terkunci</string>
     <string name="lock_overlay_desc">Verifikasi dengan sidik jari atau kunci layar untuk membukanya</string>
     <string name="lock_unlock">Buka kunci</string>

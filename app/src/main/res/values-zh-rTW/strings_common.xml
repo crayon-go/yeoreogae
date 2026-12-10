@@ -58,6 +58,8 @@
     <string name="lock_fallback_label">這個空間</string>
     <string name="lock_prompt_title">已鎖定的空間</string>
     <string name="lock_prompt_subtitle">請驗證身分以開啟%1$s</string>
+    <string name="lock_prompt_manage">要變更%1$s，請先驗證身分</string>
+    <string name="lock_notification_hidden">有新通知（已鎖定的空間）</string>
     <string name="lock_overlay_title">這個空間已鎖定</string>
     <string name="lock_overlay_desc">使用指紋或螢幕鎖定驗證後即可開啟</string>
     <string name="lock_unlock">解鎖</string>

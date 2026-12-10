@@ -13,7 +13,7 @@ import top.niunaijun.blackbox.utils.FileUtils;
 /**
  * [여러개 추가] 메인 프로세스가 쓰는 files/space_meta.json 을 읽어
  * 엔진(:black 프로세스)이 공간 이름·알림 끄기 설정을 알 수 있게 한다.
- * 형식: { "<userId>": { "name": "피클 1", "muted": false } }
+ * 형식: { "<userId>": { "name": "피클 1", "muted": false, "locked": true, "lockedText": "새 알림이 있어요 (잠긴 공간)" } }
  */
 public final class SpaceMeta {
     public static final String EXTRA_USER_ID = "kr.yeoreogae.extra.USER_ID";
@@ -22,10 +22,15 @@ public final class SpaceMeta {
     public static final class Entry {
         public final String name;
         public final boolean muted;
+        /** 잠근 공간: 잠금 화면에 알림 내용을 보이지 않는다 */
+        public final boolean locked;
+        public final String lockedText;
 
-        Entry(String name, boolean muted) {
+        Entry(String name, boolean muted, boolean locked, String lockedText) {
             this.name = name;
             this.muted = muted;
+            this.locked = locked;
+            this.lockedText = lockedText;
         }
     }
 
@@ -51,7 +56,8 @@ public final class SpaceMeta {
                     while (keys.hasNext()) {
                         String k = keys.next();
                         JSONObject o = root.getJSONObject(k);
-                        map.put(Integer.parseInt(k), new Entry(o.optString("name", null), o.optBoolean("muted", false)));
+                        map.put(Integer.parseInt(k), new Entry(o.optString("name", null), o.optBoolean("muted", false),
+                                o.optBoolean("locked", false), o.optString("lockedText", null)));
                     }
                 }
                 sCache = map;

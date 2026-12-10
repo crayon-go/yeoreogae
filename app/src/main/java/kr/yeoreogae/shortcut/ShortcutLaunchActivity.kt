@@ -37,6 +37,13 @@ class ShortcutLaunchActivity : Activity() {
             finish()
             overridePendingTransition(0, 0)
         }
+        // 잠근 공간은 본인 확인 먼저 (취소하면 아무것도 열지 않음), 그다음 광고
+        kr.yeoreogae.lock.LockGate.confirmOpen(this, space, cancel = {
+            finish(); overridePendingTransition(0, 0)
+        }) { afterLock(space.id, go) }
+    }
+
+    private fun afterLock(spaceId: Long, go: () -> Unit) {
         if (!Ads.active) { go(); return }
 
         // 광고를 받는 동안(최대 몇 초) 보이는 화면
@@ -46,7 +53,7 @@ class ShortcutLaunchActivity : Activity() {
                 FrameLayout.LayoutParams.WRAP_CONTENT, FrameLayout.LayoutParams.WRAP_CONTENT, Gravity.CENTER,
             ))
         })
-        Ads.beforeShortcutOpen(this, space.id) { go() }
+        Ads.beforeShortcutOpen(this, spaceId) { go() }
     }
 
     companion object {

@@ -67,6 +67,8 @@
     <string name="lock_fallback_label">это пространство</string>
     <string name="lock_prompt_title">Заблокированное пространство</string>
     <string name="lock_prompt_subtitle">Подтвердите, что это вы, чтобы открыть %1$s</string>
+    <string name="lock_prompt_manage">Подтвердите, что это вы, чтобы изменить %1$s</string>
+    <string name="lock_notification_hidden">Новое уведомление (пространство заблокировано)</string>
     <string name="lock_overlay_title">Это пространство заблокировано</string>
     <string name="lock_overlay_desc">Чтобы открыть его, используйте отпечаток пальца или блокировку экрана</string>
     <string name="lock_unlock">Разблокировать</string>

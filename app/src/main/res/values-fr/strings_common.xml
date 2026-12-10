@@ -64,6 +64,8 @@
     <string name="lock_fallback_label">cet espace</string>
     <string name="lock_prompt_title">Espace verrouillé</string>
     <string name="lock_prompt_subtitle">Confirmez votre identité pour ouvrir %1$s</string>
+    <string name="lock_prompt_manage">Confirmez votre identité pour modifier %1$s</string>
+    <string name="lock_notification_hidden">Nouvelle notification (espace verrouillé)</string>
     <string name="lock_overlay_title">Cet espace est verrouillé</string>
     <string name="lock_overlay_desc">Utilisez votre empreinte digitale ou le verrouillage de l\'écran pour l\'ouvrir</string>
     <string name="lock_unlock">Déverrouiller</string>

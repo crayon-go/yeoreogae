@@ -61,6 +61,8 @@
     <string name="lock_fallback_label">bu alan</string>
     <string name="lock_prompt_title">Kilitli alan</string>
     <string name="lock_prompt_subtitle">Açmak için kimliğini doğrula: %1$s</string>
+    <string name="lock_prompt_manage">%1$s alanını değiştirmek için kimliğini doğrula</string>
+    <string name="lock_notification_hidden">Yeni bildirim (kilitli alan)</string>
     <string name="lock_overlay_title">Bu alan kilitli</string>
     <string name="lock_overlay_desc">Açmak için parmak izin veya ekran kilidinle doğrula</string>
     <string name="lock_unlock">Kilidi aç</string>

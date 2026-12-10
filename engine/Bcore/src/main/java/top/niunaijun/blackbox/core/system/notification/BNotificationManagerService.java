@@ -210,11 +210,30 @@ public class BNotificationManagerService extends IBNotificationManagerService.St
                 notificationOContext._set_mGroupKey(blackGroupId);
             }
         }
+        // [여러개 추가] 잠근 공간: 잠금 화면에서는 보낸 사람·내용 대신 '새 알림이 있어요'만
+        if (meta != null && meta.locked) hideOnLockScreen(notification, meta);
         NotificationRecord notificationRecord = getNotificationRecord(processByPid.getPackageName(), userId);
         synchronized (notificationRecord.mIds) {
             notificationRecord.mIds.add(notificationId);
         }
         mRealNotificationManager.notify(notificationId, notification);
+    }
+
+    private static void hideOnLockScreen(Notification n, SpaceMeta.Entry meta) {
+        try {
+            n.visibility = Notification.VISIBILITY_PRIVATE;
+            Notification.Builder b = BuildCompat.isOreo()
+                    ? new Notification.Builder(BlackBoxCore.getContext(), n.getChannelId())
+                    : new Notification.Builder(BlackBoxCore.getContext());
+            if (n.getSmallIcon() != null) b.setSmallIcon(n.getSmallIcon());
+            else b.setSmallIcon(BlackBoxCore.getContext().getApplicationInfo().icon);
+            if (meta.name != null) b.setContentTitle(meta.name);
+            if (meta.lockedText != null) b.setContentText(meta.lockedText);
+            b.setColor(n.color);
+            n.publicVersion = b.build();
+        } catch (Throwable ignored) {
+            n.visibility = Notification.VISIBILITY_SECRET;
+        }
     }
 
     @Override

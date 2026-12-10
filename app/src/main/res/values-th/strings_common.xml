@@ -58,6 +58,8 @@
     <string name="lock_fallback_label">พื้นที่นี้</string>
     <string name="lock_prompt_title">พื้นที่ที่ล็อกไว้</string>
     <string name="lock_prompt_subtitle">ยืนยันตัวตนเพื่อเปิด %1$s</string>
+    <string name="lock_prompt_manage">ยืนยันตัวตนเพื่อเปลี่ยน %1$s</string>
+    <string name="lock_notification_hidden">มีการแจ้งเตือนใหม่ (พื้นที่ที่ล็อกไว้)</string>
     <string name="lock_overlay_title">พื้นที่นี้ล็อกอยู่</string>
     <string name="lock_overlay_desc">ยืนยันด้วยลายนิ้วมือหรือการล็อกหน้าจอเพื่อเปิด</string>
     <string name="lock_unlock">ปลดล็อก</string>

@@ -64,6 +64,8 @@
     <string name="lock_fallback_label">questo spazio</string>
     <string name="lock_prompt_title">Spazio bloccato</string>
     <string name="lock_prompt_subtitle">Conferma la tua identità per aprire %1$s</string>
+    <string name="lock_prompt_manage">Conferma la tua identità per modificare %1$s</string>
+    <string name="lock_notification_hidden">Nuova notifica (spazio bloccato)</string>
     <string name="lock_overlay_title">Questo spazio è bloccato</string>
     <string name="lock_overlay_desc">Verifica con l\'impronta o il blocco schermo per aprirlo</string>
     <string name="lock_unlock">Sblocca</string>

@@ -73,9 +73,13 @@ class SpaceLockGuard(private val host: Context, private val lockFile: File) : Ap
         }
 
         override fun onActivityResumed(a: Activity) {
-            if (!lockedNow()) { unlocked = true; wasLocked = false; hideAll(); return }
+            if (!lockedNow()) { unlocked = true; wasLocked = false; hideAll(); setRecents(a, true); return }
+            // 잠근 공간은 최근 앱 목록의 미리보기에 화면 내용이 남지 않게
+            setRecents(a, false)
             // 쓰는 도중에 '잠금 켜기'를 했으면 바로 잠근다
             if (!wasLocked) { wasLocked = true; relock() }
+            // 여러개 화면에서 방금 본인 확인을 하고 열었으면 다시 묻지 않는다 (LockGate)
+            if (!unlocked && SpaceLocks.granted(lockFile, key)) { unlocked = true; autoAsked = false; hideAll() }
             if (unlocked) return
             // 화면 잠금이 없어진 폰이면 확인할 방법이 없어 가두지 않는다
             if (!LockAuth.deviceSecure(host)) return
@@ -84,6 +88,10 @@ class SpaceLockGuard(private val host: Context, private val lockFile: File) : Ap
         }
 
         private fun relock() { unlocked = false; autoAsked = false }
+
+        private fun setRecents(a: Activity, enabled: Boolean) {
+            if (Build.VERSION.SDK_INT >= 33) runCatching { a.setRecentsScreenshotEnabled(enabled) }
+        }
 
         override fun onActivityDestroyed(a: Activity) { overlays.remove(a); barAppearance.remove(a) }
         override fun onActivityCreated(a: Activity, b: Bundle?) = Unit

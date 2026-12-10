@@ -273,7 +273,13 @@ fun HomeScreen(
             message = stringResource(R.string.home_bulk_delete_message),
             confirm = stringResource(R.string.home_delete),
             danger = true,
-            onConfirm = { confirmBulkDelete = false; vm.deleteSelected() },
+            onConfirm = {
+                confirmBulkDelete = false
+                // 고른 것 중 잠근 공간이 있으면 본인 확인 뒤 삭제
+                val chosen = spaces.filter { it.id in selected }
+                if (activity == null) vm.deleteSelected()
+                else kr.yeoreogae.lock.LockGate.confirmManage(activity, chosen) { vm.deleteSelected() }
+            },
             onDismiss = { confirmBulkDelete = false },
         )
     }

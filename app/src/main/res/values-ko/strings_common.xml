@@ -57,6 +57,8 @@
     <string name="lock_fallback_label">공간</string>
     <string name="lock_prompt_title">잠긴 공간</string>
     <string name="lock_prompt_subtitle">%1$s 공간을 열려면 확인해 주세요</string>
+    <string name="lock_prompt_manage">%1$s 공간을 바꾸려면 본인 확인이 필요해요</string>
+    <string name="lock_notification_hidden">새 알림이 있어요 (잠긴 공간)</string>
     <string name="lock_overlay_title">잠긴 공간이에요</string>
     <string name="lock_overlay_desc">지문이나 화면 잠금으로 확인하면 열려요</string>
     <string name="lock_unlock">잠금 풀기</string>

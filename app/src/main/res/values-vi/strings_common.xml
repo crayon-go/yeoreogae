@@ -58,6 +58,8 @@
     <string name="lock_fallback_label">không gian này</string>
     <string name="lock_prompt_title">Không gian đã khóa</string>
     <string name="lock_prompt_subtitle">Xác nhận đó là bạn để mở %1$s</string>
+    <string name="lock_prompt_manage">Xác nhận là bạn để thay đổi %1$s</string>
+    <string name="lock_notification_hidden">Có thông báo mới (không gian đã khóa)</string>
     <string name="lock_overlay_title">Không gian này đã bị khóa</string>
     <string name="lock_overlay_desc">Xác minh bằng vân tay hoặc khóa màn hình để mở</string>
     <string name="lock_unlock">Mở khóa</string>

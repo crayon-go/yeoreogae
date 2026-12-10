@@ -225,7 +225,7 @@ fun SpaceActionSheet(space: Space, vm: HomeViewModel, onDismiss: () -> Unit) {
             message = stringResource(R.string.home_reset_confirm_message, space.displayName),
             confirm = stringResource(R.string.home_reset_confirm),
             danger = true,
-            onConfirm = { dialog = null; close { vm.clearData(space) } },
+            onConfirm = { dialog = null; guardManage(activity, space) { close { vm.clearData(space) } } },
             onDismiss = { dialog = null },
         )
         SubDialog.Delete -> ConfirmDialog(
@@ -233,7 +233,7 @@ fun SpaceActionSheet(space: Space, vm: HomeViewModel, onDismiss: () -> Unit) {
             message = stringResource(R.string.home_delete_confirm_message, space.displayName),
             confirm = stringResource(R.string.home_delete),
             danger = true,
-            onConfirm = { dialog = null; close { vm.delete(space) } },
+            onConfirm = { dialog = null; guardManage(activity, space) { close { vm.delete(space) } } },
             onDismiss = { dialog = null },
         )
         null -> Unit
@@ -323,4 +323,9 @@ private fun SpaceInfoDialog(space: Space, vm: HomeViewModel, onDismiss: () -> Un
             InfoRow(stringResource(R.string.home_info_notifications), stringResource(if (space.notificationsEnabled) R.string.home_info_notifications_on else R.string.home_info_notifications_off))
         }
     }
+}
+
+/** 잠근 공간은 지우거나 되돌리기 전에 본인 확인 (lock/LockGate.kt) */
+private fun guardManage(activity: android.app.Activity?, space: Space, action: () -> Unit) {
+    if (activity == null) action() else kr.yeoreogae.lock.LockGate.confirmManage(activity, listOf(space), action)
 }

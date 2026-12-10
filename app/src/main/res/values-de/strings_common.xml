@@ -61,6 +61,8 @@
     <string name="lock_fallback_label">diesen Bereich</string>
     <string name="lock_prompt_title">Gesperrter Bereich</string>
     <string name="lock_prompt_subtitle">Bestätige deine Identität, um %1$s zu öffnen</string>
+    <string name="lock_prompt_manage">Bestätige, dass du es bist, um %1$s zu ändern</string>
+    <string name="lock_notification_hidden">Neue Benachrichtigung (gesperrter Bereich)</string>
     <string name="lock_overlay_title">Dieser Bereich ist gesperrt</string>
     <string name="lock_overlay_desc">Zum Öffnen mit Fingerabdruck oder Displaysperre bestätigen</string>
     <string name="lock_unlock">Entsperren</string>

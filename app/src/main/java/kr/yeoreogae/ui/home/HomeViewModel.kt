@@ -85,7 +85,11 @@ class HomeViewModel(app: Application) : AndroidViewModel(app) {
             }
         }
         val unread = (notificationCounts.value[space.id] ?: 0) > 0
-        if (activity == null) go() else kr.yeoreogae.ads.Ads.beforeOpen(activity, space.id, unread, go)
+        if (activity == null) { go(); return@launch }
+        // 잠근 공간은 본인 확인을 먼저 하고, 그다음 광고 → 열기
+        kr.yeoreogae.lock.LockGate.confirmOpen(activity, space) {
+            kr.yeoreogae.ads.Ads.beforeOpen(activity, space.id, unread, go)
+        }
     }
 
     fun duplicate(space: Space) = viewModelScope.launch {

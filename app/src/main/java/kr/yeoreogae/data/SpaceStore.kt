@@ -10,7 +10,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 
 /** 공간 목록을 앱 내부 저장소(JSON)에 보관한다. 메인 프로세스 전용. */
-class SpaceStore(context: Context) {
+class SpaceStore(private val context: Context) {
     private val file = AtomicFile(File(context.filesDir, "spaces.json"))
     private val _spaces = MutableStateFlow(load())
     val spaces: StateFlow<List<Space>> = _spaces.asStateFlow()
@@ -44,6 +44,11 @@ class SpaceStore(context: Context) {
             root.put(it.userId.toString(), org.json.JSONObject().apply {
                 put("name", it.displayName)
                 put("muted", !it.notificationsEnabled)
+                // 잠근 공간: 잠금 화면에는 내용 대신 이 문구 (BNotificationManagerService)
+                if (it.locked) {
+                    put("locked", true)
+                    put("lockedText", context.getString(kr.yeoreogae.R.string.lock_notification_hidden))
+                }
             })
         }
         val out = metaFile.startWrite()

@@ -58,6 +58,8 @@
     <string name="lock_fallback_label">このスペース</string>
     <string name="lock_prompt_title">ロック中のスペース</string>
     <string name="lock_prompt_subtitle">%1$sを開くには本人確認をしてください</string>
+    <string name="lock_prompt_manage">%1$sを変更するには本人確認が必要です</string>
+    <string name="lock_notification_hidden">新しい通知があります（ロック中のスペース）</string>
     <string name="lock_overlay_title">このスペースはロックされています</string>
     <string name="lock_overlay_desc">指紋または画面ロックで確認すると開きます</string>
     <string name="lock_unlock">ロック解除</string>
