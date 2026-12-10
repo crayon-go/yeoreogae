@@ -139,6 +139,7 @@
     <string name="storage_empty">Aún no hay espacios.</string>
     <plurals name="storage_total">
         <item quantity="one">%1$d espacio · %2$s en total</item>
+        <item quantity="many">%1$d espacios · %2$s en total</item>
         <item quantity="other">%1$d espacios · %2$s en total</item>
     </plurals>
     <string name="lock_section">Bloqueo</string>
@@ -179,13 +180,46 @@
     <string name="link_rules_remove">Eliminar %1$s</string>
     <plurals name="share_photos">
         <item quantity="one">%d foto</item>
+        <item quantity="many">%d fotos</item>
         <item quantity="other">%d fotos</item>
     </plurals>
     <plurals name="share_files">
         <item quantity="one">%d archivo</item>
+        <item quantity="many">%d archivos</item>
         <item quantity="other">%d archivos</item>
     </plurals>
     <string name="share_preparing">Preparando archivos…</string>
     <string name="share_too_big">Demasiado grande para compartir (máx. %1$s)</string>
     <string name="share_failed">No se pudo leer el archivo compartido</string>
+    <string name="backup_title">Copia de los ajustes de espacios</string>
+    <string name="backup_desc">Guarda nombres, colores e iconos en un archivo</string>
+    <string name="backup_note">Guarda el nombre, color, icono, notificaciones, bloqueo y reglas de enlaces de cada espacio en un archivo. No incluye datos de las apps, como sesiones o chats.</string>
+    <string name="backup_export">Guardar en un archivo</string>
+    <string name="backup_export_desc">Úsalo en un teléfono nuevo o tras reinstalar</string>
+    <string name="backup_import">Restaurar desde un archivo</string>
+    <string name="backup_import_desc">Sobrescribe los espacios con la misma app y número, y crea los que falten</string>
+    <string name="backup_saved">Copia guardada</string>
+    <string name="backup_save_failed">No se pudo guardar el archivo</string>
+    <string name="backup_invalid">Este no es un archivo de copia de ajustes de espacios</string>
+    <string name="backup_restore_title">¿Restaurar esta copia?</string>
+    <plurals name="backup_plan_update">
+        <item quantity="one">Se reemplazarán los ajustes de %d espacio.</item>
+        <item quantity="many">Se reemplazarán los ajustes de %d espacios.</item>
+        <item quantity="other">Se reemplazarán los ajustes de %d espacios.</item>
+    </plurals>
+    <plurals name="backup_plan_create">
+        <item quantity="one">Se creará %d espacio (empieza vacío).</item>
+        <item quantity="many">Se crearán %d espacios (empiezan vacíos).</item>
+        <item quantity="other">Se crearán %d espacios (empiezan vacíos).</item>
+    </plurals>
+    <plurals name="backup_plan_skip">
+        <item quantity="one">Se omitirá %d porque la app no está instalada.</item>
+        <item quantity="many">Se omitirán %d porque la app no está instalada.</item>
+        <item quantity="other">Se omitirán %d porque la app no está instalada.</item>
+    </plurals>
+    <string name="backup_plan_nothing">No hay nada que restaurar.</string>
+    <string name="backup_restore">Restaurar</string>
+    <string name="backup_restoring">Restaurando… (%1$d/%2$d)</string>
+    <string name="backup_restored">Copia restaurada</string>
+    <string name="backup_restore_partial">Restaurado solo en parte: %1$s</string>
 </resources>

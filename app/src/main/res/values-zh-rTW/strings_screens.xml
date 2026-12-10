@@ -174,4 +174,29 @@
     <string name="share_preparing">正在準備檔案…</string>
     <string name="share_too_big">一次最多只能分享 %1$s</string>
     <string name="share_failed">無法讀取分享的檔案</string>
+    <string name="backup_title">備份空間設定</string>
+    <string name="backup_desc">將名稱、顏色、圖示存成檔案並還原</string>
+    <string name="backup_note">將每個空間的名稱、顏色、圖示、通知、鎖定與連結規則存成一個檔案。不包含應用程式內的資料，例如登入狀態與聊天內容。</string>
+    <string name="backup_export">存成檔案</string>
+    <string name="backup_export_desc">可在新手機或重新安裝後使用</string>
+    <string name="backup_import">從檔案還原</string>
+    <string name="backup_import_desc">覆寫相同應用程式、相同編號的空間，沒有的則新建</string>
+    <string name="backup_saved">已儲存備份檔案</string>
+    <string name="backup_save_failed">無法儲存檔案</string>
+    <string name="backup_invalid">這不是空間設定備份檔案</string>
+    <string name="backup_restore_title">要還原這份備份嗎？</string>
+    <plurals name="backup_plan_update">
+        <item quantity="other">將 %d 個空間的設定改為備份內容。</item>
+    </plurals>
+    <plurals name="backup_plan_create">
+        <item quantity="other">將新建 %d 個空間（以空白狀態開始）。</item>
+    </plurals>
+    <plurals name="backup_plan_skip">
+        <item quantity="other">因未安裝應用程式，將略過 %d 個。</item>
+    </plurals>
+    <string name="backup_plan_nothing">沒有可還原的空間。</string>
+    <string name="backup_restore">還原</string>
+    <string name="backup_restoring">正在還原…（%1$d/%2$d）</string>
+    <string name="backup_restored">已還原備份</string>
+    <string name="backup_restore_partial">僅部分還原：%1$s</string>
 </resources>

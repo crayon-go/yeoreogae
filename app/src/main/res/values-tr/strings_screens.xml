@@ -182,4 +182,32 @@
     <string name="share_preparing">Dosyalar hazırlanıyor…</string>
     <string name="share_too_big">Bir kerede paylaşmak için çok büyük (en fazla %1$s)</string>
     <string name="share_failed">Paylaşılan dosya okunamadı</string>
+    <string name="backup_title">Alan ayarlarını yedekle</string>
+    <string name="backup_desc">Adları, renkleri ve simgeleri dosyaya kaydet</string>
+    <string name="backup_note">Her alanın adını, rengini, simgesini, bildirimlerini, kilidini ve bağlantı kurallarını tek dosyada saklar. Oturumlar ve sohbetler gibi uygulama içi veriler dahil değildir.</string>
+    <string name="backup_export">Dosyaya kaydet</string>
+    <string name="backup_export_desc">Yeni telefonda veya yeniden yüklemeden sonra kullanın</string>
+    <string name="backup_import">Dosyadan geri yükle</string>
+    <string name="backup_import_desc">Aynı uygulama ve numaradaki alanların üzerine yazar, eksikleri oluşturur</string>
+    <string name="backup_saved">Yedek kaydedildi</string>
+    <string name="backup_save_failed">Dosya kaydedilemedi</string>
+    <string name="backup_invalid">Bu bir alan ayarları yedek dosyası değil</string>
+    <string name="backup_restore_title">Bu yedek geri yüklensin mi?</string>
+    <plurals name="backup_plan_update">
+        <item quantity="one">%d alanın ayarları değiştirilecek.</item>
+        <item quantity="other">%d alanın ayarları değiştirilecek.</item>
+    </plurals>
+    <plurals name="backup_plan_create">
+        <item quantity="one">%d alan oluşturulacak (boş başlar).</item>
+        <item quantity="other">%d alan oluşturulacak (boş başlar).</item>
+    </plurals>
+    <plurals name="backup_plan_skip">
+        <item quantity="one">Uygulama yüklü olmadığından %d atlanacak.</item>
+        <item quantity="other">Uygulama yüklü olmadığından %d atlanacak.</item>
+    </plurals>
+    <string name="backup_plan_nothing">Geri yüklenecek bir şey yok.</string>
+    <string name="backup_restore">Geri yükle</string>
+    <string name="backup_restoring">Geri yükleniyor… (%1$d/%2$d)</string>
+    <string name="backup_restored">Yedek geri yüklendi</string>
+    <string name="backup_restore_partial">Yalnızca kısmen geri yüklendi: %1$s</string>
 </resources>

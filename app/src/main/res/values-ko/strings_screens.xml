@@ -173,4 +173,29 @@
     <string name="share_preparing">파일 준비 중…</string>
     <string name="share_too_big">한 번에 %1$s까지 보낼 수 있어요</string>
     <string name="share_failed">공유한 파일을 읽지 못했어요</string>
+    <string name="backup_title">공간 설정 백업</string>
+    <string name="backup_desc">이름·색·아이콘을 파일로 저장하고 되돌리기</string>
+    <string name="backup_note">공간마다 이름·색·아이콘·알림·잠금과 링크 규칙을 파일 하나로 저장해요. 공간 안 앱의 로그인·대화 같은 데이터는 담기지 않아요.</string>
+    <string name="backup_export">파일로 저장</string>
+    <string name="backup_export_desc">새 폰이나 다시 설치할 때 쓸 수 있어요</string>
+    <string name="backup_import">파일에서 되돌리기</string>
+    <string name="backup_import_desc">같은 앱·같은 번호 공간에 덮어쓰고, 없으면 새로 만들어요</string>
+    <string name="backup_saved">백업 파일을 저장했어요</string>
+    <string name="backup_save_failed">파일을 저장하지 못했어요</string>
+    <string name="backup_invalid">공간 설정 백업 파일이 아니에요</string>
+    <string name="backup_restore_title">백업을 되돌릴까요?</string>
+    <plurals name="backup_plan_update">
+        <item quantity="other">공간 %d개의 설정을 백업대로 바꿔요.</item>
+    </plurals>
+    <plurals name="backup_plan_create">
+        <item quantity="other">공간 %d개를 새로 만들어요 (빈 상태로 시작해요).</item>
+    </plurals>
+    <plurals name="backup_plan_skip">
+        <item quantity="other">앱이 설치돼 있지 않아 %d개는 건너뛰어요.</item>
+    </plurals>
+    <string name="backup_plan_nothing">되돌릴 공간이 없어요.</string>
+    <string name="backup_restore">되돌리기</string>
+    <string name="backup_restoring">되돌리는 중… (%1$d/%2$d)</string>
+    <string name="backup_restored">백업을 되돌렸어요</string>
+    <string name="backup_restore_partial">일부만 되돌렸어요: %1$s</string>
 </resources>

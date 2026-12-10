@@ -174,4 +174,29 @@
     <string name="share_preparing">ファイルを準備中…</string>
     <string name="share_too_big">一度に送れるのは%1$sまでです</string>
     <string name="share_failed">共有されたファイルを読み込めませんでした</string>
+    <string name="backup_title">スペース設定のバックアップ</string>
+    <string name="backup_desc">名前・色・アイコンをファイルに保存して復元</string>
+    <string name="backup_note">各スペースの名前・色・アイコン・通知・ロックとリンクのルールを1つのファイルに保存します。ログインやトークなどアプリ内のデータは含まれません。</string>
+    <string name="backup_export">ファイルに保存</string>
+    <string name="backup_export_desc">新しいスマホや再インストール時に使えます</string>
+    <string name="backup_import">ファイルから復元</string>
+    <string name="backup_import_desc">同じアプリ・同じ番号のスペースに上書きし、ないものは新しく作ります</string>
+    <string name="backup_saved">バックアップを保存しました</string>
+    <string name="backup_save_failed">ファイルを保存できませんでした</string>
+    <string name="backup_invalid">スペース設定のバックアップファイルではありません</string>
+    <string name="backup_restore_title">バックアップを復元しますか？</string>
+    <plurals name="backup_plan_update">
+        <item quantity="other">スペース%d個の設定をバックアップの内容に変えます。</item>
+    </plurals>
+    <plurals name="backup_plan_create">
+        <item quantity="other">スペースを%d個新しく作ります（空の状態から始まります）。</item>
+    </plurals>
+    <plurals name="backup_plan_skip">
+        <item quantity="other">アプリがインストールされていないため%d個はスキップします。</item>
+    </plurals>
+    <string name="backup_plan_nothing">復元するスペースがありません。</string>
+    <string name="backup_restore">復元</string>
+    <string name="backup_restoring">復元中…（%1$d/%2$d）</string>
+    <string name="backup_restored">バックアップを復元しました</string>
+    <string name="backup_restore_partial">一部のみ復元しました: %1$s</string>
 </resources>

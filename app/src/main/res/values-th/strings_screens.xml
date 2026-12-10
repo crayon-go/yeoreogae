@@ -174,4 +174,29 @@
     <string name="share_preparing">กำลังเตรียมไฟล์…</string>
     <string name="share_too_big">ไฟล์ใหญ่เกินไป (สูงสุด %1$s)</string>
     <string name="share_failed">อ่านไฟล์ที่แชร์ไม่ได้</string>
+    <string name="backup_title">สำรองการตั้งค่าพื้นที่</string>
+    <string name="backup_desc">บันทึกชื่อ สี และไอคอนเป็นไฟล์</string>
+    <string name="backup_note">บันทึกชื่อ สี ไอคอน การแจ้งเตือน การล็อก และกฎลิงก์ของทุกพื้นที่ไว้ในไฟล์เดียว ไม่รวมข้อมูลในแอป เช่น การเข้าสู่ระบบและแชท</string>
+    <string name="backup_export">บันทึกเป็นไฟล์</string>
+    <string name="backup_export_desc">ใช้กับโทรศัพท์เครื่องใหม่หรือหลังติดตั้งใหม่</string>
+    <string name="backup_import">กู้คืนจากไฟล์</string>
+    <string name="backup_import_desc">เขียนทับพื้นที่ที่เป็นแอปและหมายเลขเดียวกัน และสร้างพื้นที่ที่ขาด</string>
+    <string name="backup_saved">บันทึกไฟล์สำรองแล้ว</string>
+    <string name="backup_save_failed">บันทึกไฟล์ไม่ได้</string>
+    <string name="backup_invalid">ไฟล์นี้ไม่ใช่ไฟล์สำรองการตั้งค่าพื้นที่</string>
+    <string name="backup_restore_title">กู้คืนข้อมูลสำรองนี้ไหม</string>
+    <plurals name="backup_plan_update">
+        <item quantity="other">จะเปลี่ยนการตั้งค่าของ %d พื้นที่</item>
+    </plurals>
+    <plurals name="backup_plan_create">
+        <item quantity="other">จะสร้างพื้นที่ใหม่ %d พื้นที่ (เริ่มแบบว่าง)</item>
+    </plurals>
+    <plurals name="backup_plan_skip">
+        <item quantity="other">จะข้าม %d รายการเพราะไม่ได้ติดตั้งแอป</item>
+    </plurals>
+    <string name="backup_plan_nothing">ไม่มีอะไรให้กู้คืน</string>
+    <string name="backup_restore">กู้คืน</string>
+    <string name="backup_restoring">กำลังกู้คืน… (%1$d/%2$d)</string>
+    <string name="backup_restored">กู้คืนข้อมูลสำรองแล้ว</string>
+    <string name="backup_restore_partial">กู้คืนได้เพียงบางส่วน: %1$s</string>
 </resources>

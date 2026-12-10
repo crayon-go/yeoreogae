@@ -174,4 +174,29 @@
     <string name="share_preparing">Đang chuẩn bị tệp…</string>
     <string name="share_too_big">Quá lớn để chia sẻ một lần (tối đa %1$s)</string>
     <string name="share_failed">Không đọc được tệp được chia sẻ</string>
+    <string name="backup_title">Sao lưu cài đặt không gian</string>
+    <string name="backup_desc">Lưu tên, màu và biểu tượng vào tệp</string>
+    <string name="backup_note">Lưu tên, màu, biểu tượng, thông báo, khóa và quy tắc liên kết của mỗi không gian vào một tệp. Không gồm dữ liệu trong ứng dụng như đăng nhập hay trò chuyện.</string>
+    <string name="backup_export">Lưu vào tệp</string>
+    <string name="backup_export_desc">Dùng trên điện thoại mới hoặc sau khi cài lại</string>
+    <string name="backup_import">Khôi phục từ tệp</string>
+    <string name="backup_import_desc">Ghi đè không gian cùng ứng dụng và số, tạo mới những cái còn thiếu</string>
+    <string name="backup_saved">Đã lưu bản sao lưu</string>
+    <string name="backup_save_failed">Không lưu được tệp</string>
+    <string name="backup_invalid">Đây không phải tệp sao lưu cài đặt không gian</string>
+    <string name="backup_restore_title">Khôi phục bản sao lưu này?</string>
+    <plurals name="backup_plan_update">
+        <item quantity="other">Cài đặt của %d không gian sẽ được thay thế.</item>
+    </plurals>
+    <plurals name="backup_plan_create">
+        <item quantity="other">Sẽ tạo %d không gian (bắt đầu trống).</item>
+    </plurals>
+    <plurals name="backup_plan_skip">
+        <item quantity="other">Bỏ qua %d vì chưa cài ứng dụng.</item>
+    </plurals>
+    <string name="backup_plan_nothing">Không có gì để khôi phục.</string>
+    <string name="backup_restore">Khôi phục</string>
+    <string name="backup_restoring">Đang khôi phục… (%1$d/%2$d)</string>
+    <string name="backup_restored">Đã khôi phục bản sao lưu</string>
+    <string name="backup_restore_partial">Chỉ khôi phục một phần: %1$s</string>
 </resources>

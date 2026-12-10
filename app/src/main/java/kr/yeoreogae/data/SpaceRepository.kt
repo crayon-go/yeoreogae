@@ -122,6 +122,42 @@ class SpaceRepository(
         syncLocks()
     }
 
+    // ───────── 공간 설정 백업 (D8, data/SpaceBackup.kt) ─────────
+
+    fun exportBackup(): String = SpaceBackup.export(store.spaces.value, kr.yeoreogae.link.LinkRules.all(context)) { s ->
+        s.customIconPath?.let { java.io.File(it) }?.takeIf { it.isFile && it.length() < 512 * 1024 }?.readBytes()
+    }
+
+    data class RestoreResult(val updated: Int, val created: Int, val error: String?)
+
+    /** 백업을 되돌린다: 있는 공간은 덮어쓰고, 없는 것은 만든다. 하나 만들기에 실패하면 거기서 멈춘다 */
+    suspend fun restore(plan: SpaceBackup.Plan, rules: List<SpaceBackup.Rule>, onProgress: (done: Int, total: Int) -> Unit = { _, _ -> }): RestoreResult {
+        val canLock = kr.yeoreogae.lock.LockAuth.supported && kr.yeoreogae.lock.LockAuth.deviceSecure(context)
+        val total = plan.update.size + plan.create.size
+        val idByKey = HashMap<Pair<String, Int>, Long>()
+        var done = 0
+        fun put(id: Long, e: SpaceBackup.Entry) {
+            val icon = e.icon?.let { Icons.saveIconBytes(context, id, it) }
+            store.get(id)?.customIconPath?.takeIf { it != icon }?.let { java.io.File(it).delete(); Icons.invalidate(it) }
+            store.update(id) { SpaceBackup.applyTo(it, e, canLock).copy(customIconPath = icon) }
+            store.get(id)?.let { Shortcuts.update(context, it) }
+            idByKey[e.key] = id
+            onProgress(++done, total)
+        }
+        for ((s, e) in plan.update) put(s.id, e)
+        var error: String? = null
+        for (e in plan.create) {
+            val r = create(e.packageName, 1)
+            val made = r.created.firstOrNull()
+            if (made == null) { error = r.error ?: e.packageName; break }
+            put(made.id, e)
+        }
+        consumeJustCreated()
+        for (r in rules) idByKey[r.packageName to r.number]?.let { kr.yeoreogae.link.LinkRules.set(context, r.host, it) }
+        syncLocks()
+        return RestoreResult(plan.update.size, idByKey.size - plan.update.size, error)
+    }
+
     /** 공간 프로세스가 읽는 잠금 목록 파일을 공간 목록과 맞춘다 */
     fun syncLocks() = kr.yeoreogae.lock.SpaceLocks.write(context, store.spaces.value)
 

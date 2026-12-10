@@ -182,4 +182,32 @@
     <string name="share_preparing">Dateien werden vorbereitet…</string>
     <string name="share_too_big">Zu groß zum Teilen (max. %1$s)</string>
     <string name="share_failed">Die geteilte Datei konnte nicht gelesen werden</string>
+    <string name="backup_title">Bereichseinstellungen sichern</string>
+    <string name="backup_desc">Namen, Farben und Symbole in einer Datei speichern</string>
+    <string name="backup_note">Speichert Name, Farbe, Symbol, Benachrichtigungen, Sperre und Link-Regeln aller Bereiche in einer Datei. Daten in den Apps, etwa Anmeldungen und Chats, sind nicht enthalten.</string>
+    <string name="backup_export">In Datei speichern</string>
+    <string name="backup_export_desc">Für ein neues Handy oder nach der Neuinstallation</string>
+    <string name="backup_import">Aus Datei wiederherstellen</string>
+    <string name="backup_import_desc">Überschreibt Bereiche mit gleicher App und Nummer und erstellt fehlende neu</string>
+    <string name="backup_saved">Sicherung gespeichert</string>
+    <string name="backup_save_failed">Datei konnte nicht gespeichert werden</string>
+    <string name="backup_invalid">Das ist keine Sicherung der Bereichseinstellungen</string>
+    <string name="backup_restore_title">Diese Sicherung wiederherstellen?</string>
+    <plurals name="backup_plan_update">
+        <item quantity="one">Die Einstellungen von %d Bereich werden ersetzt.</item>
+        <item quantity="other">Die Einstellungen von %d Bereichen werden ersetzt.</item>
+    </plurals>
+    <plurals name="backup_plan_create">
+        <item quantity="one">%d Bereich wird neu erstellt (startet leer).</item>
+        <item quantity="other">%d Bereiche werden neu erstellt (starten leer).</item>
+    </plurals>
+    <plurals name="backup_plan_skip">
+        <item quantity="one">%d wird übersprungen, weil die App nicht installiert ist.</item>
+        <item quantity="other">%d werden übersprungen, weil die App nicht installiert ist.</item>
+    </plurals>
+    <string name="backup_plan_nothing">Es gibt nichts wiederherzustellen.</string>
+    <string name="backup_restore">Wiederherstellen</string>
+    <string name="backup_restoring">Wird wiederhergestellt… (%1$d/%2$d)</string>
+    <string name="backup_restored">Sicherung wiederhergestellt</string>
+    <string name="backup_restore_partial">Nur teilweise wiederhergestellt: %1$s</string>
 </resources>

@@ -139,6 +139,7 @@
     <string name="storage_empty">Ancora nessuno spazio.</string>
     <plurals name="storage_total">
         <item quantity="one">%1$d spazio · %2$s in totale</item>
+        <item quantity="many">%1$d spazi · %2$s in totale</item>
         <item quantity="other">%1$d spazi · %2$s in totale</item>
     </plurals>
     <string name="lock_section">Blocco</string>
@@ -179,13 +180,46 @@
     <string name="link_rules_remove">Rimuovi %1$s</string>
     <plurals name="share_photos">
         <item quantity="one">%d foto</item>
+        <item quantity="many">%d foto</item>
         <item quantity="other">%d foto</item>
     </plurals>
     <plurals name="share_files">
         <item quantity="one">%d file</item>
+        <item quantity="many">%d file</item>
         <item quantity="other">%d file</item>
     </plurals>
     <string name="share_preparing">Preparazione dei file…</string>
     <string name="share_too_big">Troppo grande da condividere (max %1$s)</string>
     <string name="share_failed">Impossibile leggere il file condiviso</string>
+    <string name="backup_title">Backup delle impostazioni degli spazi</string>
+    <string name="backup_desc">Salva nomi, colori e icone in un file</string>
+    <string name="backup_note">Salva nome, colore, icona, notifiche, blocco e regole dei link di ogni spazio in un file. I dati nelle app, come accessi e chat, non sono inclusi.</string>
+    <string name="backup_export">Salva in un file</string>
+    <string name="backup_export_desc">Da usare su un nuovo telefono o dopo la reinstallazione</string>
+    <string name="backup_import">Ripristina da un file</string>
+    <string name="backup_import_desc">Sovrascrive gli spazi con la stessa app e numero e crea quelli mancanti</string>
+    <string name="backup_saved">Backup salvato</string>
+    <string name="backup_save_failed">Impossibile salvare il file</string>
+    <string name="backup_invalid">Questo non è un backup delle impostazioni degli spazi</string>
+    <string name="backup_restore_title">Ripristinare questo backup?</string>
+    <plurals name="backup_plan_update">
+        <item quantity="one">Le impostazioni di %d spazio verranno sostituite.</item>
+        <item quantity="many">Le impostazioni di %d spazi verranno sostituite.</item>
+        <item quantity="other">Le impostazioni di %d spazi verranno sostituite.</item>
+    </plurals>
+    <plurals name="backup_plan_create">
+        <item quantity="one">Verrà creato %d spazio (parte vuoto).</item>
+        <item quantity="many">Verranno creati %d spazi (partono vuoti).</item>
+        <item quantity="other">Verranno creati %d spazi (partono vuoti).</item>
+    </plurals>
+    <plurals name="backup_plan_skip">
+        <item quantity="one">%d verrà saltato perché l\'app non è installata.</item>
+        <item quantity="many">%d verranno saltati perché l\'app non è installata.</item>
+        <item quantity="other">%d verranno saltati perché l\'app non è installata.</item>
+    </plurals>
+    <string name="backup_plan_nothing">Non c\'è nulla da ripristinare.</string>
+    <string name="backup_restore">Ripristina</string>
+    <string name="backup_restoring">Ripristino… (%1$d/%2$d)</string>
+    <string name="backup_restored">Backup ripristinato</string>
+    <string name="backup_restore_partial">Ripristinato solo in parte: %1$s</string>
 </resources>

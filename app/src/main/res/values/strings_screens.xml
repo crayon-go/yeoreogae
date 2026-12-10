@@ -182,4 +182,32 @@
     <string name="share_preparing">Getting files ready…</string>
     <string name="share_too_big">Too large to share at once (up to %1$s)</string>
     <string name="share_failed">Couldn\'t read the shared file</string>
+    <string name="backup_title">Back up space settings</string>
+    <string name="backup_desc">Save names, colors and icons to a file</string>
+    <string name="backup_note">Saves each space\'s name, color, icon, notifications, lock and link rules in one file. Data inside the apps, such as logins and chats, is not included.</string>
+    <string name="backup_export">Save to a file</string>
+    <string name="backup_export_desc">Use it on a new phone or after reinstalling</string>
+    <string name="backup_import">Restore from a file</string>
+    <string name="backup_import_desc">Overwrites spaces with the same app and number, and creates missing ones</string>
+    <string name="backup_saved">Backup file saved</string>
+    <string name="backup_save_failed">Couldn\'t save the file</string>
+    <string name="backup_invalid">This isn\'t a space settings backup file</string>
+    <string name="backup_restore_title">Restore this backup?</string>
+    <plurals name="backup_plan_update">
+        <item quantity="one">Settings of %d space will be replaced.</item>
+        <item quantity="other">Settings of %d spaces will be replaced.</item>
+    </plurals>
+    <plurals name="backup_plan_create">
+        <item quantity="one">%d space will be created (it starts empty).</item>
+        <item quantity="other">%d spaces will be created (they start empty).</item>
+    </plurals>
+    <plurals name="backup_plan_skip">
+        <item quantity="one">%d will be skipped because the app isn\'t installed.</item>
+        <item quantity="other">%d will be skipped because the app isn\'t installed.</item>
+    </plurals>
+    <string name="backup_plan_nothing">There\'s nothing to restore.</string>
+    <string name="backup_restore">Restore</string>
+    <string name="backup_restoring">Restoring… (%1$d/%2$d)</string>
+    <string name="backup_restored">Backup restored</string>
+    <string name="backup_restore_partial">Restored only partly: %1$s</string>
 </resources>

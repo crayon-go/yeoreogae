@@ -200,4 +200,38 @@
     <string name="share_preparing">Подготовка файлов…</string>
     <string name="share_too_big">Слишком большой файл (до %1$s)</string>
     <string name="share_failed">Не удалось прочитать файл</string>
+    <string name="backup_title">Резервная копия настроек</string>
+    <string name="backup_desc">Сохранить названия, цвета и значки в файл</string>
+    <string name="backup_note">Сохраняет название, цвет, значок, уведомления, блокировку и правила ссылок каждого пространства в одном файле. Данные внутри приложений, например входы и чаты, не сохраняются.</string>
+    <string name="backup_export">Сохранить в файл</string>
+    <string name="backup_export_desc">Пригодится на новом телефоне или после переустановки</string>
+    <string name="backup_import">Восстановить из файла</string>
+    <string name="backup_import_desc">Перезаписывает пространства с тем же приложением и номером, недостающие создаёт</string>
+    <string name="backup_saved">Резервная копия сохранена</string>
+    <string name="backup_save_failed">Не удалось сохранить файл</string>
+    <string name="backup_invalid">Это не резервная копия настроек пространств</string>
+    <string name="backup_restore_title">Восстановить эту копию?</string>
+    <plurals name="backup_plan_update">
+        <item quantity="one">Настройки %d пространства будут заменены.</item>
+        <item quantity="few">Настройки %d пространств будут заменены.</item>
+        <item quantity="many">Настройки %d пространств будут заменены.</item>
+        <item quantity="other">Настройки %d пространства будут заменены.</item>
+    </plurals>
+    <plurals name="backup_plan_create">
+        <item quantity="one">Будет создано %d пространство (оно начнёт с нуля).</item>
+        <item quantity="few">Будет создано %d пространства (они начнут с нуля).</item>
+        <item quantity="many">Будет создано %d пространств (они начнут с нуля).</item>
+        <item quantity="other">Будет создано %d пространства (они начнут с нуля).</item>
+    </plurals>
+    <plurals name="backup_plan_skip">
+        <item quantity="one">%d будет пропущено: приложение не установлено.</item>
+        <item quantity="few">%d будут пропущены: приложение не установлено.</item>
+        <item quantity="many">%d будут пропущены: приложение не установлено.</item>
+        <item quantity="other">%d будут пропущены: приложение не установлено.</item>
+    </plurals>
+    <string name="backup_plan_nothing">Нечего восстанавливать.</string>
+    <string name="backup_restore">Восстановить</string>
+    <string name="backup_restoring">Восстановление… (%1$d/%2$d)</string>
+    <string name="backup_restored">Резервная копия восстановлена</string>
+    <string name="backup_restore_partial">Восстановлено частично: %1$s</string>
 </resources>

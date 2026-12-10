@@ -174,4 +174,29 @@
     <string name="share_preparing">Menyiapkan file…</string>
     <string name="share_too_big">Terlalu besar untuk dibagikan (maks. %1$s)</string>
     <string name="share_failed">Tidak dapat membaca file yang dibagikan</string>
+    <string name="backup_title">Cadangkan setelan ruang</string>
+    <string name="backup_desc">Simpan nama, warna, dan ikon ke file</string>
+    <string name="backup_note">Menyimpan nama, warna, ikon, notifikasi, kunci, dan aturan tautan setiap ruang dalam satu file. Data di dalam aplikasi, seperti login dan chat, tidak disertakan.</string>
+    <string name="backup_export">Simpan ke file</string>
+    <string name="backup_export_desc">Gunakan di ponsel baru atau setelah instal ulang</string>
+    <string name="backup_import">Pulihkan dari file</string>
+    <string name="backup_import_desc">Menimpa ruang dengan aplikasi dan nomor yang sama, dan membuat yang belum ada</string>
+    <string name="backup_saved">Cadangan disimpan</string>
+    <string name="backup_save_failed">Tidak dapat menyimpan file</string>
+    <string name="backup_invalid">Ini bukan file cadangan setelan ruang</string>
+    <string name="backup_restore_title">Pulihkan cadangan ini?</string>
+    <plurals name="backup_plan_update">
+        <item quantity="other">Setelan %d ruang akan diganti.</item>
+    </plurals>
+    <plurals name="backup_plan_create">
+        <item quantity="other">%d ruang akan dibuat (mulai kosong).</item>
+    </plurals>
+    <plurals name="backup_plan_skip">
+        <item quantity="other">%d akan dilewati karena aplikasinya tidak terpasang.</item>
+    </plurals>
+    <string name="backup_plan_nothing">Tidak ada yang perlu dipulihkan.</string>
+    <string name="backup_restore">Pulihkan</string>
+    <string name="backup_restoring">Memulihkan… (%1$d/%2$d)</string>
+    <string name="backup_restored">Cadangan dipulihkan</string>
+    <string name="backup_restore_partial">Hanya sebagian yang dipulihkan: %1$s</string>
 </resources>

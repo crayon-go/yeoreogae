@@ -141,6 +141,8 @@ tasks.matching { it.name == "bundlePlayRelease" }.configureEach {
 
 dependencies {
     testImplementation("junit:junit:4.13.2")
+    // 단위 시험에서 org.json 실제 구현 (안드로이드 것은 빈 껍데기)
+    testImplementation("org.json:json:20240303")
     implementation(project(":Bcore"))
 
     implementation(libs.androidx.core.ktx)

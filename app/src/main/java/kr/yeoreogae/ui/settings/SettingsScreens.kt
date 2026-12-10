@@ -33,6 +33,7 @@ import androidx.compose.material.icons.outlined.Timer
 import androidx.compose.material.icons.outlined.Lock
 import androidx.compose.material.icons.outlined.Storage
 import androidx.compose.material.icons.outlined.Link
+import androidx.compose.material.icons.outlined.SettingsBackupRestore
 import androidx.compose.material.icons.outlined.WorkspacePremium
 import androidx.compose.material.icons.rounded.Check
 import androidx.compose.material.icons.rounded.Code
@@ -102,6 +103,7 @@ fun SettingsScreen(onBack: () -> Unit, onGuide: () -> Unit, onDoc: (Doc) -> Unit
     var pickTheme by remember { mutableStateOf(false) }
     var showLog by remember { mutableStateOf(false) }
     var showRules by remember { mutableStateOf(false) }
+    var showBackup by remember { mutableStateOf(false) }
     if (showLog) kr.yeoreogae.ui.common.ErrorLogDialog(onDismiss = { showLog = false })
     val themeLabels = listOf(
         stringResource(R.string.settings_theme_system),
@@ -141,8 +143,12 @@ fun SettingsScreen(onBack: () -> Unit, onGuide: () -> Unit, onDoc: (Doc) -> Unit
                 trailing = rules.size.takeIf { it > 0 }?.toString(),
                 onClick = { showRules = true },
             )
+            SectionDivider()
+            // 공간 설정 백업 (D8)
+            SectionItem(stringResource(R.string.backup_title), stringResource(R.string.backup_desc), icon = Icons.Outlined.SettingsBackupRestore, onClick = { showBackup = true })
         }
         if (showRules) LinkRulesDialog(onDismiss = { showRules = false })
+        if (showBackup) BackupDialog(onDismiss = { showBackup = false })
         if (kr.yeoreogae.lock.LockAuth.supported) LockSection()
         kr.yeoreogae.ads.RewardOffer(title = stringResource(R.string.settings_section_ads))
         Section(stringResource(R.string.settings_section_help)) {

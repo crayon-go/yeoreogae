@@ -139,6 +139,7 @@
     <string name="storage_empty">Aucun espace pour l\'instant.</string>
     <plurals name="storage_total">
         <item quantity="one">%1$d espace · %2$s au total</item>
+        <item quantity="many">%1$d espaces · %2$s au total</item>
         <item quantity="other">%1$d espaces · %2$s au total</item>
     </plurals>
     <string name="lock_section">Verrouillage</string>
@@ -179,13 +180,46 @@
     <string name="link_rules_remove">Supprimer %1$s</string>
     <plurals name="share_photos">
         <item quantity="one">%d photo</item>
+        <item quantity="many">%d photos</item>
         <item quantity="other">%d photos</item>
     </plurals>
     <plurals name="share_files">
         <item quantity="one">%d fichier</item>
+        <item quantity="many">%d fichiers</item>
         <item quantity="other">%d fichiers</item>
     </plurals>
     <string name="share_preparing">Préparation des fichiers…</string>
     <string name="share_too_big">Trop volumineux pour être partagé (max. %1$s)</string>
     <string name="share_failed">Impossible de lire le fichier partagé</string>
+    <string name="backup_title">Sauvegarder les réglages des espaces</string>
+    <string name="backup_desc">Enregistrer noms, couleurs et icônes dans un fichier</string>
+    <string name="backup_note">Enregistre le nom, la couleur, l\'icône, les notifications, le verrouillage et les règles de liens de chaque espace dans un fichier. Les données des apps, comme les connexions et les discussions, ne sont pas incluses.</string>
+    <string name="backup_export">Enregistrer dans un fichier</string>
+    <string name="backup_export_desc">Pour un nouveau téléphone ou après une réinstallation</string>
+    <string name="backup_import">Restaurer depuis un fichier</string>
+    <string name="backup_import_desc">Remplace les espaces de même app et même numéro, et crée ceux qui manquent</string>
+    <string name="backup_saved">Sauvegarde enregistrée</string>
+    <string name="backup_save_failed">Impossible d\'enregistrer le fichier</string>
+    <string name="backup_invalid">Ce n\'est pas une sauvegarde des réglages des espaces</string>
+    <string name="backup_restore_title">Restaurer cette sauvegarde ?</string>
+    <plurals name="backup_plan_update">
+        <item quantity="one">Les réglages de %d espace seront remplacés.</item>
+        <item quantity="many">Les réglages de %d espaces seront remplacés.</item>
+        <item quantity="other">Les réglages de %d espaces seront remplacés.</item>
+    </plurals>
+    <plurals name="backup_plan_create">
+        <item quantity="one">%d espace sera créé (il démarre vide).</item>
+        <item quantity="many">%d espaces seront créés (ils démarrent vides).</item>
+        <item quantity="other">%d espaces seront créés (ils démarrent vides).</item>
+    </plurals>
+    <plurals name="backup_plan_skip">
+        <item quantity="one">%d sera ignoré car l\'app n\'est pas installée.</item>
+        <item quantity="many">%d seront ignorés car l\'app n\'est pas installée.</item>
+        <item quantity="other">%d seront ignorés car l\'app n\'est pas installée.</item>
+    </plurals>
+    <string name="backup_plan_nothing">Rien à restaurer.</string>
+    <string name="backup_restore">Restaurer</string>
+    <string name="backup_restoring">Restauration… (%1$d/%2$d)</string>
+    <string name="backup_restored">Sauvegarde restaurée</string>
+    <string name="backup_restore_partial">Restauration partielle : %1$s</string>
 </resources>

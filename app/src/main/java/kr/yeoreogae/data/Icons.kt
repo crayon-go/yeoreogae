@@ -60,6 +60,22 @@ object Icons {
         file.absolutePath
     }.getOrNull()
 
+    /** 백업에서 되돌린 아이콘(PNG 바이트)을 저장 (D8). 너무 크거나 그림이 아니면 null */
+    fun saveIconBytes(context: Context, spaceId: Long, bytes: ByteArray): String? = runCatching {
+        val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
+        BitmapFactory.decodeByteArray(bytes, 0, bytes.size, bounds)
+        if (bounds.outWidth !in 1..4096 || bounds.outHeight !in 1..4096) return null
+        val src = BitmapFactory.decodeByteArray(bytes, 0, bytes.size) ?: return null
+        val side = min(src.width, src.height)
+        val square = Bitmap.createBitmap(src, (src.width - side) / 2, (src.height - side) / 2, side, side)
+        val out = Bitmap.createScaledBitmap(square, 256, 256, true)
+        val dir = File(context.filesDir, "icons").apply { mkdirs() }
+        val file = File(dir, "space_${spaceId}_${System.currentTimeMillis()}.png")
+        file.outputStream().use { out.compress(Bitmap.CompressFormat.PNG, 100, it) }
+        invalidate(file.absolutePath)
+        file.absolutePath
+    }.getOrNull()
+
     /** 홈 화면 바로가기용: 아이콘 + 왼쪽 아래 번호 배지 */
     fun badgedIcon(context: Context, space: Space, sizePx: Int = 192): Bitmap {
         val out = Bitmap.createBitmap(sizePx, sizePx, Bitmap.Config.ARGB_8888)
