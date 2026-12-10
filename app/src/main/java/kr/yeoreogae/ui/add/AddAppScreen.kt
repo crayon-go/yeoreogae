@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -30,6 +31,7 @@ import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
+import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Text
 import androidx.compose.material3.rememberModalBottomSheetState
@@ -194,9 +196,9 @@ fun AddAppScreen(onBack: () -> Unit, onCreated: () -> Unit, vm: AddAppViewModel 
                         Text(stringResource(R.string.add_count_label), style = Yt.Body.copy(fontWeight = FontWeight.SemiBold))
                         Text(pluralStringResource(R.plurals.add_count_max, MAX_AT_ONCE, MAX_AT_ONCE), style = Yt.Caption)
                     }
-                    StepButton(Icons.Rounded.Remove, count > 1) { count-- }
+                    StepButton(Icons.Rounded.Remove, stringResource(R.string.add_count_less), count > 1) { count-- }
                     Text("$count", fontSize = 24.sp, fontWeight = FontWeight.Bold, color = Yc.Ink, textAlign = TextAlign.Center, modifier = Modifier.width(52.dp))
-                    StepButton(Icons.Rounded.Add, count < maxCount) { count++ }
+                    StepButton(Icons.Rounded.Add, stringResource(R.string.add_count_more), count < maxCount) { count++ }
                 }
                 if (count == 1) {
                     VSpace(12.dp)
@@ -211,7 +213,7 @@ fun AddAppScreen(onBack: () -> Unit, onCreated: () -> Unit, vm: AddAppViewModel 
                             ).forEach { preset ->
                                 val on = name == preset
                                 Box(
-                                    Modifier.clip(Ys.Pill).background(if (on) Yc.Brand else Yc.BrandSoft)
+                                    Modifier.minimumInteractiveComponentSize().clip(Ys.Pill).background(if (on) Yc.Brand else Yc.BrandSoft)
                                         .clickable { name = if (on) null else preset }.padding(horizontal = 14.dp, vertical = 8.dp),
                                 ) { Text(preset, fontSize = 14.sp, fontWeight = FontWeight.SemiBold, color = if (on) Yc.OnBrand else Yc.Brand) }
                             }
@@ -251,7 +253,7 @@ private fun Card(content: @Composable () -> Unit) =
 @Composable
 private fun SearchField(value: String, onChange: (String) -> Unit) {
     Row(
-        Modifier.padding(horizontal = 20.dp).fillMaxWidth().height(52.dp).clip(Ys.Field).background(Yc.Card).padding(horizontal = 16.dp),
+        Modifier.padding(horizontal = 20.dp).fillMaxWidth().heightIn(min = 52.dp).clip(Ys.Field).background(Yc.Card).padding(horizontal = 16.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Icon(Icons.Rounded.Search, null, tint = Yc.Hint, modifier = Modifier.size(20.dp))
@@ -290,9 +292,9 @@ private fun AppRow(app: InstalledApp, existing: Int, divider: Boolean, onClick: 
 }
 
 @Composable
-private fun StepButton(icon: androidx.compose.ui.graphics.vector.ImageVector, enabled: Boolean, onClick: () -> Unit) {
+private fun StepButton(icon: androidx.compose.ui.graphics.vector.ImageVector, label: String, enabled: Boolean, onClick: () -> Unit) {
     Box(
-        Modifier.size(40.dp).clip(CircleShape).background(Yc.BrandSoft).clickable(enabled = enabled, onClick = onClick),
+        Modifier.minimumInteractiveComponentSize().size(40.dp).clip(CircleShape).background(Yc.BrandSoft).clickable(enabled = enabled, onClick = onClick),
         contentAlignment = Alignment.Center,
-    ) { Icon(icon, null, tint = if (enabled) Yc.Brand else Yc.Hint, modifier = Modifier.size(20.dp)) }
+    ) { Icon(icon, label, tint = if (enabled) Yc.Brand else Yc.Hint, modifier = Modifier.size(20.dp)) }
 }

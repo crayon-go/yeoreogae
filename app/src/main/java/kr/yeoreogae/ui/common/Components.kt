@@ -1,5 +1,9 @@
 package kr.yeoreogae.ui.common
 
+import androidx.compose.foundation.layout.heightIn
+
+import androidx.compose.material3.minimumInteractiveComponentSize
+
 import android.content.Context
 import android.graphics.Bitmap
 import androidx.compose.foundation.Image
@@ -125,7 +129,8 @@ fun RoundIconButton(
     background: Color = Color.Transparent,
 ) {
     Box(
-        Modifier.size(size).clip(CircleShape).background(background).clickable(onClick = onClick),
+        // 보이는 크기는 그대로, 누르는 자리는 최소 48dp (C9)
+        Modifier.minimumInteractiveComponentSize().size(size).clip(CircleShape).background(background).clickable(onClick = onClick),
         contentAlignment = Alignment.Center,
     ) { Icon(icon, contentDescription, tint = tint, modifier = Modifier.size(size * 0.52f)) }
 }
@@ -135,7 +140,8 @@ fun RoundIconButton(
 fun PillButton(text: String, modifier: Modifier = Modifier, filled: Boolean = false, icon: ImageVector? = null, onClick: () -> Unit) {
     Row(
         modifier
-            .height(40.dp)
+            .minimumInteractiveComponentSize()
+            .heightIn(min = 40.dp)
             .clip(Ys.Pill)
             .background(if (filled) Yc.Brand else Yc.BrandSoft)
             .clickable(onClick = onClick)
@@ -175,7 +181,7 @@ fun Logo(modifier: Modifier = Modifier, size: Dp = 32.dp, withText: Boolean = tr
         if (withText) {
             Text(
                 stringResource(R.string.app_name),
-                fontSize = (size.value * 0.78f).sp,
+                fontSize = (size * (0.78f)).fixedSp(), lineHeight = (size * (0.78f)).fixedSp(),
                 fontWeight = FontWeight.ExtraBold,
                 color = Yc.Ink,
                 letterSpacing = (-0.8).sp,
@@ -275,7 +281,7 @@ fun SpaceAvatar(space: Space, size: Dp, modifier: Modifier = Modifier) {
                 Modifier.align(Alignment.BottomEnd).size(size * 0.38f).clip(CircleShape).background(Yc.Card)
                     .padding(2.dp).clip(CircleShape).background(color),
                 contentAlignment = Alignment.Center,
-            ) { Text("${space.number}", color = Color.White, fontSize = (size.value * 0.2f).sp, fontWeight = FontWeight.Bold) }
+            ) { Text("${space.number}", color = Color.White, fontSize = (size * (0.2f)).fixedSp(), lineHeight = (size * (0.2f)).fixedSp(), fontWeight = FontWeight.Bold) }
         }
     } else {
         // 작게 쓸 때(다른 아이콘 위 배지)는 진한 색 원 + 흰 숫자로 잘 보이게
@@ -287,7 +293,7 @@ fun SpaceAvatar(space: Space, size: Dp, modifier: Modifier = Modifier) {
             Text(
                 "${space.number}",
                 color = if (small) Color.White else color,
-                fontSize = (size.value * if (small) 0.55f else 0.42f).sp,
+                fontSize = (size * (if (small) 0.55f else 0.42f)).fixedSp(), lineHeight = (size * (if (small) 0.55f else 0.42f)).fixedSp(),
                 fontWeight = FontWeight.ExtraBold,
             )
         }
@@ -314,7 +320,7 @@ fun NumberBadge(number: Int, size: Dp, modifier: Modifier = Modifier, color: Col
     ) {
         Text(
             number.toString(), color = Color.White, fontWeight = FontWeight.Bold,
-            fontSize = (size.value * if (number > 9) 0.4f else 0.5f).sp, maxLines = 1,
+            fontSize = (size * (if (number > 9) 0.4f else 0.5f)).fixedSp(), lineHeight = (size * (if (number > 9) 0.4f else 0.5f)).fixedSp(), maxLines = 1,
         )
     }
 }
@@ -322,11 +328,11 @@ fun NumberBadge(number: Int, size: Dp, modifier: Modifier = Modifier, color: Col
 @Composable
 fun CountBadge(count: Int, modifier: Modifier = Modifier) {
     Box(
-        modifier.height(20.dp).clip(CircleShape).background(Yc.Danger).border(2.dp, Yc.Card, CircleShape)
+        modifier.heightIn(min = 20.dp).clip(CircleShape).background(Yc.Danger).border(2.dp, Yc.Card, CircleShape)
             .padding(horizontal = 6.dp),
         contentAlignment = Alignment.Center,
     ) {
-        Text(if (count > 99) "99+" else "$count", color = Color.White, fontSize = 11.sp, fontWeight = FontWeight.Bold)
+        Text(if (count > 99) "99+" else "$count", color = Color.White, fontSize = 11.sp, lineHeight = 11.sp, fontWeight = FontWeight.Bold)
     }
 }
 
@@ -336,8 +342,8 @@ fun CountBadge(count: Int, modifier: Modifier = Modifier) {
 fun SectionCaption(text: String, modifier: Modifier = Modifier) = Text(text, style = Yt.BodySub, modifier = modifier)
 
 @Composable
-fun EllipsisText(text: String, style: TextStyle, modifier: Modifier = Modifier) =
-    Text(text, style = style, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = modifier)
+fun EllipsisText(text: String, style: TextStyle, modifier: Modifier = Modifier, maxLines: Int = 1) =
+    Text(text, style = style, maxLines = maxLines, overflow = TextOverflow.Ellipsis, modifier = modifier)
 
 @Composable
 fun VSpace(h: Dp) = Spacer(Modifier.height(h))
@@ -361,3 +367,7 @@ fun relativeTime(context: Context, t: Long?, now: Long = System.currentTimeMilli
 
 @Composable
 fun relativeTime(t: Long?, now: Long = System.currentTimeMillis()): String = relativeTime(LocalContext.current, t, now)
+
+/** 정해진 크기(dp) 상자 안의 글자: 기기 글꼴 크기를 키워도 상자 밖으로 넘치지 않게 고정 (C9) */
+@Composable
+fun Dp.fixedSp(): androidx.compose.ui.unit.TextUnit = with(androidx.compose.ui.platform.LocalDensity.current) { this@fixedSp.toSp() }

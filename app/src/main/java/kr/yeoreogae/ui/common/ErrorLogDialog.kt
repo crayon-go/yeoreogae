@@ -16,6 +16,7 @@ import androidx.compose.material.icons.outlined.Download
 import androidx.compose.material.icons.outlined.Share
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Text
+import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -88,7 +89,7 @@ fun ErrorLogDialog(onDismiss: () -> Unit) {
             Text(
                 stringResource(R.string.common_close),
                 style = Yt.Body.copy(color = Yc.Sub),
-                modifier = Modifier.align(Alignment.CenterHorizontally).clip(Ys.Pill)
+                modifier = Modifier.align(Alignment.CenterHorizontally).minimumInteractiveComponentSize().clip(Ys.Pill)
                     .clickable(onClick = onDismiss).padding(horizontal = 16.dp, vertical = 8.dp),
             )
         }

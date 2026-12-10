@@ -991,7 +991,11 @@ public class BlackBoxCore extends ClientConfiguration {
             } catch (Throwable e) {
                 Slog.w(TAG, "BActivityThread hooks initialization failed: " + e.getMessage());
             }
-            new Thread(() -> {
+            // [여러개 수정] 연결은 첫 화면이 만들어진 뒤(메인 스레드가 한가해졌을 때) 시작한다.
+            // 첫 Activity 를 만드는 중에 엔진 서버 시작·연결이 겹치면 드물게 창 만들기가 실패해
+            // ("Window couldn't find content container view") 시작 화면에서 멈췄다 (큰 글꼴에서 확인).
+            // 엔진이 먼저 필요하면 SpaceEngine.awaitReady() 가 IO 스레드에서 직접 연결한다.
+            final Runnable connect = () -> new Thread(() -> {
                 long t0 = System.currentTimeMillis();
                 try {
                     ensureBlackProcessInitialized();
@@ -1002,6 +1006,7 @@ public class BlackBoxCore extends ClientConfiguration {
                 }
                 Slog.d(TAG, "engine connected in background in " + (System.currentTimeMillis() - t0) + "ms");
             }, "engine-connect").start();
+            android.os.Looper.getMainLooper().getQueue().addIdleHandler(() -> { connect.run(); return false; });
             return;
         }
         

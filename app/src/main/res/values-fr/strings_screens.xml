@@ -82,6 +82,8 @@
     </plurals>
     <string name="add_first_space">C\'est votre premier espace pour cette application</string>
     <string name="add_count_label">Nombre</string>
+    <string name="add_count_less">Moins</string>
+    <string name="add_count_more">Plus</string>
     <plurals name="add_count_max">
         <item quantity="one">Jusqu\'à %1$d à la fois</item>
         <item quantity="many">Jusqu\'à %1$d à la fois</item>

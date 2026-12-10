@@ -284,6 +284,19 @@ public class CrashMonitor {
                     android.os.Process.killProcess(android.os.Process.myPid());
                     System.exit(10);
                 }
+            } else if (thread == android.os.Looper.getMainLooper().getThread() && isThreadDying()) {
+                // [여러개 수정] 여러개 본체·엔진 서버도 메인 스레드가 죽으면 '복구'할 수 없다.
+                // 그냥 두면 프로세스가 살아 있는 채 시작 화면(빈 창)에서 영원히 멈춘다.
+                // 안드로이드 원래 처리기에 넘겨 평소처럼 종료되게 한다 (다시 켜면 정상 시작).
+                Thread.UncaughtExceptionHandler prev = sPreviousHandler;
+                if (prev != null) {
+                    try {
+                        prev.uncaughtException(thread, throwable);
+                    } catch (Throwable ignored) {
+                    }
+                }
+                android.os.Process.killProcess(android.os.Process.myPid());
+                System.exit(10);
             }
         } catch (Exception e) {
             Slog.e(TAG, "Error handling crash: " + e.getMessage());

@@ -77,6 +77,8 @@
     </plurals>
     <string name="add_first_space">처음 만드는 공간이에요</string>
     <string name="add_count_label">만들 개수</string>
+    <string name="add_count_less">줄이기</string>
+    <string name="add_count_more">늘리기</string>
     <plurals name="add_count_max">
         <item quantity="other">한 번에 %1$d개까지</item>
     </plurals>

@@ -78,6 +78,8 @@
     </plurals>
     <string name="add_first_space">這是此應用程式的第一個空間</string>
     <string name="add_count_label">數量</string>
+    <string name="add_count_less">減少</string>
+    <string name="add_count_more">增加</string>
     <plurals name="add_count_max">
         <item quantity="other">一次最多 %1$d 個</item>
     </plurals>

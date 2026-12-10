@@ -80,6 +80,8 @@
     </plurals>
     <string name="add_first_space">Bu uygulama için ilk alanın</string>
     <string name="add_count_label">Kaç tane</string>
+    <string name="add_count_less">Azalt</string>
+    <string name="add_count_more">Artır</string>
     <plurals name="add_count_max">
         <item quantity="one">Tek seferde en fazla %1$d</item>
         <item quantity="other">Tek seferde en fazla %1$d</item>

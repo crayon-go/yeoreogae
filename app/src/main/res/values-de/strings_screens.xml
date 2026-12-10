@@ -80,6 +80,8 @@
     </plurals>
     <string name="add_first_space">Das ist dein erster Bereich für diese App</string>
     <string name="add_count_label">Anzahl</string>
+    <string name="add_count_less">Weniger</string>
+    <string name="add_count_more">Mehr</string>
     <plurals name="add_count_max">
         <item quantity="one">Bis zu %1$d auf einmal</item>
         <item quantity="other">Bis zu %1$d auf einmal</item>

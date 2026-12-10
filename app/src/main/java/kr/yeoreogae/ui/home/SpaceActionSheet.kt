@@ -42,6 +42,10 @@ import androidx.compose.material.icons.rounded.RestartAlt
 import androidx.compose.material.icons.rounded.StopCircle
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
+import androidx.compose.material3.minimumInteractiveComponentSize
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Text
 import androidx.compose.material3.rememberModalBottomSheetState
@@ -285,7 +289,7 @@ fun EditSpaceDialog(space: Space, onSave: (name: String, tag: Int?) -> Unit, onD
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             listOf(R.string.home_preset_work, R.string.home_preset_personal, R.string.home_preset_alt).map { stringResource(it) }.forEach { preset ->
                 Box(
-                    Modifier.clip(Ys.Pill).background(Yc.BrandSoft).clickable { value = TextFieldValue(preset, TextRange(preset.length)) }
+                    Modifier.minimumInteractiveComponentSize().clip(Ys.Pill).background(Yc.BrandSoft).clickable { value = TextFieldValue(preset, TextRange(preset.length)) }
                         .padding(horizontal = 12.dp, vertical = 6.dp),
                 ) { Text(preset, fontSize = 13.sp, color = Yc.Brand, fontWeight = FontWeight.SemiBold) }
             }
@@ -295,10 +299,14 @@ fun EditSpaceDialog(space: Space, onSave: (name: String, tag: Int?) -> Unit, onD
         VSpace(10.dp)
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
             SpaceColors.all.forEachIndexed { i, c ->
+                // 색 8개가 한 줄에 들어가도록 보이는 크기는 36dp. 화면 읽기는 색 이름 + 선택됨 (C9)
+                val colorName = stringResource(SpaceColors.nameRes[i])
                 Box(
-                    Modifier.size(30.dp).clip(CircleShape).background(c).clickable { tag = i },
+                    Modifier.size(36.dp).clip(CircleShape).background(c)
+                        .selectable(selected = tag == i, role = androidx.compose.ui.semantics.Role.RadioButton) { tag = i }
+                        .semantics { contentDescription = colorName },
                     contentAlignment = Alignment.Center,
-                ) { if (tag == i) Icon(Icons.Rounded.Check, stringResource(SpaceColors.nameRes[i]), tint = Color.White, modifier = Modifier.size(18.dp)) }
+                ) { if (tag == i) Icon(Icons.Rounded.Check, null, tint = Color.White, modifier = Modifier.size(20.dp)) }
             }
         }
         VSpace(10.dp)

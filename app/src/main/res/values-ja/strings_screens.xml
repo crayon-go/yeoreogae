@@ -78,6 +78,8 @@
     </plurals>
     <string name="add_first_space">このアプリの最初のスペースです</string>
     <string name="add_count_label">作成する数</string>
+    <string name="add_count_less">減らす</string>
+    <string name="add_count_more">増やす</string>
     <plurals name="add_count_max">
         <item quantity="other">一度に%1$d個まで</item>
     </plurals>

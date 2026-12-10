@@ -78,6 +78,8 @@
     </plurals>
     <string name="add_first_space">นี่คือพื้นที่แรกของแอปนี้</string>
     <string name="add_count_label">จำนวน</string>
+    <string name="add_count_less">ลดลง</string>
+    <string name="add_count_more">เพิ่มขึ้น</string>
     <plurals name="add_count_max">
         <item quantity="other">สูงสุดครั้งละ %1$d</item>
     </plurals>

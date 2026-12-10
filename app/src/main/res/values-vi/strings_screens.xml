@@ -78,6 +78,8 @@
     </plurals>
     <string name="add_first_space">Đây là không gian đầu tiên của bạn cho ứng dụng này</string>
     <string name="add_count_label">Số lượng</string>
+    <string name="add_count_less">Giảm</string>
+    <string name="add_count_more">Tăng</string>
     <plurals name="add_count_max">
         <item quantity="other">Tối đa %1$d mỗi lần</item>
     </plurals>

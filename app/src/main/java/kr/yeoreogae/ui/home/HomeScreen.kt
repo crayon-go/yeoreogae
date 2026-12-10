@@ -439,7 +439,8 @@ private fun RecentStrip(recent: List<Space>, counts: Map<Long, Int>, onOpen: (Sp
                         (counts[s.id] ?: 0).takeIf { it > 0 }?.let { CountBadge(it, Modifier.align(Alignment.TopEnd)) }
                     }
                     VSpace(8.dp)
-                    EllipsisText(s.displayName, Yt.Caption.copy(color = Yc.Ink, fontWeight = FontWeight.SemiBold, textAlign = TextAlign.Center))
+                    // 큰 글꼴에서 'Kakao…' 처럼 번호까지 잘리지 않게 두 줄까지 (C9)
+                    EllipsisText(s.displayName, Yt.Caption.copy(color = Yc.Ink, fontWeight = FontWeight.SemiBold, textAlign = TextAlign.Center), maxLines = 2)
                 }
             }
         }

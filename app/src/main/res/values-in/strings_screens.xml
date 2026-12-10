@@ -78,6 +78,8 @@
     </plurals>
     <string name="add_first_space">Ini ruang pertama Anda untuk aplikasi ini</string>
     <string name="add_count_label">Jumlah</string>
+    <string name="add_count_less">Kurangi</string>
+    <string name="add_count_more">Tambah</string>
     <plurals name="add_count_max">
         <item quantity="other">Maksimal %1$d sekaligus</item>
     </plurals>

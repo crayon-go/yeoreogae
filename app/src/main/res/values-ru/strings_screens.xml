@@ -84,6 +84,8 @@
     </plurals>
     <string name="add_first_space">Это первое пространство для этого приложения</string>
     <string name="add_count_label">Количество</string>
+    <string name="add_count_less">Меньше</string>
+    <string name="add_count_more">Больше</string>
     <plurals name="add_count_max">
         <item quantity="one">Не более %1$d за раз</item>
         <item quantity="few">Не более %1$d за раз</item>
