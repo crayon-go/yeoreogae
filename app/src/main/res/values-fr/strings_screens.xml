@@ -154,4 +154,16 @@
     <string name="relock_15m">Après 15 minutes</string>
     <string name="common_on">Activé</string>
     <string name="common_off">Désactivé</string>
+    <string name="hours_title">Horaires des notifications</string>
+    <string name="hours_always">Toujours</string>
+    <string name="hours_enable">Seulement à certaines heures</string>
+    <string name="hours_note">Les notifications hors de ces horaires ne s\'affichent pas. Vos messages sont toujours là en ouvrant l\'app.</string>
+    <string name="hours_from">De</string>
+    <string name="hours_to">À</string>
+    <string name="hours_overnight">Se termine le lendemain</string>
+    <string name="hours_weekdays">En semaine</string>
+    <string name="hours_weekend">Week-end</string>
+    <string name="hours_everyday">Tous les jours</string>
+    <string name="hours_toast_always">Cet espace vous notifie désormais à tout moment</string>
+    <string name="hours_toast_set">Notifications seulement : %1$s</string>
 </resources>

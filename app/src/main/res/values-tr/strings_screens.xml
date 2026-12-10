@@ -148,4 +148,16 @@
     <string name="relock_15m">15 dakika sonra</string>
     <string name="common_on">Açık</string>
     <string name="common_off">Kapalı</string>
+    <string name="hours_title">Bildirim saatleri</string>
+    <string name="hours_always">Her zaman</string>
+    <string name="hours_enable">Yalnızca belirli saatlerde</string>
+    <string name="hours_note">Bu saatler dışındaki bildirimler gösterilmez. Uygulamayı açtığınızda mesajlarınız yerinde olur.</string>
+    <string name="hours_from">Başlangıç</string>
+    <string name="hours_to">Bitiş</string>
+    <string name="hours_overnight">Ertesi gün biter</string>
+    <string name="hours_weekdays">Hafta içi</string>
+    <string name="hours_weekend">Hafta sonu</string>
+    <string name="hours_everyday">Her gün</string>
+    <string name="hours_toast_always">Bu alan artık her zaman bildirim gönderir</string>
+    <string name="hours_toast_set">Bildirimler yalnızca: %1$s</string>
 </resources>

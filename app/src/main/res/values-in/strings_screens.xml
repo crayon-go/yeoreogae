@@ -142,4 +142,16 @@
     <string name="relock_15m">Setelah 15 menit</string>
     <string name="common_on">Aktif</string>
     <string name="common_off">Nonaktif</string>
+    <string name="hours_title">Jam notifikasi</string>
+    <string name="hours_always">Selalu</string>
+    <string name="hours_enable">Hanya di jam tertentu</string>
+    <string name="hours_note">Notifikasi di luar jam ini tidak ditampilkan. Pesan tetap ada saat Anda membuka aplikasi.</string>
+    <string name="hours_from">Dari</string>
+    <string name="hours_to">Sampai</string>
+    <string name="hours_overnight">Berakhir keesokan harinya</string>
+    <string name="hours_weekdays">Hari kerja</string>
+    <string name="hours_weekend">Akhir pekan</string>
+    <string name="hours_everyday">Setiap hari</string>
+    <string name="hours_toast_always">Ruang ini sekarang memberi notifikasi kapan saja</string>
+    <string name="hours_toast_set">Notifikasi hanya: %1$s</string>
 </resources>

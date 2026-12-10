@@ -141,4 +141,16 @@
     <string name="relock_15m">15분 뒤</string>
     <string name="common_on">켜짐</string>
     <string name="common_off">꺼짐</string>
+    <string name="hours_title">알림 받는 시간</string>
+    <string name="hours_always">항상 받아요</string>
+    <string name="hours_enable">정한 시간에만 받기</string>
+    <string name="hours_note">정한 시간 밖에 온 알림은 띄우지 않아요. 앱을 열면 메시지는 그대로 있어요.</string>
+    <string name="hours_from">시작</string>
+    <string name="hours_to">끝</string>
+    <string name="hours_overnight">다음 날까지</string>
+    <string name="hours_weekdays">평일</string>
+    <string name="hours_weekend">주말</string>
+    <string name="hours_everyday">매일</string>
+    <string name="hours_toast_always">이제 이 공간 알림을 언제나 받아요</string>
+    <string name="hours_toast_set">이제 이 시간에만 알림을 받아요: %1$s</string>
 </resources>

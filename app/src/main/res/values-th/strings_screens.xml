@@ -142,4 +142,16 @@
     <string name="relock_15m">หลัง 15 นาที</string>
     <string name="common_on">เปิด</string>
     <string name="common_off">ปิด</string>
+    <string name="hours_title">เวลารับการแจ้งเตือน</string>
+    <string name="hours_always">ตลอดเวลา</string>
+    <string name="hours_enable">เฉพาะเวลาที่กำหนด</string>
+    <string name="hours_note">การแจ้งเตือนนอกเวลานี้จะไม่แสดง ข้อความยังอยู่เมื่อเปิดแอป</string>
+    <string name="hours_from">เริ่ม</string>
+    <string name="hours_to">ถึง</string>
+    <string name="hours_overnight">สิ้นสุดวันถัดไป</string>
+    <string name="hours_weekdays">วันธรรมดา</string>
+    <string name="hours_weekend">สุดสัปดาห์</string>
+    <string name="hours_everyday">ทุกวัน</string>
+    <string name="hours_toast_always">พื้นที่นี้จะแจ้งเตือนได้ตลอดเวลาแล้ว</string>
+    <string name="hours_toast_set">แจ้งเตือนเฉพาะ: %1$s</string>
 </resources>

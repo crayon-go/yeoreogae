@@ -31,6 +31,7 @@ import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material.icons.outlined.Lock
 import androidx.compose.material.icons.outlined.LockOpen
 import androidx.compose.material.icons.outlined.Notifications
+import androidx.compose.material.icons.outlined.Schedule
 import androidx.compose.material.icons.outlined.NotificationsOff
 import androidx.compose.material.icons.rounded.AddToHomeScreen
 import androidx.compose.material.icons.rounded.Check
@@ -93,7 +94,7 @@ import kr.yeoreogae.ui.theme.Yc
 import kr.yeoreogae.ui.theme.Ys
 import kr.yeoreogae.ui.theme.Yt
 
-private enum class SubDialog { Edit, Icon, Info, ClearData, Delete }
+private enum class SubDialog { Edit, Icon, Info, ClearData, Delete, Hours }
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -157,6 +158,12 @@ fun SpaceActionSheet(space: Space, vm: HomeViewModel, onDismiss: () -> Unit) {
                 SectionItem(stringResource(R.string.home_duplicate), icon = Icons.Outlined.ContentCopy, onClick = { close { vm.duplicate(space) } })
                 SectionDivider()
                 SectionItem(stringResource(R.string.home_space_info), icon = Icons.Outlined.Info, onClick = { dialog = SubDialog.Info })
+                SectionDivider()
+                // 알림 받는 시간 (D5: 업무 공간은 근무 시간에만 등)
+                SectionItem(
+                    stringResource(R.string.hours_title), Hours.summary(LocalContext.current, space),
+                    icon = Icons.Outlined.Schedule, onClick = { dialog = SubDialog.Hours },
+                )
                 if (kr.yeoreogae.lock.LockAuth.supported) {
                     SectionDivider()
                     val ctx = LocalContext.current
@@ -224,6 +231,7 @@ fun SpaceActionSheet(space: Space, vm: HomeViewModel, onDismiss: () -> Unit) {
             }
         }
         SubDialog.Info -> SpaceInfoDialog(space, vm) { dialog = null }
+        SubDialog.Hours -> HoursDialog(space, onSave = { d, st, en -> vm.setHours(space, d, st, en); dialog = null }, onDismiss = { dialog = null })
         SubDialog.ClearData -> ConfirmDialog(
             title = stringResource(R.string.home_reset_confirm_title),
             message = stringResource(R.string.home_reset_confirm_message, space.displayName),

@@ -162,4 +162,16 @@
     <string name="relock_15m">Через 15 минут</string>
     <string name="common_on">Вкл.</string>
     <string name="common_off">Выкл.</string>
+    <string name="hours_title">Время уведомлений</string>
+    <string name="hours_always">Всегда</string>
+    <string name="hours_enable">Только в заданное время</string>
+    <string name="hours_note">Уведомления вне этого времени не показываются. Сообщения останутся в приложении.</string>
+    <string name="hours_from">С</string>
+    <string name="hours_to">До</string>
+    <string name="hours_overnight">Заканчивается на следующий день</string>
+    <string name="hours_weekdays">Будни</string>
+    <string name="hours_weekend">Выходные</string>
+    <string name="hours_everyday">Каждый день</string>
+    <string name="hours_toast_always">Теперь это пространство уведомляет в любое время</string>
+    <string name="hours_toast_set">Уведомления только: %1$s</string>
 </resources>

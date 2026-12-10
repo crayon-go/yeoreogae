@@ -148,4 +148,16 @@
     <string name="relock_15m">After 15 minutes</string>
     <string name="common_on">On</string>
     <string name="common_off">Off</string>
+    <string name="hours_title">Notification hours</string>
+    <string name="hours_always">Always</string>
+    <string name="hours_enable">Only at set times</string>
+    <string name="hours_note">Notifications outside these hours aren\'t shown. Your messages are still there when you open the app.</string>
+    <string name="hours_from">From</string>
+    <string name="hours_to">Until</string>
+    <string name="hours_overnight">Ends the next day</string>
+    <string name="hours_weekdays">Weekdays</string>
+    <string name="hours_weekend">Weekends</string>
+    <string name="hours_everyday">Every day</string>
+    <string name="hours_toast_always">This space now notifies you anytime</string>
+    <string name="hours_toast_set">Notifications only: %1$s</string>
 </resources>

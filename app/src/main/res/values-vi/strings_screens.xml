@@ -142,4 +142,16 @@
     <string name="relock_15m">Sau 15 phút</string>
     <string name="common_on">Bật</string>
     <string name="common_off">Tắt</string>
+    <string name="hours_title">Giờ nhận thông báo</string>
+    <string name="hours_always">Luôn luôn</string>
+    <string name="hours_enable">Chỉ trong giờ đã đặt</string>
+    <string name="hours_note">Thông báo ngoài giờ này sẽ không hiện. Tin nhắn vẫn còn khi bạn mở ứng dụng.</string>
+    <string name="hours_from">Từ</string>
+    <string name="hours_to">Đến</string>
+    <string name="hours_overnight">Kết thúc vào hôm sau</string>
+    <string name="hours_weekdays">Ngày thường</string>
+    <string name="hours_weekend">Cuối tuần</string>
+    <string name="hours_everyday">Hằng ngày</string>
+    <string name="hours_toast_always">Không gian này giờ sẽ thông báo mọi lúc</string>
+    <string name="hours_toast_set">Chỉ thông báo: %1$s</string>
 </resources>

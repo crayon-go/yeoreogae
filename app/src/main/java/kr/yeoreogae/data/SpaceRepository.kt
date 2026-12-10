@@ -105,6 +105,9 @@ class SpaceRepository(
         store.get(space.id)?.let { Shortcuts.update(context, it) }
     }
 
+    fun setHours(space: Space, days: Int, start: Int, end: Int) =
+        store.update(space.id) { it.copy(hoursDays = days, hoursStart = start, hoursEnd = end) }
+
     fun setNotifications(space: Space, enabled: Boolean) =
         store.update(space.id) { it.copy(notificationsEnabled = enabled) }
 

@@ -44,6 +44,10 @@ class SpaceStore(private val context: Context) {
             root.put(it.userId.toString(), org.json.JSONObject().apply {
                 put("name", it.displayName)
                 put("muted", !it.notificationsEnabled)
+                // 알림 받는 시간 (D5): 엔진이 알림을 띄울 때 지금 시각으로 판단 (SpaceMeta.mutedNow)
+                if (it.hoursDays != 0) {
+                    put("hoursDays", it.hoursDays); put("hoursStart", it.hoursStart); put("hoursEnd", it.hoursEnd)
+                }
                 // 잠근 공간: 잠금 화면에는 내용 대신 이 문구 (BNotificationManagerService)
                 if (it.locked) {
                     put("locked", true)

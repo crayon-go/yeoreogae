@@ -144,6 +144,11 @@ class HomeViewModel(app: Application) : AndroidViewModel(app) {
         toast(str(if (locked) R.string.home_toast_lock_on else R.string.home_toast_lock_off))
     }
 
+    fun setHours(space: Space, days: Int, start: Int, end: Int) {
+        repo.setHours(space, days, start, end)
+        toast(if (days == 0) str(R.string.hours_toast_always) else str(R.string.hours_toast_set, Hours.summary(getApplication(), space.copy(hoursDays = days, hoursStart = start, hoursEnd = end))))
+    }
+
     fun toggleNotifications(space: Space) {
         val next = !space.notificationsEnabled
         repo.setNotifications(space, next)

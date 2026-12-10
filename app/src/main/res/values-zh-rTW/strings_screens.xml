@@ -142,4 +142,16 @@
     <string name="relock_15m">15 分鐘後</string>
     <string name="common_on">開啟</string>
     <string name="common_off">關閉</string>
+    <string name="hours_title">接收通知的時間</string>
+    <string name="hours_always">一律接收</string>
+    <string name="hours_enable">只在指定時間</string>
+    <string name="hours_note">指定時間以外的通知不會顯示。開啟應用程式時訊息仍會保留。</string>
+    <string name="hours_from">開始</string>
+    <string name="hours_to">結束</string>
+    <string name="hours_overnight">到隔天</string>
+    <string name="hours_weekdays">平日</string>
+    <string name="hours_weekend">週末</string>
+    <string name="hours_everyday">每天</string>
+    <string name="hours_toast_always">此空間現在隨時通知你</string>
+    <string name="hours_toast_set">只在這些時間通知：%1$s</string>
 </resources>

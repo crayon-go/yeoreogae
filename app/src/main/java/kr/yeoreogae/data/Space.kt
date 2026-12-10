@@ -24,6 +24,13 @@ data class Space(
     val lastUsedAt: Long? = null,
     /** 잠금: 열 때 지문·화면 잠금으로 확인 (lock/SpaceLockGuard) */
     val locked: Boolean = false,
+    /**
+     * 알림 받는 시간 (D5, 예: 업무 공간은 평일 9~18시만). 요일 비트(일=1, 월=2, … 토=64), 0 이면 항상 받음.
+     * 시작·끝은 0시부터 분. 끝이 시작보다 이르면 다음 날까지(야간). 시간 밖의 알림은 엔진이 띄우지 않는다
+     */
+    val hoursDays: Int = 0,
+    val hoursStart: Int = 9 * 60,
+    val hoursEnd: Int = 18 * 60,
 ) {
     val displayName: String get() = customName ?: "$appLabel $number"
 
@@ -40,6 +47,7 @@ data class Space(
         colorTag?.let { put("colorTag", it) }
         lastUsedAt?.let { put("lastUsedAt", it) }
         if (locked) put("locked", true)
+        if (hoursDays != 0) { put("hoursDays", hoursDays); put("hoursStart", hoursStart); put("hoursEnd", hoursEnd) }
     }
 
     companion object {
@@ -56,6 +64,9 @@ data class Space(
             colorTag = if (o.has("colorTag")) o.getInt("colorTag") else null,
             lastUsedAt = if (o.has("lastUsedAt")) o.getLong("lastUsedAt") else null,
             locked = o.optBoolean("locked", false),
+            hoursDays = o.optInt("hoursDays", 0),
+            hoursStart = o.optInt("hoursStart", 9 * 60),
+            hoursEnd = o.optInt("hoursEnd", 18 * 60),
         )
 
         fun listToJson(list: List<Space>): String =

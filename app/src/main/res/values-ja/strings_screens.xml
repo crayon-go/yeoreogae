@@ -142,4 +142,16 @@
     <string name="relock_15m">15分後</string>
     <string name="common_on">オン</string>
     <string name="common_off">オフ</string>
+    <string name="hours_title">通知を受け取る時間</string>
+    <string name="hours_always">いつでも</string>
+    <string name="hours_enable">決めた時間だけ</string>
+    <string name="hours_note">時間外に届いた通知は表示しません。アプリを開けばメッセージはそのまま残っています。</string>
+    <string name="hours_from">開始</string>
+    <string name="hours_to">終了</string>
+    <string name="hours_overnight">翌日まで</string>
+    <string name="hours_weekdays">平日</string>
+    <string name="hours_weekend">週末</string>
+    <string name="hours_everyday">毎日</string>
+    <string name="hours_toast_always">このスペースの通知をいつでも受け取ります</string>
+    <string name="hours_toast_set">この時間だけ通知を受け取ります: %1$s</string>
 </resources>
