@@ -108,7 +108,8 @@ public class BlackBoxCore extends ClientConfiguration {
         }
     }
     private ProcessType mProcessType;
-    private final Map<String, IBinder> mServices = new HashMap<>();
+    // [여러개 수정] 메인 스레드·엔진 연결 스레드·IO 스레드가 함께 쓰므로 동시 접근에 안전한 맵
+    private final Map<String, IBinder> mServices = new java.util.concurrent.ConcurrentHashMap<>();
     private Thread.UncaughtExceptionHandler mExceptionHandler;
     private ClientConfiguration mClientConfiguration;
     private final List<AppLifecycleCallback> mAppLifecycleCallbacks = new ArrayList<>();
@@ -975,7 +976,34 @@ public class BlackBoxCore extends ClientConfiguration {
     public void doCreate() {
         
         installSystemHooks();
-        
+
+        // [여러개 수정] 여러개 본체(메인) 프로세스는 엔진 서버(:black)가 뜨기를 메인 스레드에서 기다리지 않는다.
+        // 기다리면 앱을 켤 때마다 첫 화면이 몇 초 늦고, 업데이트 직후처럼 서버가 늦게 뜨면 ANR 로 죽는다.
+        // 본체의 엔진 사용은 SpaceEngine.awaitReady()(IO 스레드)를 거치므로 연결은 뒤에서 해도 된다.
+        if (isMainProcess()) {
+            try {
+                NativeCore.init(android.os.Build.VERSION.SDK_INT);
+            } catch (Throwable e) {
+                Slog.w(TAG, "NativeCore initialization failed: " + e.getMessage());
+            }
+            try {
+                BActivityThread.hookActivityThread();
+            } catch (Throwable e) {
+                Slog.w(TAG, "BActivityThread hooks initialization failed: " + e.getMessage());
+            }
+            new Thread(() -> {
+                long t0 = System.currentTimeMillis();
+                try {
+                    ensureBlackProcessInitialized();
+                    ServiceManager.initBlackManager();
+                    getBPackageManager().resetTransactionThrottler();
+                } catch (Throwable e) {
+                    Slog.w(TAG, "background engine connect failed: " + e);
+                }
+                Slog.d(TAG, "engine connected in background in " + (System.currentTimeMillis() - t0) + "ms");
+            }, "engine-connect").start();
+            return;
+        }
         
         long startTime = System.currentTimeMillis();
         long maxInitTime = 10000; 

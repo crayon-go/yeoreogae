@@ -242,9 +242,12 @@ fun HomeScreen(
             if (searching && !selecting) item { SearchBar(query) { query = it } }
             crash?.let { c ->
                 if (!selecting) item {
+                    val crashed = spaces.firstOrNull { it.userId == c.userId && it.packageName == c.packageName }
                     CrashBanner(
-                        name = spaces.firstOrNull { it.userId == c.userId && it.packageName == c.packageName }?.displayName
-                            ?: c.packageName,
+                        name = crashed?.displayName ?: c.packageName,
+                        // C6: 바로 다시 열거나 캐시를 지워 볼 수 있게 (로그인·데이터는 그대로)
+                        onReopen = crashed?.let { s -> { vm.dismissCrash(); open(s) } },
+                        onClearCache = crashed?.let { s -> { vm.dismissCrash(); vm.clearCache(s) } },
                         onSendLog = { showLog = true },
                         onDismiss = vm::dismissCrash,
                     )
@@ -523,24 +526,35 @@ private fun AppGroupCard(
 }
 
 @Composable
-private fun CrashBanner(name: String, onSendLog: () -> Unit, onDismiss: () -> Unit) {
+@OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
+private fun CrashBanner(
+    name: String,
+    onReopen: (() -> Unit)?,
+    onClearCache: (() -> Unit)?,
+    onSendLog: () -> Unit,
+    onDismiss: () -> Unit,
+) {
     Row(
         Modifier.padding(horizontal = 20.dp).padding(bottom = 14.dp).fillMaxWidth().clip(Ys.Card)
-            .background(Yc.Danger.copy(alpha = 0.10f)).padding(16.dp),
+            .background(Yc.Danger.copy(alpha = 0.10f)).padding(start = 16.dp, top = 16.dp, bottom = 16.dp, end = 4.dp),
     ) {
-        Icon(Icons.Rounded.WarningAmber, null, tint = Yc.Danger, modifier = Modifier.size(22.dp))
+        Icon(Icons.Rounded.WarningAmber, null, tint = Yc.Danger, modifier = Modifier.padding(top = 2.dp).size(22.dp))
         Spacer(Modifier.width(12.dp))
         Column(Modifier.weight(1f)) {
             Text(stringResource(R.string.home_crash_title, name.josaKo("이", "가")), style = Yt.Body.copy(fontWeight = FontWeight.SemiBold))
             VSpace(2.dp)
             Text(stringResource(R.string.home_crash_message), style = Yt.Caption)
             VSpace(10.dp)
-            Row {
+            androidx.compose.foundation.layout.FlowRow(
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                onReopen?.let { PillButton(stringResource(R.string.home_open), filled = true, onClick = it) }
+                onClearCache?.let { PillButton(stringResource(R.string.home_clear_cache), onClick = it) }
                 PillButton(stringResource(R.string.home_send_error_log), onClick = onSendLog)
-                Spacer(Modifier.width(8.dp))
-                PillButton(stringResource(R.string.home_close), onClick = onDismiss)
             }
         }
+        RoundIconButton(Icons.Rounded.Close, stringResource(R.string.home_close), onDismiss, size = 44.dp, tint = Yc.Sub)
     }
 }
 
