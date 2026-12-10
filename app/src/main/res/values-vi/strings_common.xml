@@ -49,6 +49,9 @@
     <string name="ad_reward_desc">Không có quảng cáo khi bạn mở không gian trong thời gian đó</string>
     <string name="ad_watch">Xem</string>
     <string name="ad_reward_granted">Bạn có thể mở không gian mà không có quảng cáo trong %1$d phút</string>
+    <string name="ad_reward_title_midnight">Xem quảng cáo, không quảng cáo đến nửa đêm</string>
+    <string name="ad_reward_granted_midnight">Bạn có thể mở không gian không quảng cáo đến nửa đêm</string>
+    <string name="ad_free_hours_left">Còn %1$d giờ %2$d phút</string>
     <string name="ad_reward_failed">Quảng cáo chưa được xem hết hoặc không tải được. Vui lòng thử lại sau giây lát.</string>
 
     <!-- lock/SpaceLockGuard.kt -->

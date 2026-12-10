@@ -52,6 +52,9 @@
     <string name="ad_reward_desc">Bu süre boyunca alanları açarken reklam gösterilmez</string>
     <string name="ad_watch">İzle</string>
     <string name="ad_reward_granted">Alanları %1$d dk boyunca reklamsız açabilirsin</string>
+    <string name="ad_reward_title_midnight">Reklam izle, gece yarısına kadar reklamsız kullan</string>
+    <string name="ad_reward_granted_midnight">Gece yarısına kadar alanları reklamsız açabilirsin</string>
+    <string name="ad_free_hours_left">%1$d sa %2$d dk kaldı</string>
     <string name="ad_reward_failed">Reklam sonuna kadar izlenmedi veya yüklenemedi. Biraz sonra tekrar dene.</string>
 
     <!-- lock/SpaceLockGuard.kt -->

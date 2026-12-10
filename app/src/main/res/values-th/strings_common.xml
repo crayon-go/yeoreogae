@@ -49,6 +49,9 @@
     <string name="ad_reward_desc">ไม่มีโฆษณาเมื่อเปิดพื้นที่ในช่วงเวลานั้น</string>
     <string name="ad_watch">ดู</string>
     <string name="ad_reward_granted">เปิดพื้นที่ได้โดยไม่มีโฆษณาเป็นเวลา %1$d นาที</string>
+    <string name="ad_reward_title_midnight">ดูโฆษณา 1 ครั้ง ไม่มีโฆษณาจนถึงเที่ยงคืน</string>
+    <string name="ad_reward_granted_midnight">เปิดพื้นที่ได้โดยไม่มีโฆษณาจนถึงเที่ยงคืน</string>
+    <string name="ad_free_hours_left">เหลือ %1$d ชม. %2$d นาที</string>
     <string name="ad_reward_failed">ดูโฆษณาไม่จบหรือโหลดโฆษณาไม่ได้ โปรดลองอีกครั้งในอีกสักครู่</string>
 
     <!-- lock/SpaceLockGuard.kt -->

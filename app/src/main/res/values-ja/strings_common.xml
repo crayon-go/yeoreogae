@@ -49,6 +49,9 @@
     <string name="ad_reward_desc">その間はスペースを開くときに広告が表示されません</string>
     <string name="ad_watch">見る</string>
     <string name="ad_reward_granted">%1$d分間、広告なしでスペースを開けます</string>
+    <string name="ad_reward_title_midnight">広告を見て今日の深夜0時まで広告なし</string>
+    <string name="ad_reward_granted_midnight">今日の深夜0時までスペースを広告なしで開けます</string>
+    <string name="ad_free_hours_left">残り%1$d時間%2$d分</string>
     <string name="ad_reward_failed">広告が最後まで再生されなかったか、読み込めませんでした。しばらくしてからもう一度お試しください。</string>
 
     <!-- lock/SpaceLockGuard.kt -->

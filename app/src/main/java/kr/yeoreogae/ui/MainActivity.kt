@@ -48,8 +48,9 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         val start = if (AppGraph.prefs.agreed) Routes.HOME else Routes.WELCOME
-        // Play 빌드: 광고 동의(필요한 지역만) 확인 후 광고를 미리 받아 둔다
-        kr.yeoreogae.ads.Ads.gatherConsent(this)
+        // Play 빌드: 광고 동의(필요한 지역만) 확인 후 광고를 미리 받아 둔다.
+        // 처음 환영 화면에서는 하지 않는다 (광고 준비가 첫 화면을 멈추게 하고, 동의 창이 앱 소개보다 먼저 뜨지 않게)
+        if (AppGraph.prefs.agreed) kr.yeoreogae.ads.Ads.gatherConsent(this)
         setContent {
             val themeMode by AppGraph.prefs.theme.collectAsStateWithLifecycle()
             val dark = when (themeMode) { 1 -> false; 2 -> true; else -> isSystemInDarkTheme() }
@@ -81,10 +82,12 @@ private fun AppNavHost(nav: NavHostController, start: String) {
         popExitTransition = { slideOutHorizontally { it / 4 } + fadeOut() },
     ) {
         composable(Routes.WELCOME) {
+            val activity = androidx.compose.ui.platform.LocalContext.current as? android.app.Activity
             WelcomeScreen(onStart = {
                 AppGraph.prefs.agreed = true
                 AppGraph.prefs.onboarded = true
                 nav.navigate(Routes.HOME) { popUpTo(0) { inclusive = true } }
+                activity?.let { kr.yeoreogae.ads.Ads.gatherConsent(it) }
             })
         }
         composable(Routes.HOME) {

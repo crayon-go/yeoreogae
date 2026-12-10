@@ -55,6 +55,9 @@
     <string name="ad_reward_desc">Nessun annuncio quando apri gli spazi in quel periodo</string>
     <string name="ad_watch">Guarda</string>
     <string name="ad_reward_granted">Puoi aprire gli spazi senza pubblicità per %1$d min</string>
+    <string name="ad_reward_title_midnight">Guarda un annuncio, senza pubblicità fino a mezzanotte</string>
+    <string name="ad_reward_granted_midnight">Puoi aprire gli spazi senza pubblicità fino a mezzanotte</string>
+    <string name="ad_free_hours_left">Mancano %1$d h %2$d min</string>
     <string name="ad_reward_failed">L\'annuncio non è stato guardato fino alla fine o non si è caricato. Riprova tra poco.</string>
 
     <!-- lock/SpaceLockGuard.kt -->

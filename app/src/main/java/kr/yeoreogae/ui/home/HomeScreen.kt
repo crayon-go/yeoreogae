@@ -209,8 +209,6 @@ fun HomeScreen(
             if (spaces.isEmpty()) {
                 item { EmptyState(onAddApp) }
             } else {
-                // 광고 보고 10분 동안 광고 없이 (Play 빌드, 광고를 띄울 수 있을 때만 보임)
-                if (!selecting && query.isBlank()) item { kr.yeoreogae.ads.RewardOffer(modifier = Modifier.padding(bottom = 14.dp)) }
                 if (recent.size >= 2 && !selecting && query.isBlank()) {
                     item { RecentStrip(recent, counts) { open(it) } }
                 }
@@ -226,6 +224,11 @@ fun HomeScreen(
                         onToggle = { vm.toggle(it.id) },
                         onAddOne = { addOne(g.packageName) },
                     )
+                }
+                // 광고 보고 한동안 광고 없이 (Play 빌드, 광고를 띄울 수 있을 때만). 공간 목록이 먼저 보이게 맨 아래,
+                // 공간이 2개 이상일 때부터 (처음 쓰는 사람에게 광고 권유가 먼저 보이지 않게)
+                if (!selecting && query.isBlank() && spaces.size >= 2) item {
+                    kr.yeoreogae.ads.RewardOffer(modifier = Modifier.padding(top = 6.dp))
                 }
                 if (groups.isEmpty()) item {
                     Text(

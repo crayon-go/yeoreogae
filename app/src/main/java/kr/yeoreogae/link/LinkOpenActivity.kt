@@ -122,7 +122,7 @@ class LinkOpenActivity : ComponentActivity() {
                     subtitle = subtitle,
                     spaces = spaces,
                     // Play 빌드: 전면 광고를 보고 나서 연다 (공간 고르기 → 공간 앱으로 넘어가는 전환 시점)
-                    onPick = { space -> kr.yeoreogae.ads.Ads.beforeOpen(this) { open(payload, space) } },
+                    onPick = { space -> kr.yeoreogae.ads.Ads.beforeOpen(this, space.id) { open(payload, space) } },
                     onDismiss = { finish() },
                 )
             }

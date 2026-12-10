@@ -84,7 +84,8 @@ class HomeViewModel(app: Application) : AndroidViewModel(app) {
                 repo.open(space)?.let { toast(it) }
             }
         }
-        if (activity == null) go() else kr.yeoreogae.ads.Ads.beforeOpen(activity, go)
+        val unread = (notificationCounts.value[space.id] ?: 0) > 0
+        if (activity == null) go() else kr.yeoreogae.ads.Ads.beforeOpen(activity, space.id, unread, go)
     }
 
     fun duplicate(space: Space) = viewModelScope.launch {

@@ -52,6 +52,9 @@
     <string name="ad_reward_desc">No ads when you open spaces during that time</string>
     <string name="ad_watch">Watch</string>
     <string name="ad_reward_granted">You can open spaces ad-free for %1$d min</string>
+    <string name="ad_reward_title_midnight">Watch an ad, go ad-free until midnight</string>
+    <string name="ad_reward_granted_midnight">You can open spaces ad-free until midnight</string>
+    <string name="ad_free_hours_left">%1$dh %2$dm left</string>
     <string name="ad_reward_failed">The ad wasn\'t watched to the end or couldn\'t load. Please try again in a moment.</string>
 
     <!-- lock/SpaceLockGuard.kt -->

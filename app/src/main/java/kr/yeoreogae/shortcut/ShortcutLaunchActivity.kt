@@ -46,7 +46,7 @@ class ShortcutLaunchActivity : Activity() {
                 FrameLayout.LayoutParams.WRAP_CONTENT, FrameLayout.LayoutParams.WRAP_CONTENT, Gravity.CENTER,
             ))
         })
-        Ads.beforeShortcutOpen(this) { go() }
+        Ads.beforeShortcutOpen(this, space.id) { go() }
     }
 
     companion object {

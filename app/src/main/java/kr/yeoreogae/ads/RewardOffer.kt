@@ -42,6 +42,7 @@ fun RewardOffer(title: String? = null, modifier: Modifier = Modifier) {
     var loading by remember { mutableStateOf(false) }
     val left = AdFree.pausedMinutesLeft(now)
     val minutes = AdFree.REWARD_MINUTES
+    val midnight = remember(now, until) { AdFree.nextRewardIsMidnight(now) }
 
     Section(title, modifier) {
         if (left > 0) {
@@ -49,13 +50,15 @@ fun RewardOffer(title: String? = null, modifier: Modifier = Modifier) {
                 stringResource(R.string.ad_free_active_title),
                 stringResource(R.string.ad_free_active_desc),
                 icon = Icons.Outlined.Timer,
-                trailing = stringResource(R.string.ad_free_minutes_left, left),
+                trailing = if (left >= 60) stringResource(R.string.ad_free_hours_left, left / 60, left % 60)
+                else stringResource(R.string.ad_free_minutes_left, left),
                 showChevron = false,
                 onClick = null,
             )
         } else {
             SectionItem(
-                stringResource(R.string.ad_reward_title, minutes),
+                if (midnight) stringResource(R.string.ad_reward_title_midnight)
+                else stringResource(R.string.ad_reward_title, minutes),
                 stringResource(R.string.ad_reward_desc),
                 icon = Icons.Outlined.PlayCircle,
                 trailing = if (loading) stringResource(R.string.common_loading) else stringResource(R.string.ad_watch),
@@ -67,8 +70,11 @@ fun RewardOffer(title: String? = null, modifier: Modifier = Modifier) {
                         Ads.watchRewarded(activity) { granted ->
                             loading = false
                             now = System.currentTimeMillis()
-                            val msg = if (granted) ctx.getString(R.string.ad_reward_granted, minutes)
-                            else ctx.getString(R.string.ad_reward_failed)
+                            val msg = when {
+                                !granted -> ctx.getString(R.string.ad_reward_failed)
+                                Ads.lastRewardMidnight -> ctx.getString(R.string.ad_reward_granted_midnight)
+                                else -> ctx.getString(R.string.ad_reward_granted, minutes)
+                            }
                             Toast.makeText(ctx, msg, Toast.LENGTH_SHORT).show()
                         }
                     }
