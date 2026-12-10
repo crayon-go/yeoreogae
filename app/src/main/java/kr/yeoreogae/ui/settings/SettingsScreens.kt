@@ -39,6 +39,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
@@ -154,13 +155,17 @@ fun SettingsScreen(onBack: () -> Unit, onGuide: () -> Unit, onDoc: (Doc) -> Unit
             }
         }
         VSpace(20.dp)
+        // 관리자 코드 입력은 숨겨 둔다: 버전 줄을 7번 누르면 나타남 (C10, 일반 사용자가 '이게 뭐지' 하지 않게)
+        var versionTaps by remember { mutableIntStateOf(0) }
         Text(
             stringResource(R.string.settings_version_disclaimer, appName, BuildConfig.VERSION_NAME),
             style = Yt.Caption.copy(textAlign = TextAlign.Center),
-            modifier = Modifier.fillMaxWidth().padding(horizontal = 32.dp),
+            modifier = Modifier.fillMaxWidth().clickable(
+                interactionSource = remember { androidx.compose.foundation.interaction.MutableInteractionSource() },
+                indication = null,
+            ) { versionTaps++ }.padding(horizontal = 32.dp),
         )
-        // 관리자·심사용 코드 (Play 빌드만). 눈에 띄지 않게 작게 둔다.
-        if (!AdFree.isPersonalBuild) {
+        if (!AdFree.isPersonalBuild && (adFree || versionTaps >= 7)) {
             Text(
                 if (adFree) stringResource(R.string.settings_ad_free_active) else stringResource(R.string.settings_enter_code),
                 style = Yt.Caption.copy(textAlign = TextAlign.Center, color = Yc.Hint),
