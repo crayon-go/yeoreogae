@@ -18,7 +18,7 @@ import kr.yeoreogae.link.LinkOpenActivity
 
 /**
  * "오류 기록 보내기": 여러개(와 공간들)의 최근 로그를 파일로 만든다.
- * 사용자가 공유하거나 저장할 때만 기기 밖으로 나간다.
+ * 사용자가 공유하거나 저장할 때만 기기 밖으로 나간다. 이메일·전화번호·토큰은 [Redact]로 가린다.
  */
 object ErrorLog {
     /** 기록 파일이 너무 커지지 않게 (메신저로 보내기 쉽게) */
@@ -42,13 +42,13 @@ object ErrorLog {
                 w.appendLine("===== Space crash logs (${crashes.size}) =====")
                 crashes.forEach { f ->
                     w.appendLine("----- ${f.parentFile?.name}/${f.name} -----")
-                    runCatching { w.appendLine(f.readText().take(20_000)) }
+                    runCatching { w.appendLine(Redact.text(f.readText().take(20_000))) }
                 }
                 w.appendLine()
                 w.appendLine("===== Logcat (last ${MAX_LOG_LINES} lines) =====")
                 val p = ProcessBuilder("logcat", "-d", "-v", "threadtime", "-t", MAX_LOG_LINES.toString())
                     .redirectErrorStream(true).start()
-                p.inputStream.bufferedReader().useLines { lines -> lines.forEach { w.appendLine(it) } }
+                p.inputStream.bufferedReader().useLines { lines -> lines.forEach { w.appendLine(Redact.line(it)) } }
                 p.waitFor()
             }
             file

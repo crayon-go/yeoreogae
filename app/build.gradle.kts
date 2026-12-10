@@ -140,6 +140,7 @@ tasks.matching { it.name == "bundlePlayRelease" }.configureEach {
 }
 
 dependencies {
+    testImplementation("junit:junit:4.13.2")
     implementation(project(":Bcore"))
 
     implementation(libs.androidx.core.ktx)

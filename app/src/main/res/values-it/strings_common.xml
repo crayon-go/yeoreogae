@@ -39,6 +39,7 @@
     <string name="errlog_build_failed">Impossibile creare il log degli errori. Riprova tra poco.</string>
     <string name="errlog_collecting">Raccolta dei log…</string>
     <string name="errlog_ready">Il file di log è pronto (%1$s). Include l\'attività recente delle app nei tuoi spazi, quindi invialo solo a persone di cui ti fidi.</string>
+    <string name="errlog_redacted">Indirizzi email, numeri di telefono e token di accesso sono oscurati.</string>
     <string name="errlog_share">Condividi via messaggi o email</string>
     <string name="errlog_share_failed">Impossibile aprire un\'app per condividere. Prova con \'Salva sul telefono\'.</string>
     <string name="errlog_save">Salva sul telefono</string>

@@ -36,6 +36,7 @@
     <string name="errlog_build_failed">Couldn\'t create the error log. Please try again in a moment.</string>
     <string name="errlog_collecting">Collecting logs…</string>
     <string name="errlog_ready">Your log file is ready (%1$s). It includes recent activity from apps in your spaces, so only send it to someone you trust.</string>
+    <string name="errlog_redacted">Email addresses, phone numbers and sign-in tokens are masked.</string>
     <string name="errlog_share">Share via messenger or email</string>
     <string name="errlog_share_failed">Couldn\'t open an app to share with. Try \'Save to phone\' instead.</string>
     <string name="errlog_save">Save to phone</string>

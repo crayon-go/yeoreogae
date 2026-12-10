@@ -33,6 +33,7 @@
     <string name="errlog_build_failed">Tidak dapat membuat log error. Coba lagi sebentar lagi.</string>
     <string name="errlog_collecting">Mengumpulkan log…</string>
     <string name="errlog_ready">File log Anda sudah siap (%1$s). File ini berisi aktivitas terbaru dari aplikasi di ruang Anda, jadi kirimkan hanya kepada orang yang Anda percaya.</string>
+    <string name="errlog_redacted">Alamat email, nomor telepon, dan token masuk disamarkan.</string>
     <string name="errlog_share">Bagikan lewat aplikasi pesan atau email</string>
     <string name="errlog_share_failed">Tidak dapat membuka aplikasi untuk berbagi. Coba \"Simpan ke ponsel\".</string>
     <string name="errlog_save">Simpan ke ponsel</string>

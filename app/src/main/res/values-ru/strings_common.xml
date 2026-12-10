@@ -42,6 +42,7 @@
     <string name="errlog_build_failed">Не удалось создать журнал ошибок. Повторите попытку чуть позже.</string>
     <string name="errlog_collecting">Сбор журналов…</string>
     <string name="errlog_ready">Файл журнала готов (%1$s). В нём есть недавние действия приложений в ваших пространствах, поэтому отправляйте его только тем, кому доверяете.</string>
+    <string name="errlog_redacted">Адреса электронной почты, номера телефонов и токены входа скрыты.</string>
     <string name="errlog_share">Отправить через мессенджер или почту</string>
     <string name="errlog_share_failed">Не удалось открыть приложение для отправки. Попробуйте «Сохранить на телефон».</string>
     <string name="errlog_save">Сохранить на телефон</string>

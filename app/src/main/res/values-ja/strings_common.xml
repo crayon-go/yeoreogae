@@ -33,6 +33,7 @@
     <string name="errlog_build_failed">エラーログを作成できませんでした。しばらくしてからもう一度お試しください。</string>
     <string name="errlog_collecting">ログを収集しています…</string>
     <string name="errlog_ready">ログファイルの準備ができました（%1$s）。スペース内のアプリの最近の動作記録が含まれるため、信頼できる相手にだけ送ってください。</string>
+    <string name="errlog_redacted">メールアドレス・電話番号・ログイントークンは伏せてあります。</string>
     <string name="errlog_share">メッセンジャーやメールで共有</string>
     <string name="errlog_share_failed">共有するアプリを開けませんでした。代わりに「端末に保存」をお試しください。</string>
     <string name="errlog_save">端末に保存</string>

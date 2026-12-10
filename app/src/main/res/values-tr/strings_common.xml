@@ -36,6 +36,7 @@
     <string name="errlog_build_failed">Hata kaydı oluşturulamadı. Biraz sonra tekrar dene.</string>
     <string name="errlog_collecting">Kayıtlar toplanıyor…</string>
     <string name="errlog_ready">Kayıt dosyan hazır (%1$s). Alanlarındaki uygulamaların son etkinliklerini içerdiği için yalnızca güvendiğin birine gönder.</string>
+    <string name="errlog_redacted">E-posta adresleri, telefon numaraları ve oturum açma belirteçleri gizlendi.</string>
     <string name="errlog_share">Mesajlaşma uygulaması veya e-postayla paylaş</string>
     <string name="errlog_share_failed">Paylaşmak için bir uygulama açılamadı. Bunun yerine \'Telefona kaydet\' seçeneğini dene.</string>
     <string name="errlog_save">Telefona kaydet</string>

@@ -33,6 +33,7 @@
     <string name="errlog_build_failed">สร้างบันทึกข้อผิดพลาดไม่ได้ โปรดลองอีกครั้งในอีกสักครู่</string>
     <string name="errlog_collecting">กำลังรวบรวมบันทึก…</string>
     <string name="errlog_ready">ไฟล์บันทึกพร้อมแล้ว (%1$s) ไฟล์นี้มีกิจกรรมล่าสุดของแอปในพื้นที่ของคุณ จึงควรส่งให้เฉพาะคนที่คุณไว้ใจเท่านั้น</string>
+    <string name="errlog_redacted">อีเมล หมายเลขโทรศัพท์ และโทเค็นการเข้าสู่ระบบถูกปิดบังไว้แล้ว</string>
     <string name="errlog_share">แชร์ผ่านแอปแชทหรืออีเมล</string>
     <string name="errlog_share_failed">เปิดแอปเพื่อแชร์ไม่ได้ ลองใช้ \'บันทึกลงโทรศัพท์\' แทน</string>
     <string name="errlog_save">บันทึกลงโทรศัพท์</string>

@@ -39,6 +39,7 @@
     <string name="errlog_build_failed">No se pudo crear el registro de errores. Vuelve a intentarlo en un momento.</string>
     <string name="errlog_collecting">Recopilando registros…</string>
     <string name="errlog_ready">Tu archivo de registro está listo (%1$s). Incluye actividad reciente de las apps de tus espacios, así que envíalo solo a alguien de confianza.</string>
+    <string name="errlog_redacted">Las direcciones de correo, los números de teléfono y los tokens de inicio de sesión están ocultos.</string>
     <string name="errlog_share">Compartir por mensajería o correo</string>
     <string name="errlog_share_failed">No se pudo abrir una app para compartir. Prueba con \"Guardar en el teléfono\".</string>
     <string name="errlog_save">Guardar en el teléfono</string>

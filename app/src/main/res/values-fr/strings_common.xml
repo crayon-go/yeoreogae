@@ -39,6 +39,7 @@
     <string name="errlog_build_failed">Impossible de créer le journal d\'erreurs. Veuillez réessayer dans un instant.</string>
     <string name="errlog_collecting">Collecte des journaux…</string>
     <string name="errlog_ready">Votre fichier journal est prêt (%1$s). Il contient l\'activité récente des applications de vos espaces : ne l\'envoyez qu\'à une personne de confiance.</string>
+    <string name="errlog_redacted">Les adresses e-mail, numéros de téléphone et jetons de connexion sont masqués.</string>
     <string name="errlog_share">Partager par messagerie ou e-mail</string>
     <string name="errlog_share_failed">Impossible d\'ouvrir une application de partage. Essayez plutôt « Enregistrer sur le téléphone ».</string>
     <string name="errlog_save">Enregistrer sur le téléphone</string>

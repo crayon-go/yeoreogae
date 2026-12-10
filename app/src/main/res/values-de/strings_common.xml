@@ -36,6 +36,7 @@
     <string name="errlog_build_failed">Das Fehlerprotokoll konnte nicht erstellt werden. Bitte versuche es gleich noch einmal.</string>
     <string name="errlog_collecting">Protokolle werden gesammelt…</string>
     <string name="errlog_ready">Deine Protokolldatei ist fertig (%1$s). Sie enthält die letzten Aktivitäten der Apps in deinen Bereichen. Sende sie also nur an jemanden, dem du vertraust.</string>
+    <string name="errlog_redacted">E-Mail-Adressen, Telefonnummern und Anmelde-Tokens sind unkenntlich gemacht.</string>
     <string name="errlog_share">Per Messenger oder E-Mail teilen</string>
     <string name="errlog_share_failed">Es konnte keine App zum Teilen geöffnet werden. Versuche stattdessen „Auf dem Gerät speichern“.</string>
     <string name="errlog_save">Auf dem Gerät speichern</string>

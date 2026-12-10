@@ -66,6 +66,8 @@ fun ErrorLogDialog(onDismiss: () -> Unit) {
                         stringResource(R.string.errlog_ready, Formatter.formatShortFileSize(ctx, f.length())),
                         style = Yt.BodySub,
                     )
+                    VSpace(6.dp)
+                    Text(stringResource(R.string.errlog_redacted), style = Yt.BodySub)
                     VSpace(18.dp)
                     PrimaryButton(stringResource(R.string.errlog_share), icon = Icons.Outlined.Share) {
                         runCatching { ctx.startActivity(ErrorLog.shareIntent(ctx, f)) }

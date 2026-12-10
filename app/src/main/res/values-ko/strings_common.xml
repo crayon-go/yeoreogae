@@ -32,6 +32,7 @@
     <string name="errlog_build_failed">오류 기록을 만들지 못했어요. 잠시 후 다시 시도해 주세요.</string>
     <string name="errlog_collecting">기록을 모으는 중이에요…</string>
     <string name="errlog_ready">기록 파일이 준비됐어요 (%1$s). 공간 안 앱들의 최근 실행 기록이 들어 있으니 믿을 수 있는 곳에만 보내 주세요.</string>
+    <string name="errlog_redacted">이메일 주소·전화번호·로그인 토큰은 가려서 담았어요.</string>
     <string name="errlog_share">카카오톡·메일로 공유하기</string>
     <string name="errlog_share_failed">공유할 앱을 열지 못했어요. \'휴대폰에 저장\'을 써 주세요.</string>
     <string name="errlog_save">휴대폰에 저장</string>

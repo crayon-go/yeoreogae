@@ -33,6 +33,7 @@
     <string name="errlog_build_failed">Không thể tạo nhật ký lỗi. Vui lòng thử lại sau giây lát.</string>
     <string name="errlog_collecting">Đang thu thập nhật ký…</string>
     <string name="errlog_ready">Tệp nhật ký của bạn đã sẵn sàng (%1$s). Tệp này chứa hoạt động gần đây của các ứng dụng trong không gian của bạn, vì vậy chỉ gửi cho người bạn tin tưởng.</string>
+    <string name="errlog_redacted">Địa chỉ email, số điện thoại và mã đăng nhập đã được che.</string>
     <string name="errlog_share">Chia sẻ qua ứng dụng nhắn tin hoặc email</string>
     <string name="errlog_share_failed">Không thể mở ứng dụng để chia sẻ. Hãy thử \"Lưu vào điện thoại\".</string>
     <string name="errlog_save">Lưu vào điện thoại</string>
