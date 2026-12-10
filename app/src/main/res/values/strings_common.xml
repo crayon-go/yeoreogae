@@ -96,4 +96,5 @@
     <string name="add_compat_blocked">Won\'t open in a space</string>
     <string name="add_compat_blocked_note">This app blocks itself from running in a space for security reasons. Even if you create one, it may not open.</string>
     <string name="home_empty_quick">Create in one tap</string>
+    <string name="link_create_title">Create a space and open it in:</string>
 </resources>

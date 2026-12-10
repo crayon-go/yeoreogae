@@ -137,3 +137,8 @@
 | TikTok (한국: com.ss.android.ugc.trill) | 첫 화면(Videos to make your day) → Get started → 생일 입력(가입 시작) 화면까지 정상. 두 번째 실행 때 시작 화면에서 2분쯤 멈춘 적 한 번(그다음 실행은 정상, 첫 실행 자료 준비로 보임). 설치하려고 에뮬레이터에서 Pickle·sampleapp 를 지움(사용자 허락, 필요하면 다시 설치) |
 
 > 앱 안 '새 공간 만들기' 목록의 '잘 돼요 / 안 열려요' 표시는 `app/src/main/java/kr/yeoreogae/data/Compat.kt` 에 손으로 옮겨 둔다. 여기 결과가 바뀌면 같이 고친다.
+
+## 2026-12-10 크롬
+| 앱 | 결과 |
+|---|---|
+| Chrome (com.android.chrome) | ❌ 공간에서 시작하자마자 종료: 네이티브 `SIGTRAP`(Chromium CHECK) in Thread-4. 링크 열기 '공간 만들기' 후보와 새 공간 목록에서 '안 열려요'로 표시 |

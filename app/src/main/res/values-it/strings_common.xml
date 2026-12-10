@@ -99,4 +99,5 @@
     <string name="add_compat_blocked">Non si apre in uno spazio</string>
     <string name="add_compat_blocked_note">Per motivi di sicurezza questa app impedisce di essere eseguita in uno spazio. Anche se lo crei, potrebbe non aprirsi.</string>
     <string name="home_empty_quick">Crea con un tocco</string>
+    <string name="link_create_title">Crea uno spazio e apri con:</string>
 </resources>

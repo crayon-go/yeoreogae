@@ -24,7 +24,13 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.foundation.layout.size
+import androidx.compose.material3.Icon
+import androidx.compose.material.icons.rounded.Add
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -126,18 +132,55 @@ class LinkOpenActivity : ComponentActivity() {
             is Payload.Link -> payload.uri.toString()
             is Payload.Text -> payload.text
         }
+        // 열 수 있는 공간이 없으면: 이 링크를 받을 수 있는 설치된 앱으로 공간을 만들어 바로 연다 (C7)
+        val candidates = if (spaces.isEmpty()) candidates(payload) else emptyList()
         setContent {
             YeoreogaeTheme {
+                var creating by remember { mutableStateOf(false) }
                 Picker(
                     subtitle = subtitle,
                     spaces = spaces,
-                    // Play 빌드: 전면 광고를 보고 나서 연다 (공간 고르기 → 공간 앱으로 넘어가는 전환 시점)
-                    onPick = { space -> kr.yeoreogae.ads.Ads.beforeOpen(this, space.id) { open(payload, space) } },
+                    candidates = candidates,
+                    creating = creating,
+                    // 잠근 공간은 본인 확인 먼저, 그다음 Play 빌드는 전면 광고를 보고 나서 연다
+                    onPick = { space ->
+                        kr.yeoreogae.lock.LockGate.confirmOpen(this, space) {
+                            kr.yeoreogae.ads.Ads.beforeOpen(this, space.id) { open(payload, space) }
+                        }
+                    },
+                    onCreate = { pkg ->
+                        if (!creating) {
+                            creating = true
+                            lifecycleScope.launch {
+                                val r = AppGraph.repo.create(pkg, 1)
+                                val made = r.created.firstOrNull()
+                                if (made == null) {
+                                    creating = false
+                                    Toast.makeText(applicationContext, getString(R.string.add_create_failed, r.error ?: ""), Toast.LENGTH_LONG).show()
+                                } else {
+                                    // 여기서 바로 여니 홈의 '지금 열기' 카드는 띄우지 않는다
+                                    AppGraph.repo.consumeJustCreated()
+                                    open(payload, made)
+                                }
+                            }
+                        }
+                    },
                     onDismiss = { finish() },
                 )
             }
         }
     }
+
+    /** 이 링크/텍스트를 받을 수 있는 설치된 앱 (공간에서 잘 되는 앱 먼저, 최대 4개) */
+    private fun candidates(p: Payload): List<Pair<String, String>> = runCatching {
+        val probe = targetIntent(p, packageName).setPackage(null)
+        packageManager.queryIntentActivities(probe, 0).map { it.activityInfo.packageName }.distinct()
+            .filter { it != packageName }
+            .mapNotNull { pkg -> kr.yeoreogae.data.InstalledApps.label(this, pkg)?.let { pkg to it } }
+            .sortedBy { if (kr.yeoreogae.data.Compat.of(it.first) == kr.yeoreogae.data.Compat.Status.OK) 0 else 1 }
+            .filter { kr.yeoreogae.data.Compat.of(it.first) != kr.yeoreogae.data.Compat.Status.BLOCKED }
+            .take(4)
+    }.getOrDefault(emptyList())
 
     private fun open(p: Payload, space: Space) {
         val app = applicationContext
@@ -155,7 +198,15 @@ class LinkOpenActivity : ComponentActivity() {
 }
 
 @Composable
-private fun Picker(subtitle: String, spaces: List<Space>, onPick: (Space) -> Unit, onDismiss: () -> Unit) {
+private fun Picker(
+    subtitle: String,
+    spaces: List<Space>,
+    candidates: List<Pair<String, String>>,
+    creating: Boolean,
+    onPick: (Space) -> Unit,
+    onCreate: (String) -> Unit,
+    onDismiss: () -> Unit,
+) {
     Box(
         Modifier.fillMaxSize().background(Yc.Scrim).clickable(
             interactionSource = remember { androidx.compose.foundation.interaction.MutableInteractionSource() },
@@ -176,6 +227,26 @@ private fun Picker(subtitle: String, spaces: List<Space>, onPick: (Space) -> Uni
             if (spaces.isEmpty()) {
                 Text(stringResource(R.string.link_no_space), style = Yt.BodySub)
                 VSpace(12.dp)
+                if (creating) Row(verticalAlignment = Alignment.CenterVertically) {
+                    androidx.compose.material3.CircularProgressIndicator(Modifier.size(20.dp), color = Yc.Brand, strokeWidth = 2.dp)
+                    Spacer(Modifier.width(12.dp))
+                    Text(stringResource(R.string.home_busy_creating), style = Yt.Body)
+                } else if (candidates.isNotEmpty()) {
+                    Text(stringResource(R.string.link_create_title), style = Yt.Caption)
+                    VSpace(4.dp)
+                    candidates.forEach { (pkg, label) ->
+                        Row(
+                            Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).clickable { onCreate(pkg) }
+                                .padding(vertical = 10.dp, horizontal = 4.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                        ) {
+                            kr.yeoreogae.ui.common.PackageIcon(pkg, 40.dp)
+                            Spacer(Modifier.width(14.dp))
+                            EllipsisText(label, Yt.Body.copy(fontWeight = FontWeight.SemiBold), Modifier.weight(1f))
+                            Icon(androidx.compose.material.icons.Icons.Rounded.Add, null, tint = Yc.Brand, modifier = Modifier.size(22.dp))
+                        }
+                    }
+                }
             } else {
                 LazyColumn(Modifier.heightIn(max = 420.dp)) {
                     items(spaces, key = { it.id }) { s ->

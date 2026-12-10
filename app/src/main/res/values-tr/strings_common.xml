@@ -96,4 +96,5 @@
     <string name="add_compat_blocked">Alanda açılmaz</string>
     <string name="add_compat_blocked_note">Bu uygulama güvenlik nedeniyle alanda çalışmasını kendisi engeller. Oluştursan bile açılmayabilir.</string>
     <string name="home_empty_quick">Tek dokunuşla oluştur</string>
+    <string name="link_create_title">Alan oluştur ve şununla aç:</string>
 </resources>

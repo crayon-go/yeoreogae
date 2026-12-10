@@ -99,4 +99,5 @@
     <string name="add_compat_blocked">Ne s\'ouvre pas dans un espace</string>
     <string name="add_compat_blocked_note">Cette application empêche, par sécurité, son exécution dans un espace. Même si vous en créez un, elle risque de ne pas s\'ouvrir.</string>
     <string name="home_empty_quick">Créer en un geste</string>
+    <string name="link_create_title">Créer un espace et l’ouvrir avec :</string>
 </resources>

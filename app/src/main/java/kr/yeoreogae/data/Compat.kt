@@ -28,6 +28,8 @@ object Compat {
     private val blocked = setOf(
         "com.towneers.www", "com.sampleapp", "viva.republica.toss",
         "com.google.android.youtube",
+        // 크롬: 공간에서 시작하자마자 네이티브 CHECK(SIGTRAP)로 종료 (2026-12-10, 에뮬레이터)
+        "com.android.chrome",
     )
 
     fun of(packageName: String): Status? = when (packageName) {
