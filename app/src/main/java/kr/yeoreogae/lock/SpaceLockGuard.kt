@@ -29,7 +29,7 @@ import top.niunaijun.blackbox.app.configuration.AppLifecycleCallback
  *
  * 공간 앱의 화면이 앞에 나올 때마다(홈에서 열기, 바로가기, 알림, 최근 앱 목록 어디로 들어와도) 확인하고,
  * 잠겨 있으면 화면을 가린 뒤 지문·화면 잠금을 묻는다. 한 번 풀면 공간을 쓰는 동안은 그대로이고,
- * 화면이 꺼지거나 공간을 [GRACE_MS] 이상 벗어났다가 돌아오면 다시 잠긴다.
+ * 화면이 꺼지거나 공간을 설정의 '다시 잠그기' 시간(SpaceLocks.readGrace, 기본 30초) 이상 벗어났다가 돌아오면 다시 잠긴다.
  *
  * @param host 여러개(호스트)의 Context — 인증 요청은 이걸로 해야 시스템이 받아 준다
  * @param lockFile 메인 프로세스가 쓰는 잠금 목록 (SpaceLocks)
@@ -57,7 +57,7 @@ class SpaceLockGuard(private val host: Context, private val lockFile: File) : Ap
         private fun lockedNow() = key in SpaceLocks.read(lockFile)
 
         override fun onActivityStarted(a: Activity) {
-            if (started == 0 && leftAt != 0L && SystemClock.elapsedRealtime() - leftAt >= GRACE_MS) relock()
+            if (started == 0 && leftAt != 0L && SystemClock.elapsedRealtime() - leftAt >= SpaceLocks.readGrace(lockFile)) relock()
             if (started == 0) leftAt = 0L
             started++
         }
@@ -186,8 +186,6 @@ class SpaceLockGuard(private val host: Context, private val lockFile: File) : Ap
 
     companion object {
         private const val TAG = "SpaceLock"
-        /** 이만큼 안에 돌아오면(공유 창, 카메라 등 다른 앱에 잠깐 다녀온 경우) 다시 묻지 않는다 */
-        const val GRACE_MS = 30_000L
         private const val LIGHT_BARS = 0x8 or 0x10 // APPEARANCE_LIGHT_STATUS_BARS | APPEARANCE_LIGHT_NAVIGATION_BARS
     }
 }

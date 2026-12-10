@@ -128,4 +128,17 @@
         <item quantity="one">공간 %1$d개 · 모두 %2$s</item>
         <item quantity="other">공간 %1$d개 · 모두 %2$s</item>
     </plurals>
+    <string name="lock_section">잠금</string>
+    <string name="applock_title">여러개 잠금</string>
+    <string name="applock_desc">여러개를 열 때 지문·화면 잠금으로 확인해요</string>
+    <string name="applock_prompt_title">여러개 잠금</string>
+    <string name="applock_overlay_title">여러개가 잠겨 있어요</string>
+    <string name="relock_title">다시 잠그기</string>
+    <string name="relock_desc">잠근 공간·여러개를 벗어났다가 돌아올 때. 화면을 끄면 언제나 바로 잠겨요.</string>
+    <string name="relock_now">바로</string>
+    <string name="relock_30s">30초 뒤</string>
+    <string name="relock_5m">5분 뒤</string>
+    <string name="relock_15m">15분 뒤</string>
+    <string name="common_on">켜짐</string>
+    <string name="common_off">꺼짐</string>
 </resources>

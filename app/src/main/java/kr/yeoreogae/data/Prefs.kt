@@ -36,6 +36,19 @@ class Prefs(context: Context) {
         get() = sp.getBoolean("reviewAsked", false)
         set(v) = sp.edit().putBoolean("reviewAsked", v).apply()
 
+    private val _appLock = MutableStateFlow(sp.getBoolean("appLock", false))
+    /** '여러개' 자체 잠금: 켤 때·돌아올 때 지문·화면 잠금으로 확인 (D4) */
+    val appLock: StateFlow<Boolean> = _appLock.asStateFlow()
+    fun setAppLock(v: Boolean) { sp.edit().putBoolean("appLock", v).apply(); _appLock.value = v }
+
+    private val _relockMs = MutableStateFlow(sp.getLong("relockMs", kr.yeoreogae.lock.SpaceLocks.DEFAULT_GRACE_MS))
+    /** 다시 잠그기: 공간·여러개를 벗어난 뒤 이만큼 지나 돌아오면 다시 확인 (0 = 바로). 화면을 끄면 언제나 바로 */
+    val relockMs: StateFlow<Long> = _relockMs.asStateFlow()
+    fun setRelockMs(context: Context, v: Long) {
+        sp.edit().putLong("relockMs", v).apply(); _relockMs.value = v
+        kr.yeoreogae.lock.SpaceLocks.writeGrace(context, v)
+    }
+
     /** 홈 화면에서 마지막으로 확인한 비정상 종료 기록 시각 */
     var crashSeenAt: Long
         get() = sp.getLong("crashSeenAt", 0L)

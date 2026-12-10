@@ -141,4 +141,17 @@
         <item quantity="one">%1$d espacio · %2$s en total</item>
         <item quantity="other">%1$d espacios · %2$s en total</item>
     </plurals>
+    <string name="lock_section">Bloqueo</string>
+    <string name="applock_title">Bloquear Multi Apps</string>
+    <string name="applock_desc">Confirma con huella o bloqueo de pantalla para abrir Multi Apps</string>
+    <string name="applock_prompt_title">Multi Apps está bloqueada</string>
+    <string name="applock_overlay_title">Multi Apps está bloqueada</string>
+    <string name="relock_title">Volver a bloquear</string>
+    <string name="relock_desc">Al salir de un espacio bloqueado o de Multi Apps. Apagar la pantalla siempre bloquea al instante.</string>
+    <string name="relock_now">De inmediato</string>
+    <string name="relock_30s">A los 30 segundos</string>
+    <string name="relock_5m">A los 5 minutos</string>
+    <string name="relock_15m">A los 15 minutos</string>
+    <string name="common_on">Activado</string>
+    <string name="common_off">Desactivado</string>
 </resources>

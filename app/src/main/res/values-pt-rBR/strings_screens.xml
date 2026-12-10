@@ -141,4 +141,17 @@
         <item quantity="one">%1$d espaço · %2$s no total</item>
         <item quantity="other">%1$d espaços · %2$s no total</item>
     </plurals>
+    <string name="lock_section">Bloqueio</string>
+    <string name="applock_title">Bloquear o Multi Apps</string>
+    <string name="applock_desc">Confirme com digital ou bloqueio de tela para abrir o Multi Apps</string>
+    <string name="applock_prompt_title">O Multi Apps está bloqueado</string>
+    <string name="applock_overlay_title">O Multi Apps está bloqueado</string>
+    <string name="relock_title">Bloquear de novo</string>
+    <string name="relock_desc">Depois de sair de um espaço bloqueado ou do Multi Apps. Desligar a tela sempre bloqueia na hora.</string>
+    <string name="relock_now">Na hora</string>
+    <string name="relock_30s">Após 30 segundos</string>
+    <string name="relock_5m">Após 5 minutos</string>
+    <string name="relock_15m">Após 15 minutos</string>
+    <string name="common_on">Ativado</string>
+    <string name="common_off">Desativado</string>
 </resources>

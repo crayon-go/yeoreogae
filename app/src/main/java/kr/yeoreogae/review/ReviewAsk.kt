@@ -23,7 +23,7 @@ object ReviewAsk {
         if (AdFree.isPersonalBuild) return false
         val p = AppGraph.prefs
         if (p.reviewAsked || p.goodOpens < AFTER_OPENS) return false
-        if (kr.yeoreogae.ads.Ads.busy) return false
+        if (kr.yeoreogae.ads.Ads.busy || kr.yeoreogae.lock.AppLock.locked.value) return false
         return SpaceCrashes.since(activity, System.currentTimeMillis() - CRASH_QUIET_MS).isEmpty()
     }
 

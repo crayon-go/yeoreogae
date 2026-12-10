@@ -50,6 +50,16 @@ object SpaceLocks {
         }.toMap()
     }.getOrDefault(emptyMap())
 
+    private const val GRACE = "space_lock_grace"
+    /** 기본: 공간을 벗어났다가 30초 안에 돌아오면 다시 묻지 않음 (공유 창·카메라에 잠깐 다녀온 경우) */
+    const val DEFAULT_GRACE_MS = 30_000L
+
+    /** 메인 프로세스: '다시 잠그기' 시간 (D4). 공간 프로세스가 [readGrace]로 읽는다 */
+    fun writeGrace(context: Context, ms: Long) = runCatching { File(context.filesDir, GRACE).writeText(ms.toString()) }
+
+    fun readGrace(lockFile: File): Long =
+        runCatching { File(lockFile.parentFile, GRACE).readText().trim().toLong() }.getOrDefault(DEFAULT_GRACE_MS)
+
     fun read(f: File): Set<String> =
         runCatching { if (f.exists()) f.readLines().map { it.trim() }.filter { it.isNotEmpty() }.toSet() else emptySet() }
             .getOrDefault(emptySet())

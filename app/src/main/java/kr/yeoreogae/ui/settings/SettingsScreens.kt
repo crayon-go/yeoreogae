@@ -29,6 +29,8 @@ import androidx.compose.material.icons.outlined.Email
 import androidx.compose.material.icons.outlined.HelpOutline
 import androidx.compose.material.icons.outlined.Palette
 import androidx.compose.material.icons.outlined.PrivacyTip
+import androidx.compose.material.icons.outlined.Timer
+import androidx.compose.material.icons.outlined.Lock
 import androidx.compose.material.icons.outlined.Storage
 import androidx.compose.material.icons.outlined.WorkspacePremium
 import androidx.compose.material.icons.rounded.Check
@@ -128,6 +130,7 @@ fun SettingsScreen(onBack: () -> Unit, onGuide: () -> Unit, onDoc: (Doc) -> Unit
         Section(stringResource(R.string.storage_section)) {
             SectionItem(stringResource(R.string.storage_title), stringResource(R.string.storage_desc), icon = Icons.Outlined.Storage, onClick = onStorage)
         }
+        if (kr.yeoreogae.lock.LockAuth.supported) LockSection()
         kr.yeoreogae.ads.RewardOffer(title = stringResource(R.string.settings_section_ads))
         Section(stringResource(R.string.settings_section_help)) {
             SectionItem(stringResource(R.string.settings_guide_faq), icon = Icons.Outlined.HelpOutline, onClick = onGuide)
@@ -256,6 +259,58 @@ fun DocScreen(doc: Doc, onBack: () -> Unit) {
     Page(stringResource(doc.titleRes), onBack, bannerUnit = BuildConfig.AD_BANNER_HELP) {
         Box(Modifier.padding(horizontal = 20.dp).clip(Ys.Card).background(Yc.Card).padding(22.dp)) {
             Text(Docs.text(doc), style = Yt.Body.copy(fontSize = 15.sp, lineHeight = 23.sp))
+        }
+    }
+}
+
+/** 설정 → 잠금: 여러개 잠금, 다시 잠그기 시간 (D4) */
+@Composable
+private fun LockSection() {
+    val ctx = LocalContext.current
+    val appLock by AppGraph.prefs.appLock.collectAsStateWithLifecycle()
+    val relock by AppGraph.prefs.relockMs.collectAsStateWithLifecycle()
+    var pickRelock by remember { mutableStateOf(false) }
+    val options = listOf(
+        0L to stringResource(R.string.relock_now),
+        30_000L to stringResource(R.string.relock_30s),
+        5 * 60_000L to stringResource(R.string.relock_5m),
+        15 * 60_000L to stringResource(R.string.relock_15m),
+    )
+    Section(stringResource(R.string.lock_section)) {
+        SectionItem(
+            stringResource(R.string.applock_title), stringResource(R.string.applock_desc), icon = Icons.Outlined.Lock,
+            trailing = stringResource(if (appLock) R.string.common_on else R.string.common_off),
+        ) {
+            val a = ctx.findActivity() ?: return@SectionItem
+            if (!kr.yeoreogae.lock.LockAuth.deviceSecure(a)) {
+                Toast.makeText(ctx, ctx.getString(R.string.home_set_screen_lock_first), Toast.LENGTH_LONG).show()
+                return@SectionItem
+            }
+            // 켜고 끌 때 모두 본인 확인 (폰을 빌린 사람이 끄지 못하게)
+            kr.yeoreogae.lock.LockAuth.prompt(a, a.mainExecutor, ctx.getString(R.string.applock_title), null) { ok ->
+                if (ok) kr.yeoreogae.lock.AppLock.set(a, !appLock)
+            }
+        }
+        SectionDivider()
+        SectionItem(
+            stringResource(R.string.relock_title), stringResource(R.string.relock_desc), icon = Icons.Outlined.Timer,
+            trailing = options.firstOrNull { it.first == relock }?.second ?: options[1].second,
+            onClick = { pickRelock = !pickRelock },
+        )
+        AnimatedVisibility(pickRelock) {
+            Column {
+                options.forEach { (ms, label) ->
+                    SectionDivider()
+                    Row(
+                        Modifier.fillMaxWidth().clickable { AppGraph.prefs.setRelockMs(ctx, ms); pickRelock = false }
+                            .padding(start = 68.dp, end = 18.dp, top = 14.dp, bottom = 14.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        Text(label, style = Yt.Body, modifier = Modifier.weight(1f))
+                        if (relock == ms) Icon(Icons.Rounded.Check, null, tint = Yc.Brand, modifier = Modifier.size(20.dp))
+                    }
+                }
+            }
         }
     }
 }

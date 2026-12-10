@@ -141,4 +141,17 @@
         <item quantity="one">%1$d spazio · %2$s in totale</item>
         <item quantity="other">%1$d spazi · %2$s in totale</item>
     </plurals>
+    <string name="lock_section">Blocco</string>
+    <string name="applock_title">Blocca Multi Apps</string>
+    <string name="applock_desc">Conferma con impronta o blocco schermo per aprire Multi Apps</string>
+    <string name="applock_prompt_title">Multi Apps è bloccata</string>
+    <string name="applock_overlay_title">Multi Apps è bloccata</string>
+    <string name="relock_title">Blocca di nuovo</string>
+    <string name="relock_desc">Dopo aver lasciato uno spazio bloccato o Multi Apps. Spegnere lo schermo blocca sempre subito.</string>
+    <string name="relock_now">Subito</string>
+    <string name="relock_30s">Dopo 30 secondi</string>
+    <string name="relock_5m">Dopo 5 minuti</string>
+    <string name="relock_15m">Dopo 15 minuti</string>
+    <string name="common_on">Attivo</string>
+    <string name="common_off">Disattivo</string>
 </resources>

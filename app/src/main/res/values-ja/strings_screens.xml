@@ -129,4 +129,17 @@
         <item quantity="one">スペース%1$d個 · 合計%2$s</item>
         <item quantity="other">スペース%1$d個 · 合計%2$s</item>
     </plurals>
+    <string name="lock_section">ロック</string>
+    <string name="applock_title">Multi Apps をロック</string>
+    <string name="applock_desc">Multi Apps を開くときに指紋・画面ロックで確認します</string>
+    <string name="applock_prompt_title">Multi Apps はロック中です</string>
+    <string name="applock_overlay_title">Multi Apps はロック中です</string>
+    <string name="relock_title">再ロック</string>
+    <string name="relock_desc">ロックしたスペースや Multi Apps から離れて戻ったとき。画面を消すと常にすぐロックされます。</string>
+    <string name="relock_now">すぐ</string>
+    <string name="relock_30s">30秒後</string>
+    <string name="relock_5m">5分後</string>
+    <string name="relock_15m">15分後</string>
+    <string name="common_on">オン</string>
+    <string name="common_off">オフ</string>
 </resources>

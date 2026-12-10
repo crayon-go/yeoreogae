@@ -135,4 +135,17 @@
         <item quantity="one">%1$d Bereich · insgesamt %2$s</item>
         <item quantity="other">%1$d Bereiche · insgesamt %2$s</item>
     </plurals>
+    <string name="lock_section">Sperre</string>
+    <string name="applock_title">Multi Apps sperren</string>
+    <string name="applock_desc">Zum Öffnen mit Fingerabdruck oder Displaysperre bestätigen</string>
+    <string name="applock_prompt_title">Multi Apps ist gesperrt</string>
+    <string name="applock_overlay_title">Multi Apps ist gesperrt</string>
+    <string name="relock_title">Erneut sperren</string>
+    <string name="relock_desc">Nachdem du einen gesperrten Bereich oder Multi Apps verlässt. Beim Ausschalten des Bildschirms wird sofort gesperrt.</string>
+    <string name="relock_now">Sofort</string>
+    <string name="relock_30s">Nach 30 Sekunden</string>
+    <string name="relock_5m">Nach 5 Minuten</string>
+    <string name="relock_15m">Nach 15 Minuten</string>
+    <string name="common_on">An</string>
+    <string name="common_off">Aus</string>
 </resources>

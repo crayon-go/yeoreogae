@@ -129,4 +129,17 @@
         <item quantity="one">%1$d ruang · total %2$s</item>
         <item quantity="other">%1$d ruang · total %2$s</item>
     </plurals>
+    <string name="lock_section">Kunci</string>
+    <string name="applock_title">Kunci Multi Apps</string>
+    <string name="applock_desc">Konfirmasi dengan sidik jari atau kunci layar untuk membuka Multi Apps</string>
+    <string name="applock_prompt_title">Multi Apps terkunci</string>
+    <string name="applock_overlay_title">Multi Apps terkunci</string>
+    <string name="relock_title">Kunci lagi</string>
+    <string name="relock_desc">Setelah keluar dari ruang terkunci atau Multi Apps. Mematikan layar selalu langsung mengunci.</string>
+    <string name="relock_now">Langsung</string>
+    <string name="relock_30s">Setelah 30 detik</string>
+    <string name="relock_5m">Setelah 5 menit</string>
+    <string name="relock_15m">Setelah 15 menit</string>
+    <string name="common_on">Aktif</string>
+    <string name="common_off">Nonaktif</string>
 </resources>

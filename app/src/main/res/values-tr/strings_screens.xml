@@ -135,4 +135,17 @@
         <item quantity="one">%1$d alan · toplam %2$s</item>
         <item quantity="other">%1$d alan · toplam %2$s</item>
     </plurals>
+    <string name="lock_section">Kilit</string>
+    <string name="applock_title">Multi Apps\'i kilitle</string>
+    <string name="applock_desc">Multi Apps\'i açarken parmak izi veya ekran kilidiyle onayla</string>
+    <string name="applock_prompt_title">Multi Apps kilitli</string>
+    <string name="applock_overlay_title">Multi Apps kilitli</string>
+    <string name="relock_title">Yeniden kilitle</string>
+    <string name="relock_desc">Kilitli bir alandan veya Multi Apps\'ten çıktıktan sonra. Ekranı kapatmak her zaman hemen kilitler.</string>
+    <string name="relock_now">Hemen</string>
+    <string name="relock_30s">30 saniye sonra</string>
+    <string name="relock_5m">5 dakika sonra</string>
+    <string name="relock_15m">15 dakika sonra</string>
+    <string name="common_on">Açık</string>
+    <string name="common_off">Kapalı</string>
 </resources>

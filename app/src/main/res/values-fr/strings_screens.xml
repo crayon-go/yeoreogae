@@ -141,4 +141,17 @@
         <item quantity="one">%1$d espace · %2$s au total</item>
         <item quantity="other">%1$d espaces · %2$s au total</item>
     </plurals>
+    <string name="lock_section">Verrouillage</string>
+    <string name="applock_title">Verrouiller Multi Apps</string>
+    <string name="applock_desc">Confirmer par empreinte ou verrouillage d\'écran pour ouvrir Multi Apps</string>
+    <string name="applock_prompt_title">Multi Apps est verrouillée</string>
+    <string name="applock_overlay_title">Multi Apps est verrouillée</string>
+    <string name="relock_title">Reverrouiller</string>
+    <string name="relock_desc">Après avoir quitté un espace verrouillé ou Multi Apps. Éteindre l\'écran verrouille toujours immédiatement.</string>
+    <string name="relock_now">Immédiatement</string>
+    <string name="relock_30s">Après 30 secondes</string>
+    <string name="relock_5m">Après 5 minutes</string>
+    <string name="relock_15m">Après 15 minutes</string>
+    <string name="common_on">Activé</string>
+    <string name="common_off">Désactivé</string>
 </resources>

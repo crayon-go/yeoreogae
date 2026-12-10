@@ -8,6 +8,10 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.foundation.background
+import androidx.compose.material.icons.rounded.Lock
+import androidx.compose.ui.unit.dp
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.statusBarsPadding
@@ -66,9 +70,24 @@ class MainActivity : ComponentActivity() {
                 }
             }
             YeoreogaeTheme(dark = dark) {
-                AppNavHost(rememberNavController(), start)
+                val appLocked by kr.yeoreogae.lock.AppLock.locked.collectAsStateWithLifecycle()
+                androidx.compose.foundation.layout.Box(Modifier.fillMaxSize()) {
+                    AppNavHost(rememberNavController(), start)
+                    // 여러개 잠금(D4): 공간 목록 위를 덮고 확인을 묻는다
+                    if (appLocked && start != Routes.WELCOME) AppLockOverlay { kr.yeoreogae.lock.AppLock.ask(this@MainActivity) }
+                }
             }
         }
+    }
+
+    override fun onStart() {
+        super.onStart()
+        kr.yeoreogae.lock.AppLock.onStart(this)
+    }
+
+    override fun onStop() {
+        super.onStop()
+        kr.yeoreogae.lock.AppLock.onStop(this)
     }
 
     private var resumedOnce = false
@@ -127,6 +146,31 @@ private fun AppNavHost(nav: NavHostController, start: String) {
         composable(Routes.DOC) { entry ->
             val doc = runCatching { Doc.valueOf(entry.arguments?.getString("doc") ?: "") }.getOrNull() ?: Doc.Terms
             DocScreen(doc, onBack = { nav.popBackStack() })
+        }
+    }
+}
+
+/** 여러개 잠금 화면: 내용을 가리고, 처음 한 번은 저절로 묻고, 취소했으면 버튼으로 다시 */
+@Composable
+private fun AppLockOverlay(onUnlock: () -> Unit) {
+    androidx.compose.runtime.LaunchedEffect(Unit) { onUnlock() }
+    // 잠긴 동안 뒤로 가기는 아래 화면을 움직이지 않고 앱을 뒤로 보낸다
+    val activity = androidx.compose.ui.platform.LocalContext.current as? android.app.Activity
+    androidx.activity.compose.BackHandler { activity?.moveTaskToBack(true) }
+    androidx.compose.foundation.layout.Box(
+        Modifier.fillMaxSize().background(Yc.Bg)
+            .clickable(interactionSource = androidx.compose.runtime.remember { androidx.compose.foundation.interaction.MutableInteractionSource() }, indication = null) {},
+        contentAlignment = androidx.compose.ui.Alignment.Center,
+    ) {
+        androidx.compose.foundation.layout.Column(horizontalAlignment = androidx.compose.ui.Alignment.CenterHorizontally) {
+            androidx.compose.material3.Icon(
+                androidx.compose.material.icons.Icons.Rounded.Lock, null, tint = Yc.Brand,
+                modifier = Modifier.size(48.dp),
+            )
+            kr.yeoreogae.ui.common.VSpace(16.dp)
+            androidx.compose.material3.Text(androidx.compose.ui.res.stringResource(kr.yeoreogae.R.string.applock_overlay_title), style = kr.yeoreogae.ui.theme.Yt.Title)
+            kr.yeoreogae.ui.common.VSpace(24.dp)
+            kr.yeoreogae.ui.common.PillButton(androidx.compose.ui.res.stringResource(kr.yeoreogae.R.string.lock_unlock), filled = true, onClick = onUnlock)
         }
     }
 }

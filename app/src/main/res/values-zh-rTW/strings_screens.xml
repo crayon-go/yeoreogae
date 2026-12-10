@@ -129,4 +129,17 @@
         <item quantity="one">%1$d 個空間 · 共 %2$s</item>
         <item quantity="other">%1$d 個空間 · 共 %2$s</item>
     </plurals>
+    <string name="lock_section">鎖定</string>
+    <string name="applock_title">鎖定 Multi Apps</string>
+    <string name="applock_desc">開啟 Multi Apps 時以指紋或螢幕鎖定確認</string>
+    <string name="applock_prompt_title">Multi Apps 已鎖定</string>
+    <string name="applock_overlay_title">Multi Apps 已鎖定</string>
+    <string name="relock_title">重新鎖定</string>
+    <string name="relock_desc">離開已鎖定的空間或 Multi Apps 後。關閉螢幕一律立即鎖定。</string>
+    <string name="relock_now">立即</string>
+    <string name="relock_30s">30 秒後</string>
+    <string name="relock_5m">5 分鐘後</string>
+    <string name="relock_15m">15 分鐘後</string>
+    <string name="common_on">開啟</string>
+    <string name="common_off">關閉</string>
 </resources>

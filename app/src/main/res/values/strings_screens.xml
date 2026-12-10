@@ -135,4 +135,17 @@
         <item quantity="one">%1$d space · %2$s in total</item>
         <item quantity="other">%1$d spaces · %2$s in total</item>
     </plurals>
+    <string name="lock_section">Lock</string>
+    <string name="applock_title">Lock Multi Apps</string>
+    <string name="applock_desc">Confirm with fingerprint or screen lock to open Multi Apps</string>
+    <string name="applock_prompt_title">Multi Apps is locked</string>
+    <string name="applock_overlay_title">Multi Apps is locked</string>
+    <string name="relock_title">Lock again</string>
+    <string name="relock_desc">After you leave a locked space or Multi Apps. Turning off the screen always locks right away.</string>
+    <string name="relock_now">Right away</string>
+    <string name="relock_30s">After 30 seconds</string>
+    <string name="relock_5m">After 5 minutes</string>
+    <string name="relock_15m">After 15 minutes</string>
+    <string name="common_on">On</string>
+    <string name="common_off">Off</string>
 </resources>

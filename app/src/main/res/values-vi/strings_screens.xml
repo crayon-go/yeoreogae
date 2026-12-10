@@ -129,4 +129,17 @@
         <item quantity="one">%1$d không gian · tổng %2$s</item>
         <item quantity="other">%1$d không gian · tổng %2$s</item>
     </plurals>
+    <string name="lock_section">Khóa</string>
+    <string name="applock_title">Khóa Multi Apps</string>
+    <string name="applock_desc">Xác nhận bằng vân tay hoặc khóa màn hình khi mở Multi Apps</string>
+    <string name="applock_prompt_title">Multi Apps đang bị khóa</string>
+    <string name="applock_overlay_title">Multi Apps đang bị khóa</string>
+    <string name="relock_title">Khóa lại</string>
+    <string name="relock_desc">Sau khi rời không gian đã khóa hoặc Multi Apps. Tắt màn hình luôn khóa ngay.</string>
+    <string name="relock_now">Ngay</string>
+    <string name="relock_30s">Sau 30 giây</string>
+    <string name="relock_5m">Sau 5 phút</string>
+    <string name="relock_15m">Sau 15 phút</string>
+    <string name="common_on">Bật</string>
+    <string name="common_off">Tắt</string>
 </resources>

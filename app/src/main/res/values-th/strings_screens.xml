@@ -129,4 +129,17 @@
         <item quantity="one">%1$d พื้นที่ · รวม %2$s</item>
         <item quantity="other">%1$d พื้นที่ · รวม %2$s</item>
     </plurals>
+    <string name="lock_section">ล็อก</string>
+    <string name="applock_title">ล็อก Multi Apps</string>
+    <string name="applock_desc">ยืนยันด้วยลายนิ้วมือหรือการล็อกหน้าจอเมื่อเปิด Multi Apps</string>
+    <string name="applock_prompt_title">Multi Apps ถูกล็อก</string>
+    <string name="applock_overlay_title">Multi Apps ถูกล็อก</string>
+    <string name="relock_title">ล็อกอีกครั้ง</string>
+    <string name="relock_desc">หลังออกจากพื้นที่ที่ล็อกหรือ Multi Apps การปิดหน้าจอจะล็อกทันทีเสมอ</string>
+    <string name="relock_now">ทันที</string>
+    <string name="relock_30s">หลัง 30 วินาที</string>
+    <string name="relock_5m">หลัง 5 นาที</string>
+    <string name="relock_15m">หลัง 15 นาที</string>
+    <string name="common_on">เปิด</string>
+    <string name="common_off">ปิด</string>
 </resources>

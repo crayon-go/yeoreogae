@@ -149,4 +149,17 @@
         <item quantity="many">%1$d пространств · всего %2$s</item>
         <item quantity="other">%1$d пространств · всего %2$s</item>
     </plurals>
+    <string name="lock_section">Блокировка</string>
+    <string name="applock_title">Блокировать Multi Apps</string>
+    <string name="applock_desc">Подтверждать отпечатком или блокировкой экрана при открытии Multi Apps</string>
+    <string name="applock_prompt_title">Multi Apps заблокировано</string>
+    <string name="applock_overlay_title">Multi Apps заблокировано</string>
+    <string name="relock_title">Снова блокировать</string>
+    <string name="relock_desc">После выхода из заблокированного пространства или Multi Apps. При выключении экрана блокируется сразу.</string>
+    <string name="relock_now">Сразу</string>
+    <string name="relock_30s">Через 30 секунд</string>
+    <string name="relock_5m">Через 5 минут</string>
+    <string name="relock_15m">Через 15 минут</string>
+    <string name="common_on">Вкл.</string>
+    <string name="common_off">Выкл.</string>
 </resources>
