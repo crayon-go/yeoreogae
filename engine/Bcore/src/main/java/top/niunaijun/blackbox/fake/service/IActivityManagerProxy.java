@@ -154,7 +154,10 @@ public class IActivityManagerProxy extends ClassInvocationStub {
                         || ((String) auth).contains("com.google.android.gsf")
                         || auth.equals("com.google.android.gms.chimera")
                         || auth.equals("com.huawei.android.launcher.settings")
-                        || auth.equals("com.hihonor.android.launcher.settings")) {
+                        || auth.equals("com.hihonor.android.launcher.settings")
+                        // [여러개 수정] 본체가 공유받은 파일을 공간 앱에 넘기는 주소 (app link/SharedFiles.kt).
+                        // 본체 것이라 엔진 안 패키지 목록에는 없으므로 실제 시스템에서 찾는다
+                        || auth.equals(BlackBoxCore.getHostPkg() + ".share")) {
                     try {
                         content = method.invoke(who, args);
                     } catch (java.lang.reflect.InvocationTargetException e) {

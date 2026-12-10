@@ -58,16 +58,11 @@ public class ContentProviderStub extends ClassInvocationStub implements BContent
         } else {
             
             if (args != null && args.length > 0) {
-                for (int i = 0; i < args.length; i++) {
-                    Object arg = args[i];
-                    if (arg instanceof String) {
-                        String strArg = (String) arg;
-                        
-                        if (!isSystemProviderAuthority(strArg)) {
-                            
-                            args[i] = mAppPkg;
-                        }
-                    }
+                // [여러개 수정] 호출한 패키지 이름은 맨 앞 인자(Android 11 이하의 callingPkg)뿐이다.
+                // 예전에는 모든 문자열 인자를 패키지 이름으로 바꿔, Android 12+ 에서 파일 열기 모드("r")·
+                // 형식("*/*") 같은 진짜 값까지 망가뜨렸다 (공간 앱이 공유받은 파일을 못 열던 원인, D7)
+                if (args[0] instanceof String && !isSystemProviderAuthority((String) args[0])) {
+                    args[0] = mAppPkg;
                 }
                 
                 AttributionSourceUtils.fixAttributionSourceInArgs(args);

@@ -158,4 +158,20 @@
     <string name="widget_desc">一鍵開啟最近的 4 個空間</string>
     <string name="widget_empty">開啟過的空間會顯示在這裡</string>
     <string name="tile_label">最近的空間</string>
+    <string name="link_rule_always">%1$s 的連結一律在這裡開啟</string>
+    <string name="link_rule_opened">已在 %1$s 開啟</string>
+    <string name="link_rules_title">連結規則</string>
+    <string name="link_rules_desc">一律在同一個空間開啟的網站</string>
+    <string name="link_rules_hint">這些網站的連結會直接在該空間開啟。刪除後即可重新選擇。</string>
+    <string name="link_rules_empty">目前沒有。在空間中開啟分享的連結時，選擇空間前先勾選「一律在這裡開啟」。</string>
+    <string name="link_rules_remove">刪除 %1$s 的規則</string>
+    <plurals name="share_photos">
+        <item quantity="other">%d 張相片</item>
+    </plurals>
+    <plurals name="share_files">
+        <item quantity="other">%d 個檔案</item>
+    </plurals>
+    <string name="share_preparing">正在準備檔案…</string>
+    <string name="share_too_big">一次最多只能分享 %1$s</string>
+    <string name="share_failed">無法讀取分享的檔案</string>
 </resources>

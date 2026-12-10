@@ -21,6 +21,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -53,20 +54,33 @@ import kr.yeoreogae.ui.theme.Yt
 import kr.yeoreogae.ui.theme.YeoreogaeTheme
 
 /**
- * 공유받은 링크·텍스트를 원하는 공간에서 연다.
+ * 공유받은 링크·텍스트·파일을 원하는 공간에서 연다.
  * - "다음으로 열기"에서 여러개를 고른 경우: ACTION_VIEW (http/https)
- * - 공유 메뉴에서 여러개를 고른 경우: ACTION_SEND (text/plain)
+ * - 공유 메뉴에서 여러개를 고른 경우: ACTION_SEND (text/plain), 사진·파일은 ACTION_SEND / SEND_MULTIPLE (D7)
+ * - 링크 규칙(LinkRules)이 있는 주소는 고르는 창 없이 바로 그 공간에서 연다 (D7)
  */
 class LinkOpenActivity : ComponentActivity() {
+    private companion object { const val MAX_FILES = 50 }
 
     private sealed interface Payload {
         data class Link(val uri: Uri) : Payload
         data class Text(val text: String) : Payload
+        /** 공유받은 사진·파일. type 은 보낸 앱이 준 MIME (image/jpeg, image/\*, \*\/\* …) */
+        data class Files(val uris: List<Uri>, val type: String, val text: String?) : Payload
     }
+
+    @Suppress("DEPRECATION")
+    private fun streams(intent: Intent): List<Uri> = when (intent.action) {
+        Intent.ACTION_SEND -> listOfNotNull(intent.getParcelableExtra<Uri>(Intent.EXTRA_STREAM))
+        Intent.ACTION_SEND_MULTIPLE -> intent.getParcelableArrayListExtra<Uri>(Intent.EXTRA_STREAM).orEmpty().filterNotNull()
+        else -> emptyList()
+    }.take(MAX_FILES)
 
     private fun parse(intent: Intent): Payload? = when (intent.action) {
         Intent.ACTION_VIEW -> intent.data?.let { Payload.Link(it) }
-        Intent.ACTION_SEND -> intent.getStringExtra(Intent.EXTRA_TEXT)?.let { text ->
+        Intent.ACTION_SEND, Intent.ACTION_SEND_MULTIPLE -> streams(intent).takeIf { it.isNotEmpty() }?.let {
+            Payload.Files(it, intent.type ?: "*/*", intent.getStringExtra(Intent.EXTRA_TEXT))
+        } ?: if (intent.action != Intent.ACTION_SEND) null else intent.getStringExtra(Intent.EXTRA_TEXT)?.let { text ->
             val m = Patterns.WEB_URL.matcher(text)
             if (m.find() && text.trim() == m.group()) Payload.Link(Uri.parse(normalize(m.group())))
             else Payload.Text(text)
@@ -76,9 +90,21 @@ class LinkOpenActivity : ComponentActivity() {
 
     private fun normalize(url: String) = if (url.startsWith("http://") || url.startsWith("https://")) url else "https://$url"
 
-    private fun targetIntent(p: Payload, pkg: String): Intent = when (p) {
+    /** files: 공간에 넘길 우리 쪽 복사본 주소. 없으면(받을 수 있는지 볼 때) 파일 없이 종류만 */
+    private fun targetIntent(p: Payload, pkg: String, files: List<Uri> = emptyList()): Intent = when (p) {
         is Payload.Link -> Intent(Intent.ACTION_VIEW, p.uri).addCategory(Intent.CATEGORY_BROWSABLE)
         is Payload.Text -> Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, p.text)
+        is Payload.Files -> {
+            val many = p.uris.size > 1
+            Intent(if (many) Intent.ACTION_SEND_MULTIPLE else Intent.ACTION_SEND).setType(p.type).apply {
+                p.text?.let { putExtra(Intent.EXTRA_TEXT, it) }
+                if (files.isNotEmpty()) {
+                    if (many) putParcelableArrayListExtra(Intent.EXTRA_STREAM, ArrayList(files)) else putExtra(Intent.EXTRA_STREAM, files[0])
+                    clipData = android.content.ClipData.newRawUri(null, files[0]).also { c -> files.drop(1).forEach { c.addItem(android.content.ClipData.Item(it)) } }
+                    addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+                }
+            }
+        }
     }.setPackage(pkg).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
 
     /** 원본 앱이 이 링크/텍스트를 받을 수 있는지 (공간 안의 앱도 같은 구성요소를 가짐) */
@@ -128,25 +154,42 @@ class LinkOpenActivity : ComponentActivity() {
         if (payload == null) { finish(); return }
         val all = AppGraph.repo.spaces.value
         val spaces = all.filter { canHandle(payload, it.packageName) }
+        // 링크 규칙: 이 주소는 항상 정해 둔 공간에서 (그 공간이 없어졌거나 못 열면 평소처럼 고르기)
+        val host = (payload as? Payload.Link)?.uri?.let { LinkRules.hostOf(it) }
+        if (payload is Payload.Link) {
+            val ruled = LinkRules.find(this, payload.uri)?.let { id -> spaces.firstOrNull { it.id == id } }
+            if (ruled != null) {
+                Toast.makeText(this, getString(R.string.link_rule_opened, ruled.displayName), Toast.LENGTH_SHORT).show()
+                pick(payload, ruled, quiet = true)
+                return
+            }
+        }
         val subtitle = when (payload) {
             is Payload.Link -> payload.uri.toString()
             is Payload.Text -> payload.text
+            is Payload.Files -> {
+                val n = payload.uris.size
+                if (payload.type.startsWith("image/")) resources.getQuantityString(R.plurals.share_photos, n, n)
+                else resources.getQuantityString(R.plurals.share_files, n, n)
+            }
         }
         // 열 수 있는 공간이 없으면: 이 링크를 받을 수 있는 설치된 앱으로 공간을 만들어 바로 연다 (C7)
         val candidates = if (spaces.isEmpty()) candidates(payload) else emptyList()
         setContent {
             YeoreogaeTheme {
                 var creating by remember { mutableStateOf(false) }
+                var always by remember { mutableStateOf(false) }
                 Picker(
                     subtitle = subtitle,
                     spaces = spaces,
                     candidates = candidates,
-                    creating = creating,
-                    // 잠근 공간은 본인 확인 먼저, 그다음 Play 빌드는 전면 광고를 보고 나서 연다
+                    creating = creating || preparing.value,
+                    ruleHost = host?.takeIf { spaces.isNotEmpty() },
+                    always = always,
+                    onAlways = { always = it },
                     onPick = { space ->
-                        kr.yeoreogae.lock.LockGate.confirmOpen(this, space) {
-                            kr.yeoreogae.ads.Ads.beforeOpen(this, space.id) { open(payload, space) }
-                        }
+                        if (always && host != null) LinkRules.set(this, host, space.id)
+                        pick(payload, space)
                     },
                     onCreate = { pkg ->
                         if (!creating) {
@@ -171,6 +214,18 @@ class LinkOpenActivity : ComponentActivity() {
         }
     }
 
+    /** 파일을 복사하는 동안 고르기 창에 '준비 중' 표시 */
+    private val preparing = mutableStateOf(false)
+
+    /** 잠근 공간은 본인 확인 먼저, 그다음 Play 빌드는 전면 광고를 보고 나서 연다 */
+    /** quiet: 고르기 창 없이 바로 여는 경우(링크 규칙). 본인 확인을 취소하면 보이지 않는 창이 남지 않게 닫는다 */
+    private fun pick(p: Payload, space: Space, quiet: Boolean = false) {
+        kr.yeoreogae.lock.LockGate.confirmOpen(this, space, cancel = { if (quiet) finish() }) {
+            val started = kr.yeoreogae.ads.Ads.beforeOpen(this, space.id) { open(p, space) }
+            if (!started && quiet) finish()
+        }
+    }
+
     /** 이 링크/텍스트를 받을 수 있는 설치된 앱 (공간에서 잘 되는 앱 먼저, 최대 4개) */
     private fun candidates(p: Payload): List<Pair<String, String>> = runCatching {
         val probe = targetIntent(p, packageName).setPackage(null)
@@ -184,14 +239,32 @@ class LinkOpenActivity : ComponentActivity() {
 
     private fun open(p: Payload, space: Space) {
         val app = applicationContext
-        // 엔진은 암시적 인텐트를 잘 못 찾으므로, 원본 앱 기준으로 받을 화면을 직접 골라 지정한다
-        val intent = targetIntent(p, space.packageName)
-        runCatching { packageManager.queryIntentActivities(intent, 0).firstOrNull() }.getOrNull()?.activityInfo?.let {
-            intent.setClassName(it.packageName, it.name)
-        }
         lifecycleScope.launch {
+            // 사진·파일은 먼저 우리 캐시로 복사 (보낸 앱의 읽기 권한은 이 창이 닫히면 없어질 수 있다)
+            val files = if (p is Payload.Files) {
+                preparing.value = true
+                val r = SharedFiles.copy(app, p.uris)
+                preparing.value = false
+                when (r) {
+                    is SharedFiles.Result.Ok -> r.uris
+                    SharedFiles.Result.TooBig -> {
+                        Toast.makeText(app, getString(R.string.share_too_big, android.text.format.Formatter.formatShortFileSize(app, SharedFiles.MAX_BYTES)), Toast.LENGTH_LONG).show()
+                        finish(); return@launch
+                    }
+                    SharedFiles.Result.Failed -> {
+                        Toast.makeText(app, getString(R.string.share_failed), Toast.LENGTH_LONG).show()
+                        finish(); return@launch
+                    }
+                }
+            } else emptyList()
+            // 엔진은 암시적 인텐트를 잘 못 찾으므로, 원본 앱 기준으로 받을 화면을 직접 골라 지정한다
+            val intent = targetIntent(p, space.packageName, files)
+            runCatching { packageManager.queryIntentActivities(intent, 0).firstOrNull() }.getOrNull()?.activityInfo?.let {
+                intent.setClassName(it.packageName, it.name)
+            }
             val r = SpaceEngine.startActivity(intent, space.userId)
             if (r is SpaceEngine.Result.Fail) Toast.makeText(app, r.message, Toast.LENGTH_LONG).show()
+            else AppGraph.repo.markUsed(space)
             finish()
         }
     }
@@ -203,6 +276,9 @@ private fun Picker(
     spaces: List<Space>,
     candidates: List<Pair<String, String>>,
     creating: Boolean,
+    ruleHost: String?,
+    always: Boolean,
+    onAlways: (Boolean) -> Unit,
     onPick: (Space) -> Unit,
     onCreate: (String) -> Unit,
     onDismiss: () -> Unit,
@@ -247,7 +323,30 @@ private fun Picker(
                         }
                     }
                 }
+            } else if (creating) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    androidx.compose.material3.CircularProgressIndicator(Modifier.size(20.dp), color = Yc.Brand, strokeWidth = 2.dp)
+                    Spacer(Modifier.width(12.dp))
+                    Text(stringResource(R.string.share_preparing), style = Yt.Body)
+                }
             } else {
+                // 링크 규칙 켜기: 고른 공간을 이 주소의 기본으로 (D7)
+                if (ruleHost != null) {
+                    Row(
+                        Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp))
+                            .toggleable(always, role = androidx.compose.ui.semantics.Role.Checkbox, onValueChange = onAlways)
+                            .padding(vertical = 6.dp, horizontal = 4.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        androidx.compose.material3.Checkbox(
+                            always, null,
+                            colors = androidx.compose.material3.CheckboxDefaults.colors(checkedColor = Yc.Brand, uncheckedColor = Yc.Sub),
+                        )
+                        Spacer(Modifier.width(10.dp))
+                        Text(stringResource(R.string.link_rule_always, ruleHost), style = Yt.Body, modifier = Modifier.weight(1f))
+                    }
+                    VSpace(6.dp)
+                }
                 LazyColumn(Modifier.heightIn(max = 420.dp)) {
                     items(spaces, key = { it.id }) { s ->
                         Row(

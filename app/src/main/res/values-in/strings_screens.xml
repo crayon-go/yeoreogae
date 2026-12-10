@@ -158,4 +158,20 @@
     <string name="widget_desc">Buka 4 ruang terbaru dengan sekali ketuk</string>
     <string name="widget_empty">Ruang yang Anda buka akan muncul di sini</string>
     <string name="tile_label">Ruang terakhir</string>
+    <string name="link_rule_always">Selalu buka tautan %1$s di sini</string>
+    <string name="link_rule_opened">Dibuka di %1$s</string>
+    <string name="link_rules_title">Aturan tautan</string>
+    <string name="link_rules_desc">Situs yang selalu dibuka di ruang yang sama</string>
+    <string name="link_rules_hint">Tautan dari situs ini langsung dibuka di ruangnya. Hapus aturan untuk memilih lagi.</string>
+    <string name="link_rules_empty">Belum ada. Saat membuka tautan yang dibagikan di ruang, centang \"Selalu buka… di sini\" sebelum memilih ruang.</string>
+    <string name="link_rules_remove">Hapus %1$s</string>
+    <plurals name="share_photos">
+        <item quantity="other">%d foto</item>
+    </plurals>
+    <plurals name="share_files">
+        <item quantity="other">%d file</item>
+    </plurals>
+    <string name="share_preparing">Menyiapkan file…</string>
+    <string name="share_too_big">Terlalu besar untuk dibagikan (maks. %1$s)</string>
+    <string name="share_failed">Tidak dapat membaca file yang dibagikan</string>
 </resources>

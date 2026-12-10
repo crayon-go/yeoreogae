@@ -32,6 +32,7 @@ import androidx.compose.material.icons.outlined.PrivacyTip
 import androidx.compose.material.icons.outlined.Timer
 import androidx.compose.material.icons.outlined.Lock
 import androidx.compose.material.icons.outlined.Storage
+import androidx.compose.material.icons.outlined.Link
 import androidx.compose.material.icons.outlined.WorkspacePremium
 import androidx.compose.material.icons.rounded.Check
 import androidx.compose.material.icons.rounded.Code
@@ -100,6 +101,7 @@ fun SettingsScreen(onBack: () -> Unit, onGuide: () -> Unit, onDoc: (Doc) -> Unit
     val theme by AppGraph.prefs.theme.collectAsStateWithLifecycle()
     var pickTheme by remember { mutableStateOf(false) }
     var showLog by remember { mutableStateOf(false) }
+    var showRules by remember { mutableStateOf(false) }
     if (showLog) kr.yeoreogae.ui.common.ErrorLogDialog(onDismiss = { showLog = false })
     val themeLabels = listOf(
         stringResource(R.string.settings_theme_system),
@@ -129,7 +131,18 @@ fun SettingsScreen(onBack: () -> Unit, onGuide: () -> Unit, onDoc: (Doc) -> Unit
         }
         Section(stringResource(R.string.storage_section)) {
             SectionItem(stringResource(R.string.storage_title), stringResource(R.string.storage_desc), icon = Icons.Outlined.Storage, onClick = onStorage)
+            SectionDivider()
+            // 링크 규칙 (D7)
+            kr.yeoreogae.link.LinkRules.all(ctx)
+            val rules by kr.yeoreogae.link.LinkRules.rules.collectAsStateWithLifecycle()
+            SectionItem(
+                stringResource(R.string.link_rules_title), stringResource(R.string.link_rules_desc),
+                icon = Icons.Outlined.Link,
+                trailing = rules.size.takeIf { it > 0 }?.toString(),
+                onClick = { showRules = true },
+            )
         }
+        if (showRules) LinkRulesDialog(onDismiss = { showRules = false })
         if (kr.yeoreogae.lock.LockAuth.supported) LockSection()
         kr.yeoreogae.ads.RewardOffer(title = stringResource(R.string.settings_section_ads))
         Section(stringResource(R.string.settings_section_help)) {

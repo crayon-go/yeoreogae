@@ -66,6 +66,11 @@ class SpaceRepository(
         return finish(null)
     }
 
+    /** 링크·공유로 공간을 열었을 때도 '최근에 연 공간'에 반영 (D7) */
+    fun markUsed(space: Space) {
+        store.update(space.id) { it.copy(lastUsedAt = System.currentTimeMillis()) }
+    }
+
     suspend fun open(space: Space): String? {
         store.update(space.id) { it.copy(lastUsedAt = System.currentTimeMillis()) }
         val error = (SpaceEngine.launch(space.packageName, space.userId) as? SpaceEngine.Result.Fail)?.message
@@ -84,6 +89,7 @@ class SpaceRepository(
         Shortcuts.remove(context, space)
         space.customIconPath?.let { java.io.File(it).delete() }
         store.remove(space.id)
+        kr.yeoreogae.link.LinkRules.removeSpace(context, space.id)
         if (space.locked) syncLocks()
     }
 

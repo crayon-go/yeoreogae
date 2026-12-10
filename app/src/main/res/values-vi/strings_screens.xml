@@ -158,4 +158,20 @@
     <string name="widget_desc">Mở 4 không gian gần đây chỉ với một chạm</string>
     <string name="widget_empty">Không gian bạn mở sẽ hiện ở đây</string>
     <string name="tile_label">Không gian gần nhất</string>
+    <string name="link_rule_always">Luôn mở liên kết %1$s ở đây</string>
+    <string name="link_rule_opened">Đã mở trong %1$s</string>
+    <string name="link_rules_title">Quy tắc liên kết</string>
+    <string name="link_rules_desc">Trang luôn mở trong cùng một không gian</string>
+    <string name="link_rules_hint">Liên kết từ các trang này mở thẳng trong không gian của chúng. Xóa quy tắc để chọn lại.</string>
+    <string name="link_rules_empty">Chưa có. Khi mở liên kết được chia sẻ trong không gian, hãy đánh dấu \"Luôn mở… ở đây\" trước khi chọn không gian.</string>
+    <string name="link_rules_remove">Xóa %1$s</string>
+    <plurals name="share_photos">
+        <item quantity="other">%d ảnh</item>
+    </plurals>
+    <plurals name="share_files">
+        <item quantity="other">%d tệp</item>
+    </plurals>
+    <string name="share_preparing">Đang chuẩn bị tệp…</string>
+    <string name="share_too_big">Quá lớn để chia sẻ một lần (tối đa %1$s)</string>
+    <string name="share_failed">Không đọc được tệp được chia sẻ</string>
 </resources>

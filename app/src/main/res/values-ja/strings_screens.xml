@@ -158,4 +158,20 @@
     <string name="widget_desc">最近開いたスペース4個をワンタップで</string>
     <string name="widget_empty">開いたスペースがここに表示されます</string>
     <string name="tile_label">最近のスペース</string>
+    <string name="link_rule_always">%1$s のリンクはいつもここで開く</string>
+    <string name="link_rule_opened">%1$s で開きました</string>
+    <string name="link_rules_title">リンクのルール</string>
+    <string name="link_rules_desc">いつも同じスペースで開くサイト</string>
+    <string name="link_rules_hint">これらのサイトのリンクはそのスペースですぐ開きます。削除するとまた選べます。</string>
+    <string name="link_rules_empty">まだありません。共有されたリンクをスペースで開くとき、スペースを選ぶ前に「いつもここで開く」をオンにしてください。</string>
+    <string name="link_rules_remove">%1$s のルールを削除</string>
+    <plurals name="share_photos">
+        <item quantity="other">写真%d枚</item>
+    </plurals>
+    <plurals name="share_files">
+        <item quantity="other">ファイル%d個</item>
+    </plurals>
+    <string name="share_preparing">ファイルを準備中…</string>
+    <string name="share_too_big">一度に送れるのは%1$sまでです</string>
+    <string name="share_failed">共有されたファイルを読み込めませんでした</string>
 </resources>

@@ -157,4 +157,20 @@
     <string name="widget_desc">최근에 연 공간 4개를 한 번에 열어요</string>
     <string name="widget_empty">공간을 열면 여기에 나타나요</string>
     <string name="tile_label">최근 공간</string>
+    <string name="link_rule_always">%1$s 링크는 항상 여기서 열기</string>
+    <string name="link_rule_opened">%1$s에서 열었어요</string>
+    <string name="link_rules_title">링크 규칙</string>
+    <string name="link_rules_desc">항상 같은 공간에서 여는 주소</string>
+    <string name="link_rules_hint">이 주소의 링크는 바로 그 공간에서 열려요. 지우면 다시 고를 수 있어요.</string>
+    <string name="link_rules_empty">아직 없어요. 공유받은 링크를 공간에서 열 때, 공간을 고르기 전에 \'항상 여기서 열기\'를 켜 보세요.</string>
+    <string name="link_rules_remove">%1$s 규칙 지우기</string>
+    <plurals name="share_photos">
+        <item quantity="other">사진 %d장</item>
+    </plurals>
+    <plurals name="share_files">
+        <item quantity="other">파일 %d개</item>
+    </plurals>
+    <string name="share_preparing">파일 준비 중…</string>
+    <string name="share_too_big">한 번에 %1$s까지 보낼 수 있어요</string>
+    <string name="share_failed">공유한 파일을 읽지 못했어요</string>
 </resources>

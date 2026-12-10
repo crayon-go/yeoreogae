@@ -170,4 +170,22 @@
     <string name="widget_desc">Abre tus 4 espacios recientes con un toque</string>
     <string name="widget_empty">Los espacios que abras aparecerán aquí</string>
     <string name="tile_label">Último espacio</string>
+    <string name="link_rule_always">Abrir siempre aquí los enlaces de %1$s</string>
+    <string name="link_rule_opened">Abierto en %1$s</string>
+    <string name="link_rules_title">Reglas de enlaces</string>
+    <string name="link_rules_desc">Sitios que siempre se abren en el mismo espacio</string>
+    <string name="link_rules_hint">Los enlaces de estos sitios se abren directamente en su espacio. Elimina una regla para volver a elegir.</string>
+    <string name="link_rules_empty">Aún no hay. Al abrir un enlace compartido en un espacio, marca \"Abrir siempre aquí…\" antes de elegir el espacio.</string>
+    <string name="link_rules_remove">Eliminar %1$s</string>
+    <plurals name="share_photos">
+        <item quantity="one">%d foto</item>
+        <item quantity="other">%d fotos</item>
+    </plurals>
+    <plurals name="share_files">
+        <item quantity="one">%d archivo</item>
+        <item quantity="other">%d archivos</item>
+    </plurals>
+    <string name="share_preparing">Preparando archivos…</string>
+    <string name="share_too_big">Demasiado grande para compartir (máx. %1$s)</string>
+    <string name="share_failed">No se pudo leer el archivo compartido</string>
 </resources>

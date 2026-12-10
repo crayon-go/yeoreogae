@@ -164,4 +164,22 @@
     <string name="widget_desc">Son 4 alanı tek dokunuşla aç</string>
     <string name="widget_empty">Açtığın alanlar burada görünür</string>
     <string name="tile_label">Son alan</string>
+    <string name="link_rule_always">%1$s bağlantılarını her zaman burada aç</string>
+    <string name="link_rule_opened">%1$s içinde açıldı</string>
+    <string name="link_rules_title">Bağlantı kuralları</string>
+    <string name="link_rules_desc">Hep aynı alanda açılan siteler</string>
+    <string name="link_rules_hint">Bu sitelerin bağlantıları doğrudan kendi alanında açılır. Yeniden seçmek için kuralı kaldırın.</string>
+    <string name="link_rules_empty">Henüz yok. Paylaşılan bir bağlantıyı alanda açarken, alanı seçmeden önce \"Her zaman burada aç\" seçeneğini işaretleyin.</string>
+    <string name="link_rules_remove">%1$s kaldır</string>
+    <plurals name="share_photos">
+        <item quantity="one">%d fotoğraf</item>
+        <item quantity="other">%d fotoğraf</item>
+    </plurals>
+    <plurals name="share_files">
+        <item quantity="one">%d dosya</item>
+        <item quantity="other">%d dosya</item>
+    </plurals>
+    <string name="share_preparing">Dosyalar hazırlanıyor…</string>
+    <string name="share_too_big">Bir kerede paylaşmak için çok büyük (en fazla %1$s)</string>
+    <string name="share_failed">Paylaşılan dosya okunamadı</string>
 </resources>

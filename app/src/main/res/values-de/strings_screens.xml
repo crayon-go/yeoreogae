@@ -164,4 +164,22 @@
     <string name="widget_desc">Deine 4 zuletzt geöffneten Bereiche mit einem Tipp</string>
     <string name="widget_empty">Geöffnete Bereiche erscheinen hier</string>
     <string name="tile_label">Letzter Bereich</string>
+    <string name="link_rule_always">Links von %1$s immer hier öffnen</string>
+    <string name="link_rule_opened">In %1$s geöffnet</string>
+    <string name="link_rules_title">Link-Regeln</string>
+    <string name="link_rules_desc">Websites, die immer im selben Bereich öffnen</string>
+    <string name="link_rules_hint">Links dieser Websites öffnen direkt in ihrem Bereich. Entferne eine Regel, um wieder zu wählen.</string>
+    <string name="link_rules_empty">Noch keine. Wenn du einen geteilten Link in einem Bereich öffnest, aktiviere vor der Auswahl „Links … immer hier öffnen“.</string>
+    <string name="link_rules_remove">%1$s entfernen</string>
+    <plurals name="share_photos">
+        <item quantity="one">%d Foto</item>
+        <item quantity="other">%d Fotos</item>
+    </plurals>
+    <plurals name="share_files">
+        <item quantity="one">%d Datei</item>
+        <item quantity="other">%d Dateien</item>
+    </plurals>
+    <string name="share_preparing">Dateien werden vorbereitet…</string>
+    <string name="share_too_big">Zu groß zum Teilen (max. %1$s)</string>
+    <string name="share_failed">Die geteilte Datei konnte nicht gelesen werden</string>
 </resources>

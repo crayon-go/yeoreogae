@@ -178,4 +178,26 @@
     <string name="widget_desc">4 недавних пространства в одно касание</string>
     <string name="widget_empty">Открытые пространства появятся здесь</string>
     <string name="tile_label">Последнее пространство</string>
+    <string name="link_rule_always">Всегда открывать ссылки %1$s здесь</string>
+    <string name="link_rule_opened">Открыто в %1$s</string>
+    <string name="link_rules_title">Правила ссылок</string>
+    <string name="link_rules_desc">Сайты, которые всегда открываются в одном пространстве</string>
+    <string name="link_rules_hint">Ссылки с этих сайтов сразу открываются в своём пространстве. Удалите правило, чтобы снова выбирать.</string>
+    <string name="link_rules_empty">Пока нет. Открывая ссылку в пространстве, отметьте «Всегда открывать… здесь» перед выбором пространства.</string>
+    <string name="link_rules_remove">Удалить %1$s</string>
+    <plurals name="share_photos">
+        <item quantity="one">%d фото</item>
+        <item quantity="few">%d фото</item>
+        <item quantity="many">%d фото</item>
+        <item quantity="other">%d фото</item>
+    </plurals>
+    <plurals name="share_files">
+        <item quantity="one">%d файл</item>
+        <item quantity="few">%d файла</item>
+        <item quantity="many">%d файлов</item>
+        <item quantity="other">%d файла</item>
+    </plurals>
+    <string name="share_preparing">Подготовка файлов…</string>
+    <string name="share_too_big">Слишком большой файл (до %1$s)</string>
+    <string name="share_failed">Не удалось прочитать файл</string>
 </resources>

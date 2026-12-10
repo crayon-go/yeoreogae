@@ -158,4 +158,20 @@
     <string name="widget_desc">เปิด 4 พื้นที่ล่าสุดได้ในแตะเดียว</string>
     <string name="widget_empty">พื้นที่ที่คุณเปิดจะแสดงที่นี่</string>
     <string name="tile_label">พื้นที่ล่าสุด</string>
+    <string name="link_rule_always">เปิดลิงก์ %1$s ที่นี่เสมอ</string>
+    <string name="link_rule_opened">เปิดใน %1$s แล้ว</string>
+    <string name="link_rules_title">กฎลิงก์</string>
+    <string name="link_rules_desc">เว็บไซต์ที่เปิดในพื้นที่เดิมเสมอ</string>
+    <string name="link_rules_hint">ลิงก์จากเว็บไซต์เหล่านี้จะเปิดในพื้นที่นั้นทันที ลบกฎเพื่อเลือกใหม่</string>
+    <string name="link_rules_empty">ยังไม่มี เมื่อเปิดลิงก์ที่แชร์ในพื้นที่ ให้เลือก \"เปิด… ที่นี่เสมอ\" ก่อนเลือกพื้นที่</string>
+    <string name="link_rules_remove">ลบ %1$s</string>
+    <plurals name="share_photos">
+        <item quantity="other">รูปภาพ %d รูป</item>
+    </plurals>
+    <plurals name="share_files">
+        <item quantity="other">ไฟล์ %d ไฟล์</item>
+    </plurals>
+    <string name="share_preparing">กำลังเตรียมไฟล์…</string>
+    <string name="share_too_big">ไฟล์ใหญ่เกินไป (สูงสุด %1$s)</string>
+    <string name="share_failed">อ่านไฟล์ที่แชร์ไม่ได้</string>
 </resources>

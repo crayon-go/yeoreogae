@@ -44,6 +44,18 @@ public class IUserManagerProxy extends BinderInvocationStub {
         }
     }
 
+    // [여러개 수정] Android 14+ 의 getApplicationRestrictionsForUser(pkg, userId): 공간 앱 이름으로 물으면
+    // "Only system may…" 로 죽는다 (Chrome 이 시작할 때 부름). 본체 이름·본체 사용자로 묻는다
+    @ProxyMethod("getApplicationRestrictionsForUser")
+    public static class GetApplicationRestrictionsForUser extends MethodHook {
+        @Override
+        protected Object hook(Object who, Method method, Object[] args) throws Throwable {
+            args[0] = BlackBoxCore.getHostPkg();
+            if (args.length > 1 && args[1] instanceof Integer) args[1] = BlackBoxCore.getHostUserId();
+            return method.invoke(who, args);
+        }
+    }
+
     @ProxyMethod("getProfileParent")
     public static class GetProfileParent extends MethodHook {
         @Override

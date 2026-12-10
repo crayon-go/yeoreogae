@@ -164,4 +164,22 @@
     <string name="widget_desc">Open your 4 most recent spaces in one tap</string>
     <string name="widget_empty">Spaces you open will show up here</string>
     <string name="tile_label">Last space</string>
+    <string name="link_rule_always">Always open %1$s links here</string>
+    <string name="link_rule_opened">Opened in %1$s</string>
+    <string name="link_rules_title">Link rules</string>
+    <string name="link_rules_desc">Sites that always open in the same space</string>
+    <string name="link_rules_hint">Links from these sites open straight in their space. Remove one to choose again.</string>
+    <string name="link_rules_empty">None yet. When you open a shared link in a space, tick \"Always open … links here\" before picking the space.</string>
+    <string name="link_rules_remove">Remove %1$s</string>
+    <plurals name="share_photos">
+        <item quantity="one">%d photo</item>
+        <item quantity="other">%d photos</item>
+    </plurals>
+    <plurals name="share_files">
+        <item quantity="one">%d file</item>
+        <item quantity="other">%d files</item>
+    </plurals>
+    <string name="share_preparing">Getting files ready…</string>
+    <string name="share_too_big">Too large to share at once (up to %1$s)</string>
+    <string name="share_failed">Couldn\'t read the shared file</string>
 </resources>

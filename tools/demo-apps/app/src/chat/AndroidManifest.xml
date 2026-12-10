@@ -1,0 +1,15 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+  <application>
+    <!-- 공유 받기 시험 (여러개 D7): 받은 파일 이름·크기를 화면과 logcat(ShareTest)에 -->
+    <activity android:name=".ShareActivity" android:exported="true" android:label="@string/app_name">
+      <intent-filter>
+        <action android:name="android.intent.action.SEND" />
+        <action android:name="android.intent.action.SEND_MULTIPLE" />
+        <category android:name="android.intent.category.DEFAULT" />
+        <data android:mimeType="image/*" />
+        <data android:mimeType="application/*" />
+        <data android:mimeType="text/*" />
+      </intent-filter>
+    </activity>
+  </application>
+</manifest>
