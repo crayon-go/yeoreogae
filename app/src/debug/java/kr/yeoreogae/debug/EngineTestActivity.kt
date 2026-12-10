@@ -36,6 +36,12 @@ class EngineTestActivity : Activity() {
                 "ungms" -> kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
                     top.niunaijun.blackbox.BlackBoxCore.get().uninstallGms(user)
                 }
+                // 여러개(같은 uid)가 링크를 연 것처럼: LinkOpenActivity 가 공간 선택 없이 밖으로 넘기는지 확인
+                "selflink" -> runCatching {
+                    startActivity(android.content.Intent(android.content.Intent.ACTION_VIEW, android.net.Uri.parse("https://example.com"))
+                        .setClass(this@EngineTestActivity, kr.yeoreogae.link.LinkOpenActivity::class.java))
+                    "started"
+                }.getOrElse { it.toString() }
                 else -> "unknown op"
             }
             Log.i(TAG, "op=$op pkg=$pkg user=$user -> $r (${System.currentTimeMillis() - t}ms)")

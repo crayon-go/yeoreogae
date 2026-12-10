@@ -84,10 +84,20 @@ class LinkOpenActivity : ComponentActivity() {
      * 이 경우 공간 선택 창을 띄우지 말고, 원래대로 기기의 브라우저 등 다른 앱에 넘긴다.
      */
     private fun forwardIfFromSpace(): Boolean {
-        val fromSelf = referrer?.host == packageName
+        // 실제로 연 쪽이 여러개(같은 uid)인지. Android 14+ 는 위조할 수 없는 실제 호출 uid 로,
+        // 그 아래는 referrer 로 (referrer 는 다른 앱이 꾸밀 수 있으므로 아래에서 링크만 골라 새로 만든다)
+        val fromSelf = if (android.os.Build.VERSION.SDK_INT >= 34) launchedFromUid == android.os.Process.myUid()
+        else referrer?.host == packageName
         if (!fromSelf) return false
-        val out = Intent(intent).setComponent(null).setPackage(null)
-            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+        // 받은 인텐트를 그대로 넘기지 않는다 (selector·EXTRA_STREAM·권한 플래그로 공간 파일이 새어 나갈 수 있음)
+        val src = intent
+        val out = Intent(src.action).apply {
+            if (src.data != null) setDataAndType(src.data, src.type) else src.type?.let { type = it }
+            src.categories?.filter { it == Intent.CATEGORY_BROWSABLE }?.forEach { addCategory(it) }
+            src.getStringExtra(Intent.EXTRA_TEXT)?.let { putExtra(Intent.EXTRA_TEXT, it) }
+            src.getStringExtra(Intent.EXTRA_SUBJECT)?.let { putExtra(Intent.EXTRA_SUBJECT, it) }
+            addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+        }
         val others = packageManager.queryIntentActivities(out, android.content.pm.PackageManager.MATCH_DEFAULT_ONLY)
             .filter { it.activityInfo.packageName != packageName }
         runCatching {
