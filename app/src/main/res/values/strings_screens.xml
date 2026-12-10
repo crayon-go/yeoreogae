@@ -125,4 +125,14 @@
     <string name="welcome_note_ads">Spaces are free to create, and an ad shows once each time you open a space.</string>
     <string name="welcome_agree_start">Agree and start</string>
     <string name="welcome_consent">By starting, you agree to the Terms of Service and Privacy Policy. (You can view them in Settings &gt; About.)</string>
+    <string name="storage_section">Spaces</string>
+    <string name="storage_title">Storage</string>
+    <string name="storage_desc">Size of each space, spaces you haven\'t used</string>
+    <string name="storage_hint">Largest first. Clearing the cache keeps your logins.</string>
+    <string name="storage_unused">Not used for over 30 days</string>
+    <string name="storage_empty">No spaces yet.</string>
+    <plurals name="storage_total">
+        <item quantity="one">%1$d space · %2$s in total</item>
+        <item quantity="other">%1$d spaces · %2$s in total</item>
+    </plurals>
 </resources>

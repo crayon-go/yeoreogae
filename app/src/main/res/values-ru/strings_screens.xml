@@ -137,4 +137,16 @@
     <string name="welcome_note_ads">Пространства создаются бесплатно, а при каждом открытии пространства один раз показывается реклама.</string>
     <string name="welcome_agree_start">Принять и начать</string>
     <string name="welcome_consent">Начиная, вы принимаете Условия использования и Политику конфиденциальности. (Их можно посмотреть в разделе Настройки &gt; О приложении.)</string>
+    <string name="storage_section">Пространства</string>
+    <string name="storage_title">Хранилище</string>
+    <string name="storage_desc">Размер каждого пространства, неиспользуемые</string>
+    <string name="storage_hint">Сначала самые большие. Очистка кеша сохраняет входы в аккаунты.</string>
+    <string name="storage_unused">Не использовалось больше 30 дней</string>
+    <string name="storage_empty">Пространств пока нет.</string>
+    <plurals name="storage_total">
+        <item quantity="one">%1$d пространство · всего %2$s</item>
+        <item quantity="few">%1$d пространства · всего %2$s</item>
+        <item quantity="many">%1$d пространств · всего %2$s</item>
+        <item quantity="other">%1$d пространств · всего %2$s</item>
+    </plurals>
 </resources>

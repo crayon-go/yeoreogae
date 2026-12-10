@@ -119,4 +119,14 @@
     <string name="welcome_note_ads">Tạo không gian hoàn toàn miễn phí, và mỗi lần bạn mở không gian sẽ có một quảng cáo hiện ra.</string>
     <string name="welcome_agree_start">Đồng ý và bắt đầu</string>
     <string name="welcome_consent">Khi bắt đầu, bạn đồng ý với Điều khoản dịch vụ và Chính sách quyền riêng tư. (Bạn có thể xem trong Cài đặt &gt; Giới thiệu.)</string>
+    <string name="storage_section">Không gian</string>
+    <string name="storage_title">Bộ nhớ</string>
+    <string name="storage_desc">Dung lượng từng không gian, không gian lâu không dùng</string>
+    <string name="storage_hint">Lớn nhất trước. Xóa bộ nhớ đệm vẫn giữ đăng nhập.</string>
+    <string name="storage_unused">Hơn 30 ngày chưa dùng</string>
+    <string name="storage_empty">Chưa có không gian nào.</string>
+    <plurals name="storage_total">
+        <item quantity="one">%1$d không gian · tổng %2$s</item>
+        <item quantity="other">%1$d không gian · tổng %2$s</item>
+    </plurals>
 </resources>

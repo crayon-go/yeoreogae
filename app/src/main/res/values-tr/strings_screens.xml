@@ -125,4 +125,14 @@
     <string name="welcome_note_ads">Alan oluşturmak ücretsizdir ve bir alanı her açtığında bir kez reklam gösterilir.</string>
     <string name="welcome_agree_start">Kabul et ve başla</string>
     <string name="welcome_consent">Başlayarak Hizmet Şartları ve Gizlilik Politikası\'nı kabul etmiş olursun. (Bunları Ayarlar &gt; Hakkında bölümünde görebilirsin.)</string>
+    <string name="storage_section">Alanlar</string>
+    <string name="storage_title">Depolama</string>
+    <string name="storage_desc">Her alanın boyutu, kullanılmayan alanlar</string>
+    <string name="storage_hint">En büyükler önce. Önbelleği temizlemek oturumları korur.</string>
+    <string name="storage_unused">30 günden uzun süredir kullanılmadı</string>
+    <string name="storage_empty">Henüz alan yok.</string>
+    <plurals name="storage_total">
+        <item quantity="one">%1$d alan · toplam %2$s</item>
+        <item quantity="other">%1$d alan · toplam %2$s</item>
+    </plurals>
 </resources>

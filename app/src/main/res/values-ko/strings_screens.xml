@@ -118,4 +118,14 @@
     <string name="welcome_note_ads">공간은 무료로 만들 수 있고, 공간을 열 때 광고가 한 번 나와요.</string>
     <string name="welcome_agree_start">동의하고 시작하기</string>
     <string name="welcome_consent">시작하면 이용약관과 개인정보처리방침에 동의하게 돼요. (설정 &gt; 정보에서 볼 수 있어요)</string>
+    <string name="storage_section">공간</string>
+    <string name="storage_title">저장공간 정리</string>
+    <string name="storage_desc">공간별 용량, 오래 안 쓴 공간</string>
+    <string name="storage_hint">용량이 큰 순서예요. 캐시를 지워도 로그인은 그대로예요.</string>
+    <string name="storage_unused">30일 넘게 안 썼어요</string>
+    <string name="storage_empty">아직 공간이 없어요.</string>
+    <plurals name="storage_total">
+        <item quantity="one">공간 %1$d개 · 모두 %2$s</item>
+        <item quantity="other">공간 %1$d개 · 모두 %2$s</item>
+    </plurals>
 </resources>

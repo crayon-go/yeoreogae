@@ -119,4 +119,14 @@
     <string name="welcome_note_ads">建立空間完全免費，每次開啟空間時會顯示一次廣告。</string>
     <string name="welcome_agree_start">同意並開始</string>
     <string name="welcome_consent">開始使用即表示你同意服務條款和隱私權政策。(可在「設定」&gt;「關於」中查看)</string>
+    <string name="storage_section">空間</string>
+    <string name="storage_title">儲存空間</string>
+    <string name="storage_desc">各空間的容量、久未使用的空間</string>
+    <string name="storage_hint">由大到小排列。清除快取不會登出。</string>
+    <string name="storage_unused">超過 30 天未使用</string>
+    <string name="storage_empty">還沒有空間。</string>
+    <plurals name="storage_total">
+        <item quantity="one">%1$d 個空間 · 共 %2$s</item>
+        <item quantity="other">%1$d 個空間 · 共 %2$s</item>
+    </plurals>
 </resources>

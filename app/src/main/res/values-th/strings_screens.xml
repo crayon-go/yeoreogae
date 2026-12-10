@@ -119,4 +119,14 @@
     <string name="welcome_note_ads">สร้างพื้นที่ได้ฟรี และจะมีโฆษณาแสดง 1 ครั้งทุกครั้งที่คุณเปิดพื้นที่</string>
     <string name="welcome_agree_start">ยอมรับและเริ่มใช้งาน</string>
     <string name="welcome_consent">การเริ่มใช้งานถือว่าคุณยอมรับข้อกำหนดในการให้บริการและนโยบายความเป็นส่วนตัว (ดูได้ที่ การตั้งค่า &gt; เกี่ยวกับ)</string>
+    <string name="storage_section">พื้นที่</string>
+    <string name="storage_title">พื้นที่เก็บข้อมูล</string>
+    <string name="storage_desc">ขนาดของแต่ละพื้นที่ พื้นที่ที่ไม่ได้ใช้</string>
+    <string name="storage_hint">เรียงจากใหญ่สุด การล้างแคชจะไม่ออกจากระบบ</string>
+    <string name="storage_unused">ไม่ได้ใช้เกิน 30 วัน</string>
+    <string name="storage_empty">ยังไม่มีพื้นที่</string>
+    <plurals name="storage_total">
+        <item quantity="one">%1$d พื้นที่ · รวม %2$s</item>
+        <item quantity="other">%1$d พื้นที่ · รวม %2$s</item>
+    </plurals>
 </resources>

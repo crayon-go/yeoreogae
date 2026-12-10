@@ -131,4 +131,14 @@
     <string name="welcome_note_ads">La création d\'espaces est gratuite, et une publicité s\'affiche une fois à chaque ouverture d\'un espace.</string>
     <string name="welcome_agree_start">Accepter et commencer</string>
     <string name="welcome_consent">En commençant, vous acceptez les Conditions d\'utilisation et la Politique de confidentialité. (Vous pouvez les consulter dans Paramètres &gt; À propos.)</string>
+    <string name="storage_section">Espaces</string>
+    <string name="storage_title">Stockage</string>
+    <string name="storage_desc">Taille de chaque espace, espaces inutilisés</string>
+    <string name="storage_hint">Les plus gros d\'abord. Vider le cache garde vos connexions.</string>
+    <string name="storage_unused">Pas utilisé depuis plus de 30 jours</string>
+    <string name="storage_empty">Aucun espace pour l\'instant.</string>
+    <plurals name="storage_total">
+        <item quantity="one">%1$d espace · %2$s au total</item>
+        <item quantity="other">%1$d espaces · %2$s au total</item>
+    </plurals>
 </resources>

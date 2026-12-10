@@ -29,6 +29,7 @@ import androidx.compose.material.icons.outlined.Email
 import androidx.compose.material.icons.outlined.HelpOutline
 import androidx.compose.material.icons.outlined.Palette
 import androidx.compose.material.icons.outlined.PrivacyTip
+import androidx.compose.material.icons.outlined.Storage
 import androidx.compose.material.icons.outlined.WorkspacePremium
 import androidx.compose.material.icons.rounded.Check
 import androidx.compose.material.icons.rounded.Code
@@ -89,7 +90,7 @@ private fun Page(title: String, onBack: () -> Unit, bannerUnit: String? = null, 
 }
 
 @Composable
-fun SettingsScreen(onBack: () -> Unit, onGuide: () -> Unit, onDoc: (Doc) -> Unit) {
+fun SettingsScreen(onBack: () -> Unit, onGuide: () -> Unit, onDoc: (Doc) -> Unit, onStorage: () -> Unit = {}) {
     val ctx = LocalContext.current
     val adFree by AdFree.enabled.collectAsStateWithLifecycle()
     var showCode by remember { mutableStateOf(false) }
@@ -123,6 +124,9 @@ fun SettingsScreen(onBack: () -> Unit, onGuide: () -> Unit, onDoc: (Doc) -> Unit
                     }
                 }
             }
+        }
+        Section(stringResource(R.string.storage_section)) {
+            SectionItem(stringResource(R.string.storage_title), stringResource(R.string.storage_desc), icon = Icons.Outlined.Storage, onClick = onStorage)
         }
         kr.yeoreogae.ads.RewardOffer(title = stringResource(R.string.settings_section_ads))
         Section(stringResource(R.string.settings_section_help)) {

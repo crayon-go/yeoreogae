@@ -125,4 +125,14 @@
     <string name="welcome_note_ads">Bereiche sind kostenlos. Bei jedem Öffnen eines Bereichs wird einmal Werbung angezeigt.</string>
     <string name="welcome_agree_start">Zustimmen und starten</string>
     <string name="welcome_consent">Mit dem Start stimmst du den Nutzungsbedingungen und der Datenschutzerklärung zu. (Du findest sie unter Einstellungen &gt; Info.)</string>
+    <string name="storage_section">Bereiche</string>
+    <string name="storage_title">Speicher</string>
+    <string name="storage_desc">Größe jedes Bereichs, ungenutzte Bereiche</string>
+    <string name="storage_hint">Größte zuerst. Beim Leeren des Caches bleibst du angemeldet.</string>
+    <string name="storage_unused">Über 30 Tage nicht benutzt</string>
+    <string name="storage_empty">Noch keine Bereiche.</string>
+    <plurals name="storage_total">
+        <item quantity="one">%1$d Bereich · insgesamt %2$s</item>
+        <item quantity="other">%1$d Bereiche · insgesamt %2$s</item>
+    </plurals>
 </resources>

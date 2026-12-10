@@ -119,4 +119,14 @@
     <string name="welcome_note_ads">Membuat ruang itu gratis, dan iklan muncul satu kali setiap kali Anda membuka ruang.</string>
     <string name="welcome_agree_start">Setuju dan mulai</string>
     <string name="welcome_consent">Dengan memulai, Anda menyetujui Persyaratan Layanan dan Kebijakan Privasi. (Anda dapat melihatnya di Setelan &gt; Tentang.)</string>
+    <string name="storage_section">Ruang</string>
+    <string name="storage_title">Penyimpanan</string>
+    <string name="storage_desc">Ukuran tiap ruang, ruang yang tidak dipakai</string>
+    <string name="storage_hint">Terbesar dulu. Menghapus cache tidak mengeluarkan akun Anda.</string>
+    <string name="storage_unused">Tidak dipakai lebih dari 30 hari</string>
+    <string name="storage_empty">Belum ada ruang.</string>
+    <plurals name="storage_total">
+        <item quantity="one">%1$d ruang · total %2$s</item>
+        <item quantity="other">%1$d ruang · total %2$s</item>
+    </plurals>
 </resources>

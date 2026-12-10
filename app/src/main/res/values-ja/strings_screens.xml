@@ -119,4 +119,14 @@
     <string name="welcome_note_ads">スペースは無料で作成でき、スペースを開くたびに広告が1回表示されます。</string>
     <string name="welcome_agree_start">同意してはじめる</string>
     <string name="welcome_consent">はじめると、利用規約とプライバシーポリシーに同意したものとみなされます。（設定 &gt; アプリ情報 で確認できます）</string>
+    <string name="storage_section">スペース</string>
+    <string name="storage_title">ストレージ</string>
+    <string name="storage_desc">スペースごとの容量、使っていないスペース</string>
+    <string name="storage_hint">容量の大きい順です。キャッシュを消してもログインはそのままです。</string>
+    <string name="storage_unused">30日以上使っていません</string>
+    <string name="storage_empty">まだスペースがありません。</string>
+    <plurals name="storage_total">
+        <item quantity="one">スペース%1$d個 · 合計%2$s</item>
+        <item quantity="other">スペース%1$d個 · 合計%2$s</item>
+    </plurals>
 </resources>

@@ -131,4 +131,14 @@
     <string name="welcome_note_ads">Creare spazi è gratis, e ogni volta che apri uno spazio viene mostrato un annuncio.</string>
     <string name="welcome_agree_start">Accetta e inizia</string>
     <string name="welcome_consent">Iniziando, accetti i Termini di servizio e l\'Informativa sulla privacy. (Puoi consultarli in Impostazioni &gt; Informazioni.)</string>
+    <string name="storage_section">Spazi</string>
+    <string name="storage_title">Memoria</string>
+    <string name="storage_desc">Dimensione di ogni spazio, spazi non usati</string>
+    <string name="storage_hint">Prima i più grandi. Svuotare la cache mantiene gli accessi.</string>
+    <string name="storage_unused">Non usato da oltre 30 giorni</string>
+    <string name="storage_empty">Ancora nessuno spazio.</string>
+    <plurals name="storage_total">
+        <item quantity="one">%1$d spazio · %2$s in totale</item>
+        <item quantity="other">%1$d spazi · %2$s in totale</item>
+    </plurals>
 </resources>
