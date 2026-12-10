@@ -18,7 +18,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
@@ -177,7 +176,7 @@ fun BackTopBar(title: String, onBack: () -> Unit) = TopBar(title, onBack)
 @Composable
 fun Logo(modifier: Modifier = Modifier, size: Dp = 32.dp, withText: Boolean = true) {
     Row(modifier, verticalAlignment = Alignment.CenterVertically) {
-        Image(painterResource(R.drawable.ic_logo_foreground), null, Modifier.size(size * 1.7f).offset(x = -size * 0.35f))
+        Image(painterResource(R.drawable.ic_logo), null, Modifier.size(size * 0.9f))
         if (withText) {
             Text(
                 stringResource(R.string.app_name),
@@ -185,7 +184,7 @@ fun Logo(modifier: Modifier = Modifier, size: Dp = 32.dp, withText: Boolean = tr
                 fontWeight = FontWeight.ExtraBold,
                 color = Yc.Ink,
                 letterSpacing = (-0.8).sp,
-                modifier = Modifier.offset(x = -size * 0.5f),
+                modifier = Modifier.padding(start = size * 0.28f),
             )
         }
     }

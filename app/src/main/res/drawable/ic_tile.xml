@@ -1,19 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- 빠른 설정 타일 아이콘: 겹친 세 칸 (로고와 같은 모양, 한 색) -->
+<!-- tools/icon/apply_c.py 로 만든 파일 (E1 아이콘 C: 앱 격자 + 더하기) -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
-    android:width="24dp"
-    android:height="24dp"
-    android:viewportWidth="24"
-    android:viewportHeight="24">
-    <path
-        android:fillColor="#FFFFFFFF"
-        android:fillAlpha="0.45"
-        android:pathData="M10,3h8a3,3 0,0 1,3 3v8a3,3 0,0 1,-3 3h-1v-7a4,4 0,0 0,-4 -4h-6v-0a3,3 0,0 1,3 -3z" />
-    <path
-        android:fillColor="#FFFFFFFF"
-        android:fillAlpha="0.7"
-        android:pathData="M7.5,5.5h7a3,3 0,0 1,3 3v7a3,3 0,0 1,-3 3h-0.5v-6a4,4 0,0 0,-4 -4h-5.5a3,3 0,0 1,3 -3z" />
-    <path
-        android:fillColor="#FFFFFFFF"
-        android:pathData="M6,8h7a3,3 0,0 1,3 3v7a3,3 0,0 1,-3 3h-7a3,3 0,0 1,-3 -3v-7a3,3 0,0 1,3 -3z" />
+    android:width="24dp" android:height="24dp"
+    android:viewportWidth="24" android:viewportHeight="24">
+    <path android:fillColor="#FFFFFFFF" android:pathData="M4.904,2.4h3.339a2.504,2.504 0,0 1,2.504,2.504v3.339a2.504,2.504 0,0 1,-2.504,2.504h-3.339a2.504,2.504 0,0 1,-2.504,-2.504v-3.339a2.504,2.504 0,0 1,2.504,-2.504z" />
+    <path android:fillColor="#FFFFFFFF" android:pathData="M15.757,2.4h3.339a2.504,2.504 0,0 1,2.504,2.504v3.339a2.504,2.504 0,0 1,-2.504,2.504h-3.339a2.504,2.504 0,0 1,-2.504,-2.504v-3.339a2.504,2.504 0,0 1,2.504,-2.504z" />
+    <path android:fillColor="#FFFFFFFF" android:pathData="M4.904,13.252h3.339a2.504,2.504 0,0 1,2.504,2.504v3.339a2.504,2.504 0,0 1,-2.504,2.504h-3.339a2.504,2.504 0,0 1,-2.504,-2.504v-3.339a2.504,2.504 0,0 1,2.504,-2.504z" />
+    <path android:strokeColor="#FFFFFFFF" android:strokeWidth="2" android:strokeLineCap="round"
+        android:pathData="M17.426,14.504v5.843M14.504,17.426h5.843" />
 </vector>

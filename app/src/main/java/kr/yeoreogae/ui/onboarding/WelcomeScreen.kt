@@ -54,7 +54,8 @@ fun WelcomeScreen(onStart: () -> Unit) {
     Column(Modifier.fillMaxSize().background(Yc.Bg).statusBarsPadding().navigationBarsPadding()) {
         Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(horizontal = 28.dp)) {
             VSpace(36.dp)
-            Image(painterResource(R.drawable.ic_logo_foreground), null, Modifier.size(120.dp).padding(end = 8.dp))
+            Image(painterResource(R.drawable.ic_logo), null, Modifier.padding(vertical = 12.dp).size(64.dp))
+            VSpace(12.dp)
             Text(stringResource(R.string.welcome_headline), style = Yt.Display.copy(lineHeight = Yt.Display.fontSize * 1.25))
             VSpace(12.dp)
             Text(stringResource(R.string.welcome_subtitle), style = Yt.BodySub)

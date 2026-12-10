@@ -1,17 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- 여러개 로고: 겹쳐진 세 장의 카드 = 하나의 앱, 여러 개의 공간 -->
+<!-- tools/icon/apply_c.py 로 만든 파일 (E1 아이콘 C: 앱 격자 + 더하기) -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
-    android:width="108dp"
-    android:height="108dp"
-    android:viewportWidth="108"
-    android:viewportHeight="108">
-    <path
-        android:fillColor="#C9BDFF"
-        android:pathData="M51,30h18a9,9 0,0 1,9 9v18a9,9 0,0 1,-9 9h-18a9,9 0,0 1,-9 -9v-18a9,9 0,0 1,9 -9z" />
-    <path
-        android:fillColor="#9A85FF"
-        android:pathData="M45,36h18a9,9 0,0 1,9 9v18a9,9 0,0 1,-9 9h-18a9,9 0,0 1,-9 -9v-18a9,9 0,0 1,9 -9z" />
-    <path
-        android:fillColor="#6A4DF4"
-        android:pathData="M39,42h18a9,9 0,0 1,9 9v18a9,9 0,0 1,-9 9h-18a9,9 0,0 1,-9 -9v-18a9,9 0,0 1,9 -9z" />
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <path android:fillColor="#FFFFFFFF" android:pathData="M37,31h8a6,6 0,0 1,6,6v8a6,6 0,0 1,-6,6h-8a6,6 0,0 1,-6,-6v-8a6,6 0,0 1,6,-6z" />
+    <path android:fillColor="#FFFFFFFF" android:pathData="M63,31h8a6,6 0,0 1,6,6v8a6,6 0,0 1,-6,6h-8a6,6 0,0 1,-6,-6v-8a6,6 0,0 1,6,-6z" />
+    <path android:fillColor="#FFFFFFFF" android:pathData="M37,57h8a6,6 0,0 1,6,6v8a6,6 0,0 1,-6,6h-8a6,6 0,0 1,-6,-6v-8a6,6 0,0 1,6,-6z" />
+    <path android:fillColor="#FF34D1A8" android:pathData="M63,57h8a6,6 0,0 1,6,6v8a6,6 0,0 1,-6,6h-8a6,6 0,0 1,-6,-6v-8a6,6 0,0 1,6,-6z" />
+    <path android:strokeColor="#FFFFFFFF" android:strokeWidth="3" android:strokeLineCap="round"
+        android:pathData="M67,62v10M62,67h10" />
 </vector>

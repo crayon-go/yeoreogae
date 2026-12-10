@@ -606,7 +606,7 @@ private fun EmptyState(onAdd: () -> Unit, onQuick: (String) -> Unit) {
         Modifier.fillMaxWidth().padding(horizontal = 32.dp).padding(top = 40.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        Image(painterResource(R.drawable.ic_logo_foreground), null, Modifier.size(150.dp))
+        Image(painterResource(R.drawable.ic_logo), null, Modifier.padding(vertical = 36.dp).size(76.dp))
         Text(stringResource(R.string.home_empty_title), style = Yt.Headline)
         VSpace(10.dp)
         Text(
