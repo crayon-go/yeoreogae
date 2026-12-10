@@ -42,6 +42,7 @@ import androidx.compose.material.icons.rounded.NotificationsOff
 import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material.icons.rounded.WarningAmber
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -424,27 +425,51 @@ private fun SearchBar(value: String, onChange: (String) -> Unit) {
 private fun RecentStrip(recent: List<Space>, counts: Map<Long, Int>, onOpen: (Space) -> Unit) {
     Column(Modifier.padding(bottom = 8.dp)) {
         Text(stringResource(R.string.home_recent_spaces), style = Yt.Label, modifier = Modifier.padding(start = 26.dp, bottom = 10.dp))
-        LazyRow(contentPadding = PaddingValues(horizontal = 20.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-            items(recent, key = { it.id }) { s ->
-                Column(
-                    Modifier.width(96.dp).clip(Ys.Card).background(Yc.Card).clickable { onOpen(s) }
-                        .padding(vertical = 14.dp, horizontal = 8.dp),
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                ) {
-                    Box {
-                        PackageIcon(s.packageName, 44.dp)
-                        Box(Modifier.align(Alignment.BottomEnd).padding(start = 30.dp, top = 30.dp)) {
-                            SpaceAvatar(s, 22.dp, Modifier.border(2.dp, Yc.Card, CircleShape))
-                        }
-                        (counts[s.id] ?: 0).takeIf { it > 0 }?.let { CountBadge(it, Modifier.align(Alignment.TopEnd)) }
-                    }
-                    VSpace(8.dp)
-                    // 큰 글꼴에서 'Kakao…' 처럼 번호까지 잘리지 않게 두 줄까지 (C9)
-                    EllipsisText(s.displayName, Yt.Caption.copy(color = Yc.Ink, fontWeight = FontWeight.SemiBold, textAlign = TextAlign.Center), maxLines = 2)
-                }
+        if (recent.size <= 4) {
+            // 몇 개 안 되면 폭을 고르게 나눠 오른쪽이 비지 않게 (E3). 칸은 3개 이상으로 (2개일 때 너무 넓지 않게)
+            Row(Modifier.padding(horizontal = 20.dp).fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                recent.forEach { s -> RecentCard(s, counts[s.id] ?: 0, Modifier.weight(1f)) { onOpen(s) } }
+                repeat(3 - recent.size) { Spacer(Modifier.weight(1f)) }
+            }
+        } else {
+            LazyRow(contentPadding = PaddingValues(horizontal = 20.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                items(recent, key = { it.id }) { s -> RecentCard(s, counts[s.id] ?: 0, Modifier.width(96.dp)) { onOpen(s) } }
             }
         }
         VSpace(14.dp)
+    }
+}
+
+@Composable
+private fun RecentCard(s: Space, count: Int, modifier: Modifier, onOpen: () -> Unit) {
+    Column(
+        modifier.clip(Ys.Card).background(Yc.Card).clickable(onClick = onOpen)
+            .padding(vertical = 14.dp, horizontal = 8.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+    ) {
+        Box {
+            PackageIcon(s.packageName, 44.dp)
+            Box(Modifier.align(Alignment.BottomEnd).padding(start = 30.dp, top = 30.dp)) {
+                SpaceAvatar(s, 22.dp, Modifier.border(2.dp, Yc.Card, CircleShape))
+            }
+            count.takeIf { it > 0 }?.let { CountBadge(it, Modifier.align(Alignment.TopEnd)) }
+        }
+        VSpace(8.dp)
+        // 큰 글꼴에서 'Kakao…' 처럼 번호까지 잘리지 않게 두 줄까지 (C9)
+        EllipsisText(s.displayName, Yt.Caption.copy(color = Yc.Ink, fontWeight = FontWeight.SemiBold, textAlign = TextAlign.Center), maxLines = 2)
+    }
+}
+
+/** 앱 묶음 머리의 '+ 추가': 카드마다 있어 눈에 덜 띄게 배경 없는 글자 버튼 (E3) */
+@Composable
+private fun QuietAddButton(text: String, onClick: () -> Unit) {
+    Row(
+        Modifier.minimumInteractiveComponentSize().clip(Ys.Pill).clickable(onClick = onClick).padding(horizontal = 10.dp, vertical = 8.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Icon(Icons.Rounded.Add, null, tint = Yc.Brand, modifier = Modifier.size(18.dp))
+        Spacer(Modifier.width(4.dp))
+        Text(text, fontSize = 14.sp, fontWeight = FontWeight.Bold, color = Yc.Brand)
     }
 }
 
@@ -468,14 +493,14 @@ private fun AppGroupCard(
             .padding(bottom = 6.dp),
     ) {
         Row(Modifier.padding(start = 18.dp, end = 12.dp, top = 16.dp, bottom = 8.dp), verticalAlignment = Alignment.CenterVertically) {
-            PackageIcon(group.packageName, 34.dp)
+            PackageIcon(group.packageName, 40.dp)
             Spacer(Modifier.width(12.dp))
             Column(Modifier.weight(1f)) {
                 EllipsisText(group.label, Yt.CardTitle)
                 if (sourceMissing) Text(stringResource(R.string.home_source_missing), style = Yt.Caption.copy(color = Yc.Danger))
                 else Text(pluralStringResource(R.plurals.home_space_count, group.spaces.size, group.spaces.size), style = Yt.Caption)
             }
-            if (!selecting && !sourceMissing) PillButton(stringResource(R.string.home_add), icon = Icons.Rounded.Add, onClick = onAddOne)
+            if (!selecting && !sourceMissing) QuietAddButton(stringResource(R.string.home_add), onAddOne)
         }
         group.spaces.forEach { s ->
             val checked = s.id in selected
@@ -492,7 +517,7 @@ private fun AppGroupCard(
                     .padding(start = 12.dp, end = 4.dp, top = 10.dp, bottom = 10.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                SpaceAvatar(s, 42.dp)
+                SpaceAvatar(s, 40.dp)
                 Spacer(Modifier.width(14.dp))
                 Column(Modifier.weight(1f)) {
                     EllipsisText(s.displayName, Yt.Body.copy(fontWeight = FontWeight.SemiBold))
