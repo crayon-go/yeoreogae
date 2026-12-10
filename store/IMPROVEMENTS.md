@@ -9,7 +9,7 @@
 - [x] A3 설정 화면 스크롤하면 내용이 상태바 아래로 비침
 - [x] A4 LinkOpenActivity referrer 위조로 인텐트 그대로 재전송 → 내부 표식으로 판정, action·data·text 만 새 인텐트로
 - [x] A5 잠긴 공간: 알림 내용 숨김(공개 버전), 최근 앱 미리보기 가림, 삭제·초기화·여러 개 삭제 전에 인증 (여러개 화면에서 확인하면 60초 안에 공간이 다시 묻지 않음. 앱 전환 순간의 실시간 화면은 FLAG_SECURE 없이는 못 가림)
-- [ ] A6 dataExtractionRules: 기기 간 전송·클라우드 백업에서 공간 데이터 제외
+- [x] A6 dataExtractionRules: 기기 간 전송·클라우드 백업에서 공간 데이터 제외
 - [ ] A7 오류 기록: 이메일·토큰 가리기, 공유 전 안내
 - [ ] A8 FAQ 최신화 (카카오 로그인·푸시 됨), 개인정보 문구 정확하게
 - [ ] A9 ShortcutLaunchActivity exported 정리 (외부 앱이 공간 열기+광고 유발)
