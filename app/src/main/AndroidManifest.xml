@@ -126,18 +126,14 @@
             </intent-filter>
         </activity>
 
-        <!-- 홈 화면 바로가기에서 공간을 바로 여는 투명 화면. 광고(앱 오프닝)가 위에 떠도 닫히지 않게 noHistory 는 쓰지 않고 직접 finish 한다 -->
+        <!-- 홈 화면 바로가기에서 공간을 바로 여는 투명 화면. 광고(앱 오프닝)가 위에 떠도 닫히지 않게 noHistory 는 쓰지 않고 직접 finish 한다.
+             바로가기(ShortcutManager)는 런처가 여러개 이름으로 열어 주므로 내보내지 않는다 (다른 앱이 공간을 열거나 광고를 띄우지 못하게) -->
         <activity
             android:name=".shortcut.ShortcutLaunchActivity"
             android:excludeFromRecents="true"
-            android:exported="true"
+            android:exported="false"
             android:taskAffinity=""
-            android:theme="@style/Theme.Yeoreogae.Transparent">
-            <intent-filter>
-                <action android:name="kr.yeoreogae.action.OPEN_SPACE" />
-                <category android:name="android.intent.category.DEFAULT" />
-            </intent-filter>
-        </activity>
+            android:theme="@style/Theme.Yeoreogae.Transparent" />
 
         <!-- 링크 열기: 공유받은 링크를 원하는 공간에서 연다 -->
         <activity
