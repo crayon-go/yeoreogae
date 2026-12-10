@@ -191,7 +191,7 @@ public final class ServiceForeground {
             if (n.extras == null) n.extras = new android.os.Bundle();
             n.extras.putInt(SpaceMeta.EXTRA_USER_ID, userId);
             n.extras.putString(SpaceMeta.EXTRA_PACKAGE, pkg);
-            SpaceMeta.Entry meta = SpaceMeta.get(userId);
+            SpaceMeta.Entry meta = SpaceMeta.get(userId, pkg);
             if (meta != null && meta.name != null) {
                 CharSequence sub = n.extras.getCharSequence(Notification.EXTRA_SUB_TEXT);
                 n.extras.putCharSequence(Notification.EXTRA_SUB_TEXT,

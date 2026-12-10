@@ -199,4 +199,11 @@
     <string name="backup_restoring">復元中…（%1$d/%2$d）</string>
     <string name="backup_restored">バックアップを復元しました</string>
     <string name="backup_restore_partial">一部のみ復元しました: %1$s</string>
+    <string name="together_title">このスペースにアプリを追加</string>
+    <string name="together_desc">同じスペースのアプリはアカウントのログインを共有します（例: メッセンジャーと同じ会社の地図アプリ）</string>
+    <string name="together_intro">%1$s に追加したアプリは、このスペースのアカウント・ログインを共有します。アプリのデータはアプリごとに別です。</string>
+    <string name="together_added">%1$s を %2$s に追加しました</string>
+    <string name="together_with">一緒に: %1$s</string>
+    <string name="together_info">スペースを共有するアプリ</string>
+    <string name="together_delete_message">%1$s とそのアプリのデータだけが削除されます。一緒に使っている %2$s と、このスペースのアカウントのログインはそのままです。</string>
 </resources>

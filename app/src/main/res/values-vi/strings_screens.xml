@@ -199,4 +199,11 @@
     <string name="backup_restoring">Đang khôi phục… (%1$d/%2$d)</string>
     <string name="backup_restored">Đã khôi phục bản sao lưu</string>
     <string name="backup_restore_partial">Chỉ khôi phục một phần: %1$s</string>
+    <string name="together_title">Thêm ứng dụng vào không gian này</string>
+    <string name="together_desc">Các ứng dụng cùng không gian dùng chung đăng nhập tài khoản (ví dụ: ứng dụng nhắn tin và ứng dụng bản đồ cùng hãng)</string>
+    <string name="together_intro">Ứng dụng thêm vào %1$s dùng chung tài khoản và đăng nhập của không gian. Dữ liệu của mỗi ứng dụng vẫn riêng.</string>
+    <string name="together_added">Đã thêm %1$s vào %2$s</string>
+    <string name="together_with">Cùng với: %1$s</string>
+    <string name="together_info">Dùng chung không gian với</string>
+    <string name="together_delete_message">Chỉ %1$s và dữ liệu của ứng dụng đó bị xóa. %2$s vẫn ở trong không gian này, cùng với các đăng nhập tài khoản dùng chung.</string>
 </resources>

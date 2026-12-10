@@ -40,8 +40,10 @@ class SpaceStore(private val context: Context) {
 
     private fun saveMeta(list: List<Space>) = runCatching {
         val root = org.json.JSONObject()
+        // 키: "userId:패키지" (한 공간에 앱이 여럿일 수 있음, D9). "userId" 는 그 공간에서 먼저 만든 것 (예전 엔진·모르는 패키지 대비)
+        val first = list.sortedBy { it.id }.distinctBy { it.userId }.map { it.id }.toSet()
         list.forEach {
-            root.put(it.userId.toString(), org.json.JSONObject().apply {
+            val meta = org.json.JSONObject().apply {
                 put("name", it.displayName)
                 put("muted", !it.notificationsEnabled)
                 // 알림 받는 시간 (D5): 엔진이 알림을 띄울 때 지금 시각으로 판단 (SpaceMeta.mutedNow)
@@ -53,7 +55,9 @@ class SpaceStore(private val context: Context) {
                     put("locked", true)
                     put("lockedText", context.getString(kr.yeoreogae.R.string.lock_notification_hidden))
                 }
-            })
+            }
+            root.put("${it.userId}:${it.packageName}", meta)
+            if (it.id in first) root.put(it.userId.toString(), meta)
         }
         val out = metaFile.startWrite()
         try {

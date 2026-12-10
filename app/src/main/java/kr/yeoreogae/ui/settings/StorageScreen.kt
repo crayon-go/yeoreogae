@@ -171,7 +171,7 @@ fun StorageScreen(onBack: () -> Unit, vm: StorageViewModel = viewModel()) {
     confirmDelete?.let { s ->
         ConfirmDialog(
             title = stringResource(R.string.home_delete_confirm_title),
-            message = stringResource(R.string.home_delete_confirm_message, s.displayName),
+            message = kr.yeoreogae.ui.home.deleteMessage(s),
             confirm = stringResource(R.string.home_delete),
             danger = true,
             onConfirm = {

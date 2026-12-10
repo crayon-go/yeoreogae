@@ -84,8 +84,37 @@ class SpaceRepository(
 
     suspend fun clearData(space: Space) = SpaceEngine.clearData(space.packageName, space.userId)
 
+    /** 같은 공간(userId)을 함께 쓰는 다른 앱 (D9) */
+    fun companions(space: Space): List<Space> = store.spaces.value.filter { it.userId == space.userId && it.id != space.id }
+
+    /**
+     * 이 공간에 앱을 하나 더 넣는다 (D9). 같은 가상 사용자라 계정·로그인을 함께 쓴다
+     * (예: 카카오톡 공간에 카카오맵 → 카카오 계정으로 로그인).
+     */
+    suspend fun addToSpace(space: Space, packageName: String): CreateResult {
+        if (store.spaces.value.any { it.userId == space.userId && it.packageName == packageName }) return CreateResult(emptyList(), null)
+        val label = InstalledApps.label(context, packageName) ?: packageName
+        return when (val r = SpaceEngine.install(packageName, space.userId, fresh = false)) {
+            is SpaceEngine.Result.Fail -> CreateResult(emptyList(), r.message)
+            SpaceEngine.Result.Ok -> {
+                val s = Space(
+                    id = store.nextId(),
+                    userId = space.userId,
+                    packageName = packageName,
+                    number = store.nextNumber(packageName),
+                    appLabel = label,
+                    colorTag = space.colorTag ?: (space.number - 1).mod(kr.yeoreogae.ui.theme.SpaceColors.all.size),
+                    notificationsEnabled = space.notificationsEnabled,
+                    hoursDays = space.hoursDays, hoursStart = space.hoursStart, hoursEnd = space.hoursEnd,
+                )
+                store.add(s)
+                CreateResult(listOf(s), null)
+            }
+        }
+    }
+
     suspend fun delete(space: Space) {
-        SpaceEngine.delete(space.packageName, space.userId)
+        SpaceEngine.delete(space.packageName, space.userId, keepUser = companions(space).isNotEmpty())
         Shortcuts.remove(context, space)
         space.customIconPath?.let { java.io.File(it).delete() }
         store.remove(space.id)
@@ -147,7 +176,9 @@ class SpaceRepository(
         for ((s, e) in plan.update) put(s.id, e)
         var error: String? = null
         for (e in plan.create) {
-            val r = create(e.packageName, 1)
+            // 함께 쓰던 앱이면 주인 공간에 넣는다 (D9). 주인이 없으면 따로 만든다
+            val owner = e.with?.let { idByKey[it] }?.let { store.get(it) }
+            val r = if (owner != null) addToSpace(owner, e.packageName) else create(e.packageName, 1)
             val made = r.created.firstOrNull()
             if (made == null) { error = r.error ?: e.packageName; break }
             put(made.id, e)

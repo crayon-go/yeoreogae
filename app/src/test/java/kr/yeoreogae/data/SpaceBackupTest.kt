@@ -71,3 +71,17 @@ class SpaceBackupTest {
 
     private fun entry(pkg: String, n: Int) = SpaceBackup.Entry(pkg, n, "App", null, null, true, false, 0, 540, 1080, null)
 }
+
+class SpaceBackupTogetherTest {
+    @Test fun keepsSharedSpace() {
+        val a = Space(id = 1, userId = 5, packageName = "com.kakao.talk", number = 1, appLabel = "K")
+        val b = Space(id = 2, userId = 5, packageName = "net.daum.android.map", number = 1, appLabel = "M")
+        val c = Space(id = 3, userId = 6, packageName = "com.kakao.talk", number = 2, appLabel = "K")
+        val back = SpaceBackup.parse(SpaceBackup.export(listOf(a, b, c), emptyMap()) { null })!!
+        assertEquals("com.kakao.talk" to 1, back.entries.first { it.packageName == "net.daum.android.map" }.with)
+        assertNull(back.entries.first { it.number == 2 }.with)
+        val plan = SpaceBackup.plan(back, emptyList()) { true }
+        // 주인(카카오톡 1)을 먼저 만든다
+        assertEquals("net.daum.android.map", plan.create.last().packageName)
+    }
+}

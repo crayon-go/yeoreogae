@@ -210,4 +210,11 @@
     <string name="backup_restoring">Restoring… (%1$d/%2$d)</string>
     <string name="backup_restored">Backup restored</string>
     <string name="backup_restore_partial">Restored only partly: %1$s</string>
+    <string name="together_title">Add an app to this space</string>
+    <string name="together_desc">Apps in the same space share one account login (e.g. a messenger and its maps app)</string>
+    <string name="together_intro">Apps added to %1$s share its account and login. Each app keeps its own data.</string>
+    <string name="together_added">Added %1$s to %2$s</string>
+    <string name="together_with">With: %1$s</string>
+    <string name="together_info">Shares the space with</string>
+    <string name="together_delete_message">Only %1$s and its app data will be deleted. %2$s stays in this space, along with the account logins you share.</string>
 </resources>

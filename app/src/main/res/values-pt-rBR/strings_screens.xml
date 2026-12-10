@@ -222,4 +222,11 @@
     <string name="backup_restoring">Restaurando… (%1$d/%2$d)</string>
     <string name="backup_restored">Backup restaurado</string>
     <string name="backup_restore_partial">Restaurado só em parte: %1$s</string>
+    <string name="together_title">Adicionar um app a este espaço</string>
+    <string name="together_desc">Apps no mesmo espaço compartilham o login da conta (ex.: um mensageiro e o app de mapas da mesma empresa)</string>
+    <string name="together_intro">Apps adicionados a %1$s compartilham a conta e o login dele. Cada app mantém seus próprios dados.</string>
+    <string name="together_added">%1$s adicionado a %2$s</string>
+    <string name="together_with">Com: %1$s</string>
+    <string name="together_info">Compartilha o espaço com</string>
+    <string name="together_delete_message">Só %1$s e os dados desse app serão excluídos. %2$s continua neste espaço, junto com os logins de conta compartilhados.</string>
 </resources>

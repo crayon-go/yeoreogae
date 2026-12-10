@@ -210,4 +210,11 @@
     <string name="backup_restoring">Wird wiederhergestellt… (%1$d/%2$d)</string>
     <string name="backup_restored">Sicherung wiederhergestellt</string>
     <string name="backup_restore_partial">Nur teilweise wiederhergestellt: %1$s</string>
+    <string name="together_title">App zu diesem Bereich hinzufügen</string>
+    <string name="together_desc">Apps im selben Bereich teilen eine Kontoanmeldung (z. B. Messenger und Karten-App desselben Anbieters)</string>
+    <string name="together_intro">Zu %1$s hinzugefügte Apps teilen Konto und Anmeldung dieses Bereichs. Jede App behält ihre eigenen Daten.</string>
+    <string name="together_added">%1$s zu %2$s hinzugefügt</string>
+    <string name="together_with">Zusammen mit: %1$s</string>
+    <string name="together_info">Teilt den Bereich mit</string>
+    <string name="together_delete_message">Nur %1$s und die Daten dieser App werden gelöscht. %2$s bleibt in diesem Bereich, ebenso die gemeinsamen Konto-Anmeldungen.</string>
 </resources>

@@ -58,7 +58,7 @@ public final class SpaceMeta {
     }
 
     private static long sLoadedAt = -1;
-    private static Map<Integer, Entry> sCache = new HashMap<>();
+    private static Map<String, Entry> sCache = new HashMap<>();
 
     private SpaceMeta() {
     }
@@ -67,19 +67,33 @@ public final class SpaceMeta {
         return new File(BlackBoxCore.getContext().getFilesDir(), "space_meta.json");
     }
 
+    /**
+     * [여러개 D9] 한 공간(userId)에 앱이 여럿일 수 있어 "userId:패키지" 항목을 먼저 보고, 없으면 "userId".
+     */
+    public static synchronized Entry get(int userId, String packageName) {
+        load();
+        Entry e = packageName == null ? null : sCache.get(userId + ":" + packageName);
+        return e != null ? e : sCache.get(String.valueOf(userId));
+    }
+
     public static synchronized Entry get(int userId) {
+        load();
+        return sCache.get(String.valueOf(userId));
+    }
+
+    private static void load() {
         try {
             File f = file();
             long modified = f.exists() ? f.lastModified() : 0;
             if (modified != sLoadedAt) {
-                Map<Integer, Entry> map = new HashMap<>();
+                Map<String, Entry> map = new HashMap<>();
                 if (f.exists()) {
                     JSONObject root = new JSONObject(new String(FileUtils.toByteArray(f), StandardCharsets.UTF_8));
                     java.util.Iterator<String> keys = root.keys();
                     while (keys.hasNext()) {
                         String k = keys.next();
                         JSONObject o = root.getJSONObject(k);
-                        map.put(Integer.parseInt(k), new Entry(o.optString("name", null), o.optBoolean("muted", false),
+                        map.put(k, new Entry(o.optString("name", null), o.optBoolean("muted", false),
                                 o.optBoolean("locked", false), o.optString("lockedText", null),
                                 o.optInt("hoursDays", 0), o.optInt("hoursStart", 0), o.optInt("hoursEnd", 0)));
                     }
@@ -89,6 +103,5 @@ public final class SpaceMeta {
             }
         } catch (Throwable ignored) {
         }
-        return sCache.get(userId);
     }
 }

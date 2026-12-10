@@ -30,6 +30,8 @@ object SpaceBackup {
         val hoursEnd: Int,
         /** PNG 바이트 (없으면 기본 아이콘) */
         val icon: ByteArray?,
+        /** 같은 공간을 함께 쓰는 앱이면(D9) 그 공간의 첫 앱 (패키지, 번호) */
+        val with: Pair<String, Int>? = null,
     ) {
         val key get() = packageName to number
     }
@@ -50,6 +52,8 @@ object SpaceBackup {
 
     fun export(spaces: List<Space>, rules: Map<String, Long>, iconBytes: (Space) -> ByteArray?): String {
         val byId = spaces.associateBy { it.id }
+        // 공간(userId)마다 먼저 만든 것이 '주인', 나머지는 그 공간을 함께 쓰는 앱 (D9)
+        val owner = spaces.sortedBy { it.id }.distinctBy { it.userId }.associateBy { it.userId }
         return JSONObject().apply {
             put("format", FORMAT)
             put("version", VERSION)
@@ -66,6 +70,7 @@ object SpaceBackup {
                         if (s.locked) put("locked", true)
                         if (s.hoursDays != 0) { put("hoursDays", s.hoursDays); put("hoursStart", s.hoursStart); put("hoursEnd", s.hoursEnd) }
                         if (s.customIconPath != null) iconBytes(s)?.let { put("icon", Base64.getEncoder().encodeToString(it)) }
+                        owner[s.userId]?.takeIf { it.id != s.id }?.let { put("with", JSONObject().put("packageName", it.packageName).put("number", it.number)) }
                     })
                 }
             })
@@ -100,6 +105,11 @@ object SpaceBackup {
                 hoursEnd = e.optInt("hoursEnd", 18 * 60).coerceIn(0, 24 * 60 - 1),
                 icon = e.optString("icon").takeIf { it.isNotEmpty() && it.length < MAX_ICON_BYTES * 4 / 3 + 8 }
                     ?.let { runCatching { Base64.getMimeDecoder().decode(it) }.getOrNull() },
+                with = e.optJSONObject("with")?.let { w ->
+                    val wp = w.optString("packageName").takeIf { PKG.matches(it) } ?: return@let null
+                    val wn = w.optInt("number", 0).takeIf { it in 1..999 } ?: return@let null
+                    (wp to wn).takeIf { it != (pkg to number) }
+                },
             )
         }.distinctBy { it.key }
         val ra = o.optJSONArray("linkRules") ?: JSONArray()
@@ -117,7 +127,8 @@ object SpaceBackup {
         val update = ArrayList<Pair<Space, Entry>>()
         val create = ArrayList<Entry>()
         val skip = ArrayList<Entry>()
-        for (e in backup.entries.sortedWith(compareBy({ it.packageName }, { it.number }))) {
+        // 함께 쓰는 앱(with)은 주인 공간 뒤에 만든다
+        for (e in backup.entries.sortedWith(compareBy({ it.with != null }, { it.packageName }, { it.number }))) {
             val s = byKey[e.key]
             when {
                 s != null -> update += s to e

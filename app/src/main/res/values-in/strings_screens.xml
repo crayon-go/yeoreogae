@@ -199,4 +199,11 @@
     <string name="backup_restoring">Memulihkan… (%1$d/%2$d)</string>
     <string name="backup_restored">Cadangan dipulihkan</string>
     <string name="backup_restore_partial">Hanya sebagian yang dipulihkan: %1$s</string>
+    <string name="together_title">Tambahkan aplikasi ke ruang ini</string>
+    <string name="together_desc">Aplikasi di ruang yang sama berbagi login akun (mis. aplikasi pesan dan aplikasi peta dari perusahaan yang sama)</string>
+    <string name="together_intro">Aplikasi yang ditambahkan ke %1$s berbagi akun dan login ruang ini. Data setiap aplikasi tetap terpisah.</string>
+    <string name="together_added">%1$s ditambahkan ke %2$s</string>
+    <string name="together_with">Bersama: %1$s</string>
+    <string name="together_info">Berbagi ruang dengan</string>
+    <string name="together_delete_message">Hanya %1$s dan data aplikasinya yang dihapus. %2$s tetap ada di ruang ini, begitu juga login akun yang dipakai bersama.</string>
 </resources>

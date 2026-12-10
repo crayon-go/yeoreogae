@@ -199,4 +199,11 @@
     <string name="backup_restoring">กำลังกู้คืน… (%1$d/%2$d)</string>
     <string name="backup_restored">กู้คืนข้อมูลสำรองแล้ว</string>
     <string name="backup_restore_partial">กู้คืนได้เพียงบางส่วน: %1$s</string>
+    <string name="together_title">เพิ่มแอปในพื้นที่นี้</string>
+    <string name="together_desc">แอปในพื้นที่เดียวกันใช้การเข้าสู่ระบบบัญชีร่วมกัน (เช่น แอปแชทกับแอปแผนที่ของบริษัทเดียวกัน)</string>
+    <string name="together_intro">แอปที่เพิ่มใน %1$s จะใช้บัญชีและการเข้าสู่ระบบของพื้นที่นี้ร่วมกัน ข้อมูลของแต่ละแอปแยกกัน</string>
+    <string name="together_added">เพิ่ม %1$s ใน %2$s แล้ว</string>
+    <string name="together_with">ใช้ร่วมกับ: %1$s</string>
+    <string name="together_info">ใช้พื้นที่ร่วมกับ</string>
+    <string name="together_delete_message">จะลบเฉพาะ %1$s และข้อมูลของแอปนั้น %2$s ยังอยู่ในพื้นที่นี้ พร้อมการเข้าสู่ระบบบัญชีที่ใช้ร่วมกัน</string>
 </resources>

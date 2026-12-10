@@ -500,7 +500,14 @@ private fun AppGroupCard(
                         CircularProgressIndicator(Modifier.size(12.dp), color = Yc.Brand, strokeWidth = 2.dp)
                         Spacer(Modifier.width(6.dp))
                         Text(stringResource(R.string.home_opening), style = Yt.Caption.copy(color = Yc.Brand))
-                    } else Text(relativeTime(s.lastUsedAt), style = Yt.Caption)
+                    } else {
+                        // 같은 공간을 함께 쓰는 앱이 있으면 이름을 덧붙인다 (D9)
+                        val together = kr.yeoreogae.AppGraph.repo.companions(s)
+                        EllipsisText(
+                            relativeTime(s.lastUsedAt) + if (together.isEmpty()) "" else " · " + stringResource(R.string.together_with, together.joinToString(", ") { it.displayName }),
+                            Yt.Caption,
+                        )
+                    }
                 }
                 if (s.locked) {
                     Icon(androidx.compose.material.icons.Icons.Outlined.Lock, stringResource(R.string.home_locked), tint = Yc.Hint, modifier = Modifier.size(18.dp))

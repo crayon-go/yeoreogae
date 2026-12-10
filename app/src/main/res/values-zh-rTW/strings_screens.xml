@@ -199,4 +199,11 @@
     <string name="backup_restoring">正在還原…（%1$d/%2$d）</string>
     <string name="backup_restored">已還原備份</string>
     <string name="backup_restore_partial">僅部分還原：%1$s</string>
+    <string name="together_title">在這個空間加入應用程式</string>
+    <string name="together_desc">同一空間的應用程式共用帳號登入（例如通訊軟體與同公司的地圖應用程式）</string>
+    <string name="together_intro">加入 %1$s 的應用程式會共用這個空間的帳號與登入。應用程式資料各自分開。</string>
+    <string name="together_added">已將 %1$s 加入 %2$s</string>
+    <string name="together_with">一起使用：%1$s</string>
+    <string name="together_info">共用空間的應用程式</string>
+    <string name="together_delete_message">只會刪除 %1$s 及其應用程式資料。一起使用的 %2$s 和這個空間的帳號登入都會保留。</string>
 </resources>

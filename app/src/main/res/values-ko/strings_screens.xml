@@ -198,4 +198,11 @@
     <string name="backup_restoring">되돌리는 중… (%1$d/%2$d)</string>
     <string name="backup_restored">백업을 되돌렸어요</string>
     <string name="backup_restore_partial">일부만 되돌렸어요: %1$s</string>
+    <string name="together_title">이 공간에 앱 더하기</string>
+    <string name="together_desc">같은 공간의 앱끼리 계정 로그인을 함께 써요 (예: 메신저 + 그 회사 지도 앱)</string>
+    <string name="together_intro">%1$s에 넣은 앱은 이 공간의 계정·로그인을 함께 써요. 앱 데이터는 앱마다 따로예요.</string>
+    <string name="together_added">%1$s 앱을 %2$s에 넣었어요</string>
+    <string name="together_with">함께: %1$s</string>
+    <string name="together_info">함께 쓰는 앱</string>
+    <string name="together_delete_message">%1$s 앱과 그 데이터만 지워져요. 이 공간의 계정 로그인과 함께 쓰던 앱(%2$s)은 그대로예요.</string>
 </resources>

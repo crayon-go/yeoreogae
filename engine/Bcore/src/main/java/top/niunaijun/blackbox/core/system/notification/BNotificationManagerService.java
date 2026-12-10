@@ -108,7 +108,7 @@ public class BNotificationManagerService extends IBNotificationManagerService.St
         handleNotificationChannel(notificationChannel, userId);
         // [여러개 추가] 시스템 알림 설정에서 공간을 구분할 수 있게 채널 이름 앞에 공간 이름을 붙인다
         CharSequence originalName = notificationChannel.getName();
-        SpaceMeta.Entry meta = SpaceMeta.get(userId);
+        SpaceMeta.Entry meta = SpaceMeta.get(userId, processByPid.getPackageName());
         if (meta != null && meta.name != null && originalName != null) {
             notificationChannel.setName(meta.name + " · " + originalName);
         }
@@ -181,7 +181,7 @@ public class BNotificationManagerService extends IBNotificationManagerService.St
         int notificationId = getNotificationId(userId, id, processByPid.getPackageName());
 
         // [여러개 추가] 공간별 알림 끄기 + 어느 공간의 알림인지 표시
-        SpaceMeta.Entry meta = SpaceMeta.get(userId);
+        SpaceMeta.Entry meta = SpaceMeta.get(userId, processByPid.getPackageName());
         // 꺼 둔 공간, 또는 알림 받는 시간(근무 시간 등) 밖이면 띄우지 않는다
         if (meta != null && meta.mutedNow()) {
             return;

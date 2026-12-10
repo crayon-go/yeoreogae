@@ -234,4 +234,11 @@
     <string name="backup_restoring">Восстановление… (%1$d/%2$d)</string>
     <string name="backup_restored">Резервная копия восстановлена</string>
     <string name="backup_restore_partial">Восстановлено частично: %1$s</string>
+    <string name="together_title">Добавить приложение в это пространство</string>
+    <string name="together_desc">Приложения в одном пространстве используют общий вход в аккаунт (например, мессенджер и карты той же компании)</string>
+    <string name="together_intro">Приложения, добавленные в %1$s, используют его аккаунт и вход. Данные у каждого приложения свои.</string>
+    <string name="together_added">%1$s добавлено в %2$s</string>
+    <string name="together_with">Вместе с: %1$s</string>
+    <string name="together_info">Общее пространство с</string>
+    <string name="together_delete_message">Будут удалены только %1$s и данные этого приложения. %2$s останется в этом пространстве вместе с общими входами в аккаунты.</string>
 </resources>

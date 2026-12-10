@@ -210,4 +210,11 @@
     <string name="backup_restoring">Geri yükleniyor… (%1$d/%2$d)</string>
     <string name="backup_restored">Yedek geri yüklendi</string>
     <string name="backup_restore_partial">Yalnızca kısmen geri yüklendi: %1$s</string>
+    <string name="together_title">Bu alana uygulama ekle</string>
+    <string name="together_desc">Aynı alandaki uygulamalar hesap oturumunu paylaşır (ör. bir mesajlaşma uygulaması ve aynı şirketin harita uygulaması)</string>
+    <string name="together_intro">%1$s alanına eklenen uygulamalar bu alanın hesabını ve oturumunu paylaşır. Her uygulamanın verisi ayrıdır.</string>
+    <string name="together_added">%1$s, %2$s alanına eklendi</string>
+    <string name="together_with">Birlikte: %1$s</string>
+    <string name="together_info">Alanı paylaştığı uygulamalar</string>
+    <string name="together_delete_message">Yalnızca %1$s ve bu uygulamanın verileri silinir. %2$s bu alanda kalır, paylaşılan hesap girişleri de korunur.</string>
 </resources>

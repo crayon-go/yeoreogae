@@ -19,14 +19,21 @@ object SpaceNotifications {
 
     fun refresh(context: Context, spaces: List<Space>) {
         val nm = context.getSystemService(NotificationManager::class.java) ?: return
-        val byUser = runCatching { nm.activeNotifications }.getOrNull().orEmpty()
+        // (userId, 패키지) 별로 센다: 한 공간에 앱이 여럿이면(D9) 앱마다 따로
+        val byKey = runCatching { nm.activeNotifications }.getOrNull().orEmpty()
             .filter { (it.notification.flags and Notification.FLAG_GROUP_SUMMARY) == 0 }
             .mapNotNull { sbn ->
-                sbn.notification.extras?.takeIf { it.containsKey(SpaceMeta.EXTRA_USER_ID) }
-                    ?.getInt(SpaceMeta.EXTRA_USER_ID)
+                val x = sbn.notification.extras?.takeIf { it.containsKey(SpaceMeta.EXTRA_USER_ID) } ?: return@mapNotNull null
+                x.getInt(SpaceMeta.EXTRA_USER_ID) to x.getString(SpaceMeta.EXTRA_PACKAGE)
             }
             .groupingBy { it }.eachCount()
-        _counts.value = spaces.mapNotNull { s -> byUser[s.userId]?.let { s.id to it } }.toMap()
+        val shared = spaces.groupingBy { it.userId }.eachCount()
+        _counts.value = spaces.mapNotNull { s ->
+            val n = byKey[s.userId to s.packageName]
+                // 패키지를 모르는 예전 알림은 그 공간에 앱이 하나일 때만 센다
+                ?: byKey[s.userId to null]?.takeIf { shared[s.userId] == 1 }
+            n?.let { s.id to it }
+        }.toMap()
     }
 
     /** 공간을 열면 배지를 바로 지운다 (실제 알림은 앱이 스스로 정리) */

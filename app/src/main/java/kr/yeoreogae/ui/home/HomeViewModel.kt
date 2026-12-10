@@ -125,6 +125,18 @@ class HomeViewModel(app: Application) : AndroidViewModel(app) {
         r.error?.let { toast(it) }
     }
 
+    /** 이 공간에 앱 하나 더 (D9): 같은 계정·로그인을 함께 쓴다 */
+    fun addToSpace(space: Space, app: kr.yeoreogae.data.InstalledApp) = viewModelScope.launch {
+        if (_busy.value != null) return@launch
+        _busy.value = str(R.string.home_busy_creating)
+        val r = repo.addToSpace(space, app.packageName)
+        _busy.value = null
+        when {
+            r.error != null -> toast(str(R.string.add_create_failed, r.error))
+            r.created.isNotEmpty() -> toast(str(R.string.together_added, app.label, space.displayName))
+        }
+    }
+
     fun pinShortcut(space: Space) {
         if (!Shortcuts.pin(getApplication(), space)) toast(str(R.string.home_toast_shortcut_unsupported))
     }

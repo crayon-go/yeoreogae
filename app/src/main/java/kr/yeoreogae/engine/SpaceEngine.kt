@@ -121,11 +121,20 @@ object SpaceEngine {
     }
 
     /** 공간 삭제 — 앱과 데이터, 가상 사용자까지 모두 제거 */
-    suspend fun delete(packageName: String, userId: Int) = withContext(Dispatchers.IO) {
+    /** keepUser: 같은 공간(userId)에 다른 앱이 남아 있으면(D9) 이 앱만 지우고 공간(사용자)은 둔다 */
+    suspend fun delete(packageName: String, userId: Int, keepUser: Boolean = false) = withContext(Dispatchers.IO) {
         awaitReady()
         runCatching { core.stopPackage(packageName, userId) }
         runCatching { core.uninstallPackageAsUser(packageName, userId) }
             .onFailure { Log.e(TAG, "uninstall", it) }
+        if (keepUser) {
+            listOf(
+                BEnvironment.getDataDir(packageName, userId),
+                BEnvironment.getDeDataDir(packageName, userId),
+                BEnvironment.getExternalDataDir(packageName, userId),
+            ).forEach { it.deleteRecursively() }
+            return@withContext Unit
+        }
         runCatching { core.deleteUser(userId) }
             .onFailure { Log.e(TAG, "deleteUser", it) }
         listOf(

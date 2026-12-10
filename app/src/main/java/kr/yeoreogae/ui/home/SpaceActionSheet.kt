@@ -25,6 +25,7 @@ import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.AddBox
 import androidx.compose.material.icons.outlined.ContentCopy
 import androidx.compose.material.icons.outlined.Delete
 import androidx.compose.material.icons.outlined.Info
@@ -94,7 +95,7 @@ import kr.yeoreogae.ui.theme.Yc
 import kr.yeoreogae.ui.theme.Ys
 import kr.yeoreogae.ui.theme.Yt
 
-private enum class SubDialog { Edit, Icon, Info, ClearData, Delete, Hours }
+private enum class SubDialog { Edit, Icon, Info, ClearData, Delete, Hours, Together }
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -133,6 +134,12 @@ fun SpaceActionSheet(space: Space, vm: HomeViewModel, onDismiss: () -> Unit) {
                 Column(Modifier.weight(1f)) {
                     EllipsisText(space.displayName, Yt.Title)
                     Text("${space.appLabel} · ${relativeTime(space.lastUsedAt)}", style = Yt.Caption)
+                    // 같은 공간을 함께 쓰는 앱 (D9)
+                    val together = remember(space.id, space.userId) { kr.yeoreogae.AppGraph.repo.companions(space) }
+                    if (together.isNotEmpty()) EllipsisText(
+                        stringResource(R.string.together_with, together.joinToString(", ") { it.displayName }),
+                        Yt.Caption.copy(color = Yc.Brand),
+                    )
                 }
             }
             VSpace(18.dp)
@@ -156,6 +163,9 @@ fun SpaceActionSheet(space: Space, vm: HomeViewModel, onDismiss: () -> Unit) {
                 SectionItem(stringResource(R.string.home_change_icon), icon = Icons.Rounded.Image, onClick = { dialog = SubDialog.Icon })
                 SectionDivider()
                 SectionItem(stringResource(R.string.home_duplicate), icon = Icons.Outlined.ContentCopy, onClick = { close { vm.duplicate(space) } })
+                SectionDivider()
+                // 이 공간에 앱 더하기 (D9): 같은 계정으로 로그인 (카카오톡 + 카카오맵 등)
+                SectionItem(stringResource(R.string.together_title), stringResource(R.string.together_desc), icon = Icons.Outlined.AddBox, onClick = { dialog = SubDialog.Together })
                 SectionDivider()
                 SectionItem(stringResource(R.string.home_space_info), icon = Icons.Outlined.Info, onClick = { dialog = SubDialog.Info })
                 SectionDivider()
@@ -231,6 +241,7 @@ fun SpaceActionSheet(space: Space, vm: HomeViewModel, onDismiss: () -> Unit) {
             }
         }
         SubDialog.Info -> SpaceInfoDialog(space, vm) { dialog = null }
+        SubDialog.Together -> AddToSpaceDialog(space, onPick = { app -> dialog = null; close { vm.addToSpace(space, app) } }, onDismiss = { dialog = null })
         SubDialog.Hours -> HoursDialog(space, onSave = { d, st, en -> vm.setHours(space, d, st, en); dialog = null }, onDismiss = { dialog = null })
         SubDialog.ClearData -> ConfirmDialog(
             title = stringResource(R.string.home_reset_confirm_title),
@@ -242,7 +253,7 @@ fun SpaceActionSheet(space: Space, vm: HomeViewModel, onDismiss: () -> Unit) {
         )
         SubDialog.Delete -> ConfirmDialog(
             title = stringResource(R.string.home_delete_confirm_title),
-            message = stringResource(R.string.home_delete_confirm_message, space.displayName),
+            message = deleteMessage(space),
             confirm = stringResource(R.string.home_delete),
             danger = true,
             onConfirm = { dialog = null; guardManage(activity, space) { close { vm.delete(space) } } },
@@ -336,6 +347,9 @@ private fun SpaceInfoDialog(space: Space, vm: HomeViewModel, onDismiss: () -> Un
             InfoRow(stringResource(R.string.home_info_created), SimpleDateFormat(android.text.format.DateFormat.getBestDateTimePattern(Locale.getDefault(), "yMdHm"), Locale.getDefault()).format(Date(space.createdAt)))
             InfoRow(stringResource(R.string.home_info_last_used), relativeTime(space.lastUsedAt))
             InfoRow(stringResource(R.string.home_info_storage), bytes?.let { Formatter.formatShortFileSize(ctx, it) } ?: stringResource(R.string.home_info_calculating))
+            kr.yeoreogae.AppGraph.repo.companions(space).takeIf { it.isNotEmpty() }?.let { t ->
+                InfoRow(stringResource(R.string.together_info), t.joinToString(", ") { it.displayName })
+            }
             InfoRow(stringResource(R.string.home_info_notifications), stringResource(if (space.notificationsEnabled) R.string.home_info_notifications_on else R.string.home_info_notifications_off))
         }
     }
@@ -344,4 +358,12 @@ private fun SpaceInfoDialog(space: Space, vm: HomeViewModel, onDismiss: () -> Un
 /** 잠근 공간은 지우거나 되돌리기 전에 본인 확인 (lock/LockGate.kt) */
 private fun guardManage(activity: android.app.Activity?, space: Space, action: () -> Unit) {
     if (activity == null) action() else kr.yeoreogae.lock.LockGate.confirmManage(activity, listOf(space), action)
+}
+
+/** 공간 삭제 확인 문구. 같은 공간을 함께 쓰는 앱이 있으면(D9) 그 앱과 계정 로그인은 남는다고 알려 준다 */
+@Composable
+internal fun deleteMessage(space: Space): String {
+    val others = kr.yeoreogae.AppGraph.repo.companions(space)
+    return if (others.isEmpty()) stringResource(R.string.home_delete_confirm_message, space.displayName)
+    else stringResource(R.string.together_delete_message, space.displayName, others.joinToString(", ") { it.displayName })
 }
