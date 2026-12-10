@@ -98,4 +98,5 @@
     <string name="add_compat_ok">Funciona em espaços</string>
     <string name="add_compat_blocked">Não abre em um espaço</string>
     <string name="add_compat_blocked_note">Este app impede, por segurança, que seja executado em um espaço. Mesmo que você o crie, ele pode não abrir.</string>
+    <string name="home_empty_quick">Criar com um toque</string>
 </resources>

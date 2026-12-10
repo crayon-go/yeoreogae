@@ -92,4 +92,5 @@
     <string name="add_compat_ok">Dùng được trong không gian</string>
     <string name="add_compat_blocked">Không mở được trong không gian</string>
     <string name="add_compat_blocked_note">Vì lý do bảo mật, ứng dụng này tự chặn việc chạy trong không gian. Dù bạn tạo không gian, ứng dụng có thể không mở.</string>
+    <string name="home_empty_quick">Tạo nhanh</string>
 </resources>

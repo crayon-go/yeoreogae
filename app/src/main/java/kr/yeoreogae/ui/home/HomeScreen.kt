@@ -184,10 +184,13 @@ fun HomeScreen(
     val lifecycle = LocalLifecycleOwner.current.lifecycle
     LaunchedEffect(spaces) {
         lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
-            vm.checkCrashes()
+            // 시스템·엔진 호출(알림 목록, 파일)은 메인 스레드 밖에서: 엔진이 공간을 설치하느라 바쁠 때 화면이 멈추지 않게
+            kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { vm.checkCrashes() }
             while (true) {
-                notifOn = notificationsOn(ctx)
-                SpaceNotifications.refresh(ctx, spaces)
+                notifOn = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+                    SpaceNotifications.refresh(ctx, spaces)
+                    notificationsOn(ctx)
+                }
                 delay(3000)
             }
         }
@@ -201,8 +204,10 @@ fun HomeScreen(
             .sortedByDescending { it.lastUsed }
     }
     // 원본 앱이 폰에서 지워진 경우 표시
-    val missing = remember(spaces) {
-        spaces.map { it.packageName }.distinct().filter { kr.yeoreogae.data.InstalledApps.label(ctx, it) == null }.toSet()
+    val missing by androidx.compose.runtime.produceState(emptySet<String>(), spaces) {
+        value = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+            spaces.map { it.packageName }.distinct().filter { kr.yeoreogae.data.InstalledApps.label(ctx, it) == null }.toSet()
+        }
     }
     val recent = remember(spaces) {
         spaces.filter { it.lastUsedAt != null }.sortedByDescending { it.lastUsedAt }.take(6)
@@ -268,7 +273,7 @@ fun HomeScreen(
                 )
             }
             if (spaces.isEmpty()) {
-                item { EmptyState(onAddApp) }
+                item { EmptyState(onAddApp, onQuick = vm::createQuick) }
             } else {
                 if (recent.size >= 2 && !selecting && query.isBlank()) {
                     item { RecentStrip(recent, counts) { open(it) } }
@@ -571,7 +576,10 @@ private fun NoticeCard(
 }
 
 @Composable
-private fun EmptyState(onAdd: () -> Unit) {
+private fun EmptyState(onAdd: () -> Unit, onQuick: (String) -> Unit) {
+    val ctx = LocalContext.current
+    // 이 폰에 깔린, 공간에서 잘 되는 앱 (C5)
+    val quick = remember { kr.yeoreogae.data.Compat.installedPopular(ctx, 4) }
     Column(
         Modifier.fillMaxWidth().padding(horizontal = 32.dp).padding(top = 40.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
@@ -584,6 +592,22 @@ private fun EmptyState(onAdd: () -> Unit) {
             style = Yt.BodySub.copy(textAlign = TextAlign.Center),
         )
         VSpace(28.dp)
+        if (quick.isNotEmpty()) {
+            Text(stringResource(R.string.home_empty_quick), style = Yt.Caption, modifier = Modifier.padding(bottom = 10.dp))
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp, Alignment.CenterHorizontally)) {
+                quick.forEach { (pkg, label) ->
+                    Column(
+                        Modifier.width(72.dp).clip(Ys.Row).clickable { onQuick(pkg) }.padding(vertical = 8.dp),
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                    ) {
+                        PackageIcon(pkg, 48.dp)
+                        VSpace(6.dp)
+                        Text(label, style = Yt.Caption, maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis)
+                    }
+                }
+            }
+            VSpace(18.dp)
+        }
         PrimaryButton(stringResource(R.string.home_create_space), Modifier.widthIn(max = 280.dp), icon = Icons.Rounded.Add, onClick = onAdd)
     }
 }

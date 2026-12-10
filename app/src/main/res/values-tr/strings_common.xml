@@ -95,4 +95,5 @@
     <string name="add_compat_ok">Alanlarda çalışır</string>
     <string name="add_compat_blocked">Alanda açılmaz</string>
     <string name="add_compat_blocked_note">Bu uygulama güvenlik nedeniyle alanda çalışmasını kendisi engeller. Oluştursan bile açılmayabilir.</string>
+    <string name="home_empty_quick">Tek dokunuşla oluştur</string>
 </resources>

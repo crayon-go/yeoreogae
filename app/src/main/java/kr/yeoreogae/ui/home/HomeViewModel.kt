@@ -108,6 +108,15 @@ class HomeViewModel(app: Application) : AndroidViewModel(app) {
         }
     }
 
+    /** 빈 홈의 '바로 만들기' (C5): 앱을 골라 공간 하나를 바로 만든다 (첫 공간이면 곧바로 열림) */
+    fun createQuick(packageName: String) = viewModelScope.launch {
+        if (_busy.value != null) return@launch
+        _busy.value = str(R.string.home_busy_creating)
+        val r = repo.create(packageName, 1)
+        _busy.value = null
+        r.error?.let { toast(str(R.string.add_create_failed, it)) }
+    }
+
     fun duplicate(space: Space) = viewModelScope.launch {
         _busy.value = str(R.string.home_busy_creating)
         val r = repo.create(space.packageName, 1)

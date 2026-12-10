@@ -8,8 +8,8 @@ package kr.yeoreogae.data
 object Compat {
     enum class Status { OK, BLOCKED }
 
-    /** 첫 화면·로그인까지 확인 */
-    private val ok = setOf(
+    /** 첫 화면·로그인까지 확인. 앞쪽일수록 많이 쓰는 앱 (빈 홈의 '바로 만들기' 순서) */
+    private val okOrdered = listOf(
         "com.kakao.talk", "net.daum.android.map",
         "com.instagram.android", "com.instagram.barcelona",
         "com.nhn.android.search", "jp.naver.line.android",
@@ -18,6 +18,11 @@ object Compat {
         "com.whatsapp", "com.facebook.katana", "com.facebook.orca", "com.snapchat.android",
         "com.ss.android.ugc.trill",
     )
+    private val ok = okOrdered.toSet()
+
+    /** 이 기기에 설치된, 잘 되는 앱 (많이 쓰는 순) */
+    fun installedPopular(context: android.content.Context, max: Int): List<Pair<String, String>> =
+        okOrdered.mapNotNull { pkg -> InstalledApps.label(context, pkg)?.let { pkg to it } }.take(max)
 
     /** 앱이 스스로 복제 환경을 막거나(보안 검사) 구글 계정이 꼭 필요해 꺼짐. 우회하지 않는다 */
     private val blocked = setOf(
