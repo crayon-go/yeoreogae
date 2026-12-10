@@ -68,7 +68,9 @@ class SpaceRepository(
 
     suspend fun open(space: Space): String? {
         store.update(space.id) { it.copy(lastUsedAt = System.currentTimeMillis()) }
-        return (SpaceEngine.launch(space.packageName, space.userId) as? SpaceEngine.Result.Fail)?.message
+        val error = (SpaceEngine.launch(space.packageName, space.userId) as? SpaceEngine.Result.Fail)?.message
+        if (error == null) kr.yeoreogae.AppGraph.prefs.let { it.goodOpens = it.goodOpens + 1 }
+        return error
     }
 
     suspend fun forceStop(space: Space) = SpaceEngine.forceStop(space.packageName, space.userId)

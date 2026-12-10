@@ -26,6 +26,16 @@ class Prefs(context: Context) {
         get() = sp.getBoolean("notifBannerHidden", false)
         set(v) = sp.edit().putBoolean("notifBannerHidden", v).apply()
 
+    /** 공간을 문제없이 연 횟수 (평가 요청 시점용, D2) */
+    var goodOpens: Int
+        get() = sp.getInt("goodOpens", 0)
+        set(v) = sp.edit().putInt("goodOpens", v).apply()
+
+    /** Play 평가 창을 띄운 적이 있는지 (한 번만) */
+    var reviewAsked: Boolean
+        get() = sp.getBoolean("reviewAsked", false)
+        set(v) = sp.edit().putBoolean("reviewAsked", v).apply()
+
     /** 홈 화면에서 마지막으로 확인한 비정상 종료 기록 시각 */
     var crashSeenAt: Long
         get() = sp.getLong("crashSeenAt", 0L)

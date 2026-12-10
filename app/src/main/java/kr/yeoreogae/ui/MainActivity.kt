@@ -69,6 +69,15 @@ class MainActivity : ComponentActivity() {
             }
         }
     }
+
+    private var resumedOnce = false
+
+    // 공간을 쓰다가 여러개로 돌아왔을 때 (처음 켤 때는 아님): 조건이 맞으면 Play 평가 창 한 번 (D2)
+    override fun onResume() {
+        super.onResume()
+        if (resumedOnce) window.decorView.postDelayed({ if (!isFinishing) kr.yeoreogae.review.ReviewAsk.maybeAsk(this) }, 1_000)
+        resumedOnce = true
+    }
 }
 
 @Composable

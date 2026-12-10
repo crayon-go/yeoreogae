@@ -158,6 +158,8 @@ dependencies {
     // 25.1+ 는 Kotlin 2.3 으로 빌드돼 지금 Kotlin(2.1)으로는 못 읽는다. Kotlin 을 올리면 같이 올린다.
     implementation("com.google.android.gms:play-services-ads:25.5.0")
     implementation("com.google.android.ump:user-messaging-platform:4.0.0")
+    // Play 앱 평가 창 (D2)
+    implementation("com.google.android.play:review-ktx:2.0.2")
     debugImplementation(libs.androidx.compose.ui.tooling)
 }
 
