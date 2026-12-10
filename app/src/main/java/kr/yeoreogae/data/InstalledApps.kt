@@ -22,7 +22,7 @@ object InstalledApps {
     suspend fun load(context: Context): List<InstalledApp> = withContext(Dispatchers.IO) {
         val pm = context.packageManager
         val launcher = Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER)
-        val collator = Collator.getInstance(Locale.KOREAN)
+        val collator = Collator.getInstance(Locale.getDefault())  // 앱 언어 순서대로 (예전엔 늘 한국어 순)
         pm.queryIntentActivities(launcher, 0)
             .asSequence()
             .map { it.activityInfo.applicationInfo }

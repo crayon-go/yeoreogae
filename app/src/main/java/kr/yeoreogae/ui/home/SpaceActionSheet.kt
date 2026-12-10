@@ -317,7 +317,7 @@ private fun SpaceInfoDialog(space: Space, vm: HomeViewModel, onDismiss: () -> Un
             InfoRow(stringResource(R.string.home_info_app), space.appLabel + (version?.let { " ($it)" } ?: ""))
             InfoRow(stringResource(R.string.home_info_package), space.packageName)
             InfoRow(stringResource(R.string.home_color_label), stringResource(SpaceColors.nameRes[(space.colorTag ?: (space.number - 1)).mod(SpaceColors.all.size)]))
-            InfoRow(stringResource(R.string.home_info_created), SimpleDateFormat("yyyy.MM.dd HH:mm", Locale.KOREA).format(Date(space.createdAt)))
+            InfoRow(stringResource(R.string.home_info_created), SimpleDateFormat(android.text.format.DateFormat.getBestDateTimePattern(Locale.getDefault(), "yMdHm"), Locale.getDefault()).format(Date(space.createdAt)))
             InfoRow(stringResource(R.string.home_info_last_used), relativeTime(space.lastUsedAt))
             InfoRow(stringResource(R.string.home_info_storage), bytes?.let { Formatter.formatShortFileSize(ctx, it) } ?: stringResource(R.string.home_info_calculating))
             InfoRow(stringResource(R.string.home_info_notifications), stringResource(if (space.notificationsEnabled) R.string.home_info_notifications_on else R.string.home_info_notifications_off))
