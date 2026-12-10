@@ -46,6 +46,18 @@ def strings(q):
     return out
 
 
+def demo_label(flavor, q):
+    """데모 앱 이름 (모아 채팅은 한국어 이름이 따로 있다)"""
+    base = ROOT / "tools/demo-apps/app/src" / flavor / "res"
+    for d in ([f"values-{q}"] if q else []) + ["values"]:
+        f = base / d / "strings.xml"
+        if f.exists():
+            for e in ET.parse(f).getroot():
+                if e.get("name") == "app_name":
+                    return e.text
+    raise SystemExit(f"no app_name for demo {flavor}")
+
+
 def nodes(serial):
     sh(serial, "shell", "uiautomator", "dump", "/sdcard/ui.xml")
     xml = sh(serial, "shell", "cat", "/sdcard/ui.xml").stdout
@@ -102,10 +114,21 @@ def demo_bar(serial):
         sh(serial, "shell", "am", "broadcast", "-a", "com.android.systemui.demo", *extra)
 
 
-def rename_spaces(serial, work, personal):
+DEMO_FLAVOR = {"kr.yeoreogae.demo.memo": "memo", "kr.yeoreogae.demo.chat": "chat", "kr.yeoreogae.demo.todo": "todo"}
+
+
+def rename_spaces(serial, work, personal, q=None):
+    """공간 이름(업무·개인)과 홈에 보이는 앱 이름(만들 때 저장된 것)을 그 언어로"""
     raw = sh(serial, "shell", "run-as", PERSONAL, "cat", "files/spaces.json", check=True).stdout
     spaces = json.loads(raw)
+    # '방금 사용' 으로 보이게 (최근 순서는 그대로)
+    now = int(time.time() * 1000)
+    used = sorted((s for s in spaces if s.get("lastUsedAt")), key=lambda s: -s["lastUsedAt"])
+    for rank, s in enumerate(used):
+        s["lastUsedAt"] = now - (rank + 1) * 1000
     for s in spaces:
+        if s["packageName"] in DEMO_FLAVOR:
+            s["appLabel"] = demo_label(DEMO_FLAVOR[s["packageName"]], q)
         if s.get("number") == 1 and s["packageName"] != "kr.yeoreogae.demo.todo":
             s["customName"] = work
         elif s.get("number") == 2:
@@ -130,7 +153,7 @@ def capture(serial, play_lang):
     print(play_lang, locale)
     work, personal = s["add_preset_work"], s["add_preset_personal"]
     sh(serial, "shell", "am", "force-stop", PERSONAL)
-    rename_spaces(serial, work, personal)
+    rename_spaces(serial, work, personal, q)
 
     # 1) 홈
     launch(serial, PERSONAL, locale)
@@ -138,8 +161,8 @@ def capture(serial, play_lang):
     time.sleep(1.5)
     shot(serial, out / "home.png")
 
-    # 2) 공간 메뉴 (모아 메모의 첫 공간 = 두 번째 'Work' 항목 ⋯)
-    tap(serial, s["home_space_menu"].replace("%1$s", work), idx=1)
+    # 2) 공간 메뉴 (모아 메모의 첫 공간 = 첫 'Work' 항목 ⋯, 언어마다 화면 안에 보이는 것)
+    tap(serial, s["home_space_menu"].replace("%1$s", work), idx=0)
     time.sleep(2.5)  # 시트가 다 올라온 뒤에 찍는다
     shot(serial, out / "sheet.png")
     sh(serial, "shell", "input", "keyevent", "BACK")
@@ -147,7 +170,7 @@ def capture(serial, play_lang):
 
     # 3) 새 공간 → 모아 채팅 시트
     tap(serial, s["home_new_space"], wait=3)
-    tap(serial, "Moa Chat", wait=2.5)
+    tap(serial, demo_label("chat", q), wait=2.5)
     shot(serial, out / "create.png")
 
     # 4) 어두운 홈
