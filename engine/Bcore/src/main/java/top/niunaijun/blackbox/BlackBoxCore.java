@@ -84,6 +84,8 @@ public class BlackBoxCore extends ClientConfiguration {
     
     
     static {
+        // [여러개 수정] 엔진 처리기들을 깔기 전에 안드로이드 원래 처리기를 기억 (CrashMonitor.finalHandler)
+        CrashMonitor.rememberSystemHandler(Thread.getDefaultUncaughtExceptionHandler());
         try {
             
             SimpleCrashFix.installSimpleFix();

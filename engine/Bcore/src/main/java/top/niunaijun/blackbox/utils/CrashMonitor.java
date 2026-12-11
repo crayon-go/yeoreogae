@@ -44,7 +44,31 @@ public class CrashMonitor {
     private static boolean sIsMonitoring = false;
     private static Handler sMainHandler;
     private static volatile Thread.UncaughtExceptionHandler sPreviousHandler;
-    
+    /**
+     * [여러개 수정] 엔진이 처리기를 깔기 전의 안드로이드 원래 처리기(RuntimeInit 의 KillApplicationHandler).
+     * 엔진은 처리기를 6개쯤 겹쳐 까는데(SimpleCrashFix·StackTraceFilter·NativeCrashPrevention·CrashMonitor…),
+     * 그중 일부는 앞 처리기로 안 넘기거나 '지금 기본 처리기'를 다시 불러 서로 돌기만 해서, 메인 스레드가 죽어도
+     * 안드로이드 처리기까지 가지 못했다. 그러면 시스템은 크래시가 아니라 '프로세스 사라짐'으로 보고(크래시 통계에
+     * 안 잡힘), 끝내지 못한 경우엔 종료 중에 멈춰 ANR 이 됐다(1.4.0 '느린 종료'). BlackBoxCore 가 맨 먼저 기억시킨다.
+     */
+    private static volatile Thread.UncaughtExceptionHandler sSystemHandler;
+
+    /** BlackBoxCore static 블록 맨 앞에서, 엔진 처리기를 깔기 전에 부른다 */
+    public static void rememberSystemHandler(Thread.UncaughtExceptionHandler h) {
+        if (h != null && sSystemHandler == null && !h.getClass().getName().startsWith("top.niunaijun.")) {
+            sSystemHandler = h;
+        }
+    }
+
+    /**
+     * 여러개 본체·엔진 서버가 끝낼 때 넘길 처리기: 안드로이드 원래 것, 없으면 CrashMonitor 가 깔릴 때의 앞 처리기.
+     * 공간 앱(프록시 프로세스)은 여기 쓰지 않는다: 시스템에 크래시로 알리면 1분 안에 두 번 죽은 프록시 칸이
+     * '나쁜 프로세스'로 찍혀 같은 칸을 쓰는 다른 공간까지 백그라운드 시작(푸시 등)이 막힐 수 있다.
+     */
+    private static Thread.UncaughtExceptionHandler finalHandler() {
+        return sSystemHandler != null ? sSystemHandler : sPreviousHandler;
+    }
+
     
     public static class CrashInfo {
         public final String crashType;
@@ -318,7 +342,7 @@ public class CrashMonitor {
                 // [여러개 수정] 여러개 본체·엔진 서버도 메인 스레드가 죽으면 '복구'할 수 없다.
                 // 그냥 두면 프로세스가 살아 있는 채 시작 화면(빈 창)에서 영원히 멈춘다.
                 // 안드로이드 원래 처리기에 넘겨 평소처럼 종료되게 한다 (다시 켜면 정상 시작).
-                Thread.UncaughtExceptionHandler prev = sPreviousHandler;
+                Thread.UncaughtExceptionHandler prev = finalHandler();
                 if (prev != null) {
                     try {
                         prev.uncaughtException(thread, throwable);
