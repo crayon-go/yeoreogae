@@ -55,7 +55,7 @@
     <string name="settings_faq_q11">Nếu tôi gỡ ứng dụng gốc thì sao?</string>
     <string name="settings_faq_a11">Không gian không thể mở nếu thiếu ứng dụng gốc. Cài đặt lại ứng dụng sẽ giúp bạn mở lại không gian, nhưng để giữ an toàn cho dữ liệu trong không gian, tốt nhất là không gỡ ứng dụng gốc.</string>
     <string name="settings_faq_q12">Khi nào quảng cáo xuất hiện?</string>
-    <string name="settings_faq_a12">Thỉnh thoảng sẽ có quảng cáo toàn màn hình khi bạn mở không gian, và không gian sẽ mở khi bạn đóng quảng cáo. Không có quảng cáo trong ngày đầu tiên (hoặc 5 lần mở đầu tiên), khi không gian có thông báo mới, hoặc khi bạn mở lại cùng không gian trong vòng 5 phút. Các quảng cáo cách nhau ít nhất 3 phút, tối đa 15 lần mỗi ngày. Một số màn hình có quảng cáo biểu ngữ nhỏ ở cuối.</string>
+    <string name="settings_faq_a12">Thỉnh thoảng sẽ có quảng cáo toàn màn hình khi bạn mở không gian, và không gian sẽ mở khi bạn đóng quảng cáo. Không có quảng cáo trong 12 giờ đầu tiên (hoặc 5 lần mở đầu tiên), khi không gian có thông báo mới, hoặc khi bạn mở lại cùng không gian trong vòng 5 phút. Các quảng cáo cách nhau ít nhất 3 phút, tối đa 15 lần mỗi ngày. Một số màn hình có quảng cáo biểu ngữ nhỏ ở cuối.</string>
     <string name="settings_faq_q13">Tôi có thể dùng mà không có quảng cáo không?</string>
     <string name="settings_faq_a13">Xem hết một quảng cáo và trong 1 giờ sẽ không có quảng cáo khi bạn mở không gian. Xem thêm lần thứ hai trong ngày để không có quảng cáo đến nửa đêm. Bạn sẽ thấy mục này bên dưới danh sách không gian ở trang chủ (khi có từ 2 không gian) và trong cài đặt. Quảng cáo biểu ngữ ở cuối màn hình vẫn xuất hiện.</string>
     <string name="settings_faq_q14">Dữ liệu của tôi được lưu ở đâu?</string>

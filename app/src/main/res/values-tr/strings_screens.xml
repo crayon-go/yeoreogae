@@ -55,7 +55,7 @@
     <string name="settings_faq_q11">Orijinal uygulamayı kaldırırsam ne olur?</string>
     <string name="settings_faq_a11">Alanlar orijinal uygulama olmadan açılamaz. Yeniden yüklediğinde alanlarını tekrar açabilirsin, ancak alan verilerini güvende tutmak için orijinal uygulamayı kaldırmaman en iyisidir.</string>
     <string name="settings_faq_q12">Reklamlar ne zaman gösterilir?</string>
-    <string name="settings_faq_a12">Bir alanı açtığında bazen tam ekran reklam çıkar; reklamı kapatınca alan açılır. İlk gününde (veya ilk 5 açılışta), alanda yeni bildirim olduğunda ya da aynı alanı 5 dakika içinde yeniden açtığında reklam çıkmaz. Reklamlar arasında en az 3 dakika olur ve günde en fazla 15 kez gösterilir. Bazı ekranların altında küçük bir banner reklam vardır.</string>
+    <string name="settings_faq_a12">Bir alanı açtığında bazen tam ekran reklam çıkar; reklamı kapatınca alan açılır. İlk 12 saatte (veya ilk 5 açılışta), alanda yeni bildirim olduğunda ya da aynı alanı 5 dakika içinde yeniden açtığında reklam çıkmaz. Reklamlar arasında en az 3 dakika olur ve günde en fazla 15 kez gösterilir. Bazı ekranların altında küçük bir banner reklam vardır.</string>
     <string name="settings_faq_q13">Reklamsız kullanabilir miyim?</string>
     <string name="settings_faq_a13">Bir reklamı sonuna kadar izle, 1 saat boyunca alanları açarken reklam çıkmaz. Aynı gün ikincisini izlersen gece yarısına kadar reklamsız kullanırsın. Bunu ana sayfada alanlarının altında (2 veya daha fazla alan varsa) ve ayarlarda bulabilirsin. Ekranın altındaki banner reklamlar yine görünür.</string>
     <string name="settings_faq_q14">Verilerim nerede saklanıyor?</string>

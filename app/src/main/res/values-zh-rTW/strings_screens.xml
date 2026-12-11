@@ -55,7 +55,7 @@
     <string name="settings_faq_q11">解除安裝原始應用程式後會怎樣？</string>
     <string name="settings_faq_a11">沒有原始應用程式就無法開啟空間。重新安裝後即可再次開啟，但為了保護空間資料，建議不要解除安裝原始應用程式。</string>
     <string name="settings_faq_q12">什麼時候會出現廣告？</string>
-    <string name="settings_faq_a12">開啟空間時偶爾會出現全螢幕廣告，關閉廣告後空間就會開啟。使用的第一天 (或前 5 次)、開啟有新通知的空間，或 5 分鐘內再次開啟同一個空間時，都不會出現廣告。廣告之間至少間隔 3 分鐘，每天最多 15 次。部分畫面底部有小型橫幅廣告。</string>
+    <string name="settings_faq_a12">開啟空間時偶爾會出現全螢幕廣告，關閉廣告後空間就會開啟。使用的前 12 小時 (或前 5 次)、開啟有新通知的空間，或 5 分鐘內再次開啟同一個空間時，都不會出現廣告。廣告之間至少間隔 3 分鐘，每天最多 15 次。部分畫面底部有小型橫幅廣告。</string>
     <string name="settings_faq_q13">可以免廣告使用嗎？</string>
     <string name="settings_faq_a13">看完一則廣告後，1 小時內開啟空間都不會出現廣告。當天看第二次，就能免廣告到午夜 12 點。空間有 2 個以上時可在主畫面下方找到，設定中也有。畫面底部的橫幅廣告仍會顯示。</string>
     <string name="settings_faq_q14">我的資料儲存在哪裡？</string>

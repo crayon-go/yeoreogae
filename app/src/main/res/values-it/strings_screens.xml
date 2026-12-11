@@ -55,7 +55,7 @@
     <string name="settings_faq_q11">Cosa succede se disinstallo l\'app originale?</string>
     <string name="settings_faq_a11">Gli spazi non si possono aprire senza l\'app originale. Reinstallandola potrai riaprirli, ma per proteggere i dati degli spazi è meglio non disinstallare l\'app originale.</string>
     <string name="settings_faq_q12">Quando compaiono gli annunci?</string>
-    <string name="settings_faq_a12">A volte, quando apri uno spazio, compare un annuncio a schermo intero e lo spazio si apre quando lo chiudi. Nessun annuncio il primo giorno (o le prime 5 aperture), quando lo spazio ha nuove notifiche o quando riapri lo stesso spazio entro 5 minuti. Tra un annuncio e l\'altro passano almeno 3 minuti, al massimo 15 al giorno. Alcune schermate hanno un piccolo banner in basso.</string>
+    <string name="settings_faq_a12">A volte, quando apri uno spazio, compare un annuncio a schermo intero e lo spazio si apre quando lo chiudi. Nessun annuncio nelle prime 12 ore (o le prime 5 aperture), quando lo spazio ha nuove notifiche o quando riapri lo stesso spazio entro 5 minuti. Tra un annuncio e l\'altro passano almeno 3 minuti, al massimo 15 al giorno. Alcune schermate hanno un piccolo banner in basso.</string>
     <string name="settings_faq_q13">Posso usarla senza pubblicità?</string>
     <string name="settings_faq_a13">Guarda un annuncio fino alla fine e per 1 ora non vedrai annunci quando apri gli spazi. Guardane un secondo nello stesso giorno e resti senza annunci fino a mezzanotte. Lo trovi sotto i tuoi spazi nella schermata Home (con 2 o più spazi) e nelle impostazioni. I banner in fondo allo schermo restano visibili.</string>
     <string name="settings_faq_q14">Dove sono archiviati i miei dati?</string>

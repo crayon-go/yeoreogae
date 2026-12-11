@@ -18,7 +18,7 @@ import java.util.Calendar
  */
 object AdPacing {
     private const val TAG = "AdPacing"
-    const val GRACE_MS = 24 * 60 * 60 * 1000L
+    const val GRACE_MS = 12 * 60 * 60 * 1000L  // 2026-12-11 24시간 → 12시간 (사용자 결정)
     const val GRACE_OPENS = 5
     const val SAME_SPACE_MS = 5 * 60 * 1000L
     const val COOLDOWN_MS = 3 * 60 * 1000L

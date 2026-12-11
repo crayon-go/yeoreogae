@@ -55,7 +55,7 @@
     <string name="settings_faq_q11">Bagaimana jika saya meng-uninstal aplikasi asli?</string>
     <string name="settings_faq_a11">Ruang tidak dapat dibuka tanpa aplikasi asli. Setelah aplikasi itu diinstal ulang, Anda dapat membuka ruang lagi, tetapi agar data ruang tetap aman, sebaiknya jangan uninstal aplikasi asli.</string>
     <string name="settings_faq_q12">Kapan iklan muncul?</string>
-    <string name="settings_faq_a12">Kadang iklan layar penuh muncul saat Anda membuka ruang, dan ruang terbuka setelah iklan ditutup. Tidak ada iklan pada hari pertama (atau 5 kali pertama membuka), saat ruang punya notifikasi baru, atau saat Anda membuka ruang yang sama lagi dalam 5 menit. Jarak antar-iklan minimal 3 menit, maksimal 15 kali sehari. Beberapa layar memiliki iklan banner kecil di bagian bawah.</string>
+    <string name="settings_faq_a12">Kadang iklan layar penuh muncul saat Anda membuka ruang, dan ruang terbuka setelah iklan ditutup. Tidak ada iklan pada 12 jam pertama (atau 5 kali pertama membuka), saat ruang punya notifikasi baru, atau saat Anda membuka ruang yang sama lagi dalam 5 menit. Jarak antar-iklan minimal 3 menit, maksimal 15 kali sehari. Beberapa layar memiliki iklan banner kecil di bagian bawah.</string>
     <string name="settings_faq_q13">Bisakah saya menggunakannya tanpa iklan?</string>
     <string name="settings_faq_a13">Tonton satu iklan sampai selesai dan tidak ada iklan saat membuka ruang selama 1 jam. Tonton yang kedua pada hari yang sama dan Anda bebas iklan sampai tengah malam. Pilihan ini ada di bawah daftar ruang di beranda (jika ada 2 ruang atau lebih) dan di setelan. Iklan banner di bagian bawah layar tetap muncul.</string>
     <string name="settings_faq_q14">Di mana data saya disimpan?</string>

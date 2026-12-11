@@ -81,7 +81,7 @@ It runs a second copy of an installed app in an isolated "space", so users can s
 ```
 
 ```text
-From 1.3.3 to 1.4.4 we: made Kakao account sign-in work inside a space, delivered push notifications to apps in a space, fixed KakaoTalk, X, Coupang, Messenger and Pickle closing or running twice and a freeze caused by a repeating error, kept music and uploads running with the screen off (foreground services), added a UI in 14 languages, space lock, several apps sharing one space (shared sign-in), receiving shared photos and files, backup of space settings, a widget and quick settings tile, accessibility fixes for large fonts and screen readers, and faster first launch. We replaced the paid pass with ads and reduced ad frequency (no ads on the first day or for a space with a new notification).
+From 1.3.3 to 1.4.4 we: made Kakao account sign-in work inside a space, delivered push notifications to apps in a space, fixed KakaoTalk, X, Coupang, Messenger and Pickle closing or running twice and a freeze caused by a repeating error, kept music and uploads running with the screen off (foreground services), added a UI in 14 languages, space lock, several apps sharing one space (shared sign-in), receiving shared photos and files, backup of space settings, a widget and quick settings tile, accessibility fixes for large fonts and screen readers, and faster first launch. We replaced the paid pass with ads and reduced ad frequency (no ads in the first 12 hours or for a space with a new notification).
 ```
 
 **3-2. 출시할 준비가 됐다고 어떻게 판단했나요?**
