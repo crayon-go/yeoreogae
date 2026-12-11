@@ -17,6 +17,10 @@ object Compat {
         "com.coupang.mobile",
         "com.whatsapp", "com.facebook.katana", "com.facebook.orca", "com.snapchat.android",
         "com.ss.android.ugc.trill",
+        // 2026-12-11 에뮬레이터: 실행·최근 앱 다시 열기·강제 종료 뒤 다시 열기 모두 됨 (RESULTS.md 한국 앱)
+        "com.nhn.android.band", "com.nhn.android.nmap", "com.nhn.android.webtoon", "com.kakao.taxi",
+        "com.coupang.mobile.eats", "com.fineapp.yogiyo", "com.ebay.kr.gmarket", "com.elevenst",
+        "net.bucketplace", "com.everytime.v2",
     )
     private val ok = okOrdered.toSet()
 
@@ -30,6 +34,8 @@ object Compat {
         "com.google.android.youtube",
         // 크롬: 공간에서 시작하자마자 네이티브 CHECK(SIGTRAP)로 종료 (2026-12-10, 에뮬레이터)
         "com.android.chrome",
+        // 무신사: 앱 보호 모듈(libAppSuit.so)이 실행 약 6초 뒤 매번 스스로 종료 (2026-12-11, 에뮬레이터)
+        "com.musinsa.store",
     )
 
     fun of(packageName: String): Status? = when (packageName) {
