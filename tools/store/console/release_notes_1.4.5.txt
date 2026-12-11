@@ -1,0 +1,102 @@
+<en-US>
+• Fixed a space not opening on the first try after it was force-stopped or closed by the system.
+• Fixed an issue that could freeze all spaces at once.
+• Firefox now works in a space.
+• Stability improvements.
+</en-US>
+<ko-KR>
+• 강제 종료했거나 시스템이 끈 공간을 다시 열 때 첫 번째에 안 열리던 문제를 고쳤어요.
+• 공간이 한꺼번에 모두 멈출 수 있던 문제를 고쳤어요.
+• Firefox를 공간에서 쓸 수 있어요.
+• 안정성을 높였어요.
+</ko-KR>
+<ja-JP>
+• 強制停止したスペースやシステムに終了されたスペースを開き直すと、1回目に開かない問題を修正しました。
+• すべてのスペースが一度に固まることがある問題を修正しました。
+• Firefox をスペースで使えるようになりました。
+• 安定性を向上しました。
+</ja-JP>
+<zh-TW>
+• 修正強制停止或被系統關閉的空間再次開啟時，第一次無法開啟的問題。
+• 修正所有空間可能同時卡住的問題。
+• 現在可以在空間中使用 Firefox。
+• 提升穩定性。
+</zh-TW>
+<zh-HK>
+• 修正強制停止或被系統關閉的空間再次開啟時，第一次無法開啟的問題。
+• 修正所有空間可能同時卡住的問題。
+• 現在可以在空間中使用 Firefox。
+• 提升穩定性。
+</zh-HK>
+<es-419>
+• Se corrigió que un espacio no se abriera al primer intento después de forzar su cierre o de que el sistema lo cerrara.
+• Se corrigió un problema que podía congelar todos los espacios a la vez.
+• Ahora Firefox funciona en un espacio.
+• Mejoras de estabilidad.
+</es-419>
+<es-ES>
+• Se ha corregido que un espacio no se abriera al primer intento después de forzar su cierre o de que el sistema lo cerrara.
+• Se ha corregido un problema que podía bloquear todos los espacios a la vez.
+• Ahora Firefox funciona en un espacio.
+• Mejoras de estabilidad.
+</es-ES>
+<es-US>
+• Se corrigió que un espacio no se abriera al primer intento después de forzar su cierre o de que el sistema lo cerrara.
+• Se corrigió un problema que podía congelar todos los espacios a la vez.
+• Ahora Firefox funciona en un espacio.
+• Mejoras de estabilidad.
+</es-US>
+<pt-BR>
+• Corrigido um espaço que não abria na primeira tentativa depois de ser forçado a parar ou fechado pelo sistema.
+• Corrigido um problema que podia travar todos os espaços ao mesmo tempo.
+• Agora o Firefox funciona em um espaço.
+• Melhorias de estabilidade.
+</pt-BR>
+<de-DE>
+• Behoben: Ein Bereich öffnete sich nach dem Beenden erzwingen oder Schließen durch das System beim ersten Versuch nicht.
+• Behoben: Alle Bereiche konnten gleichzeitig einfrieren.
+• Firefox funktioniert jetzt in einem Bereich.
+• Stabilitätsverbesserungen.
+</de-DE>
+<fr-FR>
+• Correction d'un espace qui ne s'ouvrait pas du premier coup après un arrêt forcé ou une fermeture par le système.
+• Correction d'un problème qui pouvait figer tous les espaces en même temps.
+• Firefox fonctionne désormais dans un espace.
+• Améliorations de la stabilité.
+</fr-FR>
+<it-IT>
+• Risolto un problema per cui uno spazio non si apriva al primo tentativo dopo un arresto forzato o la chiusura da parte del sistema.
+• Risolto un problema che poteva bloccare tutti gli spazi contemporaneamente.
+• Ora Firefox funziona in uno spazio.
+• Miglioramenti della stabilità.
+</it-IT>
+<ru-RU>
+• Исправлено: пространство не открывалось с первого раза после принудительной остановки или закрытия системой.
+• Исправлена проблема, из-за которой могли зависать все пространства сразу.
+• Теперь Firefox работает в пространстве.
+• Улучшена стабильность.
+</ru-RU>
+<id>
+• Memperbaiki ruang yang tidak terbuka pada percobaan pertama setelah dihentikan paksa atau ditutup oleh sistem.
+• Memperbaiki masalah yang bisa membuat semua ruang macet sekaligus.
+• Firefox kini bisa dipakai di ruang.
+• Peningkatan stabilitas.
+</id>
+<vi>
+• Đã sửa lỗi không gian không mở được ở lần đầu sau khi bị buộc dừng hoặc bị hệ thống đóng.
+• Đã sửa lỗi có thể làm tất cả không gian bị treo cùng lúc.
+• Giờ đây Firefox hoạt động trong không gian.
+• Cải thiện độ ổn định.
+</vi>
+<th>
+• แก้ปัญหาพื้นที่ที่ถูกบังคับหยุดหรือถูกระบบปิดไม่เปิดในครั้งแรกเมื่อเปิดอีกครั้ง
+• แก้ปัญหาที่ทำให้ทุกพื้นที่ค้างพร้อมกันได้
+• ใช้ Firefox ในพื้นที่ได้แล้ว
+• ปรับปรุงความเสถียร
+</th>
+<tr-TR>
+• Zorla durdurulan veya sistem tarafından kapatılan bir alanın ilk denemede açılmaması düzeltildi.
+• Tüm alanların aynı anda donmasına yol açabilen bir sorun düzeltildi.
+• Firefox artık bir alanda çalışıyor.
+• Kararlılık iyileştirmeleri.
+</tr-TR>

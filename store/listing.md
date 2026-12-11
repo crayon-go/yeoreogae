@@ -96,6 +96,15 @@
 | 앱 정보 및 성능 › 진단 | 예 | 예(Google AdMob) | 광고, 분석, 사기 방지 | 필수 |
 | 기기 또는 기타 ID(광고 ID) | 예 | 예(Google AdMob) | 광고, 분석, 사기 방지 | 필수 |
 
+## 출시 노트 1.4.5 (19) (다른 언어는 Console 붙여 넣기용 `tools/store/console/release_notes_1.4.5.txt`)
+
+```text
+• 강제 종료했거나 시스템이 끈 공간을 다시 열 때 첫 번째에 안 열리던 문제를 고쳤어요.
+• 공간이 한꺼번에 모두 멈출 수 있던 문제를 고쳤어요.
+• Firefox를 공간에서 쓸 수 있어요.
+• 안정성을 높였어요.
+```
+
 ## 출시 노트 1.4.4 (18) (다른 언어는 Console 붙여 넣기용 `tools/store/console/release_notes_1.4.4.txt`)
 
 ```text
@@ -198,6 +207,15 @@ Multi Apps runs apps installed on your phone separately in "spaces". Each space 
 · Some apps may not work perfectly in a space. Some features, such as sign-in through another app and file sharing, may be limited.
 · Apps that require a secure environment (banking and authentication apps, etc.) cannot be opened in a space.
 · The terms of service of each app you use in a space still apply, and Multi Apps is not affiliated with the operators of those apps.
+```
+
+### Release notes 1.4.5 (19)
+
+```text
+• Fixed a space not opening on the first try after it was force-stopped or closed by the system.
+• Fixed an issue that could freeze all spaces at once.
+• Firefox now works in a space.
+• Stability improvements.
 ```
 
 ### Release notes 1.4.4 (18)
