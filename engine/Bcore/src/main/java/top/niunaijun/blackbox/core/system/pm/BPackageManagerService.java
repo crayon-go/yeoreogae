@@ -89,7 +89,10 @@ public class BPackageManagerService extends IBPackageManagerService.Stub impleme
 
     @Override
     public ApplicationInfo getApplicationInfo(String packageName, int flags, int userId) {
-        if (!sUserManager.exists(userId)) return null;
+        // [여러개 수정] 여러개 자신의 정보는 공간 사용자와 상관없다. 예전엔 사용자 확인을 먼저 해, 아직 공간에 붙지 않은
+        // 프록시 프로세스(사용자 0, 엔진 사용자 0 이 없으면)에서 null 을 돌려줬다. 시스템이 프록시 프로세스를 먼저 띄우는
+        // 길(강제 종료 뒤 다시 열기 등)에서 ActivityThread.handleBindApplication 이 글꼴 미리 읽기용
+        // getApplicationInfo(GET_META_DATA).metaData 를 읽다 NPE 로 죽어 첫 열기가 늘 실패했다.
         if (Objects.equals(packageName, BlackBoxCore.getHostPkg())) {
             try {
                 return BlackBoxCore.getPackageManager().getApplicationInfo(packageName, flags);
@@ -98,6 +101,7 @@ public class BPackageManagerService extends IBPackageManagerService.Stub impleme
             }
             return null;
         }
+        if (!sUserManager.exists(userId)) return null;
         flags = updateFlags(flags, userId);
         
         synchronized (mPackages) {
@@ -264,7 +268,10 @@ public class BPackageManagerService extends IBPackageManagerService.Stub impleme
 
     @Override
     public PackageInfo getPackageInfo(String packageName, int flags, int userId) {
-        if (!sUserManager.exists(userId)) return null;
+        // [여러개 수정] 여러개 자신의 정보는 공간 사용자와 상관없다. 예전엔 사용자 확인을 먼저 해, 아직 공간에 붙지 않은
+        // 프록시 프로세스(사용자 0, 엔진 사용자 0 이 없으면)에서 null 을 돌려줬다. 시스템이 프록시 프로세스를 먼저 띄우는
+        // 길(강제 종료 뒤 다시 열기 등)에서 ActivityThread.handleBindApplication 이 글꼴 미리 읽기용
+        // getApplicationInfo(GET_META_DATA).metaData 를 읽다 NPE 로 죽어 첫 열기가 늘 실패했다.
         if (Objects.equals(packageName, BlackBoxCore.getHostPkg())) {
             try {
                 return BlackBoxCore.getPackageManager().getPackageInfo(packageName, flags);
@@ -273,6 +280,7 @@ public class BPackageManagerService extends IBPackageManagerService.Stub impleme
             }
             return null;
         }
+        if (!sUserManager.exists(userId)) return null;
 
         flags = updateFlags(flags, userId);
         BPackageSettings ps = null;
