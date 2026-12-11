@@ -228,3 +228,11 @@
 - ok 추가: 밴드, 네이버 지도, 네이버 웹툰, 카카오T, 에브리타임, 오늘의집, 11번가, G마켓, 쿠팡이츠, 요기요
 - blocked 추가: 무신사 (`com.musinsa.store`, 앱 보안 모듈)
 - 보류: 네이버 카페(엔진 조사), 네이버 블로그(③ 다시 확인), 지그재그(실기기 확인)
+
+## 2026-12-11 삼성 인터넷 빈 화면 — 사용자 실기기 로그 (SM-S948N, Android 17, 1.4.4)
+- 증상: 공간에서 삼성 인터넷을 열면 아무 화면도 안 나옴. 로그: `IllegalArgumentException: Can't use instance name '0' with non-isolated non-sdk sandbox service 'ProxyService$P1'` (bindServiceInstance)
+- 원인: Chromium 은 웹 페이지를 그리는 렌더러를 격리 서비스 + 인스턴스 이름('0','1'…)으로 띄운다. 엔진이 이것을 격리가 아닌 스텁 서비스로 옮기면서 이름을 남겨 AMS 가 거절 → 렌더러가 안 떠 빈 화면.
+  옛 bindIsolatedService 훅은 이름을 지웠지만 Android 14+ 의 bindServiceInstance 훅은 안 지웠다.
+- 고침: 스텁 서비스로 옮길 때 bindServiceInstance 의 instanceName 을 null 로 (`IActivityManagerProxy.BindServiceCommon`).
+- 확인 emulator-5556 (Android 17, Play 스토어에서 삼성 인터넷 설치): 공간에서 첫 화면 → 시작 안내 → 홈 → en.m.wikipedia.org 페이지 정상 표시, 렌더러 프로세스 2개가 각각 따로 뜸, 'instance name' 오류 0건. 시험 뒤 공간·원본 앱 지움
+- Chrome(com.android.chrome) 은 이것과 별개: 렌더러를 띄우기 전, 시작 2초 만에 네이티브 SIGTRAP(TrichromeLibrary). 계속 '안 열려요'

@@ -353,6 +353,11 @@ public class IActivityManagerProxy extends ClassInvocationStub {
     }
 
     public static Object BindServiceCommon(Object who, Method method, Object[] args,int callingPackageIndex) throws Throwable {
+        return BindServiceCommon(who, method, args, callingPackageIndex, -1);
+    }
+
+    public static Object BindServiceCommon(Object who, Method method, Object[] args, int callingPackageIndex,
+                                           int instanceNameIndex) throws Throwable {
         try {
             Intent intent = (Intent) args[2];
             String resolvedType = (String) args[3];
@@ -439,6 +444,14 @@ public class IActivityManagerProxy extends ClassInvocationStub {
                     }
                 }
                 args[callingPackageIndex] = BlackBoxCore.getHostPkg();
+                // [여러개 수정] Chromium(삼성 인터넷·크롬)은 렌더러를 bindServiceInstance(이름 '0','1'…)로 띄운다.
+                // 공간에서는 격리 프로세스가 아닌 스텁 서비스(ProxyService$Pn)로 옮기므로 이름이 남아 있으면
+                // AMS 가 "Can't use instance name with non-isolated service" 로 거절 → 렌더러가 안 떠 빈 화면.
+                if (proxyIntent != null && instanceNameIndex >= 0 && instanceNameIndex < args.length
+                        && proxyIntent.getComponent() != null
+                        && BlackBoxCore.getHostPkg().equals(proxyIntent.getComponent().getPackageName())) {
+                    args[instanceNameIndex] = null;
+                }
 
                 if (proxyIntent != null) {
                     args[2] = proxyIntent;
@@ -487,7 +500,8 @@ public class IActivityManagerProxy extends ClassInvocationStub {
     public static class bindServiceInstance extends MethodHook {
         @Override
         protected Object hook(Object who, Method method, Object[] args) throws Throwable {
-            return BindServiceCommon(who,method,args,7);
+            // (caller, token, intent, resolvedType, connection, flags, instanceName, callingPackage, userId)
+            return BindServiceCommon(who,method,args,7, 6);
         }
 
         @Override
