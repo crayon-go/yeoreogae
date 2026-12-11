@@ -180,3 +180,51 @@
 - **강제 종료 뒤 첫 열기 실패 → 고침** (`BPackageManagerService.getApplicationInfo/getPackageInfo`): 프록시 프로세스가 아직 공간에 안 붙은 상태(사용자 0)에서 여러개 자신의 정보를 물으면 사용자 확인에 걸려 null. 시스템 `handleBindApplication` 의 글꼴 미리 읽기(`getApplicationInfo(GET_META_DATA).metaData`, framework.jar 를 dexdump 해 7857행 확인)가 NPE. 호스트 패키지는 사용자 확인보다 먼저 답하게 함. 다시 시험: 데모 메모·VLC·Signal·Wikipedia·카카오톡·Firefox 모두 ③ 첫 번째에 열림
 - **:black ANR (onStartJob 무응답) → 고침** (`ProxyJobForwarder`): 넘길 곳 찾기(공간 프로세스 띄우기)를 5초 한도로. 넘으면 이번 작업은 '진행 안 함'으로 답하고 띄우기는 뒤에서 계속. Firefox 다시 시험 때 `route timeout` 1번 → ANR 없음
 - **Firefox → ✅ 첫 화면 (Welcome to Fennec)** (`IRoleManagerProxy` 새로 추가): 공간 앱의 `isRoleHeldAsUser(역할, 자기 패키지)` 는 '아니요'로 답함 (공간 앱은 기본 브라우저 등 시스템 역할을 가질 수 없음). 그래서 '안 열려요' 목록에 넣지 않음. 페이지 열기는 아직 안 해 봄(Gecko 하위 프로세스 `:crashReportingProcess` ClassCastException 은 남아 있을 수 있음)
+
+## 2026-12-11 한국 앱 (emulator-5556, HEAD 3ca7c1c — 엔진 0eb4587·2e1fc9b·1c52b7d 포함) — 개인용 debug, 공간 user 30
+- Play 스토어(이미 로그인된 에뮬레이터)에서 원본 설치 → `run_reopen.sh` 3단계 → 공간·원본 삭제. 설치 자동화: `tools/compat/ps_install.sh <기기> <패키지>` (로그인·결제는 안 함)
+- 로그인은 안 함. 로그인·약관·권한 안내 화면까지 뜨면 ✅
+- ①은 실행 30초 뒤, ②는 최근 앱에서 다시 열기, ③은 엔진 강제 종료 뒤 다시 열기
+
+| 앱 | ① 실행 | ② 최근 앱 | ③ 강제 종료 뒤 | 비고 |
+|---|---|---|---|---|
+| 밴드 (com.nhn.android.band) | ✅ 시작 화면 | ✅ | ✅ | |
+| **네이버 카페** (com.nhn.android.navercafe) | ❌ 검은 화면 | ❌ | ❌ | 아래. 엔진 의심 |
+| 네이버 지도 (com.nhn.android.nmap) | ✅ 약관 동의 | ✅ | ✅ | |
+| 네이버 웹툰 (com.nhn.android.webtoon) | ✅ 홈 (목록·그림) | ✅ | ✅ | |
+| 네이버 블로그 (com.nhn.android.blog) | ✅ 네이버 로그인 | ✅ | ⚠ 열리자마자 꺼짐 | 아래 |
+| 카카오T (com.kakao.taxi) | ✅ 권한 안내 | ✅ | ✅ | |
+| 에브리타임 (com.everytime.v2) | ✅ 학교 지역 선택 | ✅ | ✅ | 뒤쪽 스레드 오류 있음(아래), 화면은 정상 |
+| **무신사** (com.musinsa.store) | ❌ 앱이 스스로 종료 (보안 검사) | ❌ | ❌ | 아래. 우회하지 않음 |
+| 오늘의집 (net.bucketplace) | ✅ 로그인 화면 | ✅ | ✅ | |
+| 11번가 (com.elevenst) | ✅ 홈 + 권한 안내 | ✅ | ✅ | |
+| G마켓 (com.ebay.kr.gmarket) | ✅ 권한 안내 | ✅ | ✅ 홈 | |
+| 지그재그 (com.croquis.zigzag) | ⚠ 30초에 검은 화면 | ⚠ | ⚠ 로그인 화면 + 앱 자체 '에뮬레이터에서는 실행할 수 없습니다' | 실기기 확인 필요 |
+| 쿠팡이츠 (com.coupang.mobile.eats) | ✅ 시작 화면 | ✅ | ✅ | |
+| 요기요 (com.fineapp.yogiyo) | ⚠ 30초에 검은 화면 | ✅ 권한 안내 | ✅ | 첫 실행만 느림(오류 없음) |
+| 카카오페이지 (com.kakaopage.app?) | — | — | — | 스토어에 설치 버튼 없음 (패키지 이름 확인 필요), 시험 못 함 |
+
+### ❌ 네이버 카페 — 첫 화면(Activity) 이 안 만들어짐 (엔진 의심, 조사 필요)
+- 공간 프로세스는 살아 있고 맨 위는 `ProxyActivity$P0` 인데 화면은 검음. 로그에 카페 Activity 의 `callActivityOnCreate` 가 한 번도 없음
+- Application 초기화는 끝까지 감(WorkManager, NTracker InitProvider, `FirebaseCrashlytics: Initializing … for com.nhn.android.navercafe` 가 마지막). 그 뒤 강제 종료까지 아무 로그 없음 → 시작 Activity 전달이 사라졌거나 메인 스레드가 멈춤. 오류·ANR 없음
+- 눈에 띄는 것: `E [NeloIn]: BaseBuilder, Logger build failed, please call enableMultiProcess(context) if in a ContentProvider or not in main process` (네이버 Nelo 가 자기를 주 프로세스가 아니라고 봄 → 프로세스 이름 후킹 확인), `GmsProxy: Failed to get gms service binder`
+- 다음: 메인 스레드 스택 덤프(`kill -3`)로 멈춤인지 Activity 전달 유실인지 가르기
+
+### ⚠ 네이버 블로그 — ③ 에서 스스로 종료
+- ①② 정상(네이버 로그인 화면). ③ 다시 열기에서 `LoginWrapperActivity` → `NidLoginActivity` 시작 직후 `System.exit called, status: 0` (오류 스택 없음)
+- 바로 앞 `FirebaseSessions: Process com.nhn.android.blog is stale`, `FA: SecurityException: Unknown calling package name 'com.nhn.android.blog'`
+- 앱이 일부러 끄는 것으로 보임(보안 검사인지, 로그인 상태 꼬임 처리인지 모름). 한 번 더 열면 되는지 다시 확인 필요. 우회하지 않음
+
+### ❌ 무신사 — 앱 보안 모듈이 스스로 종료 (blocked)
+- `libAppSuit.so` (스틸리언 AppSuit 앱 보호) 를 읽고 약 6초 뒤 `Fatal signal 7 (SIGBUS), code 1 (BUS_ADRALN), fault addr 0x41022` — 세 단계 모두 같은 주소(`#00 pc 0000000000041022 <unknown>`). 보호 모듈이 일부러 내는 종료로 보임
+- 엔진으로 고칠 대상 아님 (보안 검사 우회 안 함) → '안 열려요' 목록 후보
+
+### 에브리타임 — 화면은 되지만 Firebase 초기화 경합 (엔진 의심, 낮은 순위)
+- `NoClassDefFoundError: com.google.firebase.perf.config.RemoteConfigManager` (뒤쪽 스레드 여러 번), 원인 `ExceptionInInitializerError` ← `IllegalStateException: Default FirebaseApp is not initialized in this process com.everytime.v2`
+- 같은 프로세스에서 10ms 앞에 `FirebaseApp: Device unlocked: initializing all Firebase APIs for app [DEFAULT]` 가 찍힘 → Firebase Perf 가 FirebaseApp 준비 전에 읽음. 원본에서는 FirebaseInitProvider 가 Application 보다 먼저 돌아서 안 나는 순서 문제로 보임 (무신사도 `WorkManager is not initialized properly` 같은 경고)
+- 프로세스는 살아 있고 화면 정상
+
+### Compat.kt 제안 (아직 안 고침)
+- ok 추가: 밴드, 네이버 지도, 네이버 웹툰, 카카오T, 에브리타임, 오늘의집, 11번가, G마켓, 쿠팡이츠, 요기요
+- blocked 추가: 무신사 (`com.musinsa.store`, 앱 보안 모듈)
+- 보류: 네이버 카페(엔진 조사), 네이버 블로그(③ 다시 확인), 지그재그(실기기 확인)
