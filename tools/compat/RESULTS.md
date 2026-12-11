@@ -142,3 +142,36 @@
 | 앱 | 결과 |
 |---|---|
 | Chrome (com.android.chrome) | ❌ 공간에서 시작하자마자 종료: 네이티브 `SIGTRAP`(Chromium CHECK) in Thread-4. 링크 열기 '공간 만들기' 후보와 새 공간 목록에서 '안 열려요'로 표시 |
+
+## 2026-12-11 추가 앱 + 다시 열기 — 개인용 debug (aef80c9, 1.4.4 와 같은 엔진), emulator-5554 (Android 16, API 36), 공간 user 30
+- 이 에뮬레이터는 Play 스토어가 껍데기(1.8)라 스토어 설치가 안 됨 → 한국 앱(밴드·네이버 카페·지도·웹툰·카카오T·무신사 등)은 **못 함** (Play 스토어 있는 에뮬레이터에서 다음에).
+  대신 공식 배포처 APK: F-Droid(7개, arm64 판 확인), Signal(signal.org, sha256 확인) + 이미 깔린 앱. APK 는 `tools/compat/apk/dl/` (git 제외)
+- 시험 `tools/compat/run_reopen.sh <기기> <user> <패키지>...`: ① 실행 30초 ② 홈 → 최근 앱 맨 앞 카드 누르기 12초 ③ 엔진 강제 종료(공간 ⋯ → 강제 종료와 같은 길) → 다시 실행 15초. 화면 `apk/shots/<패키지>-N.png`
+
+| 앱 | ① 실행 | ② 최근 앱에서 다시 | ③ 강제 종료 뒤 다시 | 비고 |
+|---|---|---|---|---|
+| 모두의 구내식당 (com.mintchoco.cafeteria, Flutter debug·테스트 광고) | ✅ 목록 화면 | ✅ | ❌ 아래 공통 문제 | |
+| 너와 나의 운세 (com.mintchoco.neowana, Flutter debug·테스트 광고) | ✅ 생년월일 입력 | ✅ | ❌ 공통 | |
+| 카카오톡 (회귀) | ✅ 기기 선택 화면 | ✅ | ❌ 공통 | |
+| Signal (org.thoughtcrime.securesms) | ✅ 시작 화면 | ✅ | ❌ 공통 | 가입은 전화번호 필요 |
+| Element (im.vector.app, Matrix 메신저) | ✅ 시작 화면 | ✅ | ✅ | |
+| Thunderbird (net.thunderbird.android) | ✅ 시작 화면 | ✅ | ❌ 공통 | |
+| Organic Maps (app.organicmaps) | ✅ 위치 권한 창 ('Multi Apps' 이름으로) | ✅ | ❌ 공통 | |
+| VLC (org.videolan.vlc) | ✅ 환영 화면 | ✅ | ❌ 공통 | |
+| AntennaPod (de.danoeh.antennapod) | ✅ 홈 | ✅ | ❌ 공통 | |
+| Fossify Notes (org.fossify.notes) | ✅ | ✅ | ❌ 공통 | |
+| Wikipedia (org.wikipedia) | ✅ 시작 화면 | ✅ | ❌ 공통 | |
+| **Firefox** (org.mozilla.fennec_fdroid) | ❌ 열리자마자 꺼짐 | — | — | 아래 |
+
+### ❌ 공통: 강제 종료한 공간을 다시 열면 첫 번째는 안 열림 (엔진, 고칠 수 있음)
+- 11개 중 10개에서 같음 (데모 메모 앱도 같음). 공간 ⋯ → 강제 종료 → 바로 다시 열기 → 시작 화면이 잠깐 뜨고 **홈으로 돌아감**(또는 검은 화면). 한 번 더 열면 정상.
+- 시스템이 남아 있던 공간 화면(ProxyActivity$Pn)을 띄우려고 프록시 프로세스를 직접 시작(`Start proc … :p1 for next-top-activity`)하고, 그 프로세스가 엔진 초기화 직후 2번 연달아 죽음:
+  `NullPointerException: Attempt to read from field 'android.os.Bundle android.content.pm.PackageItemInfo.metaData' on a null object reference in method 'void android.app.ActivityThread.handleBindApplication(…)'` (ActivityThread.java:7857, 여러개 `YeoreogaeApp.attachBaseContext` → `BlackBoxCore.doAttachBaseContext` 뒤)
+- 짐작: 엔진이 띄운 게 아닌(시스템이 띄운) 프록시 프로세스에서, 엔진 후킹이 깔린 뒤 시스템 `handleBindApplication` 이 호스트 앱 정보를 다시 조회할 때 null 이 돌아옴(패키지 관리자 후킹이 공간 앱 설정 없는 프로세스에서 null). 강제 종료가 프로세스 기록은 지우지만 최근 앱의 공간 화면은 남겨, 다시 열 때 이 길로 들어감. 1.4.4 Play 판·실기기에서도 같은지 확인 필요
+- 최근 앱에서 그냥 다시 열기(②, 프로세스 살아 있음)는 모두 정상
+
+### ❌ Firefox (Gecko) — 엔진, 고칠 수 있음
+- `SecurityException: Package org.mozilla.fennec_fdroid does not belong to 10231` at `IRoleManager.isRoleHeldAsUser` ← `RoleManager.isRoleHeld` ← `Browsers.isDefaultBrowser` (시작 직후). RoleManager 호출의 패키지명을 안 바꿔서. 메인 스레드에서 `Unable to pause activity` 로 죽음
+- 같이 난 것: Firefox `:crashReportingProcess` 가 `ProxyService$P4` 시작 때 `ClassCastException: android.app.ContextImpl cannot be cast to android.app.Application` → `Unable to makeApplication - all fallback attempts failed`
+- **더 큰 문제**: 그 직후 **`ANR in kr.yeoreogae.app:black` — Reason: No response to onStartJob** (`yrg|30|org.mozilla.fennec_fdroid|androidx.work.systemjobscheduler`). ProxyJobForwarder 가 대상 프로세스를 못 찾고(`no target for job 1`) 늦게 답해 :black 이 ANR → 모든 공간이 멈출 수 있음. 대상이 없으면 바로 jobFinished(…, false) 로 답하게 고쳐야 함
+- 크롬(Chromium, 12-10)에 이어 Firefox 도 안 됨 → 공간 안 브라우저는 아직 없음. 앱 목록의 '안 열려요' 표시(`app/src/main/java/kr/yeoreogae/data/Compat.kt`)에 Firefox 추가 필요
