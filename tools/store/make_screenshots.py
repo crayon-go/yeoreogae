@@ -1,5 +1,6 @@
 """raw 화면 캡처를 Play 규격(1080x1920, 9:16) 홍보용 스크린샷으로 만든다.
-사용: python3 -I tools/store/make_screenshots.py <raw 폴더> <출력 폴더> [ko|en|<Play 언어 코드>]
+사용: python3 -I tools/store/make_screenshots.py <raw 폴더> <출력 폴더> [ko|en|<Play 언어 코드>] [tablet]
+tablet: 태블릿용 1440x2560(9:16, 7인치·10인치 칸 둘 다 맞음). raw 는 capture_raw.py --tablet 로 찍은 1600x2560
 ko·en 밖의 언어는 store/i18n/<코드>.json 의 shots 문구를 쓴다 (예: ja-JP, zh-TW, es-419, pt-BR, de-DE, fr-FR, it-IT, ru-RU, id, vi, th, tr-TR)
 raw 는 Play 판(광고 있는 판) 문구로 찍는다 — 환영 화면에 '광고 없음' 이 나오는 개인판 캡처는 쓰지 않는다."""
 import glob
@@ -10,8 +11,15 @@ from PIL import Image, ImageDraw, ImageFont, ImageFilter
 
 RAW, OUT = sys.argv[1], sys.argv[2]
 LANG = sys.argv[3] if len(sys.argv) > 3 else "ko"
+TABLET = len(sys.argv) > 4 and sys.argv[4] == "tablet"
 FONT = "/System/Library/Fonts/AppleSDGothicNeo.ttc"
-W, H = 1080, 1920
+# 태블릿은 휴대전화 판(1080x1920)을 그대로 4/3 배 (같은 9:16)
+S = 4 / 3 if TABLET else 1
+W, H = round(1080 * S), round(1920 * S)
+
+
+def k(v):
+    return round(v * S)
 SHOTS_KO = [
     ("home", "같은 앱을\n계정마다 따로", "업무용·개인용을 오갈 때 로그아웃하지 마세요", (0xF7, 0xF5, 0xFC), False),
     ("create", "앱을 고르고\n개수만 정하면 끝", "공간은 빈 상태로 시작해 처음부터 따로 로그인해요", (0xF7, 0xF5, 0xFC), False),
@@ -63,7 +71,7 @@ def fonts(size_title, size_sub):
     return t, u
 
 
-MAXW = W - 180
+MAXW = W - k(180)
 TOOLS = Path(__file__).resolve().parent
 CHECK = TOOLS.parents[0] / "screenshots" / "check"
 
@@ -84,29 +92,29 @@ for i, (name, title, sub, bg, dark) in enumerate(SHOTS, 1):
     ink = (0xF1, 0xEE, 0xF9) if dark else (0x1C, 0x18, 0x30)
     subc = (0xAA, 0xA4, 0xC0) if dark else (0x6F, 0x69, 0x87)
     if LANG.split("-")[0] == "th":
-        size = 86
+        size = k(86)
         while True:
             t_img = coretext(title, "SukhumvitSet-Bold", size, ink, 0)
-            if t_img.width <= MAXW or size <= 56:
+            if t_img.width <= MAXW or size <= k(56):
                 break
             size -= 4
-        c.paste(t_img, (90, 130), t_img)
-        title_h = 130 + t_img.height
-        ss = 38
+        c.paste(t_img, (k(90), k(130)), t_img)
+        title_h = k(130) + t_img.height
+        ss = k(38)
         while True:
             s_img = coretext(sub, "SukhumvitSet-Text", ss, subc, 0)
-            if s_img.width <= MAXW or ss <= 28:
+            if s_img.width <= MAXW or ss <= k(28):
                 break
             ss -= 2
-        c.paste(s_img, (92, max(340, title_h + 34)), s_img)
+        c.paste(s_img, (k(92), max(k(340), title_h + k(34))), s_img)
     else:
         # 제목이 넓으면 글자를 줄인다
-        size = 86
-        title_f, sub_f = fonts(size, 38)
-        while max(d.textlength(t, font=title_f) for t in title.split("\n")) > MAXW and size > 56:
+        size = k(86)
+        title_f, sub_f = fonts(size, k(38))
+        while max(d.textlength(t, font=title_f) for t in title.split("\n")) > MAXW and size > k(56):
             size -= 2
-            title_f, _ = fonts(size, 38)
-        d.multiline_text((90, 120), title, font=title_f, fill=ink, spacing=18)
+            title_f, _ = fonts(size, k(38))
+        d.multiline_text((k(90), k(120)), title, font=title_f, fill=ink, spacing=k(18))
         # 부제: 띄어쓰기가 있으면 단어 단위로 두 줄까지, 없으면(일본어·중국어·태국어) 글자를 줄인다
         if " " in sub.strip():
             lines, cur = [], ""
@@ -118,28 +126,30 @@ for i, (name, title, sub, bg, dark) in enumerate(SHOTS, 1):
                     cur = t
             lines.append(cur)
         else:
-            ss = 38
-            while d.textlength(sub, font=sub_f) > MAXW and ss > 28:
+            ss = k(38)
+            while d.textlength(sub, font=sub_f) > MAXW and ss > k(28):
                 ss -= 1
                 _, sub_f = fonts(size, ss)
             lines = [sub]
         if len(lines) > 2:
             raise SystemExit(f"{name}: subtitle too long ({len(lines)} lines): {sub}")
-        title_h = d.multiline_textbbox((90, 120), title, font=title_f, spacing=18)[3]
-        sy = max(360, title_h + 28) if len(lines) == 1 else title_h + 22
-        for k, ln in enumerate(lines):
-            d.text((92, sy + k * 50), ln, font=sub_f, fill=subc)
+        title_h = d.multiline_textbbox((k(90), k(120)), title, font=title_f, spacing=k(18))[3]
+        sy = max(k(360), title_h + k(28)) if len(lines) == 1 else title_h + k(22)
+        for j, ln in enumerate(lines):
+            d.text((k(92), sy + j * k(50)), ln, font=sub_f, fill=subc)
     shot = Image.open(f"{RAW}/{name}.png").convert("RGB")
-    sw = 760
+    # 태블릿 화면(10:16)은 휴대전화보다 넓어 조금 더 크게 두고, 아래가 덜 잘리게 한다
+    sw = k(840) if TABLET else 760
     sh = int(shot.height * sw / shot.width)
     shot = shot.resize((sw, sh), Image.LANCZOS)
-    x, y = (W - sw) // 2, 470
+    x, y = (W - sw) // 2, k(470)
+    r = k(40) if TABLET else 56
     # 그림자 + 둥근 모서리 화면
     shadow = Image.new("L", (W, H), 0)
-    ImageDraw.Draw(shadow).rounded_rectangle([x, y + 16, x + sw, y + sh + 16], 56, fill=110 if not dark else 60)
-    c.paste((0x6A, 0x4D, 0xF4) if not dark else (0, 0, 0), (0, 0), shadow.filter(ImageFilter.GaussianBlur(28)))
+    ImageDraw.Draw(shadow).rounded_rectangle([x, y + k(16), x + sw, y + sh + k(16)], r, fill=110 if not dark else 60)
+    c.paste((0x6A, 0x4D, 0xF4) if not dark else (0, 0, 0), (0, 0), shadow.filter(ImageFilter.GaussianBlur(k(28))))
     mask = Image.new("L", (sw, sh), 0)
-    ImageDraw.Draw(mask).rounded_rectangle([0, 0, sw, sh], 56, fill=255)
+    ImageDraw.Draw(mask).rounded_rectangle([0, 0, sw, sh], r, fill=255)
     c.paste(shot, (x, y), mask)   # 아래쪽은 캔버스 밖으로 잘림
     c.save(f"{OUT}/{i:02d}_{name}.png")
 print("ok")

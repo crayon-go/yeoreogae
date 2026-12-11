@@ -46,6 +46,7 @@ tools/compat/*.txt
 # Console 채우기 스크립트 결과물 (make_fill_scripts.py 로 다시 만듦, 절대 경로가 들어감)
 tools/store/console/fill_*.js
 tools/store/console/assets_*.js
+tools/store/console/tablet_*.js
 
 # 포그라운드 서비스 신고 동영상 (tools/store/record_fgs_video.py 로 다시 만듦)
 store/fgs_video/*.mp4

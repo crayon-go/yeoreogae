@@ -108,6 +108,11 @@ Play Console → 정책 → **앱 콘텐츠** 에서 아래처럼 답한다. 근
   - **2026-12-09 출시됨** (제출 활동에서 확인, 19:28 기준)
 - **2026-12-09 20:36 1.4.3 (17) Alpha 검토 전송 (제출 9, 사용자 '1.4.3 올리자')** — 푸시 넘겨 주기(PushRelayReceiver), getCallingUid 후킹 크래시 수정, Messenger 수정(CREDENTIAL_MANAGER_SET_ALLOWED_PROVIDERS, normal 권한이라 신고 없음). AAB `dist/yeoreogae-play-1.4.3-17.aab`, 출시 노트 17개 언어 `tools/store/console/release_notes_1.4.3.txt`. 기기 수 변화 없음(전화 8,390·태블릿 2,000). API 우회 SDK 경고는 '앱을 대대적으로 변경해야 함'으로 무시. 빠른 검사(최대 14분) 끝나면 자동 전송
   - **출시됨** (2026-12-10 오전 확인)
+- **2026-12-11 14:49 태블릿 스크린샷 검토 전송 (제출 11, 사용자 '4. 진행해줘')** — 변경 34개 = 17개 언어 × (7인치·10인치 태블릿 스크린샷 5장). 같은 1440x2560(9:16) 그림을 두 칸에 씀
+  - 만들기: `python3 -I tools/store/capture_raw.py --tablet emulator-5556 <코드>…` (1600x2560·320dpi 로 바꿔 찍고 되돌림, raw `store/screenshots/raw-tablet-<코드>/`) → `make_screenshots.py <raw> store/screenshots/tablet/<폴더> <언어> tablet` → `tools/store/console/make_tablet_scripts.py` → `tablet_<코드>.js` 를 browser_run_code 로
+  - 태블릿은 '새 공간' 화면의 앱 목록이 다 보여 에뮬레이터의 다른 회사 앱 이름·아이콘이 찍힘 → 검색칸에 `yeoreogae.demo` 를 넣어 시연 앱만 남김(입력기를 잠깐 꺼서 글자 그대로 입력, FGS 시험 앱은 잠깐 끔)
+  - 콘솔 팁: '태블릿 애셋' 은 접혀 있고 글자가 아니라 버튼을 눌러야 펼쳐짐. Google 설문 창(`#google-hats-survey`)이 저장 버튼을 가로막으면 지우고 누름
+  - 앱 화면 수정 없음(800dp 폭에서 그대로 괜찮음)
 - **2026-12-10 16:21 1.4.4 (18) Alpha + 등록정보 그래픽 교체 검토 전송 (제출 10, 사용자 '바로 올리자')** — 변경 52개 = 버전 1 + 17개 언어 × (앱 아이콘·그래픽 이미지·휴대전화 스크린샷)
   - 버전: AAB `dist/yeoreogae-play-1.4.4-18.aab`, 출시 노트 17개 언어 `tools/store/console/release_notes_1.4.4.txt`, 출시율 100%. 기기 수 전화 8,375·태블릿 1,999(변화 0). API 우회 SDK 경고는 '앱을 대대적으로 변경해야 함'으로 무시
   - 그래픽(E1·E2 새 아이콘·새 화면): `python3 -I tools/store/console/make_asset_scripts.py` → `assets_<코드>.js` 를 `browser_run_code` 로 실행. 올린 파일 이름은 `*_144.png`(`tools/screenshots/upload/`, 옛 파일과 구분). 아이콘 `store/app_icon_512.png` 은 모든 언어, 그래픽 이미지는 ko-KR 만 한국어판 나머지는 `_en`

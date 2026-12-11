@@ -2,6 +2,8 @@
 
 사용: python3 -I tools/store/capture_raw.py <serial> <Play 언어 코드> [<Play 언어 코드> ...]
 예)   python3 -I tools/store/capture_raw.py emulator-5556 ja-JP zh-TW es-419
+태블릿: 맨 앞에 --tablet → 화면을 10인치 태블릿(1600x2560, 320dpi)으로 바꿔 찍고 끝나면 되돌린다.
+      결과는 store/screenshots/raw-tablet-<코드>/ (make_screenshots.py ... tablet 로 1440x2560 을 만든다)
 
 준비 (한 번):
 - 개인판 debug(kr.yeoreogae.app)에 데모 공간 5개: 오늘 할 일 1개(이름 없음), 모아 채팅·모아 메모 각각 '업무'·'개인' 이름 2개,
@@ -138,6 +140,29 @@ def rename_spaces(serial, work, personal, q=None):
                    input=data.encode("utf-8"), check=True)
 
 
+IMES = ["com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME",
+        "com.google.android.tts/com.google.android.apps.speech.tts.googletts.settings.asr.voiceime.VoiceInputMethodService"]
+
+
+def type_raw(serial, text):
+    """글자를 그대로 넣는다. Gboard 는 앱 언어에 맞춰 자판을 바꿔(한국어 자모·일본어 가나로 변환) 쓸 수 없으므로
+    잠깐 입력기를 모두 끄고 넣은 뒤 되돌린다 (입력기가 없으니 키보드도 안 뜬다)"""
+    sh(serial, "shell", "ime", "set", IMES[1])
+    for ime in IMES:
+        sh(serial, "shell", "ime", "disable", ime)
+    try:
+        sh(serial, "shell", "input", "text", text)
+        time.sleep(1)
+    finally:
+        restore_ime(serial)
+
+
+def restore_ime(serial):
+    for ime in IMES:
+        sh(serial, "shell", "ime", "enable", ime)
+    sh(serial, "shell", "ime", "set", IMES[0])
+
+
 def launch(serial, pkg, locale, night=False):
     sh(serial, "shell", "am", "force-stop", pkg)
     sh(serial, "shell", "cmd", "locale", "set-app-locales", pkg, "--locales", locale)
@@ -146,10 +171,10 @@ def launch(serial, pkg, locale, night=False):
     sh(serial, "shell", "am", "start", "-n", f"{pkg}/{MAIN}")
 
 
-def capture(serial, play_lang):
+def capture(serial, play_lang, tablet=False):
     locale, q = LOCALES[play_lang]
     s = strings(q)
-    out = ROOT / "store/screenshots" / f"raw-{play_lang}"
+    out = ROOT / "store/screenshots" / (f"raw-tablet-{play_lang}" if tablet else f"raw-{play_lang}")
     print(play_lang, locale)
     work, personal = s["add_preset_work"], s["add_preset_personal"]
     sh(serial, "shell", "am", "force-stop", PERSONAL)
@@ -170,6 +195,19 @@ def capture(serial, play_lang):
 
     # 3) 새 공간 → 모아 채팅 시트
     tap(serial, s["home_new_space"], wait=3)
+    if tablet:
+        # 태블릿은 시트 뒤 앱 목록이 다 보여 에뮬레이터에 깔린 다른 회사 앱 이름·아이콘이 찍힌다 →
+        # 패키지 이름으로 걸러 시연 앱만 남긴다 (FGS 시험 앱은 main() 에서 잠깐 꺼 둠)
+        sh(serial, "shell", "uiautomator", "dump", "/sdcard/ui.xml")
+        m = re.search(r'class="android.widget.EditText"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"',
+                      sh(serial, "shell", "cat", "/sdcard/ui.xml").stdout)
+        if not m:
+            raise SystemExit("search field not found")
+        x1, y1, x2, y2 = map(int, m.groups())
+        sh(serial, "shell", "input", "tap", str((x1 + x2) // 2), str((y1 + y2) // 2))
+        time.sleep(1)
+        type_raw(serial, "yeoreogae.demo")
+        time.sleep(1.5)
     tap(serial, demo_label("chat", q), wait=2.5)
     shot(serial, out / "create.png")
 
@@ -197,15 +235,28 @@ def capture(serial, play_lang):
 
 
 def main():
-    serial, langs = sys.argv[1], sys.argv[2:]
+    args = sys.argv[1:]
+    tablet = "--tablet" in args
+    args = [a for a in args if a != "--tablet"]
+    serial, langs = args[0], args[1:]
     if not langs:
         print(__doc__)
         sys.exit(2)
+    if tablet:
+        sh(serial, "shell", "pm", "disable-user", "--user", "0", "kr.yeoreogae.demo.fgs")
+        sh(serial, "shell", "wm", "size", "1600x2560")
+        sh(serial, "shell", "wm", "density", "320")
+        time.sleep(2)
     demo_bar(serial)
     try:
         for lang in langs:
-            capture(serial, lang)
+            capture(serial, lang, tablet)
     finally:
+        if tablet:
+            restore_ime(serial)
+            sh(serial, "shell", "pm", "enable", "kr.yeoreogae.demo.fgs")
+            sh(serial, "shell", "wm", "size", "reset")
+            sh(serial, "shell", "wm", "density", "reset")
         # 원래대로: 영어 이름·영어
         en = strings(None)
         sh(serial, "shell", "am", "force-stop", PERSONAL)
