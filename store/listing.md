@@ -2,7 +2,7 @@
 
 - 패키지: `com.mintchoco.yeoreogae`
 - 업로드 파일: `app/build/outputs/bundle/playRelease/yeoreogae-play-release.aab` (`./gradlew :app:bundlePlayRelease`)
-- 버전: 1.4.3 (17) — Alpha 출시됨 (2026-12-10). 1.4.4 (18) + 새 아이콘·그래픽·스크린샷 Alpha 게시됨 (2026-12-10, 제출 10)
+- 버전: 1.4.4 (18) + 새 아이콘·그래픽·스크린샷 Alpha 게시됨 (2026-12-10, 제출 10). **1.4.5 (19) + 자세한 설명 17개 언어(광고 없는 기간 12시간) 검토 전송 (2026-12-11, 제출 12)**
 - 이미지: `store/app_icon_512.png`, `store/feature_graphic_1024x500.png`(ko) / `store/feature_graphic_1024x500_en.png`(en), `store/screenshots/01~05_*.png`(ko) / `store/screenshots/en/`(en) (1080x1920). 만들기: `tools/store/make_graphics.py store`, `tools/store/make_screenshots.py`
 - 개인정보처리방침 URL: (GitHub Pages 에 올린 뒤 채우기) `https://crayon-go.github.io/yeoreogae-docs/privacy.html`
 
