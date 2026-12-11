@@ -186,6 +186,11 @@ public class HookManager {
                 addInjector(new ISensitiveContentProtectionManagerProxy());
             }
 
+            // [여러개 추가] Android 10+ RoleManager: 공간 앱의 '기본 앱인가' 질문 (Firefox 시작 때 SecurityException)
+            if (android.os.Build.VERSION.SDK_INT >= 29) {
+                addInjector(new top.niunaijun.blackbox.fake.service.IRoleManagerProxy());
+            }
+
             // [여러개 추가] Android 13+ 앱별 언어 API 가상화
             if (android.os.Build.VERSION.SDK_INT >= 33) {
                 addInjector(new top.niunaijun.blackbox.fake.service.ILocaleManagerProxy());

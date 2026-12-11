@@ -16,6 +16,11 @@ import android.os.RemoteException;
 
 import java.util.HashMap;
 import java.util.Map;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.Future;
+import java.util.concurrent.TimeUnit;
+import java.util.concurrent.TimeoutException;
 
 import top.niunaijun.blackbox.core.system.BProcessManagerService;
 import top.niunaijun.blackbox.core.system.ProcessRecord;
@@ -52,6 +57,18 @@ public class ProxyJobForwarder extends Service {
     }
 
     private static final Map<String, Target> sTargets = new HashMap<>();
+    /**
+     * [여러개 수정] 넘길 곳 찾기(공간 프로세스 띄우기 포함)에 쓰는 시간 한도. 시스템은 onStartJob 답을 8초 안에 받지
+     * 못하면 이 서비스가 있는 :black 을 ANR 로 본다(모든 공간이 멈춤). 시작하자마자 죽는 앱(Firefox)은 프로세스
+     * 띄우기가 오래 걸려 그렇게 됐다. 한도를 넘으면 이번 작업은 '진행 안 함'으로 답하고, 띄우기는 뒤에서 계속한다
+     * (다 뜨면 sTargets 에 남아 다음 작업부터 바로 넘긴다).
+     */
+    private static final long ROUTE_TIMEOUT_MS = 5000;
+    private static final ExecutorService sRouter = Executors.newCachedThreadPool(r -> {
+        Thread t = new Thread(r, "JobRouter");
+        t.setDaemon(true);
+        return t;
+    });
     /** 작업이 도는 동안 공간 프로세스를 붙잡아 두는 연결 (bpid → 연결). 캐시된 프로세스는 얼려져 호출이 실패한다 */
     private final Map<Integer, ServiceConnection> mKeepAlive = new HashMap<>();
 
@@ -156,7 +173,7 @@ public class ProxyJobForwarder extends Service {
                 data.enforceInterface(DESCRIPTOR);
                 params = data.readInt() != 0 ? JobParameters.CREATOR.createFromParcel(data) : null;
                 int rest = data.dataPosition();
-                IBinder target = params == null ? null : route(params, code == TX_START_JOB);
+                IBinder target = params == null ? null : routeWithTimeout(params, code == TX_START_JOB);
                 if (target != null) {
                     Parcel p = Parcel.obtain();
                     try {
@@ -174,6 +191,16 @@ public class ProxyJobForwarder extends Service {
             }
             if (params != null) giveUp(code, params);
             return true;
+        }
+    }
+
+    private IBinder routeWithTimeout(JobParameters params, boolean start) throws Exception {
+        Future<IBinder> f = sRouter.submit(() -> route(params, start));
+        try {
+            return f.get(ROUTE_TIMEOUT_MS, TimeUnit.MILLISECONDS);
+        } catch (TimeoutException e) {
+            Slog.w(TAG, "route timeout for job " + params.getJobId() + " in " + params.getJobNamespace());
+            return null;
         }
     }
 

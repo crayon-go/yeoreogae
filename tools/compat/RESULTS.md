@@ -175,3 +175,8 @@
 - 같이 난 것: Firefox `:crashReportingProcess` 가 `ProxyService$P4` 시작 때 `ClassCastException: android.app.ContextImpl cannot be cast to android.app.Application` → `Unable to makeApplication - all fallback attempts failed`
 - **더 큰 문제**: 그 직후 **`ANR in kr.yeoreogae.app:black` — Reason: No response to onStartJob** (`yrg|30|org.mozilla.fennec_fdroid|androidx.work.systemjobscheduler`). ProxyJobForwarder 가 대상 프로세스를 못 찾고(`no target for job 1`) 늦게 답해 :black 이 ANR → 모든 공간이 멈출 수 있음. 대상이 없으면 바로 jobFinished(…, false) 로 답하게 고쳐야 함
 - 크롬(Chromium, 12-10)에 이어 Firefox 도 안 됨 → 공간 안 브라우저는 아직 없음. 앱 목록의 '안 열려요' 표시(`app/src/main/java/kr/yeoreogae/data/Compat.kt`)에 Firefox 추가 필요
+
+### 고침 (2026-12-11, 같은 날)
+- **강제 종료 뒤 첫 열기 실패 → 고침** (`BPackageManagerService.getApplicationInfo/getPackageInfo`): 프록시 프로세스가 아직 공간에 안 붙은 상태(사용자 0)에서 여러개 자신의 정보를 물으면 사용자 확인에 걸려 null. 시스템 `handleBindApplication` 의 글꼴 미리 읽기(`getApplicationInfo(GET_META_DATA).metaData`, framework.jar 를 dexdump 해 7857행 확인)가 NPE. 호스트 패키지는 사용자 확인보다 먼저 답하게 함. 다시 시험: 데모 메모·VLC·Signal·Wikipedia·카카오톡·Firefox 모두 ③ 첫 번째에 열림
+- **:black ANR (onStartJob 무응답) → 고침** (`ProxyJobForwarder`): 넘길 곳 찾기(공간 프로세스 띄우기)를 5초 한도로. 넘으면 이번 작업은 '진행 안 함'으로 답하고 띄우기는 뒤에서 계속. Firefox 다시 시험 때 `route timeout` 1번 → ANR 없음
+- **Firefox → ✅ 첫 화면 (Welcome to Fennec)** (`IRoleManagerProxy` 새로 추가): 공간 앱의 `isRoleHeldAsUser(역할, 자기 패키지)` 는 '아니요'로 답함 (공간 앱은 기본 브라우저 등 시스템 역할을 가질 수 없음). 그래서 '안 열려요' 목록에 넣지 않음. 페이지 열기는 아직 안 해 봄(Gecko 하위 프로세스 `:crashReportingProcess` ClassCastException 은 남아 있을 수 있음)
