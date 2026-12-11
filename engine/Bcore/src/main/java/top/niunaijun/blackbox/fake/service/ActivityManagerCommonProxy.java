@@ -69,6 +69,12 @@ public class ActivityManagerCommonProxy {
                 intent.setData(FileProviderHandler.convertFileUri(BActivityThread.getApplication(), intent.getData()));
                 return method.invoke(who, args);
             }
+            // [여러개 수정] 공간 앱이 Play 스토어 앱 페이지(market://details?id=X, play.google.com/store/apps/details?id=X)를
+            // 열 때 X 가 같은 공간에 있으면 Play 를 거치지 않고 공간의 X 를 연다 (Play 의 '열기'와 같음).
+            // 초대 링크처럼 웹 → Play → 앱 으로 가는 흐름이 공간 밖 원본 앱이나 Play 에서 멈추지 않게.
+            if (openInstalledFromStoreLink(intent)) {
+                Slog.d(TAG, "store link -> app in space: " + intent.getComponent());
+            }
             String dataString = intent.getDataString();
             if (dataString != null && dataString.equals("package:" + BActivityThread.getAppPackageName())) {
                 intent.setData(Uri.parse("package:" + BlackBoxCore.getHostPkg()));
@@ -111,6 +117,38 @@ public class ActivityManagerCommonProxy {
                     StartActivityCompat.getFlags(args),
                     StartActivityCompat.getOptions(args));
             return 0;
+        }
+
+        /** Play 스토어 앱 페이지 링크이고 그 앱이 이 공간에 있으면 intent 를 그 앱의 첫 화면으로 바꾼다 */
+        private static boolean openInstalledFromStoreLink(Intent intent) {
+            try {
+                if (!Intent.ACTION_VIEW.equals(intent.getAction()) || intent.getData() == null) return false;
+                String pkg = intent.getPackage();
+                if (pkg != null && !"com.android.vending".equals(pkg)) return false;
+                Uri u = intent.getData();
+                String scheme = u.getScheme(), host = u.getHost(), path = u.getPath();
+                boolean store = ("market".equals(scheme) && "details".equals(host))
+                        || (("https".equals(scheme) || "http".equals(scheme))
+                            && "play.google.com".equals(host) && path != null && path.startsWith("/store/apps/details"));
+                if (!store) return false;
+                String id = u.getQueryParameter("id");
+                if (id == null || id.isEmpty()) return false;
+                int userId = BActivityThread.getUserId();
+                if (BlackBoxCore.getBPackageManager().getPackageInfo(id, 0, userId) == null) return false;
+                Intent launch = BlackBoxCore.getBPackageManager().getLaunchIntentForPackage(id, userId);
+                if (launch == null || launch.getComponent() == null) return false;
+                intent.setAction(Intent.ACTION_MAIN);
+                intent.setData(null);
+                intent.setPackage(null);
+                intent.removeCategory(Intent.CATEGORY_BROWSABLE);
+                intent.addCategory(Intent.CATEGORY_LAUNCHER);
+                intent.setComponent(launch.getComponent());
+                intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                return true;
+            } catch (Throwable t) {
+                Slog.w(TAG, "store link check failed: " + t);
+                return false;
+            }
         }
 
         private Intent getIntent(Object[] args) {

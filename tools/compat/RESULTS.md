@@ -236,3 +236,11 @@
 - 고침: 스텁 서비스로 옮길 때 bindServiceInstance 의 instanceName 을 null 로 (`IActivityManagerProxy.BindServiceCommon`).
 - 확인 emulator-5556 (Android 17, Play 스토어에서 삼성 인터넷 설치): 공간에서 첫 화면 → 시작 안내 → 홈 → en.m.wikipedia.org 페이지 정상 표시, 렌더러 프로세스 2개가 각각 따로 뜸, 'instance name' 오류 0건. 시험 뒤 공간·원본 앱 지움
 - Chrome(com.android.chrome) 은 이것과 별개: 렌더러를 띄우기 전, 시작 2초 만에 네이티브 SIGTRAP(TrichromeLibrary). 계속 '안 열려요'
+
+## 2026-12-11 초대 링크가 Play 스토어를 거쳐 공간 앱으로 안 감 (사용자 실기기: 삼성 인터넷 → 피클 초대 코드)
+- 원인: 공간 앱이 Play 스토어 앱 페이지(market://details?id=X, https://play.google.com/store/apps/details?id=X)를 열면 엔진이 공간 밖 진짜 Play 로 보냈다.
+  Play 에서 '열기'를 눌러도 공간 밖 원본 앱이 열리고, 실기기에서는 Play 가 제대로 안 열려 거기서 멈춤.
+- 고침: 그 앱 X 가 같은 공간에 있으면 Play 를 거치지 않고 공간의 X 첫 화면을 연다 (`ActivityManagerCommonProxy.openInstalledFromStoreLink`, Play '열기'와 같은 동작). 공간에 없으면 예전처럼 Play.
+- 시험 `tools/compat/linktest/` (index.html 을 `python3 -m http.server 8765` + `adb reverse tcp:8765 tcp:8765` 로 띄우고 공간 브라우저에서 http://localhost:8765/, `tap.sh <y> <이름>`)
+  emulator-5556, 공간에 삼성 인터넷 + 피클(com.pickle.client): 1 market:// → 공간 피클 ✅, 2 play.google.com → 공간 피클 ✅, 3 intent://(scheme+package) → 공간 피클 ✅ (고치기 전에도 됨). 고치기 전 1 은 공간 밖 Play 의 피클 페이지('열기')로 갔음
+- 초대 코드가 앱에 전달되는지는 피클의 방식(서버 매칭·클립보드 등)에 달림 → 실기기 확인 필요
