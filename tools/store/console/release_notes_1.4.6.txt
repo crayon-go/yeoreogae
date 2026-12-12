@@ -1,0 +1,119 @@
+<en-US>
+• Fixed a blank screen when opening some browsers in a space.
+• Store links (such as invite links) now open the app directly if it is in the same space.
+• Fixed a space sometimes closing right away when opened from a home screen shortcut.
+• Fixed one space not opening when you have several spaces of the same app.
+• Watching an ad to the end now gives 30 minutes of ad-free opening each time.
+</en-US>
+<ko-KR>
+• 일부 브라우저를 공간에서 열면 화면이 비어 있던 문제를 고쳤어요.
+• 초대 링크 같은 스토어 링크를 열면, 같은 공간에 그 앱이 있을 때 바로 그 앱이 열려요.
+• 홈 화면 바로가기로 공간을 열 때 가끔 바로 꺼지던 문제를 고쳤어요.
+• 같은 앱의 공간이 여러 개일 때 하나가 열리지 않던 문제를 고쳤어요.
+• 광고를 끝까지 보면 볼 때마다 30분 동안 광고 없이 열 수 있어요.
+</ko-KR>
+<ja-JP>
+• 一部のブラウザをスペースで開くと画面が真っ白になる問題を修正しました。
+• 招待リンクなどのストアリンクを開くと、同じスペースにそのアプリがあればすぐにそのアプリが開きます。
+• ホーム画面のショートカットからスペースを開くと、すぐに閉じてしまうことがある問題を修正しました。
+• 同じアプリのスペースが複数あるとき、1つが開かない問題を修正しました。
+• 広告を最後まで見ると、毎回30分間広告なしで開けます。
+</ja-JP>
+<zh-TW>
+• 修正在空間中開啟部分瀏覽器時畫面空白的問題。
+• 開啟邀請連結等商店連結時，如果同一個空間中有該應用程式，會直接開啟該應用程式。
+• 修正從主畫面捷徑開啟空間時，有時會立即關閉的問題。
+• 修正同一個應用程式有多個空間時，其中一個無法開啟的問題。
+• 每次看完一則廣告，都能免廣告開啟 30 分鐘。
+</zh-TW>
+<zh-HK>
+• 修正在空間中開啟部分瀏覽器時畫面空白的問題。
+• 開啟邀請連結等商店連結時，如果同一個空間中有該應用程式，會直接開啟該應用程式。
+• 修正從主畫面捷徑開啟空間時，有時會立即關閉的問題。
+• 修正同一個應用程式有多個空間時，其中一個無法開啟的問題。
+• 每次看完一則廣告，都能免廣告開啟 30 分鐘。
+</zh-HK>
+<es-419>
+• Se corrigió la pantalla en blanco al abrir algunos navegadores en un espacio.
+• Los enlaces de la tienda (como los de invitación) ahora abren la app directamente si está en el mismo espacio.
+• Se corrigió que un espacio a veces se cerrara enseguida al abrirlo desde un acceso directo.
+• Se corrigió que un espacio no se abriera cuando tienes varios espacios de la misma app.
+• Ahora, cada anuncio que veas hasta el final te da 30 minutos sin anuncios.
+</es-419>
+<es-ES>
+• Se corrigió la pantalla en blanco al abrir algunos navegadores en un espacio.
+• Los enlaces de la tienda (como los de invitación) ahora abren la app directamente si está en el mismo espacio.
+• Se corrigió que un espacio a veces se cerrara enseguida al abrirlo desde un acceso directo.
+• Se corrigió que un espacio no se abriera cuando tienes varios espacios de la misma app.
+• Ahora, cada anuncio que veas hasta el final te da 30 minutos sin anuncios.
+</es-ES>
+<es-US>
+• Se corrigió la pantalla en blanco al abrir algunos navegadores en un espacio.
+• Los enlaces de la tienda (como los de invitación) ahora abren la app directamente si está en el mismo espacio.
+• Se corrigió que un espacio a veces se cerrara enseguida al abrirlo desde un acceso directo.
+• Se corrigió que un espacio no se abriera cuando tienes varios espacios de la misma app.
+• Ahora, cada anuncio que veas hasta el final te da 30 minutos sin anuncios.
+</es-US>
+<pt-BR>
+• Corrigimos a tela em branco ao abrir alguns navegadores em um espaço.
+• Links da loja (como links de convite) agora abrem o app direto se ele estiver no mesmo espaço.
+• Corrigimos um espaço que às vezes fechava logo ao ser aberto por um atalho da tela inicial.
+• Corrigimos um espaço que não abria quando você tem vários espaços do mesmo app.
+• Agora, cada anúncio assistido até o fim dá 30 minutos sem anúncios.
+</pt-BR>
+<de-DE>
+• Leerer Bildschirm beim Öffnen mancher Browser in einem Bereich behoben.
+• Store-Links (z. B. Einladungslinks) öffnen die App jetzt direkt, wenn sie im selben Bereich ist.
+• Behoben, dass sich ein Bereich beim Öffnen über eine Verknüpfung manchmal sofort schloss.
+• Behoben, dass sich ein Bereich nicht öffnete, wenn du mehrere Bereiche derselben App hast.
+• Jede bis zum Ende angesehene Werbung bringt jetzt 30 Minuten ohne Werbung.
+</de-DE>
+<fr-FR>
+• Correction de l'écran vide à l'ouverture de certains navigateurs dans un espace.
+• Les liens de la boutique (comme les liens d'invitation) ouvrent désormais l'application directement si elle est dans le même espace.
+• Correction d'un espace qui se fermait parfois aussitôt à l'ouverture depuis un raccourci.
+• Correction d'un espace qui ne s'ouvrait pas quand vous avez plusieurs espaces de la même application.
+• Chaque publicité regardée jusqu'au bout donne désormais 30 minutes sans publicité.
+</fr-FR>
+<it-IT>
+• Corretta la schermata vuota all'apertura di alcuni browser in uno spazio.
+• I link dello store (come i link di invito) ora aprono subito l'app se è nello stesso spazio.
+• Corretto uno spazio che a volte si chiudeva subito se aperto da una scorciatoia.
+• Corretto uno spazio che non si apriva quando hai più spazi della stessa app.
+• Ogni annuncio guardato fino alla fine ora dà 30 minuti senza annunci.
+</it-IT>
+<ru-RU>
+• Исправлен пустой экран при открытии некоторых браузеров в пространстве.
+• Ссылки на магазин (например, приглашения) теперь сразу открывают приложение, если оно есть в том же пространстве.
+• Исправлено: пространство иногда сразу закрывалось при открытии с ярлыка.
+• Исправлено: одно пространство не открывалось, если у вас несколько пространств одного приложения.
+• Каждая досмотренная до конца реклама теперь даёт 30 минут без рекламы.
+</ru-RU>
+<id>
+• Memperbaiki layar kosong saat membuka beberapa browser di ruang.
+• Link toko (seperti link undangan) kini langsung membuka aplikasi jika ada di ruang yang sama.
+• Memperbaiki ruang yang kadang langsung tertutup saat dibuka dari pintasan layar utama.
+• Memperbaiki satu ruang yang tidak terbuka saat Anda punya beberapa ruang dari aplikasi yang sama.
+• Setiap iklan yang ditonton sampai selesai kini memberi 30 menit tanpa iklan.
+</id>
+<vi>
+• Sửa lỗi màn hình trống khi mở một số trình duyệt trong không gian.
+• Đường liên kết cửa hàng (như đường liên kết mời) giờ mở thẳng ứng dụng nếu ứng dụng có trong cùng không gian.
+• Sửa lỗi không gian đôi khi đóng ngay khi mở từ lối tắt trên màn hình chính.
+• Sửa lỗi một không gian không mở được khi bạn có nhiều không gian của cùng một ứng dụng.
+• Mỗi quảng cáo xem đến hết giờ cho 30 phút không quảng cáo.
+</vi>
+<th>
+• แก้ปัญหาหน้าจอว่างเมื่อเปิดเบราว์เซอร์บางตัวในพื้นที่
+• ลิงก์สโตร์ (เช่น ลิงก์เชิญ) จะเปิดแอปทันทีหากแอปอยู่ในพื้นที่เดียวกัน
+• แก้ปัญหาพื้นที่ปิดทันทีในบางครั้งเมื่อเปิดจากทางลัดบนหน้าจอหลัก
+• แก้ปัญหาพื้นที่หนึ่งเปิดไม่ได้เมื่อมีหลายพื้นที่ของแอปเดียวกัน
+• ดูโฆษณาจนจบแต่ละครั้งจะได้ 30 นาทีโดยไม่มีโฆษณา
+</th>
+<tr-TR>
+• Bir alanda bazı tarayıcılar açılınca ekranın boş kalması düzeltildi.
+• Mağaza bağlantıları (davet bağlantıları gibi) artık uygulama aynı alandaysa onu doğrudan açıyor.
+• Ana ekran kısayolundan açılan bir alanın bazen hemen kapanması düzeltildi.
+• Aynı uygulamanın birden fazla alanı varken birinin açılmaması düzeltildi.
+• Sonuna kadar izlenen her reklam artık 30 dakika reklamsız kullanım sağlıyor.
+</tr-TR>

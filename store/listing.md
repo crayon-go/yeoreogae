@@ -2,7 +2,7 @@
 
 - 패키지: `com.mintchoco.yeoreogae`
 - 업로드 파일: `app/build/outputs/bundle/playRelease/yeoreogae-play-release.aab` (`./gradlew :app:bundlePlayRelease`)
-- 버전: 1.4.4 (18) + 새 아이콘·그래픽·스크린샷 Alpha 게시됨 (2026-12-10, 제출 10). **1.4.5 (19) + 자세한 설명 17개 언어(광고 없는 기간 12시간) 검토 전송 (2026-12-11, 제출 12)**
+- 버전: 1.4.5 (19) 검토 전송 (2026-12-11, 제출 12). **1.4.6 (20) + 자세한 설명 17개 언어(보상형 광고 30분) 검토 전송 (2026-12-12, 제출 13)**
 - 이미지: `store/app_icon_512.png`, `store/feature_graphic_1024x500.png`(ko) / `store/feature_graphic_1024x500_en.png`(en), `store/screenshots/01~05_*.png`(ko) / `store/screenshots/en/`(en) (1080x1920). 만들기: `tools/store/make_graphics.py store`, `tools/store/make_screenshots.py`
 - 개인정보처리방침 URL: (GitHub Pages 에 올린 뒤 채우기) `https://crayon-go.github.io/yeoreogae-docs/privacy.html`
 
@@ -95,6 +95,16 @@
 | 앱 활동 › 앱 상호작용(광고 상호작용) | 예 | 예(Google AdMob) | 광고, 분석, 사기 방지 | 필수 |
 | 앱 정보 및 성능 › 진단 | 예 | 예(Google AdMob) | 광고, 분석, 사기 방지 | 필수 |
 | 기기 또는 기타 ID(광고 ID) | 예 | 예(Google AdMob) | 광고, 분석, 사기 방지 | 필수 |
+
+## 출시 노트 1.4.6 (20)
+
+```text
+• 일부 브라우저를 공간에서 열면 화면이 비어 있던 문제를 고쳤어요.
+• 초대 링크 같은 스토어 링크를 열면, 같은 공간에 그 앱이 있을 때 바로 그 앱이 열려요.
+• 홈 화면 바로가기로 공간을 열 때 가끔 바로 꺼지던 문제를 고쳤어요.
+• 같은 앱의 공간이 여러 개일 때 하나가 열리지 않던 문제를 고쳤어요.
+• 광고를 끝까지 보면 볼 때마다 30분 동안 광고 없이 열 수 있어요.
+```
 
 ## 출시 노트 1.4.5 (19) (다른 언어는 Console 붙여 넣기용 `tools/store/console/release_notes_1.4.5.txt`)
 
@@ -207,6 +217,16 @@ Multi Apps runs apps installed on your phone separately in "spaces". Each space 
 · Some apps may not work perfectly in a space. Some features, such as sign-in through another app and file sharing, may be limited.
 · Apps that require a secure environment (banking and authentication apps, etc.) cannot be opened in a space.
 · The terms of service of each app you use in a space still apply, and Multi Apps is not affiliated with the operators of those apps.
+```
+
+### Release notes 1.4.6 (20)
+
+```text
+• Fixed a blank screen when opening some browsers in a space.
+• Store links (such as invite links) now open the app directly if it is in the same space.
+• Fixed a space sometimes closing right away when opened from a home screen shortcut.
+• Fixed one space not opening when you have several spaces of the same app.
+• Watching an ad to the end now gives 30 minutes of ad-free opening each time.
 ```
 
 ### Release notes 1.4.5 (19)
