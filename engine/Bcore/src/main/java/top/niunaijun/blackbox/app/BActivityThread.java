@@ -200,6 +200,33 @@ public class BActivityThread extends IBActivityThread.Stub {
                 e.printStackTrace();
             }
         }
+        watchServerDeath();
+    }
+
+    private static volatile boolean sWatchingServer;
+
+    /**
+     * [여러개 수정] 엔진 서버(:black)가 죽었다 다시 뜨면 새 서버는 이 프로세스를 모른다. 그대로 두면 같은 공간을 다시 열 때
+     * 프로세스가 하나 더 생겨 같은 데이터 폴더를 둘이 쓰고(WebView 'more than one process … same data directory' 로 꺼짐),
+     * 강제 종료로도 안 꺼지는 고아가 된다. 서버가 죽으면 이 공간 앱 프로세스도 끝낸다 → 다음 실행은 새 서버가 새로 띄움.
+     */
+    private static void watchServerDeath() {
+        if (sWatchingServer || !BlackBoxCore.get().isBlackProcess()) return;
+        sWatchingServer = true;
+        new Thread(() -> {
+            try {
+                IBinder server = BlackBoxCore.get().getService(top.niunaijun.blackbox.core.system.ServiceManager.ACTIVITY_MANAGER);
+                if (server == null) { sWatchingServer = false; return; }
+                server.linkToDeath(() -> {
+                    Slog.w(TAG, "engine server died, ending this space process: " + android.os.Process.myPid());
+                    android.os.Process.killProcess(android.os.Process.myPid());
+                    System.exit(0);
+                }, 0);
+            } catch (Throwable t) {
+                sWatchingServer = false;
+                Slog.w(TAG, "watchServerDeath failed: " + t);
+            }
+        }, "ServerWatch").start();
     }
 
     public boolean isInit() {
