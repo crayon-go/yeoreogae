@@ -201,6 +201,25 @@ public class LauncherActivity extends Activity {
         }, "AppLaunchThread").start();
     }
 
+    // [여러개 수정] 예전에는 공간 앱을 띄운 뒤에도 이 화면이 자기 태스크에 남아 있었다. 다음 실행(바로가기·위젯 등)은
+    // 그 남은 태스크로 '맨 위에 전달'(START_DELIVERED_TO_TOP)되어 onResume 에서 바로 finish → 0.1초 깜빡이고 꺼짐,
+    // 그다음 실행은 태스크가 없어 정상 → 번갈아 실패했다. 공간 앱에 가려지면(onStop) 끝내고, 새 요청이 오면 다시 띄운다.
+    @Override
+    protected void onNewIntent(Intent intent) {
+        super.onNewIntent(intent);
+        setIntent(intent);
+        Intent launchIntent = intent.getParcelableExtra(KEY_INTENT);
+        if (launchIntent == null) return;
+        isRunning = false;
+        launchAppAsync(launchIntent, intent.getIntExtra(KEY_USER_ID, 0));
+    }
+
+    @Override
+    protected void onStop() {
+        super.onStop();
+        if (isRunning && !isChangingConfigurations()) finish();
+    }
+
     @Override
     protected void onPause() {
         super.onPause();

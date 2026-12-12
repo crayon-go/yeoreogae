@@ -244,3 +244,11 @@
 - 시험 `tools/compat/linktest/` (index.html 을 `python3 -m http.server 8765` + `adb reverse tcp:8765 tcp:8765` 로 띄우고 공간 브라우저에서 http://localhost:8765/, `tap.sh <y> <이름>`)
   emulator-5556, 공간에 삼성 인터넷 + 피클(com.pickle.client): 1 market:// → 공간 피클 ✅, 2 play.google.com → 공간 피클 ✅, 3 intent://(scheme+package) → 공간 피클 ✅ (고치기 전에도 됨). 고치기 전 1 은 공간 밖 Play 의 피클 페이지('열기')로 갔음
 - 초대 코드가 앱에 전달되는지는 피클의 방식(서버 매칭·클립보드 등)에 달림 → 실기기 확인 필요
+
+## 2026-12-12 바로가기로 다시 열면 0.1초 켜졌다 꺼지고, 한 번 더 눌러야 열림 (사용자 실기기, 피클 공간 2개, 1.4.5 개인용)
+- 원인: 공간 앱을 띄우는 시작 화면(LauncherActivity, 앱 아이콘·이름)이 공간 앱을 띄운 뒤에도 끝나지 않고 자기 태스크(여러개 affinity)에 남았다.
+  다음 실행은 그 태스크로 '맨 위에 전달'(START result code=3)되어 남은 화면이 onResume 에서 바로 finish → 깜빡이고 꺼짐.
+  그다음 실행은 태스크가 없어 정상 → **실패·성공이 번갈아** 나옴. 바로가기·위젯·앱 안 '열기' 모두 같은 길이라 공통 문제
+- 고침: 공간 앱에 가려지면(onStop) 시작 화면을 끝내고, 남아 있을 때 새 요청이 오면(onNewIntent) 그 요청으로 다시 띄운다
+- 확인 emulator-5556: 고치기 전 실행 → 홈 → 실행 6번 중 2·4·6번째가 홈 화면에 머묾(로그 result code=3). 고친 뒤 8번 모두 공간 앱이 맨 위
+  (같은 공간 4번 + 두 공간 번갈아 4번), 'result code=3' 0건
