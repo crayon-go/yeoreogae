@@ -261,3 +261,11 @@
 - 재현 emulator-5556: 피클 공간 2개 실행 → `run-as kr.yeoreogae.app kill <:black pid>` → 다시 열기 반복하니 피클 프로세스가 5개까지 쌓임
 - 고침: 공간 앱 프로세스가 서버 바인더 죽음을 감시하다가 서버가 죽으면 스스로 끝낸다 (`BActivityThread.watchServerDeath`)
 - 확인: 같은 순서로 서버를 죽이면 두 피클 프로세스가 바로 끝나고('engine server died' 로그), 다시 열면 공간마다 프로세스 1개, 화면 정상
+
+## 2026-12-13 초대 링크로 피클을 열면 피클이 바로 꺼지고 브라우저로 돌아감 (사용자 실기기 1.4.6-1, 다시 하면 됨)
+- 로그: 피클 공간 프로세스가 열린 지 3초 만에 `SecurityException: Binding only allowed within app` (FirebaseMessaging 의 within-app 서비스 바인더, `Binder.getCallingUid() != Process.myUid()` 이면 던짐)
+- 원인: 공간 프로세스를 띄울 때 엔진이 `callingBUid` 에 **그 프로세스를 띄운 다른 공간 앱**(여기선 공간의 삼성 인터넷)의 appId 를 넣었다.
+  getCallingUid 후킹은 이 값을 돌려주므로 피클의 getCallingUid=10005(브라우저), myUid=10006(피클) → Firebase 가 앱을 죽임.
+  Firebase 가 자기 서비스에 붙는 때(토큰 갱신 등)에만 일어나 '가끔' 꺼지고 다시 하면 됨. 홈 화면·바로가기로 열 때는 띄운 쪽이 공간 밖이라 자기 appId 라 문제없었음. PendingIntent 만든 앱도 브라우저로 기록되고 있었음
+- 고침: `BProcessManagerService.startProcessLocked` 에서 callingBUid 를 항상 자기 appId 로 (안 쓰게 된 getBUidByPidOrPackageName 삭제)
+- 확인 emulator-5556 (`tools/compat/linktest/uid_test.sh 1`, 공간 user 1 에 삼성 인터넷 + 피클, 링크 1 market://): 고치기 전 mapping 10054 ≠ PlayCore UID 10055 (실기기와 같은 어긋남) → 고친 뒤 10055 = 10055, 30초 동안 꺼지지 않음. 홈에서 여는 보통 실행도 10055 = 10055. 시험 뒤 공간·원본 앱 지움

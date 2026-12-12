@@ -78,7 +78,11 @@ public class BProcessManagerService implements ISystemService {
             app.uid = Process.myUid();
             app.bpid = bpid;
             app.buid = BPackageManagerService.get().getAppId(packageName);
-            app.callingBUid = getBUidByPidOrPackageName(callingPid, packageName);
+            // [여러개 수정] 예전엔 이 프로세스를 띄운 '다른 공간 앱'의 appId 를 넣었다. 그러면 공간 브라우저의 스토어 링크로
+            // 피클을 열 때 피클의 Binder.getCallingUid() 가 브라우저 번호(10005)가 되어 Process.myUid()(10006)와 달라지고,
+            // FirebaseMessaging 의 '같은 앱인지' 검사가 SecurityException("Binding only allowed within app")으로 앱을 죽였다.
+            // PendingIntent 만든 앱도 브라우저로 기록됐다. 홈 화면에서 열 때처럼 항상 자기 appId 를 쓴다.
+            app.callingBUid = BPackageManagerService.get().getAppId(packageName);
             app.userId = userId;
 
             bProcess.put(processName, app);
@@ -288,14 +292,6 @@ public class BProcessManagerService implements ISystemService {
                 return new ArrayList<>();
             return new ArrayList<>(process.values());
         }
-    }
-
-    public int getBUidByPidOrPackageName(int pid, String packageName) {
-        ProcessRecord callingProcess = findProcessByPid(pid);
-        if (callingProcess == null) {
-            return BPackageManagerService.get().getAppId(packageName);
-        }
-        return BUserHandle.getAppId(callingProcess.buid);
     }
 
     public int getUserIdByCallingPid(int callingPid) {
