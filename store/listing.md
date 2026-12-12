@@ -43,7 +43,7 @@
 · 공간은 개수 제한 없이 무료로 만들 수 있어요.
 · 공간을 열 때 가끔 광고가 나오고, 닫으면 바로 열려요. 처음 12시간과 새 알림이 온 공간, 방금 연 공간은 광고 없이 열려요.
 · 몇몇 화면 아래에는 작은 배너 광고가 있어요.
-· 광고를 한 번 끝까지 보면 1시간, 그날 두 번째부터는 밤 12시까지 광고 없이 열 수 있어요.
+· 광고를 한 번 끝까지 보면 30분 동안 광고 없이 열 수 있어요.
 
 ■ 개인정보와 데이터
 · 회원가입과 이용 통계 기능이 없고, 운영자는 개인정보를 수집하지 않아요. 광고는 Google AdMob 이 보여 주며 광고 ID 등을 수집해요(개인정보처리방침 참고).
@@ -70,7 +70,7 @@
   - 전면 `…/9669615531`: 앱 안에서 공간을 열 때(홈, ⋯ 메뉴, 링크 열기)
   - 앱 오프닝 `…/2118428578`: 홈 화면 바로가기로 공간을 열 때(앱을 켜는 순간이라 전면 광고 금지 → 앱 오프닝)
   - 배너 `…/1345557905` 홈 하단, `…/8181274041` 설정 하단, `…/6746717539` 새 공간 하단, `…/8045542671` 도움말·문서(가이드, 약관 등) 하단. 화면 아래 고정, 홈에서 여러 개 고르는 중에는 숨김
-  - 보상형 `…/4893920673` (AdMob 리워드 설정 값은 코드에서 안 씀): 홈 공간 목록 아래(공간 2개 이상)·설정 '광고'. 끝까지 보면 1시간, 그날 두 번째부터 자정까지 공간 열기 광고(전면·앱 오프닝) 쉼(최대 24시간), 배너는 그대로 (`AdFree.kt`)
+  - 보상형 `…/4893920673` (AdMob 리워드 설정 값은 코드에서 안 씀): 홈 공간 목록 아래(공간 2개 이상)·설정 '광고'. 끝까지 보면 볼 때마다 30분 공간 열기 광고(전면·앱 오프닝) 쉼(2026-12-12, 전에는 처음 1시간·두 번째부터 자정까지), 쉬는 중에 또 보면 그때부터 30분, 배너는 그대로 (`AdFree.kt`)
 - 간격 (2026-12-10, `ads/AdPacing.kt`): 설치 후 12시간(2026-12-11, 전에는 24시간) 또는 처음 5번 열기는 광고 없음 · 새 알림이 있는 공간 없음 · 같은 공간 5분 안 재열기 없음 · 전면·앱 오프닝 공통 3분 간격 · 하루 15번. 잠근 공간은 본인 확인 뒤 광고. 광고가 3초 안에 준비되지 않으면 광고 없이 연다.
 - 관리자·심사용 코드(설정 맨 아래 버전 줄을 7번 누르면 나오는 '코드 입력', 원문 `.secrets/review_code.txt`)를 넣은 기기는 광고 없음. 개인용 빌드는 광고 없음.
 - 내 기기에서 실제 광고를 보거나 누르지 않는다(무효 트래픽). 시험은 debug 빌드(테스트 ID).
@@ -195,7 +195,7 @@ Multi Apps runs apps installed on your phone separately in "spaces". Each space 
 · Create as many spaces as you like, for free.
 · An ad sometimes appears when you open a space; close it and the space opens right away. No ads in your first 12 hours, for spaces with new notifications, or for a space you just opened.
 · Some screens have a small banner ad at the bottom.
-· Watch one ad to the end to go ad-free for 1 hour, or until midnight from your second one that day.
+· Watch an ad to the end to go ad-free for 30 minutes.
 
 ■ Privacy and data
 · There is no sign-up or usage statistics feature, and the operator does not collect personal information. Ads are shown by Google AdMob, which collects the advertising ID and other data (see the Privacy Policy).

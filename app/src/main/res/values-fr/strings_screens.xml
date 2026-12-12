@@ -57,7 +57,7 @@
     <string name="settings_faq_q12">Quand les publicités s\'affichent-elles ?</string>
     <string name="settings_faq_a12">Une publicité plein écran s\'affiche parfois à l\'ouverture d\'un espace, qui s\'ouvre quand vous la fermez. Aucune publicité pendant vos 12 premières heures (ou vos 5 premières ouvertures), quand l\'espace a de nouvelles notifications ou quand vous rouvrez le même espace dans les 5 minutes. Les publicités sont espacées d\'au moins 3 minutes, 15 par jour au maximum. Certains écrans ont une petite bannière en bas.</string>
     <string name="settings_faq_q13">Puis-je l\'utiliser sans publicité ?</string>
-    <string name="settings_faq_a13">Regardez une publicité jusqu\'au bout et aucune publicité ne s\'affiche à l\'ouverture des espaces pendant 1 heure. Regardez-en une deuxième le même jour et vous êtes tranquille jusqu\'à minuit. L\'option se trouve sous vos espaces sur la page d\'accueil (à partir de 2 espaces) et dans les paramètres. Les bannières en bas de l\'écran restent affichées.</string>
+    <string name="settings_faq_a13">Regardez une publicité jusqu\'au bout et aucune publicité ne s\'affiche à l\'ouverture des espaces pendant 30 minutes. L\'option se trouve sous vos espaces sur la page d\'accueil (à partir de 2 espaces) et dans les paramètres. Les bannières en bas de l\'écran restent affichées.</string>
     <string name="settings_faq_q14">Où mes données sont-elles stockées ?</string>
     <string name="settings_faq_a14">Tout est conservé dans le stockage protégé de %1$s sur cet appareil. Les données sont supprimées lorsque vous supprimez un espace ou désinstallez %1$s, et elles ne sont pas sauvegardées.</string>
     <string name="settings_faq_q15">Les espaces sont-ils totalement séparés ?</string>

@@ -71,9 +71,6 @@ object Ads {
     private var rewardedFails = 0
     private var rewardedWaiter: (() -> Unit)? = null
     private const val REWARDED_WAIT_MS = 8_000L
-    /** 방금 받은 보상이 '자정까지'였는지 (안내 문구용) */
-    var lastRewardMidnight = false
-        private set
 
     private var showing = false
     /** 광고를 기다리는 중 (이때 또 누르면 무시) */
@@ -303,7 +300,7 @@ object Ads {
                     }
                 }
                 showing = true
-                ad.show(activity) { earned = true; lastRewardMidnight = AdFree.grantOpenAdPause() }
+                ad.show(activity) { earned = true; AdFree.grantOpenAdPause() }
             }
         }
         if (freshRewarded() != null) { present(); return }

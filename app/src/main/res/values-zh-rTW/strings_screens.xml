@@ -57,7 +57,7 @@
     <string name="settings_faq_q12">什麼時候會出現廣告？</string>
     <string name="settings_faq_a12">開啟空間時偶爾會出現全螢幕廣告，關閉廣告後空間就會開啟。使用的前 12 小時 (或前 5 次)、開啟有新通知的空間，或 5 分鐘內再次開啟同一個空間時，都不會出現廣告。廣告之間至少間隔 3 分鐘，每天最多 15 次。部分畫面底部有小型橫幅廣告。</string>
     <string name="settings_faq_q13">可以免廣告使用嗎？</string>
-    <string name="settings_faq_a13">看完一則廣告後，1 小時內開啟空間都不會出現廣告。當天看第二次，就能免廣告到午夜 12 點。空間有 2 個以上時可在主畫面下方找到，設定中也有。畫面底部的橫幅廣告仍會顯示。</string>
+    <string name="settings_faq_a13">看完一則廣告後，30 分鐘內開啟空間都不會出現廣告。空間有 2 個以上時可在主畫面下方找到，設定中也有。畫面底部的橫幅廣告仍會顯示。</string>
     <string name="settings_faq_q14">我的資料儲存在哪裡？</string>
     <string name="settings_faq_a14">所有資料都存放在這部裝置上 %1$s 專屬的受保護儲存空間。刪除空間或解除安裝 %1$s 時，資料就會一併刪除，且不會備份。</string>
     <string name="settings_faq_q15">空間之間是完全分開的嗎？</string>

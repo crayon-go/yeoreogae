@@ -57,7 +57,7 @@
     <string name="settings_faq_q12">Wann wird Werbung angezeigt?</string>
     <string name="settings_faq_a12">Beim Öffnen eines Bereichs erscheint manchmal eine Vollbildwerbung. Schließt du sie, öffnet sich der Bereich. Keine Werbung gibt es in den ersten 12 Stunden (oder bei den ersten 5 Öffnungen), wenn der Bereich neue Benachrichtigungen hat oder wenn du denselben Bereich innerhalb von 5 Minuten wieder öffnest. Zwischen zwei Werbungen liegen mindestens 3 Minuten, höchstens 15 pro Tag. Manche Bildschirme haben unten ein kleines Werbebanner.</string>
     <string name="settings_faq_q13">Kann ich die App ohne Werbung nutzen?</string>
-    <string name="settings_faq_a13">Sieh dir eine Werbung bis zum Ende an, dann erscheint 1 Stunde lang keine Werbung beim Öffnen von Bereichen. Siehst du am selben Tag eine zweite, bist du bis Mitternacht werbefrei. Du findest das unter deinen Bereichen auf der Startseite (ab 2 Bereichen) und in den Einstellungen. Werbebanner unten auf dem Bildschirm erscheinen weiterhin.</string>
+    <string name="settings_faq_a13">Sieh dir eine Werbung bis zum Ende an, dann erscheint 30 Minuten lang keine Werbung beim Öffnen von Bereichen. Du findest das unter deinen Bereichen auf der Startseite (ab 2 Bereichen) und in den Einstellungen. Werbebanner unten auf dem Bildschirm erscheinen weiterhin.</string>
     <string name="settings_faq_q14">Wo werden meine Daten gespeichert?</string>
     <string name="settings_faq_a14">Alles liegt im geschützten Speicher von %1$s auf diesem Gerät. Die Daten werden gelöscht, wenn du einen Bereich löschst oder %1$s deinstallierst, und sie werden nicht gesichert.</string>
     <string name="settings_faq_q15">Sind Bereiche vollständig getrennt?</string>

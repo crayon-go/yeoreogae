@@ -57,7 +57,7 @@
     <string name="settings_faq_q12">Quando os anúncios aparecem?</string>
     <string name="settings_faq_a12">Às vezes aparece um anúncio em tela cheia quando você abre um espaço, e o espaço abre quando você fecha o anúncio. Não aparecem anúncios nas suas primeiras 12 horas (ou nas 5 primeiras aberturas), quando o espaço tem notificações novas ou quando você reabre o mesmo espaço em até 5 minutos. Os anúncios têm pelo menos 3 minutos de intervalo e aparecem no máximo 15 vezes por dia. Algumas telas têm um pequeno banner na parte de baixo.</string>
     <string name="settings_faq_q13">Posso usar sem anúncios?</string>
-    <string name="settings_faq_a13">Assista a um anúncio até o fim e nenhum anúncio aparece ao abrir espaços por 1 hora. Assista a um segundo no mesmo dia e fique sem anúncios até a meia-noite. A opção fica abaixo dos seus espaços na tela principal (com 2 ou mais espaços) e em Configurações. Os banners na parte de baixo da tela continuam aparecendo.</string>
+    <string name="settings_faq_a13">Assista a um anúncio até o fim e nenhum anúncio aparece ao abrir espaços por 30 minutos. A opção fica abaixo dos seus espaços na tela principal (com 2 ou mais espaços) e em Configurações. Os banners na parte de baixo da tela continuam aparecendo.</string>
     <string name="settings_faq_q14">Onde meus dados ficam armazenados?</string>
     <string name="settings_faq_a14">Tudo fica no armazenamento protegido do %1$s neste dispositivo. Os dados são apagados quando você exclui um espaço ou desinstala o %1$s, e não entram em backup.</string>
     <string name="settings_faq_q15">Os espaços são totalmente separados?</string>

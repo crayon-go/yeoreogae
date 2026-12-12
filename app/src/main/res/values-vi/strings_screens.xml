@@ -57,7 +57,7 @@
     <string name="settings_faq_q12">Khi nào quảng cáo xuất hiện?</string>
     <string name="settings_faq_a12">Thỉnh thoảng sẽ có quảng cáo toàn màn hình khi bạn mở không gian, và không gian sẽ mở khi bạn đóng quảng cáo. Không có quảng cáo trong 12 giờ đầu tiên (hoặc 5 lần mở đầu tiên), khi không gian có thông báo mới, hoặc khi bạn mở lại cùng không gian trong vòng 5 phút. Các quảng cáo cách nhau ít nhất 3 phút, tối đa 15 lần mỗi ngày. Một số màn hình có quảng cáo biểu ngữ nhỏ ở cuối.</string>
     <string name="settings_faq_q13">Tôi có thể dùng mà không có quảng cáo không?</string>
-    <string name="settings_faq_a13">Xem hết một quảng cáo và trong 1 giờ sẽ không có quảng cáo khi bạn mở không gian. Xem thêm lần thứ hai trong ngày để không có quảng cáo đến nửa đêm. Bạn sẽ thấy mục này bên dưới danh sách không gian ở trang chủ (khi có từ 2 không gian) và trong cài đặt. Quảng cáo biểu ngữ ở cuối màn hình vẫn xuất hiện.</string>
+    <string name="settings_faq_a13">Xem hết một quảng cáo và trong 30 phút sẽ không có quảng cáo khi bạn mở không gian. Bạn sẽ thấy mục này bên dưới danh sách không gian ở trang chủ (khi có từ 2 không gian) và trong cài đặt. Quảng cáo biểu ngữ ở cuối màn hình vẫn xuất hiện.</string>
     <string name="settings_faq_q14">Dữ liệu của tôi được lưu ở đâu?</string>
     <string name="settings_faq_a14">Mọi thứ được lưu trong bộ nhớ được bảo vệ của %1$s trên thiết bị này. Dữ liệu sẽ bị xóa khi bạn xóa không gian hoặc gỡ %1$s, và không được sao lưu.</string>
     <string name="settings_faq_q15">Các không gian có tách biệt hoàn toàn không?</string>

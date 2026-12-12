@@ -53,8 +53,6 @@
     <string name="ad_reward_desc">In dieser Zeit keine Werbung beim Öffnen von Bereichen</string>
     <string name="ad_watch">Ansehen</string>
     <string name="ad_reward_granted">Du kannst Bereiche jetzt %1$d Min. ohne Werbung öffnen</string>
-    <string name="ad_reward_title_midnight">Werbung ansehen, bis Mitternacht werbefrei</string>
-    <string name="ad_reward_granted_midnight">Bis Mitternacht öffnest du Bereiche ohne Werbung</string>
     <string name="ad_free_hours_left">Noch %1$d Std. %2$d Min.</string>
     <string name="ad_reward_failed">Die Werbung wurde nicht bis zum Ende angesehen oder konnte nicht geladen werden. Bitte versuche es gleich noch einmal.</string>
 

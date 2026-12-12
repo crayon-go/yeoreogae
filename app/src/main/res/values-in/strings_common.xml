@@ -50,8 +50,6 @@
     <string name="ad_reward_desc">Tidak ada iklan saat Anda membuka ruang selama waktu itu</string>
     <string name="ad_watch">Tonton</string>
     <string name="ad_reward_granted">Anda dapat membuka ruang tanpa iklan selama %1$d menit</string>
-    <string name="ad_reward_title_midnight">Tonton iklan, bebas iklan sampai tengah malam</string>
-    <string name="ad_reward_granted_midnight">Kamu bisa membuka ruang tanpa iklan sampai tengah malam</string>
     <string name="ad_free_hours_left">Sisa %1$d jam %2$d menit</string>
     <string name="ad_reward_failed">Iklan tidak ditonton sampai selesai atau gagal dimuat. Coba lagi sebentar lagi.</string>
 

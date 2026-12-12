@@ -59,8 +59,6 @@
     <string name="ad_reward_desc">В это время пространства открываются без рекламы</string>
     <string name="ad_watch">Смотреть</string>
     <string name="ad_reward_granted">Пространства открываются без рекламы ещё %1$d мин</string>
-    <string name="ad_reward_title_midnight">Посмотрите рекламу — без рекламы до полуночи</string>
-    <string name="ad_reward_granted_midnight">До полуночи пространства открываются без рекламы</string>
     <string name="ad_free_hours_left">Осталось %1$d ч %2$d мин</string>
     <string name="ad_reward_failed">Реклама не была досмотрена до конца или не загрузилась. Повторите попытку чуть позже.</string>
 

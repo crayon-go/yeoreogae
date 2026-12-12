@@ -24,7 +24,7 @@ import kr.yeoreogae.ui.common.Section
 import kr.yeoreogae.ui.common.SectionItem
 
 /**
- * "광고 한 번 보고 10분 동안 공간을 광고 없이 열기" (보상형 광고). 쉬는 중이면 남은 시간을 보여 준다.
+ * "광고 한 번 보고 30분 동안 공간을 광고 없이 열기" (보상형 광고, [AdFree.REWARD_MINUTES]). 쉬는 중이면 남은 시간을 보여 준다.
  * 광고를 띄울 수 없는 빌드·기기(개인용, 코드 입력, 동의 전)에서는 보이지 않는다.
  */
 @Composable
@@ -42,7 +42,6 @@ fun RewardOffer(title: String? = null, modifier: Modifier = Modifier) {
     var loading by remember { mutableStateOf(false) }
     val left = AdFree.pausedMinutesLeft(now)
     val minutes = AdFree.REWARD_MINUTES
-    val midnight = remember(now, until) { AdFree.nextRewardIsMidnight(now) }
 
     Section(title, modifier) {
         if (left > 0) {
@@ -57,8 +56,7 @@ fun RewardOffer(title: String? = null, modifier: Modifier = Modifier) {
             )
         } else {
             SectionItem(
-                if (midnight) stringResource(R.string.ad_reward_title_midnight)
-                else stringResource(R.string.ad_reward_title, minutes),
+                stringResource(R.string.ad_reward_title, minutes),
                 stringResource(R.string.ad_reward_desc),
                 icon = Icons.Outlined.PlayCircle,
                 trailing = if (loading) stringResource(R.string.common_loading) else stringResource(R.string.ad_watch),
@@ -72,7 +70,6 @@ fun RewardOffer(title: String? = null, modifier: Modifier = Modifier) {
                             now = System.currentTimeMillis()
                             val msg = when {
                                 !granted -> ctx.getString(R.string.ad_reward_failed)
-                                Ads.lastRewardMidnight -> ctx.getString(R.string.ad_reward_granted_midnight)
                                 else -> ctx.getString(R.string.ad_reward_granted, minutes)
                             }
                             Toast.makeText(ctx, msg, Toast.LENGTH_SHORT).show()

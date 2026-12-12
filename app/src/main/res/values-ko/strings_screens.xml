@@ -56,7 +56,7 @@
     <string name="settings_faq_q12">광고는 언제 나와요?</string>
     <string name="settings_faq_a12">공간을 열 때 가끔 전면 광고가 나오고, 광고를 닫으면 공간이 열려요. 처음 쓰는 12시간(또는 처음 5번), 새 알림이 온 공간을 열 때, 같은 공간을 5분 안에 다시 열 때는 광고가 나오지 않아요. 광고 사이는 3분 넘게 띄우고 하루 15번까지만 보여요. 몇몇 화면 아래에는 작은 배너 광고가 있어요.</string>
     <string name="settings_faq_q13">광고 없이 쓸 수는 없어요?</string>
-    <string name="settings_faq_a13">광고를 한 번 끝까지 보면 1시간 동안 공간을 열 때 광고가 나오지 않아요. 그날 두 번째로 보면 밤 12시까지 광고 없이 쓸 수 있어요. 공간이 2개 이상이면 홈 아래에, 설정에도 있어요. 화면 아래 배너는 그대로 보여요.</string>
+    <string name="settings_faq_a13">광고를 한 번 끝까지 보면 30분 동안 공간을 열 때 광고가 나오지 않아요. 공간이 2개 이상이면 홈 아래에, 설정에도 있어요. 화면 아래 배너는 그대로 보여요.</string>
     <string name="settings_faq_q14">데이터는 어디에 저장돼요?</string>
     <string name="settings_faq_a14">모두 이 기기의 \'%1$s\' 전용 보호 저장소에 있어요. 공간을 삭제하거나 %1$s를 지우면 함께 지워지고, 백업되지 않아요.</string>
     <string name="settings_faq_q15">공간끼리 완전히 분리돼요?</string>

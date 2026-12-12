@@ -57,7 +57,7 @@
     <string name="settings_faq_q12">When do ads appear?</string>
     <string name="settings_faq_a12">A full-screen ad sometimes appears when you open a space, and the space opens when you close it. No ad appears during your first 12 hours (or first 5 opens), when the space has new notifications, or when you reopen the same space within 5 minutes. Ads are at least 3 minutes apart and shown at most 15 times a day. Some screens have a small banner ad at the bottom.</string>
     <string name="settings_faq_q13">Can I use it without ads?</string>
-    <string name="settings_faq_a13">Watch an ad to the end and no ads appear when you open spaces for 1 hour. Watch a second one that day and you\'re ad-free until midnight. You\'ll find it below your spaces on the home screen (with 2 or more spaces) and in settings. Banner ads at the bottom of the screen still appear.</string>
+    <string name="settings_faq_a13">Watch an ad to the end and no ads appear when you open spaces for 30 minutes. You\'ll find it below your spaces on the home screen (with 2 or more spaces) and in settings. Banner ads at the bottom of the screen still appear.</string>
     <string name="settings_faq_q14">Where is my data stored?</string>
     <string name="settings_faq_a14">Everything is kept in %1$s\'s protected storage on this device. It\'s deleted when you delete a space or uninstall %1$s, and it isn\'t backed up.</string>
     <string name="settings_faq_q15">Are spaces completely separate?</string>

@@ -56,8 +56,6 @@
     <string name="ad_reward_desc">Aucune publicité à l\'ouverture des espaces pendant ce temps</string>
     <string name="ad_watch">Regarder</string>
     <string name="ad_reward_granted">Vous pouvez ouvrir vos espaces sans publicité pendant %1$d min</string>
-    <string name="ad_reward_title_midnight">Une pub, puis sans pub jusqu\'à minuit</string>
-    <string name="ad_reward_granted_midnight">Vous pouvez ouvrir les espaces sans pub jusqu\'à minuit</string>
     <string name="ad_free_hours_left">Encore %1$d h %2$d min</string>
     <string name="ad_reward_failed">La publicité n\'a pas été regardée jusqu\'au bout ou n\'a pas pu se charger. Veuillez réessayer dans un instant.</string>
 

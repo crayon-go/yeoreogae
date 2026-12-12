@@ -56,8 +56,6 @@
     <string name="ad_reward_desc">Sin anuncios al abrir espacios durante ese tiempo</string>
     <string name="ad_watch">Ver</string>
     <string name="ad_reward_granted">Puedes abrir espacios sin anuncios durante %1$d min</string>
-    <string name="ad_reward_title_midnight">Mira un anuncio: sin anuncios hasta medianoche</string>
-    <string name="ad_reward_granted_midnight">Puedes abrir espacios sin anuncios hasta medianoche</string>
     <string name="ad_free_hours_left">Quedan %1$d h %2$d min</string>
     <string name="ad_reward_failed">El anuncio no se vio hasta el final o no se pudo cargar. Vuelve a intentarlo en un momento.</string>
 
