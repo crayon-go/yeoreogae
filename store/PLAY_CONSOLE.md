@@ -112,6 +112,11 @@ Play Console → 정책 → **앱 콘텐츠** 에서 아래처럼 답한다. 근
   - 버전: 엔진 수정(크래시 보고·호스트 패키지 NPE·JobScheduler ANR·RoleManager), 광고 없는 기간 24시간 → 12시간. AAB `dist/yeoreogae-play-1.4.5-19.aab`, 출시 노트 `tools/store/console/release_notes_1.4.5.txt`, 출시율 100%. API 우회 SDK 경고는 '앱을 대대적으로 변경해야 함'으로 무시
   - 설명: 게시 중이던 설명이 옛 광고 규칙('10분에 한 번' 등)이었음 → 저장소 최신 문구로. `python3 -I tools/store/console/make_desc_scripts.py` → `desc_all.js` 를 등록정보 편집 화면에서 `browser_run_code` 로 (17개 모두 ok). 그 뒤 '다음' → '애셋 라벨 지정 안함' → '저장'
   - 빠른 검사(최대 14분) 끝나면 자동 전송
+  - **출시됨** (Alpha 19 (1.4.5) 게시일 2026-12-11 15:38, 12-12 확인)
+- **2026-12-12 1.4.6 (20) Alpha + 자세한 설명 17개 언어 검토 전송 (제출 13, 사용자 '기다릴 이유가있나? 그냥 바로바로 올려.')**
+  - 버전: 엔진 수정(삼성 인터넷 빈 화면, 스토어 링크 → 같은 공간 앱, 바로가기 깜빡임, 서버 재시작 뒤 고아 공간 프로세스), 보상형 광고 볼 때마다 30분. AAB `dist/yeoreogae-play-1.4.6-20.aab`, 출시 노트 `tools/store/console/release_notes_1.4.6.txt`, 출시율 100%, 기기 수 변화 없음(전화 8,376·태블릿 2,005)
+  - 설명: '무료로 써요' 마지막 줄을 30분 문구로 (`tools/i18n/reward_30m.py` → `make_desc_scripts.py` → `desc_all.js`, 17개 모두 ok)
+  - 18:45 전송 — 변경 18개 = 버전 1 + 17개 언어 '전체 설명 변경'. API 우회 SDK 경고는 '앱을 대대적으로 변경해야 함'으로 무시. 빠른 검사(최대 14분) 끝나면 자동 전송
 - **2026-12-11 14:49 태블릿 스크린샷 검토 전송 (제출 11, 사용자 '4. 진행해줘')** — 변경 34개 = 17개 언어 × (7인치·10인치 태블릿 스크린샷 5장). 같은 1440x2560(9:16) 그림을 두 칸에 씀
   - 만들기: `python3 -I tools/store/capture_raw.py --tablet emulator-5556 <코드>…` (1600x2560·320dpi 로 바꿔 찍고 되돌림, raw `store/screenshots/raw-tablet-<코드>/`) → `make_screenshots.py <raw> store/screenshots/tablet/<폴더> <언어> tablet` → `tools/store/console/make_tablet_scripts.py` → `tablet_<코드>.js` 를 browser_run_code 로
   - 태블릿은 '새 공간' 화면의 앱 목록이 다 보여 에뮬레이터의 다른 회사 앱 이름·아이콘이 찍힘 → 검색칸에 `yeoreogae.demo` 를 넣어 시연 앱만 남김(입력기를 잠깐 꺼서 글자 그대로 입력, FGS 시험 앱은 잠깐 끔)
