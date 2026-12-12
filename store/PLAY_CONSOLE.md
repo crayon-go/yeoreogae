@@ -117,6 +117,9 @@ Play Console → 정책 → **앱 콘텐츠** 에서 아래처럼 답한다. 근
   - 버전: 엔진 수정(삼성 인터넷 빈 화면, 스토어 링크 → 같은 공간 앱, 바로가기 깜빡임, 서버 재시작 뒤 고아 공간 프로세스), 보상형 광고 볼 때마다 30분. AAB `dist/yeoreogae-play-1.4.6-20.aab`, 출시 노트 `tools/store/console/release_notes_1.4.6.txt`, 출시율 100%, 기기 수 변화 없음(전화 8,376·태블릿 2,005)
   - 설명: '무료로 써요' 마지막 줄을 30분 문구로 (`tools/i18n/reward_30m.py` → `make_desc_scripts.py` → `desc_all.js`, 17개 모두 ok)
   - 18:45 전송 — 변경 18개 = 버전 1 + 17개 언어 '전체 설명 변경'. API 우회 SDK 경고는 '앱을 대대적으로 변경해야 함'으로 무시. 빠른 검사(최대 14분) 끝나면 자동 전송
+  - **출시됨** (게시 개요 '최근 게시일 2026-12-12', 12-13 확인)
+- **2026-12-13 05:55 1.4.7 (21) Alpha 검토 전송 (제출 14, 사용자: 폰 시험판 1.4.6-2 확인 후 '응')** — 변경 1개 = 버전
+  - 엔진: 다른 공간 앱(공간 브라우저 등)이 띄운 공간 프로세스도 자기 uid 를 씀 → 초대 링크로 연 피클이 Firebase 검사("Binding only allowed within app")에 걸려 꺼지던 문제. AAB `dist/yeoreogae-play-1.4.7-21.aab`, 출시 노트 `tools/store/console/release_notes_1.4.7.txt`(1.4.6 내용 + 2번째 줄에 이번 수정, 최대 496자), 출시율 100%, 기기 수 변화 없음(전화 8,385·태블릿 2,007). API 우회 SDK 경고는 '앱을 대대적으로 변경해야 함'으로 무시. 빠른 검사(최대 14분) 끝나면 자동 전송
 - **2026-12-11 14:49 태블릿 스크린샷 검토 전송 (제출 11, 사용자 '4. 진행해줘')** — 변경 34개 = 17개 언어 × (7인치·10인치 태블릿 스크린샷 5장). 같은 1440x2560(9:16) 그림을 두 칸에 씀
   - 만들기: `python3 -I tools/store/capture_raw.py --tablet emulator-5556 <코드>…` (1600x2560·320dpi 로 바꿔 찍고 되돌림, raw `store/screenshots/raw-tablet-<코드>/`) → `make_screenshots.py <raw> store/screenshots/tablet/<폴더> <언어> tablet` → `tools/store/console/make_tablet_scripts.py` → `tablet_<코드>.js` 를 browser_run_code 로
   - 태블릿은 '새 공간' 화면의 앱 목록이 다 보여 에뮬레이터의 다른 회사 앱 이름·아이콘이 찍힘 → 검색칸에 `yeoreogae.demo` 를 넣어 시연 앱만 남김(입력기를 잠깐 꺼서 글자 그대로 입력, FGS 시험 앱은 잠깐 끔)
