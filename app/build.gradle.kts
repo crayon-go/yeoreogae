@@ -50,6 +50,9 @@ android {
             dimension = "dist"
             applicationId = "kr.yeoreogae.app"
             buildConfigField("boolean", "PERSONAL_BUILD", "true")
+            // 폰 시험판 번호: tools/phone/personal_apk.sh 가 -PtestBuild=N 으로 넘긴다 → 버전 '1.4.5-N'
+            // (설정의 버전 줄·오류 기록 첫 줄에 보임. 번호 ↔ 커밋은 tools/phone/TEST_BUILDS.md)
+            (project.findProperty("testBuild") as String?)?.let { versionNameSuffix = "-$it" }
         }
         create("play") {
             dimension = "dist"
