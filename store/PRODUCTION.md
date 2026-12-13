@@ -8,9 +8,9 @@
 
 | 요건 | 상태 |
 |---|---|
-| 비공개 테스트 버전 게시 | ✅ 1.3.3 (2026-12-06) ~ 1.4.4 (2026-12-10) |
+| 비공개 테스트 버전 게시 | ✅ 1.3.3 (2026-12-06) ~ 1.4.7 (2026-12-13) |
 | 12명 이상의 테스터가 참여 선택 | ✅ (2026-12-08 확인) |
-| 12명 이상을 대상으로 14일 이상 테스트 | ⏳ 12명이 된 날부터 14일 → **2026-12-20~22 쯤** (카드 문구가 정답) |
+| 12명 이상을 대상으로 14일 이상 테스트 | ⏳ 12명이 된 날부터 14일 → **2026-12-21 쯤** (12-13 카드: '현재 6일 동안 참여를 선택한 테스터 12명') |
 
 - 14일은 **12명 이상이 참여 중인 날만** 센다. 한 명이라도 나가서 11명이 되면 시계가 멈춘다 → 그때까지 테스터에게 앱을 지우지 말아 달라고 부탁.
 - 신청 뒤 Google 검토는 보통 **7일 안**. 승인 메일이 오면 아래 2단계.
@@ -29,23 +29,23 @@
 **1-3. 비공개 테스트 동안 테스터의 참여도를 설명해 주세요.**
 
 ```text
-테스터들은 업무용·개인용 계정을 나눠 쓰는 실제 사용 방식대로, 자기 폰의 메신저·SNS·쇼핑 앱을 공간에 넣어 매일 사용했습니다. 테스트 기간 동안 6개 버전(1.3.3 → 1.4.4)을 배포했고 테스터들은 각 버전을 받아 사용했습니다. 앱 안의 '오류 기록 보내기'로 로그 파일을 보내 주었고, 공간 만들기·공간 앱 실행·알림·링크 열기·공간 잠금·광고 표시 흐름을 주로 사용했습니다.
+테스터들은 업무용·개인용 계정을 나눠 쓰는 실제 사용 방식대로, 자기 폰의 메신저·SNS·쇼핑 앱을 공간에 넣어 매일 사용했습니다. 테스트 기간 동안 9개 버전(1.3.3 → 1.4.7)을 배포했고 테스터들은 각 버전을 받아 사용했습니다. 앱 안의 '오류 기록 보내기'로 로그 파일을 보내 주었고, 공간 만들기·공간 앱 실행·알림·링크 열기·공간 잠금·광고 표시 흐름을 주로 사용했습니다.
 ```
 
 ```text
-Testers used the app daily the way it is meant to be used: they put their own messenger, social and shopping apps into separate spaces to keep work and personal accounts apart. We shipped 6 versions during the test (1.3.3 → 1.4.4) and testers updated and kept using each version. They sent log files through the in-app "Send error log" feature. The most used flows were creating spaces, running apps in a space, notifications, opening links in a space, space lock and the ad flow.
+Testers used the app daily the way it is meant to be used: they put their own messenger, social and shopping apps into separate spaces to keep work and personal accounts apart. We shipped 9 versions during the test (1.3.3 → 1.4.7) and testers updated and kept using each version. They sent log files through the in-app "Send error log" feature. The most used flows were creating spaces, running apps in a space, notifications, opening links in a space, space lock and the ad flow.
 ```
 
 **1-4. 테스터에게 받은 의견 요약과 수집 방법**
 
 ```text
 수집 방법: 앱 설정의 '오류 기록 보내기'(테스터가 직접 로그 파일을 공유), 메신저·이메일로 받은 직접 의견, Play Console Android vitals.
-주요 의견: (1) 공간 안 카카오톡에서 카카오 계정 로그인이 안 됨, (2) 공간 메신저 앱의 푸시 알림이 오지 않음, (3) 일부 앱(카카오톡·X·쿠팡·Messenger·피클)이 공간에서 꺼지거나 멈춤, (4) 화면을 끄면 공간 앱의 음악·업로드가 멈춤, (5) 영어 등 다른 언어 지원 요청, (6) 같은 회사 앱끼리 로그인을 함께 쓰고 싶다는 요청. 모두 테스트 기간 안에 고쳐 배포했습니다.
+주요 의견: (1) 공간 안 카카오톡에서 카카오 계정 로그인이 안 됨, (2) 공간 메신저 앱의 푸시 알림이 오지 않음, (3) 일부 앱(카카오톡·X·쿠팡·Messenger·피클)이 공간에서 꺼지거나 멈춤, (4) 화면을 끄면 공간 앱의 음악·업로드가 멈춤, (5) 영어 등 다른 언어 지원 요청, (6) 같은 회사 앱끼리 로그인을 함께 쓰고 싶다는 요청, (7) 공간의 브라우저가 빈 화면이고 초대 링크가 같은 공간의 앱으로 가지 않음, (8) 바로가기로 열 때 깜빡이고 꺼짐. 모두 테스트 기간 안에 고쳐 배포했습니다.
 ```
 
 ```text
 How we collected it: the in-app "Send error log" feature (testers share a log file themselves), direct messages and e-mail, and Android vitals in Play Console.
-Main feedback: (1) Kakao account sign-in did not work inside a space, (2) push notifications of messenger apps in a space did not arrive, (3) some apps (KakaoTalk, X, Coupang, Messenger, Pickle) closed or froze in a space, (4) music and uploads in a space stopped when the screen was turned off, (5) requests for English and other languages, (6) requests to share one sign-in between apps from the same company. All of these were fixed and shipped during the test.
+Main feedback: (1) Kakao account sign-in did not work inside a space, (2) push notifications of messenger apps in a space did not arrive, (3) some apps (KakaoTalk, X, Coupang, Messenger, Pickle) closed or froze in a space, (4) music and uploads in a space stopped when the screen was turned off, (5) requests for English and other languages, (6) requests to share one sign-in between apps from the same company, (7) a blank browser in a space and invite links not reaching the app in the same space, (8) a space flickering and closing when opened from a shortcut. All of these were fixed and shipped during the test.
 ```
 
 ### 2부. 앱
@@ -77,17 +77,17 @@ It runs a second copy of an installed app in an isolated "space", so users can s
 **3-1. 비공개 테스트에서 배운 것으로 무엇을 바꿨나요?**
 
 ```text
-1.3.3 → 1.4.4 동안: 공간 안 카카오 계정 로그인(웹 로그인 창을 앱 안에서 열고 공간으로 돌아오게), 공간 앱 푸시 알림 전달, 카카오톡·X·쿠팡·Messenger·피클이 꺼지거나 두 번 실행되던 문제와 같은 오류가 되풀이되며 멈추던 문제 수정, 화면을 꺼도 음악·업로드가 계속되도록 포그라운드 서비스 지원, 14개 언어 UI, 공간 잠금, 한 공간에 앱 여러 개(로그인 공유), 사진·파일 공유 받기, 공간 설정 백업, 위젯·빠른 설정 타일, 큰 글꼴·화면 낭독기 접근성 개선, 첫 실행 속도 개선. 유료 이용권 대신 광고로 바꾸고, 광고 빈도를 줄였습니다(설치 첫날·새 알림이 온 공간은 광고 없음).
+1.3.3 → 1.4.7 동안: 공간 안 카카오 계정 로그인(웹 로그인 창을 앱 안에서 열고 공간으로 돌아오게), 공간 앱 푸시 알림 전달, 카카오톡·X·쿠팡·Messenger·피클이 꺼지거나 두 번 실행되던 문제와 같은 오류가 되풀이되며 멈추던 문제 수정, 화면을 꺼도 음악·업로드가 계속되도록 포그라운드 서비스 지원, 14개 언어 UI, 공간 잠금, 한 공간에 앱 여러 개(로그인 공유), 사진·파일 공유 받기, 공간 설정 백업, 위젯·빠른 설정 타일, 큰 글꼴·화면 낭독기 접근성 개선, 첫 실행 속도 개선, 공간 브라우저 빈 화면·초대 링크를 같은 공간 앱으로 열기·바로가기 깜빡임 수정. 유료 이용권 대신 광고로 바꾸고, 광고 빈도를 줄였습니다(설치 첫날·새 알림이 온 공간은 광고 없음).
 ```
 
 ```text
-From 1.3.3 to 1.4.4 we: made Kakao account sign-in work inside a space, delivered push notifications to apps in a space, fixed KakaoTalk, X, Coupang, Messenger and Pickle closing or running twice and a freeze caused by a repeating error, kept music and uploads running with the screen off (foreground services), added a UI in 14 languages, space lock, several apps sharing one space (shared sign-in), receiving shared photos and files, backup of space settings, a widget and quick settings tile, accessibility fixes for large fonts and screen readers, and faster first launch. We replaced the paid pass with ads and reduced ad frequency (no ads in the first 12 hours or for a space with a new notification).
+From 1.3.3 to 1.4.7 we: made Kakao account sign-in work inside a space, delivered push notifications to apps in a space, fixed KakaoTalk, X, Coupang, Messenger and Pickle closing or running twice and a freeze caused by a repeating error, kept music and uploads running with the screen off (foreground services), added a UI in 14 languages, space lock, several apps sharing one space (shared sign-in), receiving shared photos and files, backup of space settings, a widget and quick settings tile, accessibility fixes for large fonts and screen readers, faster first launch, and fixed a blank browser in a space, opening invite links in the same space and a shortcut flicker. We replaced the paid pass with ads and reduced ad frequency (no ads in the first 12 hours or for a space with a new notification).
 ```
 
 **3-2. 출시할 준비가 됐다고 어떻게 판단했나요?**
 
 ```text
-테스터가 보고한 문제를 모두 고쳐 배포했고, 최근 버전에서 Android vitals 의 비정상 종료·ANR 이 없습니다(28일 동안 이전 버전에서 ANR 1건, 원인을 고침). 인기 앱 30여 개의 공간 실행을 직접 시험해 결과를 기록했고, 보안 검사로 공간을 막는 앱(은행 등)은 앱 설명에 미리 알렸습니다. 데이터 보안·광고·권한 선언을 모두 마쳤습니다.
+테스터가 보고한 문제를 모두 고쳐 배포했고, 최근 버전에서 Android vitals 의 비정상 종료·ANR 이 없습니다(28일 동안 이전 버전 1.4.0 에서 ANR 1건, 원인을 고침 — 2026-12-13 확인). 인기 앱 30여 개의 공간 실행을 직접 시험해 결과를 기록했고, 보안 검사로 공간을 막는 앱(은행 등)은 앱 설명에 미리 알렸습니다. 데이터 보안·광고·권한 선언을 모두 마쳤습니다.
 ```
 
 ```text
@@ -100,7 +100,7 @@ All issues reported by testers are fixed and shipped, and Android vitals shows n
 
 1. **국가**: 프로덕션 → 국가/지역 → **모든 국가 추가** (2026-12-08 결정).
    - 비판매자 계정이라 EU 디지털 서비스법(DSA) 판매자 정보가 없음 → EU 에서 문제가 생기면 그때 EU 를 빼거나 사업자등록 후 판매자로 바꾼다.
-2. **버전**: 프로덕션 → 새 버전 만들기 → **'라이브러리에서 추가'로 Alpha 의 최신 AAB(지금 18 = 1.4.4)** 를 고른다 (새로 빌드하지 않음). 출시 노트는 '이전 버전에서 복사'(17개 언어).
+2. **버전**: 프로덕션 → 새 버전 만들기 → **'라이브러리에서 추가'로 Alpha 의 최신 AAB(지금 21 = 1.4.7)** 를 고른다 (새로 빌드하지 않음). 출시 노트는 '이전 버전에서 복사'(17개 언어).
 3. **단계적 출시**: 처음 **20%** → 이틀 동안 vitals(크래시·ANR)·리뷰 이상 없으면 **50%** → **100%**.
    - 사용자 인식 크래시율 1.09%·ANR 0.47% 를 넘으면 Play 노출이 줄어든다. 넘으면 출시 중지 후 수정판.
 4. 게시 개요에서 검토 전송. API 우회 SDK 경고는 지금까지처럼 '앱을 대대적으로 변경해야 함'으로 무시. '한국 개발자 추가 정보'(사업자번호 등)가 다시 요구되면 멈추고 사용자에게 알림 (`PLAY_CONSOLE.md` '한국 개발자 추가 정보').
