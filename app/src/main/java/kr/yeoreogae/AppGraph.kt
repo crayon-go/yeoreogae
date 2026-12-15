@@ -21,6 +21,9 @@ object AppGraph {
     lateinit var repo: SpaceRepository
         private set
 
+    /** 화면이 회전·재생성돼도 끊기면 안 되는 작업(공간 만들기, 백업 되돌리기)용. 앱 프로세스가 사는 동안 유지 */
+    val appScope = kotlinx.coroutines.CoroutineScope(kotlinx.coroutines.SupervisorJob() + Dispatchers.Main)
+
     fun init(app: Application) {
         this.app = app
         prefs = Prefs(app)

@@ -93,7 +93,13 @@ class AddAppViewModel(app: Application) : AndroidViewModel(app) {
         }
         _progress.value = null
         onDone(r)
+        if (r.created.isNotEmpty()) _finished.value = true
     }
+
+    /** 만들기가 끝나 홈으로 돌아갈 때 (화면이 도중에 회전·재생성돼도 지금 화면이 받아서 이동하게) */
+    private val _finished = MutableStateFlow(false)
+    val finished = _finished.asStateFlow()
+    fun consumeFinished() { _finished.value = false }
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -101,6 +107,8 @@ class AddAppViewModel(app: Application) : AndroidViewModel(app) {
 fun AddAppScreen(onBack: () -> Unit, onCreated: () -> Unit, vm: AddAppViewModel = viewModel()) {
     val apps by vm.apps.collectAsStateWithLifecycle()
     val progress by vm.progress.collectAsStateWithLifecycle()
+    val finished by vm.finished.collectAsStateWithLifecycle()
+    androidx.compose.runtime.LaunchedEffect(finished) { if (finished) { vm.consumeFinished(); onCreated() } }
     val spaces by AppGraph.repo.spaces.collectAsStateWithLifecycle()
     var query by remember { mutableStateOf("") }
     var picked by remember { mutableStateOf<InstalledApp?>(null) }
@@ -223,7 +231,9 @@ fun AddAppScreen(onBack: () -> Unit, onCreated: () -> Unit, vm: AddAppViewModel 
                 VSpace(24.dp)
                 PrimaryButton(if (count == 1) stringResource(R.string.add_create) else pluralStringResource(R.plurals.add_create_count, count, count)) {
                     picked = null
+                    val appCtx = ctx.applicationContext
                     vm.create(app, count, name) { r ->
+                        val ctx = appCtx
                         val made = r.created.size
                         when {
                             made == 0 -> Toast.makeText(ctx, ctx.getString(R.string.add_create_failed, r.error ?: ""), Toast.LENGTH_LONG).show()
@@ -232,7 +242,6 @@ fun AddAppScreen(onBack: () -> Unit, onCreated: () -> Unit, vm: AddAppViewModel 
                             // 다 만들었으면 홈의 '지금 열기' 카드(첫 공간이면 바로 열림)가 알려 준다
                             count > 1 -> Toast.makeText(ctx, ctx.resources.getQuantityString(R.plurals.add_created, count, app.label), Toast.LENGTH_SHORT).show()
                         }
-                        if (made > 0) onCreated()
                     }
                 }
             }

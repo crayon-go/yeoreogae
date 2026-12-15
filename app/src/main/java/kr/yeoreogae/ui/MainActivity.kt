@@ -74,8 +74,21 @@ class MainActivity : ComponentActivity() {
                 val appLocked by kr.yeoreogae.lock.AppLock.locked.collectAsStateWithLifecycle()
                 androidx.compose.foundation.layout.Box(Modifier.fillMaxSize()) {
                     AppNavHost(rememberNavController(), start)
-                    // 여러개 잠금(D4): 공간 목록 위를 덮고 확인을 묻는다
-                    if (appLocked && start != Routes.WELCOME) AppLockOverlay { kr.yeoreogae.lock.AppLock.ask(this@MainActivity) }
+                    // 여러개 잠금(D4): 공간 목록 위를 덮고 확인을 묻는다.
+                    // 열려 있던 메뉴 시트·대화상자는 따로 된 창이라 화면 안의 덮개로는 못 가리므로, 그 위에 뜨는 전체 화면 창으로도 덮는다
+                    if (appLocked) {
+                        androidx.compose.foundation.layout.Box(
+                            Modifier.fillMaxSize().background(Yc.Bg)
+                                .clickable(interactionSource = androidx.compose.runtime.remember { androidx.compose.foundation.interaction.MutableInteractionSource() }, indication = null) {},
+                        )
+                        androidx.compose.ui.window.Dialog(
+                            onDismissRequest = { moveTaskToBack(true) },
+                            properties = androidx.compose.ui.window.DialogProperties(
+                                dismissOnBackPress = true, dismissOnClickOutside = false,
+                                usePlatformDefaultWidth = false, decorFitsSystemWindows = false,
+                            ),
+                        ) { AppLockOverlay { kr.yeoreogae.lock.AppLock.ask(this@MainActivity) } }
+                    }
                 }
             }
         }
@@ -157,9 +170,7 @@ private fun AppNavHost(nav: NavHostController, start: String) {
 @Composable
 private fun AppLockOverlay(onUnlock: () -> Unit) {
     androidx.compose.runtime.LaunchedEffect(Unit) { onUnlock() }
-    // 잠긴 동안 뒤로 가기는 아래 화면을 움직이지 않고 앱을 뒤로 보낸다
-    val activity = androidx.compose.ui.platform.LocalContext.current as? android.app.Activity
-    androidx.activity.compose.BackHandler { activity?.moveTaskToBack(true) }
+    // 잠긴 동안 뒤로 가기는 아래 화면을 움직이지 않고 앱을 뒤로 보낸다 (Dialog 의 onDismissRequest)
     androidx.compose.foundation.layout.Box(
         Modifier.fillMaxSize().background(Yc.Bg)
             .clickable(interactionSource = androidx.compose.runtime.remember { androidx.compose.foundation.interaction.MutableInteractionSource() }, indication = null) {},

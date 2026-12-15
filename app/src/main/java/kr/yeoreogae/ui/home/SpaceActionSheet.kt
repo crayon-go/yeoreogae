@@ -104,7 +104,7 @@ fun SpaceActionSheet(space: Space, vm: HomeViewModel, onDismiss: () -> Unit) {
     val activity = LocalContext.current.findActivity()
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
     val scope = rememberCoroutineScope()
-    var dialog by remember { mutableStateOf<SubDialog?>(null) }
+    var dialog by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf<SubDialog?>(null) }
     val pickImage = rememberLauncherForActivityResult(ActivityResultContracts.GetContent()) { uri ->
         if (uri != null) vm.setIcon(space, uri)
     }
@@ -185,6 +185,8 @@ fun SpaceActionSheet(space: Space, vm: HomeViewModel, onDismiss: () -> Unit) {
                         showChevron = false,
                         onClick = {
                             when {
+                                // 폰의 화면 잠금을 없앴으면 확인할 방법이 없고 잠금도 걸리지 않으니 그냥 끈다 (못 끄고 갇히지 않게)
+                                space.locked && !kr.yeoreogae.lock.LockAuth.deviceSecure(ctx) -> vm.setLocked(space, false)
                                 space.locked -> {
                                     // 끌 때도 본인 확인 (폰을 잠깐 빌린 사람이 끄지 못하게)
                                     kr.yeoreogae.lock.LockAuth.prompt(ctx, ctx.mainExecutor, ctx.getString(R.string.home_lock_off), space.displayName) { ok ->
@@ -271,8 +273,10 @@ private fun Group(content: @Composable () -> Unit) {
 
 @Composable
 private fun QuickAction(icon: ImageVector, label: String, primary: Boolean, modifier: Modifier, onClick: () -> Unit) {
+    // 글자를 크게 쓰는 폰에서는 칸도 그만큼 키운다 (세 칸 높이는 같게)
+    val scale = androidx.compose.ui.platform.LocalDensity.current.fontScale.coerceIn(1f, 2f)
     Column(
-        modifier.height(84.dp).clip(Ys.Card).background(if (primary) Yc.Brand else Yc.Card).clickable(onClick = onClick)
+        modifier.height(84.dp * scale).clip(Ys.Card).background(if (primary) Yc.Brand else Yc.Card).clickable(onClick = onClick)
             .padding(horizontal = 6.dp, vertical = 10.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center,
@@ -288,7 +292,7 @@ private fun QuickAction(icon: ImageVector, label: String, primary: Boolean, modi
                 hyphens = androidx.compose.ui.text.style.Hyphens.Auto,
             ),
             maxLines = 2,
-            autoSize = androidx.compose.foundation.text.TextAutoSize.StepBased(minFontSize = 10.sp, maxFontSize = 13.sp, stepSize = 0.5.sp),
+            autoSize = androidx.compose.foundation.text.TextAutoSize.StepBased(minFontSize = 8.sp, maxFontSize = 13.sp, stepSize = 0.5.sp),
         )
     }
 }

@@ -128,5 +128,7 @@
     <string name="home_running_count">%1$d đang chạy</string>
     <string name="home_stop_all">Dừng tất cả</string>
     <string name="home_stop_all_title">Dừng tất cả không gian đang chạy?</string>
-    <string name="home_stop_all_message">Ứng dụng trong %1$d không gian sẽ được đóng để tiết kiệm pin và bộ nhớ. Đăng nhập và dữ liệu vẫn giữ nguyên.</string>
+    <string name="home_stop_all_message">Ứng dụng trong mọi không gian đang chạy sẽ được đóng để tiết kiệm pin và bộ nhớ. Đăng nhập và dữ liệu vẫn giữ nguyên.</string>
+    <string name="hours_earlier">%1$s: sớm hơn 30 phút</string>
+    <string name="hours_later">%1$s: muộn hơn 30 phút</string>
 </resources>

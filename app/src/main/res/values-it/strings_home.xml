@@ -140,5 +140,7 @@
     <string name="home_running_count">%1$d in esecuzione</string>
     <string name="home_stop_all">Ferma tutto</string>
     <string name="home_stop_all_title">Fermare tutti gli spazi in esecuzione?</string>
-    <string name="home_stop_all_message">Le app di %1$d spazi verranno chiuse per risparmiare batteria e memoria. Accessi e dati restano invariati.</string>
+    <string name="home_stop_all_message">Le app di tutti gli spazi in esecuzione verranno chiuse per risparmiare batteria e memoria. Accessi e dati restano invariati.</string>
+    <string name="hours_earlier">%1$s: 30 minuti prima</string>
+    <string name="hours_later">%1$s: 30 minuti dopo</string>
 </resources>

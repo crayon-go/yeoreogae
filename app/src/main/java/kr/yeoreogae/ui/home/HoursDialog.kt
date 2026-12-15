@@ -97,7 +97,14 @@ fun HoursDialog(space: Space, onSave: (days: Int, start: Int, end: Int) -> Unit,
             Text(stringResource(R.string.hours_note), style = Yt.Caption)
             if (on) {
                 VSpace(16.dp)
-                val names = remember { DateFormatSymbols(Locale.getDefault()).shortWeekdays }
+                // 화면에는 짧은 이름. 앞 두 글자만 자르면 베트남어(Th 2…Th 7)·포르투갈어(seg/sex)·인도네시아어(Sen/Sel)에서 요일이 같아 보였다
+                val names = remember { DateFormatSymbols(Locale.getDefault()).weekdays }
+                val short = remember {
+                    runCatching {
+                        android.icu.text.DateFormatSymbols(Locale.getDefault())
+                            .getWeekdays(android.icu.text.DateFormatSymbols.STANDALONE, android.icu.text.DateFormatSymbols.SHORT)
+                    }.getOrNull() ?: DateFormatSymbols(Locale.getDefault()).shortWeekdays
+                }
                 // 일곱 요일이 대화상자 폭에 맞게 나눠 갖는다 (한 칸 약 40dp)
                 Row(Modifier.fillMaxWidth()) {
                     listOf(1, 2, 3, 4, 5, 6, 0).forEach { d ->
@@ -108,7 +115,14 @@ fun HoursDialog(space: Space, onSave: (days: Int, start: Int, end: Int) -> Unit,
                                 .clickable(role = Role.Checkbox) { days = days xor (1 shl d) }
                                 .semantics { contentDescription = names[d + 1] },
                             contentAlignment = Alignment.Center,
-                        ) { Text(names[d + 1].take(2), fontSize = 13.sp, fontWeight = FontWeight.Bold, color = if (sel) Yc.OnBrand else Yc.Brand) }
+                        ) {
+                            androidx.compose.foundation.text.BasicText(
+                                short[d + 1].trimEnd('.'),
+                                style = androidx.compose.ui.text.TextStyle(fontSize = 13.sp, fontWeight = FontWeight.Bold, color = if (sel) Yc.OnBrand else Yc.Brand, textAlign = TextAlign.Center),
+                                maxLines = 1,
+                                autoSize = androidx.compose.foundation.text.TextAutoSize.StepBased(minFontSize = 8.sp, maxFontSize = 13.sp, stepSize = 0.5.sp),
+                            )
+                        }
                     }
                 }
                 VSpace(14.dp)
@@ -133,9 +147,9 @@ private fun TimeRow(label: String, value: Int, onChange: (Int) -> Unit) {
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Text(label, style = Yt.Body, modifier = Modifier.weight(1f))
-        Step(Icons.Rounded.Remove, "$label −") { onChange((value - step).mod(24 * 60)) }
+        Step(Icons.Rounded.Remove, stringResource(R.string.hours_earlier, label)) { onChange((value - step).mod(24 * 60)) }
         Text(Hours.time(ctx, value), style = Yt.Body.copy(fontWeight = FontWeight.Bold, textAlign = TextAlign.Center), modifier = Modifier.width(96.dp))
-        Step(Icons.Rounded.Add, "$label +") { onChange((value + step).mod(24 * 60)) }
+        Step(Icons.Rounded.Add, stringResource(R.string.hours_later, label)) { onChange((value + step).mod(24 * 60)) }
     }
 }
 

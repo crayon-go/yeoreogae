@@ -146,5 +146,7 @@
     <string name="home_running_count">Запущено: %1$d</string>
     <string name="home_stop_all">Остановить все</string>
     <string name="home_stop_all_title">Остановить все запущенные пространства?</string>
-    <string name="home_stop_all_message">Приложения в пространствах (%1$d) будут закрыты — это экономит батарею и память. Входы и данные сохранятся.</string>
+    <string name="home_stop_all_message">Приложения во всех запущенных пространствах будут закрыты — это экономит батарею и память. Входы и данные сохранятся.</string>
+    <string name="hours_earlier">%1$s: на 30 минут раньше</string>
+    <string name="hours_later">%1$s: на 30 минут позже</string>
 </resources>

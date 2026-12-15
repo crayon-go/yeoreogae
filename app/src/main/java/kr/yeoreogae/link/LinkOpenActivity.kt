@@ -77,7 +77,8 @@ class LinkOpenActivity : ComponentActivity() {
     }.take(MAX_FILES)
 
     private fun parse(intent: Intent): Payload? = when (intent.action) {
-        Intent.ACTION_VIEW -> intent.data?.let { Payload.Link(it) }
+        // 웹 주소만 (Android 12 이하에서는 다른 앱이 직접 지정해 다른 형식의 주소를 보낼 수 있어서)
+        Intent.ACTION_VIEW -> intent.data?.takeIf { it.scheme.equals("http", true) || it.scheme.equals("https", true) }?.let { Payload.Link(it) }
         Intent.ACTION_SEND, Intent.ACTION_SEND_MULTIPLE -> streams(intent).takeIf { it.isNotEmpty() }?.let {
             Payload.Files(it, intent.type ?: "*/*", intent.getStringExtra(Intent.EXTRA_TEXT))
         } ?: if (intent.action != Intent.ACTION_SEND) null else intent.getStringExtra(Intent.EXTRA_TEXT)?.let { text ->
@@ -159,11 +160,23 @@ class LinkOpenActivity : ComponentActivity() {
         if (payload is Payload.Link) {
             val ruled = LinkRules.find(this, payload.uri)?.let { id -> spaces.firstOrNull { it.id == id } }
             if (ruled != null) {
-                Toast.makeText(this, getString(R.string.link_rule_opened, ruled.displayName), Toast.LENGTH_SHORT).show()
+                // 잠근 공간의 이름은 확인 전에 보이지 않게
+                if (!ruled.locked) Toast.makeText(this, getString(R.string.link_rule_opened, ruled.displayName), Toast.LENGTH_SHORT).show()
                 pick(payload, ruled, quiet = true)
                 return
             }
         }
+        // 여러개 잠금을 켰으면 공간 목록을 보이기 전에 확인 (취소하면 닫기)
+        kr.yeoreogae.lock.AppLock.confirm(this) { ok -> if (ok) showPicker(payload, spaces, host) else finish() }
+    }
+
+    // 고르기 창을 떠난 시각도 여러개 화면과 같이 '다시 잠그기' 시간에 센다
+    override fun onStop() {
+        super.onStop()
+        kr.yeoreogae.lock.AppLock.onStop(this)
+    }
+
+    private fun showPicker(payload: Payload, spaces: List<Space>, host: String?) {
         val subtitle = when (payload) {
             is Payload.Link -> payload.uri.toString()
             is Payload.Text -> payload.text
@@ -221,7 +234,9 @@ class LinkOpenActivity : ComponentActivity() {
     /** quiet: 고르기 창 없이 바로 여는 경우(링크 규칙). 본인 확인을 취소하면 보이지 않는 창이 남지 않게 닫는다 */
     private fun pick(p: Payload, space: Space, quiet: Boolean = false) {
         kr.yeoreogae.lock.LockGate.confirmOpen(this, space, cancel = { if (quiet) finish() }) {
-            val started = kr.yeoreogae.ads.Ads.beforeOpen(this, space.id) { open(p, space) }
+            // 링크 규칙으로 바로 여는 경우는 다른 앱에서 넘어오는 순간이라, 앱을 켤 때 허용되는 앱 오프닝 광고로 (전면 광고는 정책상 안 됨)
+            val started = if (quiet) kr.yeoreogae.ads.Ads.beforeShortcutOpen(this, space.id) { open(p, space) }
+            else kr.yeoreogae.ads.Ads.beforeOpen(this, space.id) { open(p, space) }
             if (!started && quiet) finish()
         }
     }

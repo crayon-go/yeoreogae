@@ -76,7 +76,8 @@ class StorageViewModel(app: Application) : AndroidViewModel(app) {
         // 엔진 호출이라 하나씩 IO 에서. 다 기다리지 않고 나오는 대로 보여 준다
         for (s in spaces) {
             if (_sizes.value.containsKey(s.id)) continue
-            val b = withContext(Dispatchers.IO) { runCatching { repo.storageBytes(s) }.getOrNull() } ?: continue
+            // 재지 못한 공간은 0 으로 (빠뜨리면 제목이 계속 '계산 중…'에 머문다)
+            val b = withContext(Dispatchers.IO) { runCatching { repo.storageBytes(s) }.getOrNull() } ?: 0L
             _sizes.value = _sizes.value + (s.id to b)
         }
     }

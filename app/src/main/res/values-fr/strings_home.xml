@@ -140,5 +140,7 @@
     <string name="home_running_count">%1$d en cours</string>
     <string name="home_stop_all">Tout arrêter</string>
     <string name="home_stop_all_title">Arrêter tous les espaces en cours ?</string>
-    <string name="home_stop_all_message">Les applis de %1$d espaces seront fermées pour économiser batterie et mémoire. Connexions et données sont conservées.</string>
+    <string name="home_stop_all_message">Les applis de tous les espaces en cours seront fermées pour économiser batterie et mémoire. Connexions et données sont conservées.</string>
+    <string name="hours_earlier">%1$s : 30 minutes plus tôt</string>
+    <string name="hours_later">%1$s : 30 minutes plus tard</string>
 </resources>

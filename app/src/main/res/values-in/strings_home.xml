@@ -128,5 +128,7 @@
     <string name="home_running_count">%1$d berjalan</string>
     <string name="home_stop_all">Hentikan semua</string>
     <string name="home_stop_all_title">Hentikan semua ruang yang berjalan?</string>
-    <string name="home_stop_all_message">Aplikasi di %1$d ruang akan ditutup untuk menghemat baterai dan memori. Login dan data tetap seperti semula.</string>
+    <string name="home_stop_all_message">Aplikasi di semua ruang yang berjalan akan ditutup untuk menghemat baterai dan memori. Login dan data tetap seperti semula.</string>
+    <string name="hours_earlier">%1$s: 30 menit lebih awal</string>
+    <string name="hours_later">%1$s: 30 menit lebih lambat</string>
 </resources>

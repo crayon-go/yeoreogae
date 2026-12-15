@@ -70,6 +70,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import androidx.lifecycle.Lifecycle
@@ -119,7 +120,7 @@ fun HomeScreen(
     val opening by vm.opening.collectAsStateWithLifecycle()
     val running by vm.running.collectAsStateWithLifecycle()
     var confirmStopAll by remember { mutableStateOf(false) }
-    var sheetSpaceId by remember { mutableStateOf<Long?>(null) }
+    var sheetSpaceId by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf<Long?>(null) }
     var confirmBulkDelete by remember { mutableStateOf(false) }
     var showLog by remember { mutableStateOf(false) }
     if (showLog) kr.yeoreogae.ui.common.ErrorLogDialog(onDismiss = { showLog = false })
@@ -341,14 +342,15 @@ fun HomeScreen(
 
     sheetSpaceId?.let { id ->
         val space = spaces.firstOrNull { it.id == id }
-        if (space == null) sheetSpaceId = null
+        // 지워진 공간이면 닫는다 (그리는 중에 상태를 바꾸지 않게 효과로)
+        if (space == null) androidx.compose.runtime.LaunchedEffect(id) { sheetSpaceId = null }
         else SpaceActionSheet(space = space, vm = vm, onDismiss = { sheetSpaceId = null })
     }
 
     if (confirmStopAll) {
         ConfirmDialog(
             title = stringResource(R.string.home_stop_all_title),
-            message = stringResource(R.string.home_stop_all_message, running.size),
+            message = stringResource(R.string.home_stop_all_message),
             confirm = stringResource(R.string.home_stop_all),
             onConfirm = { confirmStopAll = false; vm.stopRunning() },
             onDismiss = { confirmStopAll = false },
@@ -653,12 +655,17 @@ private fun NoticeCard(
     ) {
         Icon(icon, null, tint = tint, modifier = Modifier.size(24.dp))
         Spacer(Modifier.width(12.dp))
+        // 글자를 크게 쓰면 버튼이 폭을 다 가져가 제목이 한 글자씩 세로로 깨지므로 버튼을 제목 아래로
+        val big = androidx.compose.ui.platform.LocalDensity.current.fontScale > 1.3f
         Column(Modifier.weight(1f)) {
             Text(title, style = Yt.Body.copy(fontWeight = FontWeight.SemiBold))
             if (body != null) { VSpace(2.dp); Text(body, style = Yt.Caption) }
+            if (big) { VSpace(8.dp); PillButton(action, filled = true, onClick = onAction) }
         }
-        Spacer(Modifier.width(8.dp))
-        PillButton(action, filled = true, onClick = onAction)
+        if (!big) {
+            Spacer(Modifier.width(8.dp))
+            PillButton(action, filled = true, onClick = onAction)
+        }
         RoundIconButton(Icons.Rounded.Close, stringResource(R.string.common_close), onDismiss, size = 44.dp, tint = Yc.Sub)
     }
 }
@@ -703,13 +710,23 @@ private fun EmptyState(onAdd: () -> Unit, onQuick: (String) -> Unit) {
 @Composable
 private fun BulkBar(enabled: Boolean, onPin: () -> Unit, onStop: () -> Unit, onDelete: () -> Unit) {
     Row(
-        Modifier.fillMaxWidth().height(64.dp).clip(Ys.Pill).background(Yc.Ink),
+        Modifier.fillMaxWidth().height(64.dp * androidx.compose.ui.platform.LocalDensity.current.fontScale.coerceIn(1f, 1.8f)).clip(Ys.Pill).background(Yc.Ink),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         @Composable
         fun Action(label: String, color: Color, onClick: () -> Unit) {
-            Box(Modifier.weight(1f).fillMaxSize().clickable(enabled = enabled, onClick = onClick), contentAlignment = Alignment.Center) {
-                Text(label, fontSize = 15.sp, fontWeight = FontWeight.Bold, color = if (enabled) color else color.copy(alpha = 0.4f))
+            // 독일어·러시아어의 '홈 화면에 추가'는 세 줄이 되어 잘렸다 → 두 줄까지, 넘치면 글자를 줄임
+            Box(Modifier.weight(1f).fillMaxSize().clickable(enabled = enabled, onClick = onClick).padding(horizontal = 6.dp), contentAlignment = Alignment.Center) {
+                androidx.compose.foundation.text.BasicText(
+                    label,
+                    style = androidx.compose.ui.text.TextStyle(
+                        fontSize = 15.sp, lineHeight = 1.15.em, fontWeight = FontWeight.Bold,
+                        color = if (enabled) color else color.copy(alpha = 0.4f),
+                        textAlign = androidx.compose.ui.text.style.TextAlign.Center,
+                    ),
+                    maxLines = 2,
+                    autoSize = androidx.compose.foundation.text.TextAutoSize.StepBased(minFontSize = 10.sp, maxFontSize = 15.sp, stepSize = 0.5.sp),
+                )
             }
         }
         Action(stringResource(R.string.home_add_to_home_screen), Yc.Bg, onPin)

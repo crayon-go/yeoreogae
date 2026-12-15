@@ -134,5 +134,7 @@
     <string name="home_running_count">%1$d running</string>
     <string name="home_stop_all">Stop all</string>
     <string name="home_stop_all_title">Stop all running spaces?</string>
-    <string name="home_stop_all_message">The apps in %1$d spaces will be closed, saving battery and memory. Sign-ins and data stay as they are.</string>
+    <string name="home_stop_all_message">The apps in all running spaces will be closed, saving battery and memory. Sign-ins and data stay as they are.</string>
+    <string name="hours_earlier">%1$s: 30 minutes earlier</string>
+    <string name="hours_later">%1$s: 30 minutes later</string>
 </resources>

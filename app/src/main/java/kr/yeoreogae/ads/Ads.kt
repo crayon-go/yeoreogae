@@ -171,7 +171,8 @@ object Ads {
         val waiter = {
             main.removeCallbacks(timeout)
             waiting = false
-            if (activity.isFinishing || activity.isDestroyed) once() else present()
+            // 기다리는 사이 사용자가 홈 등으로 나갔으면 광고를 띄우지 않는다 (다른 앱·홈 화면 위에 광고가 뜨지 않게)
+            if (activity.isFinishing || activity.isDestroyed || !activity.hasWindowFocus()) once() else present()
         }
         if (appOpenAd) { appOpenWaiter = waiter; loadAppOpen(activity.applicationContext) }
         else { interstitialWaiter = waiter; loadInterstitial(activity.applicationContext) }

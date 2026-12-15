@@ -3,6 +3,8 @@ package kr.yeoreogae.data
 import android.content.Context
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import kr.yeoreogae.engine.SpaceEngine
 import kr.yeoreogae.shortcut.Shortcuts
 
@@ -32,6 +34,19 @@ class SpaceRepository(
         count: Int,
         firstName: String? = null,
         onProgress: (done: Int) -> Unit = {},
+    ): CreateResult = writeLock.withLock { createLocked(packageName, count, firstName, onProgress) }
+
+    /**
+     * 공간 만들기·앱 넣기·지우기·되돌리기는 한 번에 하나씩. 빈 엔진 userId 를 고른 뒤 설치까지 몇 초 걸리는데,
+     * 그 사이 다른 곳(링크 공유 창, 두 번 누르기)에서 또 만들면 같은 userId 를 골라 서로의 데이터를 지운다.
+     */
+    private val writeLock = Mutex()
+
+    private suspend fun createLocked(
+        packageName: String,
+        count: Int,
+        firstName: String?,
+        onProgress: (done: Int) -> Unit,
     ): CreateResult {
         val label = InstalledApps.label(context, packageName) ?: packageName
         val firstEver = store.spaces.value.isEmpty()
@@ -91,7 +106,9 @@ class SpaceRepository(
      * 이 공간에 앱을 하나 더 넣는다 (D9). 같은 가상 사용자라 계정·로그인을 함께 쓴다
      * (예: 카카오톡 공간에 카카오맵 → 카카오 계정으로 로그인).
      */
-    suspend fun addToSpace(space: Space, packageName: String): CreateResult {
+    suspend fun addToSpace(space: Space, packageName: String): CreateResult = writeLock.withLock { addToSpaceLocked(space, packageName) }
+
+    private suspend fun addToSpaceLocked(space: Space, packageName: String): CreateResult {
         if (store.spaces.value.any { it.userId == space.userId && it.packageName == packageName }) return CreateResult(emptyList(), null)
         val label = InstalledApps.label(context, packageName) ?: packageName
         return when (val r = SpaceEngine.install(packageName, space.userId, fresh = false)) {
@@ -113,7 +130,7 @@ class SpaceRepository(
         }
     }
 
-    suspend fun delete(space: Space) {
+    suspend fun delete(space: Space) = writeLock.withLock {
         SpaceEngine.delete(space.packageName, space.userId, keepUser = companions(space).isNotEmpty())
         Shortcuts.remove(context, space)
         space.customIconPath?.let { java.io.File(it).delete() }
@@ -160,7 +177,7 @@ class SpaceRepository(
     data class RestoreResult(val updated: Int, val created: Int, val error: String?)
 
     /** 백업을 되돌린다: 있는 공간은 덮어쓰고, 없는 것은 만든다. 하나 만들기에 실패하면 거기서 멈춘다 */
-    suspend fun restore(plan: SpaceBackup.Plan, rules: List<SpaceBackup.Rule>, onProgress: (done: Int, total: Int) -> Unit = { _, _ -> }): RestoreResult {
+    suspend fun restore(plan: SpaceBackup.Plan, rules: List<SpaceBackup.Rule>, onProgress: (done: Int, total: Int) -> Unit = { _, _ -> }): RestoreResult = writeLock.withLock {
         val canLock = kr.yeoreogae.lock.LockAuth.supported && kr.yeoreogae.lock.LockAuth.deviceSecure(context)
         val total = plan.update.size + plan.create.size
         val idByKey = HashMap<Pair<String, Int>, Long>()
@@ -178,7 +195,7 @@ class SpaceRepository(
         for (e in plan.create) {
             // 함께 쓰던 앱이면 주인 공간에 넣는다 (D9). 주인이 없으면 따로 만든다
             val owner = e.with?.let { idByKey[it] }?.let { store.get(it) }
-            val r = if (owner != null) addToSpace(owner, e.packageName) else create(e.packageName, 1)
+            val r = if (owner != null) addToSpaceLocked(owner, e.packageName) else createLocked(e.packageName, 1, null) {}
             val made = r.created.firstOrNull()
             if (made == null) { error = r.error ?: e.packageName; break }
             put(made.id, e)
@@ -186,7 +203,7 @@ class SpaceRepository(
         consumeJustCreated()
         for (r in rules) idByKey[r.packageName to r.number]?.let { kr.yeoreogae.link.LinkRules.set(context, r.host, it) }
         syncLocks()
-        return RestoreResult(plan.update.size, idByKey.size - plan.update.size, error)
+        RestoreResult(plan.update.size, idByKey.size - plan.update.size, error)
     }
 
     /** 공간 프로세스가 읽는 잠금 목록 파일을 공간 목록과 맞춘다 */

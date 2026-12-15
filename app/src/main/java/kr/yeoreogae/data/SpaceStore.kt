@@ -19,7 +19,9 @@ class SpaceStore(private val context: Context) {
         if (!file.baseFile.exists()) emptyList()
         else Space.listFromJson(String(file.readFully(), Charsets.UTF_8))
     }.getOrElse {
+        // 파일 전체가 깨졌으면 원본을 따로 남겨 둔다 (빈 목록으로 덮어써 공간 정보를 영영 잃지 않게)
         Log.e("SpaceStore", "load failed", it)
+        runCatching { file.baseFile.copyTo(File(context.filesDir, "spaces.json.bad"), overwrite = true) }
         emptyList()
     }
 
@@ -76,9 +78,12 @@ class SpaceStore(private val context: Context) {
         saveMeta(_spaces.value)
     }
 
+    /** 저장에 실패해도(저장공간 가득 참 등) 앱이 꺼지지 않게: 바뀐 목록은 메모리에 두고 다음 저장 때 함께 쓴다 */
     @Synchronized
     fun mutate(block: (List<Space>) -> List<Space>) {
-        _spaces.update { old -> block(old).also { save(it) } }
+        _spaces.update { old ->
+            block(old).also { runCatching { save(it) }.onFailure { e -> Log.e("SpaceStore", "save failed", e) } }
+        }
     }
 
     fun get(id: Long): Space? = _spaces.value.firstOrNull { it.id == id }
@@ -99,5 +104,14 @@ class SpaceStore(private val context: Context) {
         return generateSequence(1) { it + 1 }.first { it !in used }
     }
 
-    fun nextId(): Long = (_spaces.value.maxOfOrNull { it.id } ?: 0L) + 1
+    /**
+     * 새 공간 id. 지운 공간의 id 를 다시 쓰지 않는다 (지운 공간의 홈 화면 바로가기·광고 간격 기록이 새 공간에 붙지 않게)
+     */
+    @Synchronized
+    fun nextId(): Long {
+        val sp = context.getSharedPreferences("space_store", Context.MODE_PRIVATE)
+        val id = maxOf(sp.getLong("lastId", 0L), _spaces.value.maxOfOrNull { it.id } ?: 0L) + 1
+        sp.edit().putLong("lastId", id).apply()
+        return id
+    }
 }

@@ -1,6 +1,8 @@
 package kr.yeoreogae.ui.home
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -55,9 +57,12 @@ fun BaseDialog(
         Column(
             Modifier.fillMaxWidth().clip(Ys.Card).background(Yc.Card).padding(24.dp),
         ) {
-            Text(title, style = Yt.Title.copy(fontSize = 20.sp))
-            VSpace(12.dp)
-            content()
+            // 가로 화면·큰 글자에서 내용이 길면 내용만 스크롤하고 버튼 줄은 항상 보이게
+            Column(Modifier.weight(1f, fill = false).verticalScroll(androidx.compose.foundation.rememberScrollState())) {
+                Text(title, style = Yt.Title.copy(fontSize = 20.sp))
+                VSpace(12.dp)
+                content()
+            }
             VSpace(24.dp)
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 DialogButton(dismissLabel, Yc.Chip, Yc.Ink, Modifier.weight(1f), onDismiss)
@@ -78,9 +83,9 @@ private fun DialogButton(
     onClick: () -> Unit,
 ) {
     Box(
-        modifier.height(52.dp).clip(Ys.Button).background(bg).clickable(onClick = onClick),
+        modifier.heightIn(min = 52.dp).clip(Ys.Button).background(bg).clickable(onClick = onClick).padding(horizontal = 8.dp, vertical = 6.dp),
         contentAlignment = Alignment.Center,
-    ) { Text(label, color = fg, fontSize = 16.sp, fontWeight = FontWeight.Bold) }
+    ) { Text(label, color = fg, fontSize = 16.sp, fontWeight = FontWeight.Bold, textAlign = androidx.compose.ui.text.style.TextAlign.Center) }
 }
 
 @Composable

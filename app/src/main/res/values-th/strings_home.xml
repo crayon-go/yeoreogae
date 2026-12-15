@@ -128,5 +128,7 @@
     <string name="home_running_count">กำลังทำงาน %1$d</string>
     <string name="home_stop_all">หยุดทั้งหมด</string>
     <string name="home_stop_all_title">หยุดพื้นที่ที่กำลังทำงานทั้งหมดไหม</string>
-    <string name="home_stop_all_message">จะปิดแอปใน %1$d พื้นที่ เพื่อประหยัดแบตเตอรี่และหน่วยความจำ การเข้าสู่ระบบและข้อมูลยังอยู่เหมือนเดิม</string>
+    <string name="home_stop_all_message">จะปิดแอปในทุกพื้นที่ที่กำลังทำงาน เพื่อประหยัดแบตเตอรี่และหน่วยความจำ การเข้าสู่ระบบและข้อมูลยังอยู่เหมือนเดิม</string>
+    <string name="hours_earlier">%1$s: เร็วขึ้น 30 นาที</string>
+    <string name="hours_later">%1$s: ช้าลง 30 นาที</string>
 </resources>

@@ -74,7 +74,10 @@ data class Space(
 
         fun listFromJson(s: String): List<Space> {
             val arr = JSONArray(s)
-            return (0 until arr.length()).map { fromJson(arr.getJSONObject(it)) }
+            // 한 항목이 깨져도 나머지 공간은 살린다
+            return (0 until arr.length()).mapNotNull { i ->
+                runCatching { fromJson(arr.getJSONObject(i)) }.onFailure { android.util.Log.e("Space", "bad entry $i", it) }.getOrNull()
+            }
         }
     }
 }

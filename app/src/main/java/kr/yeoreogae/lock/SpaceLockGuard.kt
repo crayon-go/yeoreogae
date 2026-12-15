@@ -47,6 +47,8 @@ class SpaceLockGuard(private val host: Context, private val lockFile: File) : Ap
         private var unlocked = false
         private var started = 0
         private var leftAt = 0L
+        /** 이미 한 번 쓴 확인(grant) 시각. 같은 확인으로 두 번 풀지 않는다 */
+        private var usedGrant = 0L
         private var prompting = false
         /** 잠길 때마다 한 번만 저절로 묻는다 (취소하면 '잠금 풀기'를 눌러 다시 묻게, 계속 뜨지 않게) */
         private var autoAsked = false
@@ -79,7 +81,9 @@ class SpaceLockGuard(private val host: Context, private val lockFile: File) : Ap
             // 쓰는 도중에 '잠금 켜기'를 했으면 바로 잠근다
             if (!wasLocked) { wasLocked = true; relock() }
             // 여러개 화면에서 방금 본인 확인을 하고 열었으면 다시 묻지 않는다 (LockGate)
-            if (!unlocked && SpaceLocks.granted(lockFile, key)) { unlocked = true; autoAsked = false; hideAll() }
+            // 확인 한 번에 한 번만 (다시 잠긴 뒤 60초 안에 최근 앱에서 열 때 예전 확인으로 그냥 풀리지 않게)
+            val grantAt = SpaceLocks.grantedAt(lockFile, key)
+            if (!unlocked && grantAt != null && grantAt != usedGrant) { usedGrant = grantAt; unlocked = true; autoAsked = false; hideAll() }
             if (unlocked) return
             // 화면 잠금이 없어진 폰이면 확인할 방법이 없어 가두지 않는다
             if (!LockAuth.deviceSecure(host)) return

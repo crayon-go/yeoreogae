@@ -134,5 +134,7 @@
     <string name="home_running_count">%1$d aktiv</string>
     <string name="home_stop_all">Alle beenden</string>
     <string name="home_stop_all_title">Alle aktiven Bereiche beenden?</string>
-    <string name="home_stop_all_message">Die Apps in %1$d Bereichen werden geschlossen – das spart Akku und Speicher. Anmeldungen und Daten bleiben erhalten.</string>
+    <string name="home_stop_all_message">Die Apps in allen aktiven Bereichen werden geschlossen – das spart Akku und Speicher. Anmeldungen und Daten bleiben erhalten.</string>
+    <string name="hours_earlier">%1$s: 30 Minuten früher</string>
+    <string name="hours_later">%1$s: 30 Minuten später</string>
 </resources>

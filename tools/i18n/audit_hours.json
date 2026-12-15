@@ -1,0 +1,37 @@
+{
+ "file": "strings_home.xml",
+ "strings": {
+  "hours_earlier": {
+   "": "%1$s: 30 minutes earlier",
+   "ko": "%1$s 30분 앞당기기",
+   "ja": "%1$s：30分早める",
+   "zh-rTW": "%1$s：提早 30 分鐘",
+   "de": "%1$s: 30 Minuten früher",
+   "es": "%1$s: 30 minutos antes",
+   "pt-rBR": "%1$s: 30 minutos antes",
+   "fr": "%1$s : 30 minutes plus tôt",
+   "it": "%1$s: 30 minuti prima",
+   "ru": "%1$s: на 30 минут раньше",
+   "tr": "%1$s: 30 dakika erken",
+   "vi": "%1$s: sớm hơn 30 phút",
+   "th": "%1$s: เร็วขึ้น 30 นาที",
+   "in": "%1$s: 30 menit lebih awal"
+  },
+  "hours_later": {
+   "": "%1$s: 30 minutes later",
+   "ko": "%1$s 30분 늦추기",
+   "ja": "%1$s：30分遅らせる",
+   "zh-rTW": "%1$s：延後 30 分鐘",
+   "de": "%1$s: 30 Minuten später",
+   "es": "%1$s: 30 minutos después",
+   "pt-rBR": "%1$s: 30 minutos depois",
+   "fr": "%1$s : 30 minutes plus tard",
+   "it": "%1$s: 30 minuti dopo",
+   "ru": "%1$s: на 30 минут позже",
+   "tr": "%1$s: 30 dakika geç",
+   "vi": "%1$s: muộn hơn 30 phút",
+   "th": "%1$s: ช้าลง 30 นาที",
+   "in": "%1$s: 30 menit lebih lambat"
+  }
+ }
+}

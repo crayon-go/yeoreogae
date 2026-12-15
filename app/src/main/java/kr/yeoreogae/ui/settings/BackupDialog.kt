@@ -117,7 +117,8 @@ fun BackupDialog(onDismiss: () -> Unit) {
                 pending = null
                 val total = plan.update.size + plan.create.size
                 busy = app.getString(R.string.backup_restoring, 0, total)
-                scope.launch {
+                // 되돌리는 중에 화면을 돌려도 끊기지 않게 앱 범위에서 (끊기면 일부만 만들어지고 링크 규칙·잠금이 빠진다)
+                AppGraph.appScope.launch {
                     val r = AppGraph.repo.restore(plan, backup.rules) { d, t -> busy = app.getString(R.string.backup_restoring, d, t) }
                     busy = null
                     if (r.error != null) toast(R.string.backup_restore_partial, r.error) else toast(R.string.backup_restored)

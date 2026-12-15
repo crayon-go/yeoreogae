@@ -140,5 +140,7 @@
     <string name="home_running_count">%1$d en ejecución</string>
     <string name="home_stop_all">Detener todo</string>
     <string name="home_stop_all_title">¿Detener todos los espacios en ejecución?</string>
-    <string name="home_stop_all_message">Se cerrarán las apps de %1$d espacios para ahorrar batería y memoria. Las sesiones y los datos se mantienen.</string>
+    <string name="home_stop_all_message">Se cerrarán las apps de todos los espacios en ejecución para ahorrar batería y memoria. Las sesiones y los datos se mantienen.</string>
+    <string name="hours_earlier">%1$s: 30 minutos antes</string>
+    <string name="hours_later">%1$s: 30 minutos después</string>
 </resources>

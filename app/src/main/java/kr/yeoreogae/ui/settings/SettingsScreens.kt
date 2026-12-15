@@ -100,13 +100,13 @@ private fun Page(title: String, onBack: () -> Unit, bannerUnit: String? = null, 
 fun SettingsScreen(onBack: () -> Unit, onGuide: () -> Unit, onDoc: (Doc) -> Unit, onStorage: () -> Unit = {}, onNotify: () -> Unit = {}) {
     val ctx = LocalContext.current
     val adFree by AdFree.enabled.collectAsStateWithLifecycle()
-    var showCode by remember { mutableStateOf(false) }
+    var showCode by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(false) }
     if (showCode) CodeDialog(onDismiss = { showCode = false })
     val theme by AppGraph.prefs.theme.collectAsStateWithLifecycle()
-    var pickTheme by remember { mutableStateOf(false) }
-    var showLog by remember { mutableStateOf(false) }
-    var showRules by remember { mutableStateOf(false) }
-    var showBackup by remember { mutableStateOf(false) }
+    var pickTheme by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(false) }
+    var showLog by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(false) }
+    var showRules by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(false) }
+    var showBackup by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(false) }
     if (showLog) kr.yeoreogae.ui.common.ErrorLogDialog(onDismiss = { showLog = false })
     val themeLabels = listOf(
         stringResource(R.string.settings_theme_system),
@@ -338,7 +338,9 @@ private fun LockSection() {
         ) {
             val a = ctx.findActivity() ?: return@SectionItem
             if (!kr.yeoreogae.lock.LockAuth.deviceSecure(a)) {
-                Toast.makeText(ctx, ctx.getString(R.string.home_set_screen_lock_first), Toast.LENGTH_LONG).show()
+                // 켜져 있는데 폰 화면 잠금이 없어졌으면 끄기만은 바로 (확인할 방법이 없어 갇히지 않게)
+                if (appLock) kr.yeoreogae.lock.AppLock.set(a, false)
+                else Toast.makeText(ctx, ctx.getString(R.string.home_set_screen_lock_first), Toast.LENGTH_LONG).show()
                 return@SectionItem
             }
             // 켜고 끌 때 모두 본인 확인 (폰을 빌린 사람이 끄지 못하게)

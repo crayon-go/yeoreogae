@@ -53,7 +53,8 @@ class ShortcutLaunchActivity : Activity() {
                 FrameLayout.LayoutParams.WRAP_CONTENT, FrameLayout.LayoutParams.WRAP_CONTENT, Gravity.CENTER,
             ))
         })
-        Ads.beforeShortcutOpen(this, spaceId) { go() }
+        // 이미 다른 곳에서 광고를 기다리는 중이면 이번 누름은 무시되므로, 돌기만 하는 화면이 남지 않게 닫는다
+        if (!Ads.beforeShortcutOpen(this, spaceId) { go() }) { finish(); overridePendingTransition(0, 0) }
     }
 
     companion object {

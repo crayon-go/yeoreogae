@@ -39,13 +39,22 @@ object AppLock {
         if (!screenOn) _locked.value = true
     }
 
-    fun ask(activity: Activity) {
-        if (prompting || !_locked.value) return
+    /** @param done 확인 결과 (이미 풀려 있으면 바로 true, 다른 확인 창이 떠 있으면 부르지 않음) */
+    fun ask(activity: Activity, done: (Boolean) -> Unit = {}) {
+        if (!_locked.value) { done(true); return }
+        if (prompting) return
         prompting = true
         LockAuth.prompt(activity, activity.mainExecutor, activity.getString(R.string.applock_prompt_title), null) { ok ->
             prompting = false
             if (ok) _locked.value = false
+            done(ok)
         }
+    }
+
+    /** 여러개 화면이 아닌 곳(링크·공유로 뜨는 공간 고르기 창)에서 공간 목록을 보이기 전에: 잠겨 있으면 확인 */
+    fun confirm(activity: Activity, done: (Boolean) -> Unit) {
+        onStart(activity)
+        if (!enabled(activity) || !_locked.value) done(true) else ask(activity, done)
     }
 
     /** 설정에서 켜고 끌 때: 켜는 지금은 이미 확인한 상태로, 끄면 바로 풀림 */

@@ -71,10 +71,12 @@ fun PrimaryButton(
     Row(
         modifier
             .fillMaxWidth()
-            .height(56.dp)
+            // 글자가 커서 두 줄이 되어도 잘리지 않게 높이는 최소만 정한다
+            .heightIn(min = 56.dp)
             .clip(Ys.Button)
             .background(if (enabled) Yc.Brand else Yc.Brand.copy(alpha = 0.35f))
-            .clickable(enabled = enabled, onClick = onClick),
+            .clickable(enabled = enabled, onClick = onClick)
+            .padding(horizontal = 12.dp, vertical = 8.dp),
         horizontalArrangement = Arrangement.Center,
         verticalAlignment = Alignment.CenterVertically,
     ) {
@@ -82,7 +84,7 @@ fun PrimaryButton(
             Icon(icon, null, tint = Yc.OnBrand, modifier = Modifier.size(20.dp))
             Spacer(Modifier.width(8.dp))
         }
-        Text(text, style = Yt.Button)
+        Text(text, style = Yt.Button, textAlign = androidx.compose.ui.text.style.TextAlign.Center)
     }
 }
 
@@ -91,12 +93,13 @@ fun SecondaryButton(text: String, modifier: Modifier = Modifier, onClick: () -> 
     Box(
         modifier
             .fillMaxWidth()
-            .height(56.dp)
+            .heightIn(min = 56.dp)
             .clip(Ys.Button)
             .background(Yc.BrandSoft)
-            .clickable(onClick = onClick),
+            .clickable(onClick = onClick)
+            .padding(horizontal = 12.dp, vertical = 8.dp),
         contentAlignment = Alignment.Center,
-    ) { Text(text, style = Yt.Button.copy(color = Yc.Brand)) }
+    ) { Text(text, style = Yt.Button.copy(color = Yc.Brand), textAlign = androidx.compose.ui.text.style.TextAlign.Center) }
 }
 
 /** 오른쪽 아래에 떠 있는 둥근 버튼 */
@@ -144,14 +147,15 @@ fun PillButton(text: String, modifier: Modifier = Modifier, filled: Boolean = fa
             .clip(Ys.Pill)
             .background(if (filled) Yc.Brand else Yc.BrandSoft)
             .clickable(onClick = onClick)
-            .padding(horizontal = 16.dp),
+            // 글자가 커서 두 줄이 되어도 위아래가 잘리지 않게
+            .padding(horizontal = 16.dp, vertical = 6.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         if (icon != null) {
             Icon(icon, null, tint = if (filled) Yc.OnBrand else Yc.Brand, modifier = Modifier.size(18.dp))
             Spacer(Modifier.width(6.dp))
         }
-        Text(text, fontSize = 14.sp, fontWeight = FontWeight.Bold, color = if (filled) Yc.OnBrand else Yc.Brand)
+        Text(text, fontSize = 14.sp, fontWeight = FontWeight.Bold, color = if (filled) Yc.OnBrand else Yc.Brand, textAlign = androidx.compose.ui.text.style.TextAlign.Center)
     }
 }
 
@@ -225,8 +229,10 @@ fun SectionItem(
             ) { Icon(icon, null, tint = if (danger) Yc.Danger else Yc.Brand, modifier = Modifier.size(20.dp)) }
             Spacer(Modifier.width(14.dp))
         }
-        // 설명이 있는 항목에 긴 값('30초 후' 등)을 오른쪽에 두면 설명이 4줄로 눌린다 (F6) → 그럴 땐 설명 아래에 따로
-        val below = trailing != null && subtitle != null && trailing.length > 3
+        // 설명이 있는 항목에 긴 값('30초 후' 등)을 오른쪽에 두면 설명이 4줄로 눌린다 (F6) → 그럴 땐 설명 아래에 따로.
+        // 설명이 없어도 값이 길거나 글자를 크게 쓰면 제목이 한 글자씩 세로로 깨지므로 아래로
+        val big = androidx.compose.ui.platform.LocalDensity.current.fontScale > 1.3f
+        val below = trailing != null && trailing.length > 3 && (subtitle != null || big || trailing.length > 12)
         Column(Modifier.weight(1f)) {
             Text(title, style = Yt.Body.copy(fontWeight = FontWeight.SemiBold, color = if (danger) Yc.Danger else Yc.Ink))
             if (subtitle != null) Text(subtitle, style = Yt.Caption)

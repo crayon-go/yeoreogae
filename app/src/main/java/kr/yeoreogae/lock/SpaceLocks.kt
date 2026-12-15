@@ -27,7 +27,7 @@ object SpaceLocks {
     /** 여러개 화면에서 방금 본인 확인을 했으면 이 시간 안에 열린 공간은 다시 묻지 않는다 */
     const val GRANT_MS = 60_000L
 
-    /** 메인 프로세스: [spaces]를 방금 확인했다고 적어 둔다 (공간 프로세스가 [granted]로 읽음) */
+    /** 메인 프로세스: [spaces]를 방금 확인했다고 적어 둔다 (공간 프로세스가 [grantedAt]로 읽음) */
     fun grant(context: Context, spaces: List<Space>) = runCatching {
         val f = File(context.filesDir, GRANTS)
         val now = android.os.SystemClock.elapsedRealtime()
@@ -38,10 +38,10 @@ object SpaceLocks {
         tmp.renameTo(f)
     }
 
-    /** 공간 프로세스: [lockFile] 옆의 확인 기록에서 [key]가 [GRANT_MS] 안에 확인됐는지 (elapsedRealtime 은 기기 공통) */
-    fun granted(lockFile: File, key: String): Boolean {
-        val at = readGrants(File(lockFile.parentFile, GRANTS))[key] ?: return false
-        return android.os.SystemClock.elapsedRealtime() - at in 0 until GRANT_MS
+    /** 공간 프로세스: [lockFile] 옆의 확인 기록에서 [key]를 [GRANT_MS] 안에 확인한 시각 (없으면 null) (elapsedRealtime 은 기기 공통) */
+    fun grantedAt(lockFile: File, key: String): Long? {
+        val at = readGrants(File(lockFile.parentFile, GRANTS))[key] ?: return null
+        return at.takeIf { android.os.SystemClock.elapsedRealtime() - it in 0 until GRANT_MS }
     }
 
     private fun readGrants(f: File): Map<String, Long> = runCatching {

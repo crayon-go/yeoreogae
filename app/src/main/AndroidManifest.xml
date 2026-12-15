@@ -143,6 +143,7 @@
              바로가기(ShortcutManager)는 런처가 여러개 이름으로 열어 주므로 내보내지 않는다 (다른 앱이 공간을 열거나 광고를 띄우지 못하게) -->
         <activity
             android:name=".shortcut.ShortcutLaunchActivity"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboard|keyboardHidden|navigation|uiMode|density|fontScale|locale|layoutDirection"
             android:excludeFromRecents="true"
             android:exported="false"
             android:taskAffinity=""
