@@ -120,6 +120,12 @@ Play Console → 정책 → **앱 콘텐츠** 에서 아래처럼 답한다. 근
   - **출시됨** (게시 개요 '최근 게시일 2026-12-12', 12-13 확인)
 - **2026-12-13 05:55 1.4.7 (21) Alpha 검토 전송 (제출 14, 사용자: 폰 시험판 1.4.6-2 확인 후 '응')** — 변경 1개 = 버전
   - 엔진: 다른 공간 앱(공간 브라우저 등)이 띄운 공간 프로세스도 자기 uid 를 씀 → 초대 링크로 연 피클이 Firebase 검사("Binding only allowed within app")에 걸려 꺼지던 문제. AAB `dist/yeoreogae-play-1.4.7-21.aab`, 출시 노트 `tools/store/console/release_notes_1.4.7.txt`(1.4.6 내용 + 2번째 줄에 이번 수정, 최대 496자), 출시율 100%, 기기 수 변화 없음(전화 8,385·태블릿 2,007). API 우회 SDK 경고는 '앱을 대대적으로 변경해야 함'으로 무시. 빠른 검사(최대 14분) 끝나면 자동 전송
+- **2026-12-15 스크린샷 다시 찍어 검토 전송 (제출 15, 사용자: 시연 앱 이름 'Moa' 가 벤치마킹 앱이 쓰는 이름 같다 → '민트 (Mint)'·'모두 바꾸고 검토 전송')** — 변경 51개 = 17개 언어 × (휴대전화·7인치·10인치 스크린샷)
+  - 시연 앱 Moa Chat/Notes/Music/Drive → Mint Chat(민트 채팅)/Mint Notes(민트 메모)/Mint Music/Mint Drive (Daily Tasks·오늘 할 일은 그대로)
+  - emulator-5554 에서 찍음 (`capture_raw.py`, 5556 은 다른 세션). 태블릿 '새 공간' 검색 입력이 14개 중 12개에서 안 들어가 다른 회사 앱이 찍혔던 것 → 음성 입력기로 바꿔 넣고 들어갔는지 확인하게 고침
+  - 찍다가 찾은 앱 화면 버그: 공간 메뉴 위 버튼 3개 글자가 독일어·스페인어 등에서 두 줄이 되며 잘림 → 높이 84dp·가운데·두 줄·자동 축소 (`SpaceActionSheet.QuickAction`, 1.4.8 에 들어갈 것. 새 스크린샷은 고친 화면)
+  - 올리기: `python3 -I tools/store/console/make_shot_scripts.py mint` → `shots_<코드>.js` (휴대전화+태블릿 한 번에) 를 등록정보 편집 화면에서 `browser_run_code`, 17개 모두 저장 → '다음' → '애셋 라벨 지정 안함' → '저장' → 게시 개요에서 전송
+  - FGS 신고 동영상(YouTube)은 옛 이름 그대로 둠 (선언은 이미 승인됨)
 - **2026-12-11 14:49 태블릿 스크린샷 검토 전송 (제출 11, 사용자 '4. 진행해줘')** — 변경 34개 = 17개 언어 × (7인치·10인치 태블릿 스크린샷 5장). 같은 1440x2560(9:16) 그림을 두 칸에 씀
   - 만들기: `python3 -I tools/store/capture_raw.py --tablet emulator-5556 <코드>…` (1600x2560·320dpi 로 바꿔 찍고 되돌림, raw `store/screenshots/raw-tablet-<코드>/`) → `make_screenshots.py <raw> store/screenshots/tablet/<폴더> <언어> tablet` → `tools/store/console/make_tablet_scripts.py` → `tablet_<코드>.js` 를 browser_run_code 로
   - 태블릿은 '새 공간' 화면의 앱 목록이 다 보여 에뮬레이터의 다른 회사 앱 이름·아이콘이 찍힘 → 검색칸에 `yeoreogae.demo` 를 넣어 시연 앱만 남김(입력기를 잠깐 꺼서 글자 그대로 입력, FGS 시험 앱은 잠깐 끔)
