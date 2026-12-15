@@ -4,7 +4,6 @@
 • The recent apps screen shows each space's number and color on its icon, with the space name.
 • Settings: choose a different language just for this app, and share the app with friends.
 • Can now be installed on tablets without a SIM card.
-• Fixed button text being cut off in some languages.
 </en-US>
 <ko-KR>
 • 새 기능: 설정 > 알림 잘 받기. 공간 앱 알림이 늦거나 안 오는 이유를 찾아 바로 고칠 수 있어요.
@@ -12,7 +11,6 @@
 • 최근 앱 화면의 아이콘에 공간 번호와 색이 붙고, 공간 이름이 보여요.
 • 설정에서 이 앱만 다른 언어로 바꾸고, 친구에게 앱을 알려 줄 수 있어요.
 • SIM 카드가 없는 태블릿에도 설치할 수 있어요.
-• 일부 언어에서 버튼 글자가 잘리던 문제를 고쳤어요.
 </ko-KR>
 <ja-JP>
 • 新機能：設定 > 通知をきちんと受け取る。スペースのアプリの通知が遅れる・届かない原因を調べて、すぐに直せます。
@@ -20,7 +18,6 @@
 • 最近使ったアプリ画面のアイコンにスペースの番号と色が付き、スペース名が表示されます。
 • 設定で、このアプリだけ別の言語にしたり、友だちにアプリを紹介したりできます。
 • SIM カードのないタブレットにもインストールできます。
-• 一部の言語でボタンの文字が切れる問題を修正しました。
 </ja-JP>
 <zh-TW>
 • 新功能：設定 > 確實收到通知。找出空間中應用程式通知延遲或收不到的原因，並立即修正。
@@ -28,7 +25,6 @@
 • 最近使用的應用程式畫面中，圖示會加上空間編號和顏色，並顯示空間名稱。
 • 在設定中可以只為這個應用程式換成其他語言，也能把應用程式分享給朋友。
 • 現在也能安裝在沒有 SIM 卡的平板電腦上。
-• 修正部分語言中按鈕文字被截斷的問題。
 </zh-TW>
 <zh-HK>
 • 新功能：設定 > 確實收到通知。找出空間中應用程式通知延遲或收不到的原因，並立即修正。
@@ -36,7 +32,6 @@
 • 最近使用的應用程式畫面中，圖示會加上空間編號和顏色，並顯示空間名稱。
 • 在設定中可以只為這個應用程式換成其他語言，也能把應用程式分享給朋友。
 • 現在也能安裝在沒有 SIM 卡的平板電腦上。
-• 修正部分語言中按鈕文字被截斷的問題。
 </zh-HK>
 <es-419>
 • Nuevo: Configuración > Recibir notificaciones sin fallos. Descubre por qué las notificaciones de tus espacios llegan tarde o no llegan, y corrígelo con un toque.
@@ -44,7 +39,6 @@
 • La pantalla de apps recientes muestra el número y el color de cada espacio en su ícono, con su nombre.
 • Configuración: elige otro idioma solo para esta app y compártela con tus amigos.
 • Ahora se puede instalar en tablets sin tarjeta SIM.
-• Se corrigió el texto cortado en botones en algunos idiomas.
 </es-419>
 <es-ES>
 • Nuevo: Configuración > Recibir notificaciones sin fallos. Descubre por qué las notificaciones de tus espacios llegan tarde o no llegan, y corrígelo con un toque.
@@ -52,7 +46,6 @@
 • La pantalla de apps recientes muestra el número y el color de cada espacio en su icono, con su nombre.
 • Configuración: elige otro idioma solo para esta app y compártela con tus amigos.
 • Ahora se puede instalar en tablets sin tarjeta SIM.
-• Se corrigió el texto cortado en botones en algunos idiomas.
 </es-ES>
 <es-US>
 • Nuevo: Configuración > Recibir notificaciones sin fallos. Descubre por qué las notificaciones de tus espacios llegan tarde o no llegan, y corrígelo con un toque.
@@ -60,7 +53,6 @@
 • La pantalla de apps recientes muestra el número y el color de cada espacio en su ícono, con su nombre.
 • Configuración: elige otro idioma solo para esta app y compártela con tus amigos.
 • Ahora se puede instalar en tablets sin tarjeta SIM.
-• Se corrigió el texto cortado en botones en algunos idiomas.
 </es-US>
 <pt-BR>
 • Novo: Configurações > Receber notificações sem falhas. Descubra por que as notificações dos seus espaços chegam atrasadas ou não chegam e corrija com um toque.
@@ -68,23 +60,20 @@
 • A tela de apps recentes mostra o número e a cor de cada espaço no ícone, com o nome do espaço.
 • Configurações: escolha outro idioma só para este app e compartilhe o app com amigos.
 • Agora pode ser instalado em tablets sem chip SIM.
-• Corrigimos textos cortados em botões em alguns idiomas.
 </pt-BR>
 <de-DE>
-• Neu: Einstellungen > Benachrichtigungen zuverlässig erhalten. Finde heraus, warum Benachrichtigungen aus deinen Bereichen spät oder gar nicht kommen, und behebe es mit einem Tipp.
+• Neu: Einstellungen > Benachrichtigungen zuverlässig erhalten. Finde heraus, warum Benachrichtigungen aus deinen Bereichen spät oder gar nicht kommen.
 • Die Startseite zeigt, welche Bereiche aktiv sind. Beende alle auf einmal.
 • Die Übersicht der letzten Apps zeigt Nummer und Farbe jedes Bereichs am Symbol, mit dem Bereichsnamen.
 • Einstellungen: eigene Sprache nur für diese App wählen und die App mit Freunden teilen.
 • Jetzt auch auf Tablets ohne SIM-Karte installierbar.
-• Abgeschnittener Text auf Schaltflächen in einigen Sprachen behoben.
 </de-DE>
 <fr-FR>
-• Nouveau : Paramètres > Recevoir les notifications sans faute. Découvrez pourquoi les notifications de vos espaces arrivent en retard ou pas du tout, et corrigez-le en un geste.
+• Nouveau : Paramètres > Recevoir les notifications sans faute. Découvrez pourquoi les notifications de vos espaces arrivent en retard ou pas du tout.
 • L'accueil indique les espaces en cours d'exécution. Arrêtez-les tous d'un coup.
-• L'écran des applis récentes affiche le numéro et la couleur de chaque espace sur son icône, avec son nom.
+• Les applis récentes affichent le numéro, la couleur et le nom de chaque espace sur son icône.
 • Paramètres : choisissez une autre langue pour cette appli seulement et partagez-la avec vos amis.
 • Installation désormais possible sur les tablettes sans carte SIM.
-• Correction du texte coupé sur des boutons dans certaines langues.
 </fr-FR>
 <it-IT>
 • Novità: Impostazioni > Ricevere le notifiche senza problemi. Scopri perché le notifiche dei tuoi spazi arrivano in ritardo o non arrivano, e risolvi con un tocco.
@@ -92,7 +81,6 @@
 • La schermata delle app recenti mostra numero e colore di ogni spazio sull'icona, con il suo nome.
 • Impostazioni: scegli un'altra lingua solo per questa app e condividila con gli amici.
 • Ora si può installare anche sui tablet senza SIM.
-• Corretto il testo tagliato sui pulsanti in alcune lingue.
 </it-IT>
 <ru-RU>
 • Новое: Настройки > Надёжные уведомления. Узнайте, почему уведомления из пространств приходят с опозданием или не приходят, и исправьте это одним касанием.
@@ -100,7 +88,6 @@
 • На экране недавних приложений на значке видны номер и цвет пространства, а также его название.
 • Настройки: отдельный язык только для этого приложения и возможность поделиться им с друзьями.
 • Теперь приложение можно установить на планшеты без SIM-карты.
-• Исправлен обрезанный текст на кнопках в некоторых языках.
 </ru-RU>
 <id>
 • Baru: Setelan > Terima notifikasi dengan lancar. Cari tahu kenapa notifikasi dari ruang Anda terlambat atau tidak datang, lalu perbaiki dengan sekali ketuk.
@@ -108,7 +95,6 @@
 • Layar aplikasi terbaru menampilkan nomor dan warna setiap ruang pada ikonnya, beserta nama ruang.
 • Setelan: pilih bahasa lain khusus untuk aplikasi ini dan bagikan aplikasi ke teman.
 • Kini dapat dipasang di tablet tanpa kartu SIM.
-• Memperbaiki teks tombol yang terpotong di beberapa bahasa.
 </id>
 <vi>
 • Mới: Cài đặt > Nhận thông báo ổn định. Tìm lý do thông báo từ các không gian đến muộn hoặc không đến, và sửa chỉ với một lần chạm.
@@ -116,7 +102,6 @@
 • Màn hình ứng dụng gần đây hiện số và màu của từng không gian trên biểu tượng, kèm tên không gian.
 • Cài đặt: chọn ngôn ngữ riêng cho ứng dụng này và chia sẻ ứng dụng với bạn bè.
 • Giờ có thể cài trên máy tính bảng không có thẻ SIM.
-• Sửa lỗi chữ trên nút bị cắt ở một số ngôn ngữ.
 </vi>
 <th>
 • ใหม่: การตั้งค่า > รับการแจ้งเตือนให้ครบ ดูว่าทำไมการแจ้งเตือนจากพื้นที่มาช้าหรือไม่มา แล้วแก้ได้ในแตะเดียว
@@ -124,7 +109,6 @@
 • หน้าจอแอปล่าสุดแสดงหมายเลขและสีของแต่ละพื้นที่บนไอคอน พร้อมชื่อพื้นที่
 • การตั้งค่า: เลือกภาษาอื่นเฉพาะแอปนี้ และแชร์แอปให้เพื่อน
 • ติดตั้งบนแท็บเล็ตที่ไม่มีซิมการ์ดได้แล้ว
-• แก้ปัญหาข้อความบนปุ่มถูกตัดในบางภาษา
 </th>
 <tr-TR>
 • Yeni: Ayarlar > Bildirimleri sorunsuz al. Alanlarınızdaki bildirimlerin neden geç geldiğini veya hiç gelmediğini öğrenin ve tek dokunuşla düzeltin.
@@ -132,5 +116,4 @@
 • Son uygulamalar ekranında her alanın numarası ve rengi simgesinde, alan adıyla birlikte görünür.
 • Ayarlar: yalnızca bu uygulama için başka bir dil seçin ve uygulamayı arkadaşlarınızla paylaşın.
 • Artık SIM kartı olmayan tabletlere de yüklenebilir.
-• Bazı dillerde düğme yazılarının kesilmesi düzeltildi.
 </tr-TR>
