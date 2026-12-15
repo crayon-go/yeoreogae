@@ -37,6 +37,7 @@ import androidx.compose.material.icons.rounded.Check
 import androidx.compose.material.icons.rounded.CheckCircle
 import androidx.compose.material.icons.rounded.Checklist
 import androidx.compose.material.icons.rounded.Close
+import androidx.compose.material.icons.rounded.Stop
 import androidx.compose.material.icons.rounded.MoreHoriz
 import androidx.compose.material.icons.rounded.NotificationsOff
 import androidx.compose.material.icons.rounded.Search
@@ -116,6 +117,8 @@ fun HomeScreen(
     val counts by vm.notificationCounts.collectAsStateWithLifecycle()
     val crash by vm.crash.collectAsStateWithLifecycle()
     val opening by vm.opening.collectAsStateWithLifecycle()
+    val running by vm.running.collectAsStateWithLifecycle()
+    var confirmStopAll by remember { mutableStateOf(false) }
     var sheetSpaceId by remember { mutableStateOf<Long?>(null) }
     var confirmBulkDelete by remember { mutableStateOf(false) }
     var showLog by remember { mutableStateOf(false) }
@@ -192,6 +195,7 @@ fun HomeScreen(
                     SpaceNotifications.refresh(ctx, spaces)
                     notificationsOn(ctx)
                 }
+                vm.refreshRunning()
                 delay(3000)
             }
         }
@@ -236,6 +240,8 @@ fun HomeScreen(
                     onSearch = { searching = !searching; if (!searching) query = "" },
                     onSelect = { if (selecting) vm.stopSelecting() else vm.startSelecting() },
                     onSettings = onSettings,
+                    runningCount = running.size,
+                    onStopAll = { confirmStopAll = true },
                     onSelectAll = vm::selectAll,
                     onCancelSelect = vm::stopSelecting,
                 )
@@ -290,6 +296,7 @@ fun HomeScreen(
                         selecting = selecting,
                         selected = selected,
                         opening = opening,
+                        running = running,
                         onOpen = { open(it) },
                         onMenu = { sheetSpaceId = it.id },
                         onToggle = { vm.toggle(it.id) },
@@ -338,6 +345,16 @@ fun HomeScreen(
         else SpaceActionSheet(space = space, vm = vm, onDismiss = { sheetSpaceId = null })
     }
 
+    if (confirmStopAll) {
+        ConfirmDialog(
+            title = stringResource(R.string.home_stop_all_title),
+            message = stringResource(R.string.home_stop_all_message, running.size),
+            confirm = stringResource(R.string.home_stop_all),
+            onConfirm = { confirmStopAll = false; vm.stopRunning() },
+            onDismiss = { confirmStopAll = false },
+        )
+    }
+
     if (confirmBulkDelete) {
         ConfirmDialog(
             title = pluralStringResource(R.plurals.home_bulk_delete_title, selected.size, selected.size),
@@ -365,6 +382,8 @@ private fun Header(
     onSearch: () -> Unit,
     onSelect: () -> Unit,
     onSettings: () -> Unit,
+    runningCount: Int,
+    onStopAll: () -> Unit,
     onSelectAll: () -> Unit,
     onCancelSelect: () -> Unit,
 ) {
@@ -392,6 +411,17 @@ private fun Header(
             if (hasSpaces) {
                 VSpace(4.dp)
                 Text(summary, style = Yt.BodySub)
+            }
+            // 실행 중인 공간 (F4): 몇 개가 떠 있는지, 한 번에 끄기
+            if (hasSpaces && runningCount > 0) {
+                VSpace(10.dp)
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Box(Modifier.size(8.dp).clip(androidx.compose.foundation.shape.CircleShape).background(RunningGreen))
+                    Spacer(Modifier.width(8.dp))
+                    Text(stringResource(R.string.home_running_count, runningCount), style = Yt.BodySub.copy(color = Yc.Ink, fontWeight = FontWeight.SemiBold))
+                    Spacer(Modifier.width(10.dp))
+                    PillButton(stringResource(R.string.home_stop_all), icon = Icons.Rounded.Stop, onClick = onStopAll)
+                }
             }
         }
         VSpace(16.dp)
@@ -482,6 +512,7 @@ private fun AppGroupCard(
     selecting: Boolean,
     selected: Set<Long>,
     opening: Long?,
+    running: Set<Long>,
     onOpen: (Space) -> Unit,
     onMenu: (Space) -> Unit,
     onToggle: (Space) -> Unit,
@@ -528,10 +559,20 @@ private fun AppGroupCard(
                     } else {
                         // 같은 공간을 함께 쓰는 앱이 있으면 이름을 덧붙인다 (D9)
                         val together = kr.yeoreogae.AppGraph.repo.companions(s)
-                        EllipsisText(
-                            relativeTime(s.lastUsedAt) + if (together.isEmpty()) "" else " · " + stringResource(R.string.together_with, together.joinToString(", ") { it.displayName }),
-                            Yt.Caption,
-                        )
+                        val rest = relativeTime(s.lastUsedAt) + if (together.isEmpty()) "" else " · " + stringResource(R.string.together_with, together.joinToString(", ") { it.displayName })
+                        if (s.id in running) {
+                            // 실행 중 (F4): 초록 글자로 앞에
+                            val label = stringResource(R.string.home_running)
+                            Text(
+                                androidx.compose.ui.text.buildAnnotatedString {
+                                    pushStyle(androidx.compose.ui.text.SpanStyle(color = RunningGreen, fontWeight = FontWeight.SemiBold))
+                                    append("● "); append(label)
+                                    pop()
+                                    append(" · "); append(rest)
+                                },
+                                style = Yt.Caption, maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
+                            )
+                        } else EllipsisText(rest, Yt.Caption)
                     }
                 }
                 if (s.locked) {
@@ -690,3 +731,6 @@ fun BusyDialog(message: String) {
         }
     }
 }
+
+/** 실행 중 표시 색 (F4) */
+private val RunningGreen = Color(0xFF1FA463)

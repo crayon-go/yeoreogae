@@ -130,4 +130,9 @@
         <item quantity="one">Deleted %1$d space</item>
         <item quantity="other">Deleted %1$d spaces</item>
     </plurals>
+    <string name="home_running">Running</string>
+    <string name="home_running_count">%1$d running</string>
+    <string name="home_stop_all">Stop all</string>
+    <string name="home_stop_all_title">Stop all running spaces?</string>
+    <string name="home_stop_all_message">The apps in %1$d spaces will be closed, saving battery and memory. Sign-ins and data stay as they are.</string>
 </resources>

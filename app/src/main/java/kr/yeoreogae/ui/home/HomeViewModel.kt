@@ -63,6 +63,24 @@ class HomeViewModel(app: Application) : AndroidViewModel(app) {
         _crash.value = null
     }
 
+    /** 지금 실행 중인 공간 id (F4): 홈이 보이는 동안 몇 초마다 갱신 */
+    private val _running = MutableStateFlow<Set<Long>>(emptySet())
+    val running = _running.asStateFlow()
+
+    suspend fun refreshRunning() {
+        val list = repo.spaces.value
+        val on = kr.yeoreogae.engine.SpaceEngine.running(list.map { it.userId to it.packageName }.distinct())
+        _running.value = list.filter { (it.userId to it.packageName) in on }.map { it.id }.toSet()
+    }
+
+    /** 실행 중인 공간 모두 종료 (F4) */
+    fun stopRunning() = viewModelScope.launch {
+        val list = spaces.value.filter { it.id in _running.value }
+        list.forEach { repo.forceStop(it) }
+        refreshRunning()
+        toast(plural(R.plurals.home_toast_stopped_count, list.size))
+    }
+
     fun setColor(space: Space, tag: Int?) = repo.setColor(space, tag)
 
     fun toggleCompact() = AppGraph.prefs.setCompact(!compact.value)
@@ -172,6 +190,7 @@ class HomeViewModel(app: Application) : AndroidViewModel(app) {
 
     fun forceStop(space: Space) = viewModelScope.launch {
         repo.forceStop(space)
+        refreshRunning()
         toast(str(R.string.home_toast_stopped, space.displayName.josaKo("을", "를")))
     }
 
@@ -207,6 +226,7 @@ class HomeViewModel(app: Application) : AndroidViewModel(app) {
     fun stopSelected() = viewModelScope.launch {
         val list = selectedSpaces()
         list.forEach { repo.forceStop(it) }
+        refreshRunning()
         stopSelecting()
         toast(plural(R.plurals.home_toast_stopped_count, list.size))
     }

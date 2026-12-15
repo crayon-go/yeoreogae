@@ -124,4 +124,9 @@
     <plurals name="home_toast_deleted_count">
         <item quantity="other">ลบ %1$d พื้นที่แล้ว</item>
     </plurals>
+    <string name="home_running">กำลังทำงาน</string>
+    <string name="home_running_count">กำลังทำงาน %1$d</string>
+    <string name="home_stop_all">หยุดทั้งหมด</string>
+    <string name="home_stop_all_title">หยุดพื้นที่ที่กำลังทำงานทั้งหมดไหม</string>
+    <string name="home_stop_all_message">จะปิดแอปใน %1$d พื้นที่ เพื่อประหยัดแบตเตอรี่และหน่วยความจำ การเข้าสู่ระบบและข้อมูลยังอยู่เหมือนเดิม</string>
 </resources>

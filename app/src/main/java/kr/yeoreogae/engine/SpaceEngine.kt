@@ -95,6 +95,24 @@ object SpaceEngine {
             .getOrElse { Result.Fail(it.message ?: it.javaClass.simpleName) }
     }
 
+    /**
+     * 지금 앱 프로세스가 떠 있는 공간 (F4, (userId, 패키지)). 공간 프로세스(:p0…)가 하나도 없으면 엔진에 묻지 않는다
+     * (홈 화면이 몇 초마다 부르므로, 아무것도 안 돌 때 엔진 서버를 깨우지 않게).
+     */
+    suspend fun running(keys: Collection<Pair<Int, String>>): Set<Pair<Int, String>> = withContext(Dispatchers.IO) {
+        if (keys.isEmpty()) return@withContext emptySet()
+        val ctx = AppGraph.app
+        val am = ctx.getSystemService(android.app.ActivityManager::class.java)
+        val prefix = ctx.packageName + ":p"
+        val anySpace = runCatching { am.runningAppProcesses.orEmpty().any { it.processName.startsWith(prefix) } }.getOrDefault(false)
+        if (!anySpace || !ping()) return@withContext emptySet()
+        keys.filter { (userId, pkg) ->
+            runCatching {
+                BlackBoxCore.getBActivityManager().getRunningAppProcesses(pkg, userId)?.mAppProcessInfoList?.isNotEmpty() == true
+            }.getOrDefault(false)
+        }.toSet()
+    }
+
     suspend fun forceStop(packageName: String, userId: Int) = withContext(Dispatchers.IO) {
         awaitReady()
         runCatching { core.stopPackage(packageName, userId) }

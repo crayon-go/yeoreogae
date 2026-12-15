@@ -130,4 +130,9 @@
         <item quantity="one">%1$d Bereich gelöscht</item>
         <item quantity="other">%1$d Bereiche gelöscht</item>
     </plurals>
+    <string name="home_running">Läuft</string>
+    <string name="home_running_count">%1$d aktiv</string>
+    <string name="home_stop_all">Alle beenden</string>
+    <string name="home_stop_all_title">Alle aktiven Bereiche beenden?</string>
+    <string name="home_stop_all_message">Die Apps in %1$d Bereichen werden geschlossen – das spart Akku und Speicher. Anmeldungen und Daten bleiben erhalten.</string>
 </resources>

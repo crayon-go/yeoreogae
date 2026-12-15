@@ -136,4 +136,9 @@
         <item quantity="many">%1$d espaços excluídos</item>
         <item quantity="other">%1$d espaços excluídos</item>
     </plurals>
+    <string name="home_running">Em execução</string>
+    <string name="home_running_count">%1$d em execução</string>
+    <string name="home_stop_all">Parar tudo</string>
+    <string name="home_stop_all_title">Parar todos os espaços em execução?</string>
+    <string name="home_stop_all_message">Os apps de %1$d espaços serão fechados para economizar bateria e memória. Logins e dados continuam como estão.</string>
 </resources>

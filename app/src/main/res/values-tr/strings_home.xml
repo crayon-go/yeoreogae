@@ -130,4 +130,9 @@
         <item quantity="one">%1$d alan silindi</item>
         <item quantity="other">%1$d alan silindi</item>
     </plurals>
+    <string name="home_running">Çalışıyor</string>
+    <string name="home_running_count">%1$d çalışıyor</string>
+    <string name="home_stop_all">Tümünü durdur</string>
+    <string name="home_stop_all_title">Çalışan tüm alanlar durdurulsun mu?</string>
+    <string name="home_stop_all_message">%1$d alandaki uygulamalar kapatılır; pil ve bellek tasarrufu sağlanır. Oturumlar ve veriler olduğu gibi kalır.</string>
 </resources>

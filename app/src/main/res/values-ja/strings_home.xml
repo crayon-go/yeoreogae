@@ -124,4 +124,9 @@
     <plurals name="home_toast_deleted_count">
         <item quantity="other">%1$d個のスペースを削除しました</item>
     </plurals>
+    <string name="home_running">実行中</string>
+    <string name="home_running_count">実行中 %1$d個</string>
+    <string name="home_stop_all">すべて終了</string>
+    <string name="home_stop_all_title">実行中のスペースをすべて終了しますか？</string>
+    <string name="home_stop_all_message">%1$d個のスペースのアプリを終了し、バッテリーとメモリを節約します。ログインとデータはそのままです。</string>
 </resources>

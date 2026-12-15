@@ -124,4 +124,9 @@
     <plurals name="home_toast_deleted_count">
         <item quantity="other">Đã xóa %1$d không gian</item>
     </plurals>
+    <string name="home_running">Đang chạy</string>
+    <string name="home_running_count">%1$d đang chạy</string>
+    <string name="home_stop_all">Dừng tất cả</string>
+    <string name="home_stop_all_title">Dừng tất cả không gian đang chạy?</string>
+    <string name="home_stop_all_message">Ứng dụng trong %1$d không gian sẽ được đóng để tiết kiệm pin và bộ nhớ. Đăng nhập và dữ liệu vẫn giữ nguyên.</string>
 </resources>

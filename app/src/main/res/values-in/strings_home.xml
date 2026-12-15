@@ -124,4 +124,9 @@
     <plurals name="home_toast_deleted_count">
         <item quantity="other">%1$d ruang dihapus</item>
     </plurals>
+    <string name="home_running">Berjalan</string>
+    <string name="home_running_count">%1$d berjalan</string>
+    <string name="home_stop_all">Hentikan semua</string>
+    <string name="home_stop_all_title">Hentikan semua ruang yang berjalan?</string>
+    <string name="home_stop_all_message">Aplikasi di %1$d ruang akan ditutup untuk menghemat baterai dan memori. Login dan data tetap seperti semula.</string>
 </resources>
