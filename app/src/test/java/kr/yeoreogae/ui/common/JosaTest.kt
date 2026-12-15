@@ -8,7 +8,7 @@ class JosaTest {
 
     @Test fun korean() {
         assertEquals("피클 1이", eun("피클 1"))
-        assertEquals("모아 메모가", eun("모아 메모"))
+        assertEquals("민트 메모가", eun("민트 메모"))
         assertEquals("업무용이", eun("업무용"))
     }
     @Test fun digits() {
@@ -24,7 +24,7 @@ class JosaTest {
         assertEquals("LINE이", eun("LINE"))
         assertEquals("WhatsApp이", eun("WhatsApp"))
         assertEquals("Link가", eun("Link"))
-        assertEquals("Moa Drive가", eun("Moa Drive"))
+        assertEquals("Mint Drive가", eun("Mint Drive"))
         assertEquals("Messenger가", eun("Messenger"))
         assertEquals("Daily Tasks가", eun("Daily Tasks"))
         assertEquals("X가", eun("X"))

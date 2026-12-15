@@ -4,7 +4,7 @@ import android.content.Intent; import android.content.pm.ServiceInfo; import and
 import android.os.Handler; import android.os.IBinder; import android.os.Looper; import android.os.SystemClock;
 /** 실제로 소리를 내는 미디어 재생 포그라운드 서비스 (짧은 멜로디를 만들어 반복 재생) */
 public class PlayerService extends Service {
-  static final String PLAY = "play", STOP = "stop", TRACK = "Calm Waves", ARTIST = "Moa Music · Demo track";
+  static final String PLAY = "play", STOP = "stop", TRACK = "Calm Waves", ARTIST = "Mint Music · Demo track";
   static volatile boolean playing; static long startedAt;
   private Thread audio; private final Handler h = new Handler(Looper.getMainLooper());
   static String elapsed() { long s = (SystemClock.elapsedRealtime() - startedAt) / 1000; return String.format("%d:%02d", s / 60, s % 60); }

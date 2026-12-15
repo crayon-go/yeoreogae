@@ -1,7 +1,7 @@
 package kr.yeoreogae.demo;
 import android.app.Activity; import android.content.Intent; import android.graphics.Color; import android.os.Handler; import android.os.Looper;
 import android.widget.Button; import android.widget.LinearLayout; import android.widget.ProgressBar; import android.widget.TextView;
-/** Moa Drive: 포그라운드 서비스(데이터 동기화) 신고 동영상용. 백업을 누르면 BackupService 가 파일을 쓰며 진행 알림을 띄운다. */
+/** Mint Drive: 포그라운드 서비스(데이터 동기화) 신고 동영상용. 백업을 누르면 BackupService 가 파일을 쓰며 진행 알림을 띄운다. */
 public class Demo {
   public static void show(Activity a) {
     if (a.checkSelfPermission("android.permission.POST_NOTIFICATIONS") != 0) a.requestPermissions(new String[]{"android.permission.POST_NOTIFICATIONS"}, 1);

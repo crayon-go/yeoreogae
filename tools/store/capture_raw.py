@@ -6,7 +6,7 @@
       결과는 store/screenshots/raw-tablet-<코드>/ (make_screenshots.py ... tablet 로 1440x2560 을 만든다)
 
 준비 (한 번):
-- 개인판 debug(kr.yeoreogae.app)에 데모 공간 5개: 오늘 할 일 1개(이름 없음), 모아 채팅·모아 메모 각각 '업무'·'개인' 이름 2개,
+- 개인판 debug(kr.yeoreogae.app)에 데모 공간 5개: 오늘 할 일 1개(이름 없음), 민트 채팅·민트 메모 각각 '업무'·'개인' 이름 2개,
   최근에 연 공간 3개. debug 빌드여야 run-as 로 공간 이름을 언어마다 바꿀 수 있다.
 - Play 판 debug(com.mintchoco.yeoreogae): 환영 화면용. 매번 데이터를 지우고 연다(테스트 광고 ID, 광고는 환영 화면에 안 나옴).
 결과: store/screenshots/raw-<코드>/{home,create,sheet,home_dark,welcome}.png
@@ -49,7 +49,7 @@ def strings(q):
 
 
 def demo_label(flavor, q):
-    """데모 앱 이름 (모아 채팅은 한국어 이름이 따로 있다)"""
+    """데모 앱 이름 (민트 채팅은 한국어 이름이 따로 있다)"""
     base = ROOT / "tools/demo-apps/app/src" / flavor / "res"
     for d in ([f"values-{q}"] if q else []) + ["values"]:
         f = base / d / "strings.xml"
@@ -146,12 +146,15 @@ IMES = ["com.google.android.inputmethod.latin/com.android.inputmethod.latin.Lati
 
 def type_raw(serial, text):
     """글자를 그대로 넣는다. Gboard 는 앱 언어에 맞춰 자판을 바꿔(한국어 자모·일본어 가나로 변환) 쓸 수 없으므로
-    잠깐 입력기를 모두 끄고 넣은 뒤 되돌린다 (입력기가 없으니 키보드도 안 뜬다)"""
+    잠깐 음성 입력기로 바꿔 넣고(키 입력을 그대로 칸에 넘김), BACK 으로 음성 입력 창을 닫은 뒤 되돌린다.
+    (예전엔 입력기를 모두 껐는데, 2026-12-15 emulator-5554 에서는 그러면 글자가 거의 안 들어갔다)"""
+    restore_ime(serial)
     sh(serial, "shell", "ime", "set", IMES[1])
-    for ime in IMES:
-        sh(serial, "shell", "ime", "disable", ime)
+    time.sleep(1)
     try:
         sh(serial, "shell", "input", "text", text)
+        time.sleep(1)
+        sh(serial, "shell", "input", "keyevent", "BACK")
         time.sleep(1)
     finally:
         restore_ime(serial)
@@ -186,28 +189,36 @@ def capture(serial, play_lang, tablet=False):
     time.sleep(1.5)
     shot(serial, out / "home.png")
 
-    # 2) 공간 메뉴 (모아 메모의 첫 공간 = 첫 'Work' 항목 ⋯, 언어마다 화면 안에 보이는 것)
+    # 2) 공간 메뉴 (민트 메모의 첫 공간 = 첫 'Work' 항목 ⋯, 언어마다 화면 안에 보이는 것)
     tap(serial, s["home_space_menu"].replace("%1$s", work), idx=0)
     time.sleep(2.5)  # 시트가 다 올라온 뒤에 찍는다
     shot(serial, out / "sheet.png")
     sh(serial, "shell", "input", "keyevent", "BACK")
     time.sleep(1.5)
 
-    # 3) 새 공간 → 모아 채팅 시트
+    # 3) 새 공간 → 민트 채팅 시트
     tap(serial, s["home_new_space"], wait=3)
     if tablet:
         # 태블릿은 시트 뒤 앱 목록이 다 보여 에뮬레이터에 깔린 다른 회사 앱 이름·아이콘이 찍힌다 →
         # 패키지 이름으로 걸러 시연 앱만 남긴다 (FGS 시험 앱은 main() 에서 잠깐 꺼 둠)
-        sh(serial, "shell", "uiautomator", "dump", "/sdcard/ui.xml")
-        m = re.search(r'class="android.widget.EditText"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"',
-                      sh(serial, "shell", "cat", "/sdcard/ui.xml").stdout)
-        if not m:
-            raise SystemExit("search field not found")
-        x1, y1, x2, y2 = map(int, m.groups())
-        sh(serial, "shell", "input", "tap", str((x1 + x2) // 2), str((y1 + y2) // 2))
-        time.sleep(1)
-        type_raw(serial, "yeoreogae.demo")
-        time.sleep(1.5)
+        # 입력이 가끔 안 들어가(2026-12-15 emulator-5554 에서 14개 중 12개) 다른 회사 앱이 그대로 찍혔다 → 들어갔는지 보고 다시
+        for attempt in range(4):
+            sh(serial, "shell", "uiautomator", "dump", "/sdcard/ui.xml")
+            xml = sh(serial, "shell", "cat", "/sdcard/ui.xml").stdout
+            if 'text="yeoreogae.demo"' in xml:
+                break
+            m = re.search(r'class="android.widget.EditText"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', xml)
+            if not m:
+                raise SystemExit("search field not found")
+            x1, y1, x2, y2 = map(int, m.groups())
+            sh(serial, "shell", "input", "tap", str((x1 + x2) // 2), str((y1 + y2) // 2))
+            time.sleep(1.5)
+            type_raw(serial, "yeoreogae.demo")
+            time.sleep(1.5)
+        else:
+            raise SystemExit("search text did not go in")
+        if any(t == "KakaoTalk" for t, _, _ in nodes(serial)):
+            raise SystemExit("other apps still listed")
     tap(serial, demo_label("chat", q), wait=2.5)
     shot(serial, out / "create.png")
 

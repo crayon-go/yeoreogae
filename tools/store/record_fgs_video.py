@@ -3,7 +3,7 @@
 사용: python3 -I tools/store/record_fgs_video.py <serial>
       python3 -I tools/store/record_fgs_video.py --render   (찍어 둔 raw.mp4·marks.json 으로 설명 띠만 다시)
 준비:
-- Play 판 debug(com.mintchoco.yeoreogae)에 관리자 코드를 넣어 광고를 끄고, 공간 'Moa Music 1'·'Moa Drive 1' 만 둔다
+- Play 판 debug(com.mintchoco.yeoreogae)에 관리자 코드를 넣어 광고를 끄고, 공간 'Mint Music 1'·'Mint Drive 1' 만 둔다
   (tools/demo-apps 의 music·drive 판: 실제로 소리를 내는 재생, 실제로 파일을 쓰는 백업. 다른 회사 앱 이름이 안 나오게)
 - 알림창에 개인 정보가 있는 알림이 없게 (이 스크립트가 시작할 때 '모두 지우기'를 누른다)
 결과: store/fgs_video/fgs_demo.mp4 (위에 영어 설명 띠를 붙인 것), raw.mp4 (원본)
@@ -61,10 +61,10 @@ def main():
     time.sleep(1.0)
     mark("Multi Apps runs your apps in separate spaces")
     sh(s, "shell", "am", "start", "-n", f"{PLAY}/{MAIN}")
-    wait_text(s, "Moa Music 1")
+    wait_text(s, "Mint Music 1")
     time.sleep(2.5)
     mark("1. Open a music app in a space and start playback")
-    tap(s, "Moa Music 1", wait=0)
+    tap(s, "Mint Music 1", wait=0)
     wait_text(s, "PLAY")
     time.sleep(1.5)
     tap(s, "PLAY", wait=5)
@@ -81,9 +81,9 @@ def main():
 
     mark("4. Start a user-initiated photo backup in another space")
     sh(s, "shell", "am", "start", "-n", f"{PLAY}/{MAIN}")
-    wait_text(s, "Moa Drive 1")
+    wait_text(s, "Mint Drive 1")
     time.sleep(2)
-    tap(s, "Moa Drive 1", wait=0)
+    tap(s, "Mint Drive 1", wait=0)
     wait_text(s, "BACK UP NOW")
     time.sleep(1.5)
     tap(s, "BACK UP NOW", wait=4)

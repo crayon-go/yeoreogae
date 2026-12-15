@@ -1,7 +1,7 @@
 package kr.yeoreogae.demo;
 import android.app.Activity; import android.content.Intent; import android.graphics.Color; import android.os.Handler; import android.os.Looper;
 import android.view.Gravity; import android.widget.Button; import android.widget.LinearLayout; import android.widget.TextView;
-/** Moa Music: 포그라운드 서비스(미디어 재생) 신고 동영상용. 재생을 누르면 PlayerService 가 소리를 내고 알림을 띄운다. */
+/** Mint Music: 포그라운드 서비스(미디어 재생) 신고 동영상용. 재생을 누르면 PlayerService 가 소리를 내고 알림을 띄운다. */
 public class Demo {
   public static void show(Activity a) {
     if (a.checkSelfPermission("android.permission.POST_NOTIFICATIONS") != 0) a.requestPermissions(new String[]{"android.permission.POST_NOTIFICATIONS"}, 1);

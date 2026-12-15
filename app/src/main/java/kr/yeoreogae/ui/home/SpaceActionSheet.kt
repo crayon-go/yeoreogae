@@ -75,6 +75,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
 import java.text.SimpleDateFormat
 import java.util.Date
@@ -271,13 +272,24 @@ private fun Group(content: @Composable () -> Unit) {
 @Composable
 private fun QuickAction(icon: ImageVector, label: String, primary: Boolean, modifier: Modifier, onClick: () -> Unit) {
     Column(
-        modifier.height(76.dp).clip(Ys.Card).background(if (primary) Yc.Brand else Yc.Card).clickable(onClick = onClick),
+        modifier.height(84.dp).clip(Ys.Card).background(if (primary) Yc.Brand else Yc.Card).clickable(onClick = onClick)
+            .padding(horizontal = 6.dp, vertical = 10.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center,
     ) {
         Icon(icon, null, tint = if (primary) Yc.OnBrand else Yc.Brand, modifier = Modifier.size(24.dp))
         VSpace(6.dp)
-        Text(label, fontSize = 13.sp, fontWeight = FontWeight.SemiBold, color = if (primary) Yc.OnBrand else Yc.Ink)
+        // 독일어·스페인어 등은 두 줄이 되며 칸 밖으로 잘렸다 ("Benachrichtigunge/n an") → 가운데 정렬, 두 줄까지, 넘치면 글자를 줄임
+        androidx.compose.foundation.text.BasicText(
+            label,
+            style = androidx.compose.ui.text.TextStyle(
+                fontSize = 13.sp, lineHeight = 1.2.em, fontWeight = FontWeight.SemiBold,
+                color = if (primary) Yc.OnBrand else Yc.Ink, textAlign = androidx.compose.ui.text.style.TextAlign.Center,
+                hyphens = androidx.compose.ui.text.style.Hyphens.Auto,
+            ),
+            maxLines = 2,
+            autoSize = androidx.compose.foundation.text.TextAutoSize.StepBased(minFontSize = 10.sp, maxFontSize = 13.sp, stepSize = 0.5.sp),
+        )
     }
 }
 
