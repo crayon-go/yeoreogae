@@ -19,11 +19,9 @@ public class TaskDescriptionCompat {
         // [여러개 수정] 최근 앱 화면의 이름은 앱이 정한 것과 상관없이 늘 '앱 이름 · 공간 이름' (같은 앱 공간 여러 개를 구분)
         CharSequence appLabel = getApplicationLabel();
         String label = getTaskDescriptionLabel(BlackBoxCore.getUserId(), appLabel != null ? appLabel : td.getLabel());
-        Bitmap icon = td.getIcon();
-        if (icon != null) {
-            return new ActivityManager.TaskDescription(label, icon, td.getPrimaryColor());
-        }
-        return new ActivityManager.TaskDescription(label, null, td.getPrimaryColor());
+        // [여러개 F5] 아이콘에 공간 번호 배지 (앱이 아이콘을 안 주면 시스템이 프록시 활동의 여러개 아이콘을 쓰므로 공간 앱 아이콘으로)
+        Bitmap icon = TaskIconBadge.forTask(td.getIcon());
+        return new ActivityManager.TaskDescription(label, icon, td.getPrimaryColor());
     }
 
     /**

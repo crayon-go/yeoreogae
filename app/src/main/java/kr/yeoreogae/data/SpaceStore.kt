@@ -46,6 +46,10 @@ class SpaceStore(private val context: Context) {
             val meta = org.json.JSONObject().apply {
                 put("name", it.displayName)
                 put("muted", !it.notificationsEnabled)
+                // 최근 앱 화면 아이콘의 공간 번호·색 배지, 직접 고른 아이콘 (F5, engine TaskIconBadge)
+                put("number", it.number)
+                put("color", kr.yeoreogae.ui.theme.SpaceColors.argb(it.colorTag, it.number))
+                it.customIconPath?.let { path -> put("icon", path) }
                 // 알림 받는 시간 (D5): 엔진이 알림을 띄울 때 지금 시각으로 판단 (SpaceMeta.mutedNow)
                 if (it.hoursDays != 0) {
                     put("hoursDays", it.hoursDays); put("hoursStart", it.hoursStart); put("hoursEnd", it.hoursEnd)

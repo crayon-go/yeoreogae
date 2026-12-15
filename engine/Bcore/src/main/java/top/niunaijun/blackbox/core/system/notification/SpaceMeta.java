@@ -29,6 +29,10 @@ public final class SpaceMeta {
         public final int hoursDays;
         public final int hoursStart;
         public final int hoursEnd;
+        /** [여러개 F5] 같은 앱의 몇 번째 공간인지(0 = 모름), 공간 색(ARGB, 0 = 모름), 직접 고른 아이콘 파일(없으면 null) */
+        public int number;
+        public int color;
+        public String icon;
 
         Entry(String name, boolean muted, boolean locked, String lockedText, int hoursDays, int hoursStart, int hoursEnd) {
             this.name = name;
@@ -93,9 +97,13 @@ public final class SpaceMeta {
                     while (keys.hasNext()) {
                         String k = keys.next();
                         JSONObject o = root.getJSONObject(k);
-                        map.put(k, new Entry(o.optString("name", null), o.optBoolean("muted", false),
+                        Entry e = new Entry(o.optString("name", null), o.optBoolean("muted", false),
                                 o.optBoolean("locked", false), o.optString("lockedText", null),
-                                o.optInt("hoursDays", 0), o.optInt("hoursStart", 0), o.optInt("hoursEnd", 0)));
+                                o.optInt("hoursDays", 0), o.optInt("hoursStart", 0), o.optInt("hoursEnd", 0));
+                        e.number = o.optInt("number", 0);
+                        e.color = o.optInt("color", 0);
+                        e.icon = o.has("icon") ? o.optString("icon", null) : null;
+                        map.put(k, e);
                     }
                 }
                 sCache = map;

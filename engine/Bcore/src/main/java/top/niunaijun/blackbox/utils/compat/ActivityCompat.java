@@ -63,6 +63,8 @@ public class ActivityCompat {
                         int iconSize = am.getLauncherLargeIconSize();
                         icon = DrawableUtils.drawableToBitmap(drawable, iconSize, iconSize);
                     }
+                    // [여러개 F5] 공간 번호 배지
+                    icon = TaskIconBadge.forTask(icon);
 
                     activity.setTaskDescription(new ActivityManager.TaskDescription(label, icon));
                 } catch (Throwable e) {
