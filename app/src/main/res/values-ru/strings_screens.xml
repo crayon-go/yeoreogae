@@ -241,4 +241,8 @@
     <string name="together_with">Вместе с: %1$s</string>
     <string name="together_info">Общее пространство с</string>
     <string name="together_delete_message">Будут удалены только %1$s и данные этого приложения. %2$s останется в этом пространстве вместе с общими входами в аккаунты.</string>
+    <string name="settings_app_language">Язык приложения</string>
+    <string name="settings_app_language_desc">Другой язык только для этого приложения</string>
+    <string name="settings_share_app">Рассказать друзьям</string>
+    <string name="settings_share_text">%1$s позволяет пользоваться одним приложением с разными аккаунтами, каждый в своём пространстве: %2$s</string>
 </resources>

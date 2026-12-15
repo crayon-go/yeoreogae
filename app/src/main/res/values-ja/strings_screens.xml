@@ -206,4 +206,8 @@
     <string name="together_with">一緒に: %1$s</string>
     <string name="together_info">スペースを共有するアプリ</string>
     <string name="together_delete_message">%1$s とそのアプリのデータだけが削除されます。一緒に使っている %2$s と、このスペースのアカウントのログインはそのままです。</string>
+    <string name="settings_app_language">アプリの言語</string>
+    <string name="settings_app_language_desc">このアプリだけ別の言語にできます</string>
+    <string name="settings_share_app">友だちに教える</string>
+    <string name="settings_share_text">同じアプリをアカウントごとに別々のスペースで使えるアプリ %1$s: %2$s</string>
 </resources>

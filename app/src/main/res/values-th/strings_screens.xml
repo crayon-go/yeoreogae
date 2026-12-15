@@ -206,4 +206,8 @@
     <string name="together_with">ใช้ร่วมกับ: %1$s</string>
     <string name="together_info">ใช้พื้นที่ร่วมกับ</string>
     <string name="together_delete_message">จะลบเฉพาะ %1$s และข้อมูลของแอปนั้น %2$s ยังอยู่ในพื้นที่นี้ พร้อมการเข้าสู่ระบบบัญชีที่ใช้ร่วมกัน</string>
+    <string name="settings_app_language">ภาษาของแอป</string>
+    <string name="settings_app_language_desc">ใช้ภาษาอื่นเฉพาะแอปนี้</string>
+    <string name="settings_share_app">แชร์ให้เพื่อน</string>
+    <string name="settings_share_text">%1$s ช่วยให้ใช้แอปเดียวกันได้หลายบัญชี แยกกันคนละพื้นที่: %2$s</string>
 </resources>

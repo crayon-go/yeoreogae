@@ -206,4 +206,8 @@
     <string name="together_with">一起使用：%1$s</string>
     <string name="together_info">共用空間的應用程式</string>
     <string name="together_delete_message">只會刪除 %1$s 及其應用程式資料。一起使用的 %2$s 和這個空間的帳號登入都會保留。</string>
+    <string name="settings_app_language">應用程式語言</string>
+    <string name="settings_app_language_desc">只讓這個應用程式使用其他語言</string>
+    <string name="settings_share_app">分享給朋友</string>
+    <string name="settings_share_text">%1$s 讓同一個應用程式的不同帳號各自在獨立空間使用：%2$s</string>
 </resources>

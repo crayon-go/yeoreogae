@@ -31,6 +31,8 @@ import androidx.compose.material.icons.outlined.Palette
 import androidx.compose.material.icons.outlined.PrivacyTip
 import androidx.compose.material.icons.outlined.Timer
 import androidx.compose.material.icons.outlined.Lock
+import androidx.compose.material.icons.outlined.Language
+import androidx.compose.material.icons.outlined.Share
 import androidx.compose.material.icons.outlined.Storage
 import androidx.compose.material.icons.outlined.Link
 import androidx.compose.material.icons.outlined.SettingsBackupRestore
@@ -130,6 +132,16 @@ fun SettingsScreen(onBack: () -> Unit, onGuide: () -> Unit, onDoc: (Doc) -> Unit
                     }
                 }
             }
+            // 앱별 언어 (F7): Android 13+ 의 시스템 '앱 언어' 화면 (locales_config.xml 의 언어 목록)
+            if (android.os.Build.VERSION.SDK_INT >= 33) {
+                SectionDivider()
+                SectionItem(stringResource(R.string.settings_app_language), stringResource(R.string.settings_app_language_desc), icon = Icons.Outlined.Language) {
+                    val i = Intent(android.provider.Settings.ACTION_APP_LOCALE_SETTINGS, Uri.fromParts("package", ctx.packageName, null))
+                    runCatching { ctx.startActivity(i) }.onFailure {
+                        runCatching { ctx.startActivity(Intent(android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.fromParts("package", ctx.packageName, null))) }
+                    }
+                }
+            }
         }
         Section(stringResource(R.string.storage_section)) {
             SectionItem(stringResource(R.string.storage_title), stringResource(R.string.storage_desc), icon = Icons.Outlined.Storage, onClick = onStorage)
@@ -167,6 +179,16 @@ fun SettingsScreen(onBack: () -> Unit, onGuide: () -> Unit, onDoc: (Doc) -> Unit
             }
         }
         Section(stringResource(R.string.settings_section_about)) {
+            // 친구에게 알려 주기 (F7): Play 판만 (개인판은 스토어에 없음)
+            if (!BuildConfig.PERSONAL_BUILD) {
+                SectionItem(stringResource(R.string.settings_share_app), icon = Icons.Outlined.Share) {
+                    val url = "https://play.google.com/store/apps/details?id=${ctx.packageName}"
+                    val send = Intent(Intent.ACTION_SEND).setType("text/plain")
+                        .putExtra(Intent.EXTRA_TEXT, ctx.getString(R.string.settings_share_text, appName, url))
+                    runCatching { ctx.startActivity(Intent.createChooser(send, null)) }
+                }
+                SectionDivider()
+            }
             SectionItem(stringResource(R.string.settings_terms), icon = Icons.Outlined.Description) { onDoc(Doc.Terms) }
             SectionDivider()
             SectionItem(stringResource(R.string.settings_privacy), icon = Icons.Outlined.PrivacyTip) { onDoc(Doc.Privacy) }

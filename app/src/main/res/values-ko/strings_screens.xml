@@ -205,4 +205,8 @@
     <string name="together_with">함께: %1$s</string>
     <string name="together_info">함께 쓰는 앱</string>
     <string name="together_delete_message">%1$s 앱과 그 데이터만 지워져요. 이 공간의 계정 로그인과 함께 쓰던 앱(%2$s)은 그대로예요.</string>
+    <string name="settings_app_language">앱 언어</string>
+    <string name="settings_app_language_desc">이 앱만 다른 언어로 볼 수 있어요</string>
+    <string name="settings_share_app">친구에게 알려 주기</string>
+    <string name="settings_share_text">같은 앱을 계정마다 따로 쓸 수 있는 앱 %1$s: %2$s</string>
 </resources>

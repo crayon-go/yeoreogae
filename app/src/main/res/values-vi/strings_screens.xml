@@ -206,4 +206,8 @@
     <string name="together_with">Cùng với: %1$s</string>
     <string name="together_info">Dùng chung không gian với</string>
     <string name="together_delete_message">Chỉ %1$s và dữ liệu của ứng dụng đó bị xóa. %2$s vẫn ở trong không gian này, cùng với các đăng nhập tài khoản dùng chung.</string>
+    <string name="settings_app_language">Ngôn ngữ ứng dụng</string>
+    <string name="settings_app_language_desc">Dùng ngôn ngữ khác chỉ cho ứng dụng này</string>
+    <string name="settings_share_app">Chia sẻ với bạn bè</string>
+    <string name="settings_share_text">%1$s giúp bạn dùng cùng một ứng dụng với các tài khoản riêng, mỗi tài khoản một không gian: %2$s</string>
 </resources>

@@ -1,0 +1,38 @@
+{
+  "file": "strings_screens.xml",
+  "strings": {
+    "settings_app_language": {
+      "": "App language", "ko": "앱 언어", "ja": "アプリの言語", "zh-rTW": "應用程式語言", "de": "App-Sprache", "es": "Idioma de la app",
+      "pt-rBR": "Idioma do app", "fr": "Langue de l'appli", "it": "Lingua dell'app", "ru": "Язык приложения", "tr": "Uygulama dili",
+      "vi": "Ngôn ngữ ứng dụng", "th": "ภาษาของแอป", "in": "Bahasa aplikasi"
+    },
+    "settings_app_language_desc": {
+      "": "Use a different language just for this app", "ko": "이 앱만 다른 언어로 볼 수 있어요", "ja": "このアプリだけ別の言語にできます",
+      "zh-rTW": "只讓這個應用程式使用其他語言", "de": "Nur für diese App eine andere Sprache verwenden", "es": "Usa otro idioma solo en esta app",
+      "pt-rBR": "Use outro idioma só neste app", "fr": "Utiliser une autre langue pour cette appli uniquement", "it": "Usa un'altra lingua solo per questa app",
+      "ru": "Другой язык только для этого приложения", "tr": "Yalnızca bu uygulama için başka bir dil kullanın",
+      "vi": "Dùng ngôn ngữ khác chỉ cho ứng dụng này", "th": "ใช้ภาษาอื่นเฉพาะแอปนี้", "in": "Gunakan bahasa lain khusus untuk aplikasi ini"
+    },
+    "settings_share_app": {
+      "": "Share with friends", "ko": "친구에게 알려 주기", "ja": "友だちに教える", "zh-rTW": "分享給朋友", "de": "Mit Freunden teilen",
+      "es": "Compartir con amigos", "pt-rBR": "Compartilhar com amigos", "fr": "Partager avec des amis", "it": "Condividi con gli amici",
+      "ru": "Рассказать друзьям", "tr": "Arkadaşlarınla paylaş", "vi": "Chia sẻ với bạn bè", "th": "แชร์ให้เพื่อน", "in": "Bagikan ke teman"
+    },
+    "settings_share_text": {
+      "": "%1$s lets you use the same app with separate accounts, each in its own space: %2$s",
+      "ko": "같은 앱을 계정마다 따로 쓸 수 있는 앱 %1$s: %2$s",
+      "ja": "同じアプリをアカウントごとに別々のスペースで使えるアプリ %1$s: %2$s",
+      "zh-rTW": "%1$s 讓同一個應用程式的不同帳號各自在獨立空間使用：%2$s",
+      "de": "Mit %1$s nutzt du dieselbe App mit getrennten Konten, jede in ihrem eigenen Bereich: %2$s",
+      "es": "%1$s te permite usar la misma app con cuentas separadas, cada una en su propio espacio: %2$s",
+      "pt-rBR": "%1$s permite usar o mesmo app com contas separadas, cada uma no seu espaço: %2$s",
+      "fr": "%1$s permet d'utiliser la même appli avec des comptes séparés, chacun dans son espace : %2$s",
+      "it": "%1$s ti permette di usare la stessa app con account separati, ognuno nel suo spazio: %2$s",
+      "ru": "%1$s позволяет пользоваться одним приложением с разными аккаунтами, каждый в своём пространстве: %2$s",
+      "tr": "%1$s ile aynı uygulamayı ayrı hesaplarla, her biri kendi alanında kullanın: %2$s",
+      "vi": "%1$s giúp bạn dùng cùng một ứng dụng với các tài khoản riêng, mỗi tài khoản một không gian: %2$s",
+      "th": "%1$s ช่วยให้ใช้แอปเดียวกันได้หลายบัญชี แยกกันคนละพื้นที่: %2$s",
+      "in": "%1$s memungkinkan Anda memakai aplikasi yang sama dengan akun terpisah, masing-masing di ruangnya sendiri: %2$s"
+    }
+  }
+}

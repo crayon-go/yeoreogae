@@ -217,4 +217,8 @@
     <string name="together_with">Zusammen mit: %1$s</string>
     <string name="together_info">Teilt den Bereich mit</string>
     <string name="together_delete_message">Nur %1$s und die Daten dieser App werden gelöscht. %2$s bleibt in diesem Bereich, ebenso die gemeinsamen Konto-Anmeldungen.</string>
+    <string name="settings_app_language">App-Sprache</string>
+    <string name="settings_app_language_desc">Nur für diese App eine andere Sprache verwenden</string>
+    <string name="settings_share_app">Mit Freunden teilen</string>
+    <string name="settings_share_text">Mit %1$s nutzt du dieselbe App mit getrennten Konten, jede in ihrem eigenen Bereich: %2$s</string>
 </resources>

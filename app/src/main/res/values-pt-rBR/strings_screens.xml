@@ -229,4 +229,8 @@
     <string name="together_with">Com: %1$s</string>
     <string name="together_info">Compartilha o espaço com</string>
     <string name="together_delete_message">Só %1$s e os dados desse app serão excluídos. %2$s continua neste espaço, junto com os logins de conta compartilhados.</string>
+    <string name="settings_app_language">Idioma do app</string>
+    <string name="settings_app_language_desc">Use outro idioma só neste app</string>
+    <string name="settings_share_app">Compartilhar com amigos</string>
+    <string name="settings_share_text">%1$s permite usar o mesmo app com contas separadas, cada uma no seu espaço: %2$s</string>
 </resources>

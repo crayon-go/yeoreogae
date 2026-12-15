@@ -225,11 +225,14 @@ fun SectionItem(
             ) { Icon(icon, null, tint = if (danger) Yc.Danger else Yc.Brand, modifier = Modifier.size(20.dp)) }
             Spacer(Modifier.width(14.dp))
         }
+        // 설명이 있는 항목에 긴 값('30초 후' 등)을 오른쪽에 두면 설명이 4줄로 눌린다 (F6) → 그럴 땐 설명 아래에 따로
+        val below = trailing != null && subtitle != null && trailing.length > 3
         Column(Modifier.weight(1f)) {
             Text(title, style = Yt.Body.copy(fontWeight = FontWeight.SemiBold, color = if (danger) Yc.Danger else Yc.Ink))
             if (subtitle != null) Text(subtitle, style = Yt.Caption)
+            if (below) Text(trailing!!, style = Yt.Caption.copy(color = Yc.Brand, fontWeight = FontWeight.SemiBold), modifier = Modifier.padding(top = 4.dp))
         }
-        trailing?.let { Text(it, style = Yt.BodySub.copy(fontSize = 14.sp)) }
+        if (!below) trailing?.let { Text(it, style = Yt.BodySub.copy(fontSize = 14.sp), modifier = Modifier.padding(start = 8.dp)) }
         if (showChevron && onClick != null) {
             Icon(Icons.AutoMirrored.Rounded.KeyboardArrowRight, null, tint = Yc.Hint, modifier = Modifier.size(22.dp))
         }

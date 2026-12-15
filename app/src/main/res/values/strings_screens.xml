@@ -217,4 +217,8 @@
     <string name="together_with">With: %1$s</string>
     <string name="together_info">Shares the space with</string>
     <string name="together_delete_message">Only %1$s and its app data will be deleted. %2$s stays in this space, along with the account logins you share.</string>
+    <string name="settings_app_language">App language</string>
+    <string name="settings_app_language_desc">Use a different language just for this app</string>
+    <string name="settings_share_app">Share with friends</string>
+    <string name="settings_share_text">%1$s lets you use the same app with separate accounts, each in its own space: %2$s</string>
 </resources>
