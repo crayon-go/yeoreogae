@@ -10,6 +10,19 @@
         전화번호, 전체 앱 목록 조회, 접근성, 알림 읽기, 앱 설치, 시스템 전용 권한.
     -->
 
+    <!-- 위 권한들 때문에 시스템이 '이 기능이 꼭 있어야 함'으로 추정하면 Play 가 그 기능이 없는 기기
+         (SIM 없는 Wi-Fi 태블릿, 크롬북 등)에서 설치를 막는다. 여러개 자체는 어느 것도 필수가 아니다. -->
+    <uses-feature android:name="android.hardware.telephony" android:required="false" />
+    <uses-feature android:name="android.hardware.bluetooth" android:required="false" />
+    <uses-feature android:name="android.hardware.location" android:required="false" />
+    <uses-feature android:name="android.hardware.location.gps" android:required="false" />
+    <uses-feature android:name="android.hardware.location.network" android:required="false" />
+    <uses-feature android:name="android.hardware.microphone" android:required="false" />
+    <uses-feature android:name="android.hardware.wifi" android:required="false" />
+    <uses-feature android:name="android.hardware.camera" android:required="false" />
+    <uses-feature android:name="android.hardware.camera.autofocus" android:required="false" />
+    <uses-feature android:name="android.hardware.nfc" android:required="false" />
+
     <!-- 네트워크·기본 -->
     <uses-permission android:name="android.permission.INTERNET" />
     <!-- 공간 앱의 FCM 푸시를 여러개가 받아 공간으로 넘긴다 (engine PushRelayReceiver) -->
