@@ -46,6 +46,7 @@ object Routes {
     const val SETTINGS = "settings"
     const val GUIDE = "guide"
     const val STORAGE = "storage"
+    const val NOTIFY = "notify"
     const val DOC = "doc/{doc}"
     fun doc(d: Doc) = "doc/${d.name}"
 }
@@ -138,10 +139,12 @@ private fun AppNavHost(nav: NavHostController, start: String) {
                 onBack = { nav.popBackStack() },
                 onGuide = { nav.navigate(Routes.GUIDE) },
                 onStorage = { nav.navigate(Routes.STORAGE) },
+                onNotify = { nav.navigate(Routes.NOTIFY) },
                 onDoc = { nav.navigate(Routes.doc(it)) },
             )
         }
         composable(Routes.GUIDE) { GuideScreen(onBack = { nav.popBackStack() }) }
+        composable(Routes.NOTIFY) { kr.yeoreogae.ui.settings.NotifyCheckScreen(onBack = { nav.popBackStack() }) }
         composable(Routes.STORAGE) { kr.yeoreogae.ui.settings.StorageScreen(onBack = { nav.popBackStack() }) }
         composable(Routes.DOC) { entry ->
             val doc = runCatching { Doc.valueOf(entry.arguments?.getString("doc") ?: "") }.getOrNull() ?: Doc.Terms

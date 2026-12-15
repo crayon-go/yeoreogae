@@ -210,4 +210,25 @@
     <string name="settings_app_language_desc">Dùng ngôn ngữ khác chỉ cho ứng dụng này</string>
     <string name="settings_share_app">Chia sẻ với bạn bè</string>
     <string name="settings_share_text">%1$s giúp bạn dùng cùng một ứng dụng với các tài khoản riêng, mỗi tài khoản một không gian: %2$s</string>
+    <string name="notify_check_title">Nhận thông báo ổn định</string>
+    <string name="notify_check_desc">Kiểm tra khi thông báo đến trễ hoặc không đến</string>
+    <string name="notify_check_needs">Cần kiểm tra</string>
+    <string name="notify_check_intro">%1$s nhận và hiển thị thông báo của các ứng dụng trong không gian của bạn. Khi mọi mục bên dưới đều xanh, thông báo sẽ đến ổn định.</string>
+    <string name="notify_item_permission">Cho phép thông báo</string>
+    <string name="notify_item_permission_ok">Đang bật</string>
+    <string name="notify_item_permission_bad">Đang tắt nên thông báo từ các không gian sẽ không hiện.</string>
+    <string name="notify_item_battery">Sử dụng pin: Không hạn chế</string>
+    <string name="notify_item_battery_ok">Không hạn chế</string>
+    <string name="notify_item_battery_bad">Tối ưu hóa pin có thể làm thông báo đến trễ khi tắt màn hình. Mở Thông tin ứng dụng → Pin và chọn \"Không hạn chế\".</string>
+    <string name="notify_item_background">Hoạt động nền</string>
+    <string name="notify_item_background_ok">Đã cho phép</string>
+    <string name="notify_item_background_bad">Hoạt động nền đang bị hạn chế nên không nhận được thông báo. Hãy bỏ hạn chế trong Thông tin ứng dụng → Pin.</string>
+    <string name="notify_item_samsung">Bỏ khỏi ứng dụng ngủ (Samsung)</string>
+    <string name="notify_item_samsung_desc">Trong Cài đặt → Pin → Giới hạn sử dụng nền, nếu ứng dụng này có trong \"Ứng dụng ngủ\" hoặc \"Ứng dụng ngủ sâu\" thì hãy bỏ ra. Mục này bạn cần tự kiểm tra.</string>
+    <string name="notify_item_spaces">Thông báo theo không gian</string>
+    <string name="notify_item_spaces_ok">Đang bật cho mọi không gian</string>
+    <string name="notify_item_spaces_off">Đã tắt cho: %1$s. Bật lại trong menu ⋯ của từng không gian.</string>
+    <string name="notify_open_settings">Mở cài đặt</string>
+    <string name="notify_check_tip">Vẫn không có? Hãy mở không gian và kiểm tra cài đặt thông báo bên trong ứng dụng đó. Ứng dụng vừa đăng nhập có thể cần một lúc mới bắt đầu gửi thông báo.</string>
+    <string name="notify_section">Thông báo</string>
 </resources>

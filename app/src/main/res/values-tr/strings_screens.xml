@@ -221,4 +221,25 @@
     <string name="settings_app_language_desc">Yalnızca bu uygulama için başka bir dil kullanın</string>
     <string name="settings_share_app">Arkadaşlarınla paylaş</string>
     <string name="settings_share_text">%1$s ile aynı uygulamayı ayrı hesaplarla, her biri kendi alanında kullanın: %2$s</string>
+    <string name="notify_check_title">Bildirimleri sorunsuz al</string>
+    <string name="notify_check_desc">Bildirimler geç geliyor ya da hiç gelmiyorsa kontrol edin</string>
+    <string name="notify_check_needs">Kontrol gerekli</string>
+    <string name="notify_check_intro">Alanlarınızdaki uygulamaların bildirimlerini %1$s alır ve gösterir. Aşağıdakilerin hepsi yeşilse bildirimler sorunsuz gelir.</string>
+    <string name="notify_item_permission">Bildirimlere izin ver</string>
+    <string name="notify_item_permission_ok">Açık</string>
+    <string name="notify_item_permission_bad">Kapalı, bu yüzden alanlarınızdan gelen bildirimler görünmez.</string>
+    <string name="notify_item_battery">Pil kullanımı: Kısıtlanmamış</string>
+    <string name="notify_item_battery_ok">Kısıtlanmamış</string>
+    <string name="notify_item_battery_bad">Pil optimizasyonu ekran kapalıyken bildirimleri geciktirebilir. Uygulama bilgileri → Pil\'i açıp \"Kısıtlanmamış\"ı seçin.</string>
+    <string name="notify_item_background">Arka plan etkinliği</string>
+    <string name="notify_item_background_ok">İzin verildi</string>
+    <string name="notify_item_background_bad">Arka plan etkinliği kısıtlı olduğu için bildirimler gelemiyor. Kısıtlamayı Uygulama bilgileri → Pil\'den kaldırın.</string>
+    <string name="notify_item_samsung">Uyuyan uygulamalardan çıkar (Samsung)</string>
+    <string name="notify_item_samsung_desc">Ayarlar → Pil → Arka plan kullanım sınırları\'nda bu uygulama \"Uyuyan uygulamalar\" ya da \"Derin uyuyan uygulamalar\" listesindeyse çıkarın. Bunu kendiniz kontrol etmelisiniz.</string>
+    <string name="notify_item_spaces">Alan başına bildirimler</string>
+    <string name="notify_item_spaces_ok">Tüm alanlarda açık</string>
+    <string name="notify_item_spaces_off">Kapalı olanlar: %1$s. Her alanın ⋯ menüsünden yeniden açabilirsiniz.</string>
+    <string name="notify_open_settings">Ayarları aç</string>
+    <string name="notify_check_tip">Hâlâ gelmiyor mu? Alanı açıp o uygulamanın içindeki bildirim ayarlarını kontrol edin. Yeni giriş yaptığınız uygulamaların bildirim göndermeye başlaması biraz sürebilir.</string>
+    <string name="notify_section">Bildirimler</string>
 </resources>

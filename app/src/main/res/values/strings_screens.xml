@@ -221,4 +221,25 @@
     <string name="settings_app_language_desc">Use a different language just for this app</string>
     <string name="settings_share_app">Share with friends</string>
     <string name="settings_share_text">%1$s lets you use the same app with separate accounts, each in its own space: %2$s</string>
+    <string name="notify_check_title">Get notifications reliably</string>
+    <string name="notify_check_desc">Check this if notifications are late or missing</string>
+    <string name="notify_check_needs">Needs attention</string>
+    <string name="notify_check_intro">Notifications from apps in your spaces are received and shown by %1$s. When everything below is green, they arrive reliably.</string>
+    <string name="notify_item_permission">Allow notifications</string>
+    <string name="notify_item_permission_ok">On</string>
+    <string name="notify_item_permission_bad">Off, so notifications from your spaces won\'t show.</string>
+    <string name="notify_item_battery">Battery usage: Unrestricted</string>
+    <string name="notify_item_battery_ok">Unrestricted</string>
+    <string name="notify_item_battery_bad">Battery optimization can delay notifications while the screen is off. Open App info → Battery and choose \"Unrestricted\".</string>
+    <string name="notify_item_background">Background activity</string>
+    <string name="notify_item_background_ok">Allowed</string>
+    <string name="notify_item_background_bad">Background activity is restricted, so notifications can\'t arrive. Remove the restriction in App info → Battery.</string>
+    <string name="notify_item_samsung">Not in sleeping apps (Samsung)</string>
+    <string name="notify_item_samsung_desc">In Settings → Battery → Background usage limits, remove this app from \"Sleeping apps\" and \"Deep sleeping apps\" if it\'s there. You need to check this one yourself.</string>
+    <string name="notify_item_spaces">Notifications per space</string>
+    <string name="notify_item_spaces_ok">On for every space</string>
+    <string name="notify_item_spaces_off">Turned off for: %1$s. Turn them back on from each space\'s ⋯ menu.</string>
+    <string name="notify_open_settings">Open settings</string>
+    <string name="notify_check_tip">Still missing? Open the space and check the notification settings inside that app. Apps you\'ve just signed in to may take a while to start sending notifications.</string>
+    <string name="notify_section">Notifications</string>
 </resources>

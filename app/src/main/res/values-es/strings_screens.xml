@@ -233,4 +233,25 @@
     <string name="settings_app_language_desc">Usa otro idioma solo en esta app</string>
     <string name="settings_share_app">Compartir con amigos</string>
     <string name="settings_share_text">%1$s te permite usar la misma app con cuentas separadas, cada una en su propio espacio: %2$s</string>
+    <string name="notify_check_title">Recibir notificaciones sin fallos</string>
+    <string name="notify_check_desc">Revísalo si las notificaciones llegan tarde o no llegan</string>
+    <string name="notify_check_needs">Revisar</string>
+    <string name="notify_check_intro">%1$s recibe y muestra las notificaciones de las apps de tus espacios. Si todo lo de abajo está en verde, llegarán sin fallos.</string>
+    <string name="notify_item_permission">Permitir notificaciones</string>
+    <string name="notify_item_permission_ok">Activadas</string>
+    <string name="notify_item_permission_bad">Desactivadas: no se mostrarán las notificaciones de tus espacios.</string>
+    <string name="notify_item_battery">Uso de batería: Sin restricciones</string>
+    <string name="notify_item_battery_ok">Sin restricciones</string>
+    <string name="notify_item_battery_bad">La optimización de batería puede retrasar las notificaciones con la pantalla apagada. Abre Información de la app → Batería y elige «Sin restricciones».</string>
+    <string name="notify_item_background">Actividad en segundo plano</string>
+    <string name="notify_item_background_ok">Permitida</string>
+    <string name="notify_item_background_bad">La actividad en segundo plano está restringida y no llegan notificaciones. Quita la restricción en Información de la app → Batería.</string>
+    <string name="notify_item_samsung">Fuera de apps en suspensión (Samsung)</string>
+    <string name="notify_item_samsung_desc">En Ajustes → Batería → Límites de uso en segundo plano, quita esta app de «Apps en suspensión» y «Apps en suspensión profunda» si está. Esto debes revisarlo tú.</string>
+    <string name="notify_item_spaces">Notificaciones por espacio</string>
+    <string name="notify_item_spaces_ok">Activadas en todos los espacios</string>
+    <string name="notify_item_spaces_off">Desactivadas en: %1$s. Puedes activarlas en el menú ⋯ de cada espacio.</string>
+    <string name="notify_open_settings">Abrir ajustes</string>
+    <string name="notify_check_tip">¿Siguen sin llegar? Abre el espacio y revisa los ajustes de notificaciones dentro de esa app. Las apps en las que acabas de iniciar sesión pueden tardar un poco en empezar a enviarlas.</string>
+    <string name="notify_section">Notificaciones</string>
 </resources>

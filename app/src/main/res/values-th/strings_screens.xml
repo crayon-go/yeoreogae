@@ -210,4 +210,25 @@
     <string name="settings_app_language_desc">ใช้ภาษาอื่นเฉพาะแอปนี้</string>
     <string name="settings_share_app">แชร์ให้เพื่อน</string>
     <string name="settings_share_text">%1$s ช่วยให้ใช้แอปเดียวกันได้หลายบัญชี แยกกันคนละพื้นที่: %2$s</string>
+    <string name="notify_check_title">รับการแจ้งเตือนให้ครบ</string>
+    <string name="notify_check_desc">ตรวจสอบเมื่อการแจ้งเตือนมาช้าหรือไม่มา</string>
+    <string name="notify_check_needs">ต้องตรวจสอบ</string>
+    <string name="notify_check_intro">%1$s เป็นผู้รับและแสดงการแจ้งเตือนของแอปในพื้นที่ของคุณ ถ้าด้านล่างเป็นสีเขียวทั้งหมด การแจ้งเตือนจะมาครบ</string>
+    <string name="notify_item_permission">อนุญาตการแจ้งเตือน</string>
+    <string name="notify_item_permission_ok">เปิดอยู่</string>
+    <string name="notify_item_permission_bad">ปิดอยู่ จึงไม่แสดงการแจ้งเตือนจากพื้นที่ของคุณ</string>
+    <string name="notify_item_battery">การใช้แบตเตอรี่: ไม่จำกัด</string>
+    <string name="notify_item_battery_ok">ไม่จำกัด</string>
+    <string name="notify_item_battery_bad">การเพิ่มประสิทธิภาพแบตเตอรี่อาจทำให้การแจ้งเตือนมาช้าเมื่อปิดหน้าจอ เปิดข้อมูลแอป → แบตเตอรี่ แล้วเลือก \"ไม่จำกัด\"</string>
+    <string name="notify_item_background">การทำงานเบื้องหลัง</string>
+    <string name="notify_item_background_ok">อนุญาตแล้ว</string>
+    <string name="notify_item_background_bad">การทำงานเบื้องหลังถูกจำกัด จึงไม่ได้รับการแจ้งเตือน ยกเลิกการจำกัดได้ที่ข้อมูลแอป → แบตเตอรี่</string>
+    <string name="notify_item_samsung">เอาออกจากแอปที่หลับ (Samsung)</string>
+    <string name="notify_item_samsung_desc">ในการตั้งค่า → แบตเตอรี่ → ขีดจำกัดการใช้งานเบื้องหลัง ถ้ามีแอปนี้อยู่ใน \"แอปที่หลับ\" หรือ \"แอปที่หลับลึก\" ให้เอาออก รายการนี้ต้องตรวจสอบเอง</string>
+    <string name="notify_item_spaces">การแจ้งเตือนแต่ละพื้นที่</string>
+    <string name="notify_item_spaces_ok">เปิดอยู่ทุกพื้นที่</string>
+    <string name="notify_item_spaces_off">ปิดไว้สำหรับ: %1$s เปิดอีกครั้งได้จากเมนู ⋯ ของแต่ละพื้นที่</string>
+    <string name="notify_open_settings">เปิดการตั้งค่า</string>
+    <string name="notify_check_tip">ยังไม่มาอีก? เปิดพื้นที่แล้วตรวจสอบการตั้งค่าการแจ้งเตือนในแอปนั้น แอปที่เพิ่งเข้าสู่ระบบอาจใช้เวลาสักพักก่อนจะเริ่มส่งการแจ้งเตือน</string>
+    <string name="notify_section">การแจ้งเตือน</string>
 </resources>

@@ -210,4 +210,25 @@
     <string name="settings_app_language_desc">只讓這個應用程式使用其他語言</string>
     <string name="settings_share_app">分享給朋友</string>
     <string name="settings_share_text">%1$s 讓同一個應用程式的不同帳號各自在獨立空間使用：%2$s</string>
+    <string name="notify_check_title">確實收到通知</string>
+    <string name="notify_check_desc">通知延遲或收不到時檢查這裡</string>
+    <string name="notify_check_needs">需要確認</string>
+    <string name="notify_check_intro">空間內應用程式的通知由 %1$s 代為接收並顯示。下方全部是綠色時，就能確實收到通知。</string>
+    <string name="notify_item_permission">允許通知</string>
+    <string name="notify_item_permission_ok">已開啟</string>
+    <string name="notify_item_permission_bad">已關閉，因此不會顯示空間內應用程式的通知。</string>
+    <string name="notify_item_battery">電池用量「不受限制」</string>
+    <string name="notify_item_battery_ok">已設為不受限制</string>
+    <string name="notify_item_battery_bad">電池最佳化可能會讓螢幕關閉時的通知延遲。請到「應用程式資訊 → 電池」選擇「不受限制」。</string>
+    <string name="notify_item_background">背景活動</string>
+    <string name="notify_item_background_ok">已允許</string>
+    <string name="notify_item_background_bad">背景活動受到限制，因此收不到通知。請到「應用程式資訊 → 電池」解除限制。</string>
+    <string name="notify_item_samsung">從休眠應用程式中移除（三星）</string>
+    <string name="notify_item_samsung_desc">在「設定 → 電池 → 背景使用限制」中，若「休眠應用程式」或「深度休眠應用程式」裡有這個應用程式，請將它移除。此項目需要自行確認。</string>
+    <string name="notify_item_spaces">各空間的通知</string>
+    <string name="notify_item_spaces_ok">所有空間的通知都已開啟</string>
+    <string name="notify_item_spaces_off">已關閉通知的空間：%1$s。可在空間的 ⋯ 選單重新開啟。</string>
+    <string name="notify_open_settings">開啟設定</string>
+    <string name="notify_check_tip">仍然收不到的話，請開啟空間確認該應用程式內的通知設定。剛登入的應用程式可能需要一段時間才會開始傳送通知。</string>
+    <string name="notify_section">通知</string>
 </resources>

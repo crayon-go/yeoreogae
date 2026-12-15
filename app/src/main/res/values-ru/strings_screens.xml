@@ -245,4 +245,25 @@
     <string name="settings_app_language_desc">Другой язык только для этого приложения</string>
     <string name="settings_share_app">Рассказать друзьям</string>
     <string name="settings_share_text">%1$s позволяет пользоваться одним приложением с разными аккаунтами, каждый в своём пространстве: %2$s</string>
+    <string name="notify_check_title">Надёжные уведомления</string>
+    <string name="notify_check_desc">Проверьте, если уведомления опаздывают или не приходят</string>
+    <string name="notify_check_needs">Нужно проверить</string>
+    <string name="notify_check_intro">Уведомления приложений из ваших пространств получает и показывает %1$s. Если ниже всё зелёное, они приходят надёжно.</string>
+    <string name="notify_item_permission">Разрешить уведомления</string>
+    <string name="notify_item_permission_ok">Включены</string>
+    <string name="notify_item_permission_bad">Выключены — уведомления из ваших пространств не показываются.</string>
+    <string name="notify_item_battery">Батарея: без ограничений</string>
+    <string name="notify_item_battery_ok">Без ограничений</string>
+    <string name="notify_item_battery_bad">Оптимизация батареи может задерживать уведомления при выключенном экране. Откройте «О приложении» → «Батарея» и выберите «Без ограничений».</string>
+    <string name="notify_item_background">Работа в фоне</string>
+    <string name="notify_item_background_ok">Разрешена</string>
+    <string name="notify_item_background_bad">Работа в фоне ограничена, поэтому уведомления не приходят. Снимите ограничение в «О приложении» → «Батарея».</string>
+    <string name="notify_item_samsung">Не в спящих приложениях (Samsung)</string>
+    <string name="notify_item_samsung_desc">В «Настройки» → «Батарея» → «Ограничения фонового использования» уберите это приложение из «Спящих» и «Глубоко спящих», если оно там есть. Это нужно проверить самостоятельно.</string>
+    <string name="notify_item_spaces">Уведомления по пространствам</string>
+    <string name="notify_item_spaces_ok">Включены во всех пространствах</string>
+    <string name="notify_item_spaces_off">Выключены для: %1$s. Включите снова в меню ⋯ пространства.</string>
+    <string name="notify_open_settings">Открыть настройки</string>
+    <string name="notify_check_tip">Всё ещё не приходят? Откройте пространство и проверьте настройки уведомлений в самом приложении. Приложениям, в которые вы только что вошли, может понадобиться время.</string>
+    <string name="notify_section">Уведомления</string>
 </resources>

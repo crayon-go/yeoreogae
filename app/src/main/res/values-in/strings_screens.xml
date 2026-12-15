@@ -210,4 +210,25 @@
     <string name="settings_app_language_desc">Gunakan bahasa lain khusus untuk aplikasi ini</string>
     <string name="settings_share_app">Bagikan ke teman</string>
     <string name="settings_share_text">%1$s memungkinkan Anda memakai aplikasi yang sama dengan akun terpisah, masing-masing di ruangnya sendiri: %2$s</string>
+    <string name="notify_check_title">Terima notifikasi dengan lancar</string>
+    <string name="notify_check_desc">Periksa jika notifikasi terlambat atau tidak muncul</string>
+    <string name="notify_check_needs">Perlu dicek</string>
+    <string name="notify_check_intro">Notifikasi dari aplikasi di ruang Anda diterima dan ditampilkan oleh %1$s. Jika semua di bawah berwarna hijau, notifikasi akan masuk dengan lancar.</string>
+    <string name="notify_item_permission">Izinkan notifikasi</string>
+    <string name="notify_item_permission_ok">Aktif</string>
+    <string name="notify_item_permission_bad">Nonaktif, jadi notifikasi dari ruang Anda tidak akan muncul.</string>
+    <string name="notify_item_battery">Penggunaan baterai: Tidak dibatasi</string>
+    <string name="notify_item_battery_ok">Tidak dibatasi</string>
+    <string name="notify_item_battery_bad">Pengoptimalan baterai bisa menunda notifikasi saat layar mati. Buka Info aplikasi → Baterai lalu pilih \"Tidak dibatasi\".</string>
+    <string name="notify_item_background">Aktivitas latar belakang</string>
+    <string name="notify_item_background_ok">Diizinkan</string>
+    <string name="notify_item_background_bad">Aktivitas latar belakang dibatasi, jadi notifikasi tidak bisa masuk. Hapus pembatasan di Info aplikasi → Baterai.</string>
+    <string name="notify_item_samsung">Keluarkan dari aplikasi tidur (Samsung)</string>
+    <string name="notify_item_samsung_desc">Di Setelan → Baterai → Batas penggunaan latar belakang, keluarkan aplikasi ini dari \"Aplikasi tidur\" dan \"Aplikasi tidur nyenyak\" jika ada. Bagian ini perlu Anda cek sendiri.</string>
+    <string name="notify_item_spaces">Notifikasi per ruang</string>
+    <string name="notify_item_spaces_ok">Aktif di semua ruang</string>
+    <string name="notify_item_spaces_off">Dinonaktifkan untuk: %1$s. Aktifkan lagi dari menu ⋯ di tiap ruang.</string>
+    <string name="notify_open_settings">Buka setelan</string>
+    <string name="notify_check_tip">Masih tidak muncul? Buka ruangnya dan periksa setelan notifikasi di dalam aplikasi itu. Aplikasi yang baru saja Anda masuki mungkin perlu waktu sebelum mulai mengirim notifikasi.</string>
+    <string name="notify_section">Notifikasi</string>
 </resources>

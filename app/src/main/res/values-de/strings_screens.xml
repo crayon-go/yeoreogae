@@ -221,4 +221,25 @@
     <string name="settings_app_language_desc">Nur für diese App eine andere Sprache verwenden</string>
     <string name="settings_share_app">Mit Freunden teilen</string>
     <string name="settings_share_text">Mit %1$s nutzt du dieselbe App mit getrennten Konten, jede in ihrem eigenen Bereich: %2$s</string>
+    <string name="notify_check_title">Benachrichtigungen zuverlässig erhalten</string>
+    <string name="notify_check_desc">Prüfen, wenn Benachrichtigungen spät oder gar nicht kommen</string>
+    <string name="notify_check_needs">Bitte prüfen</string>
+    <string name="notify_check_intro">Benachrichtigungen der Apps in deinen Bereichen empfängt und zeigt %1$s. Ist unten alles grün, kommen sie zuverlässig an.</string>
+    <string name="notify_item_permission">Benachrichtigungen erlauben</string>
+    <string name="notify_item_permission_ok">Eingeschaltet</string>
+    <string name="notify_item_permission_bad">Ausgeschaltet – Benachrichtigungen aus deinen Bereichen werden nicht angezeigt.</string>
+    <string name="notify_item_battery">Akkunutzung: Nicht eingeschränkt</string>
+    <string name="notify_item_battery_ok">Nicht eingeschränkt</string>
+    <string name="notify_item_battery_bad">Die Akkuoptimierung kann Benachrichtigungen bei ausgeschaltetem Bildschirm verzögern. Öffne App-Info → Akku und wähle „Nicht eingeschränkt“.</string>
+    <string name="notify_item_background">Hintergrundaktivität</string>
+    <string name="notify_item_background_ok">Erlaubt</string>
+    <string name="notify_item_background_bad">Die Hintergrundaktivität ist eingeschränkt, daher kommen keine Benachrichtigungen an. Hebe die Einschränkung unter App-Info → Akku auf.</string>
+    <string name="notify_item_samsung">Nicht bei Apps im Standby (Samsung)</string>
+    <string name="notify_item_samsung_desc">Entferne diese App unter Einstellungen → Akku → Hintergrundnutzungslimits aus „Apps im Standby“ und „Apps im Tiefschlaf“, falls vorhanden. Das musst du selbst prüfen.</string>
+    <string name="notify_item_spaces">Benachrichtigungen pro Bereich</string>
+    <string name="notify_item_spaces_ok">Für alle Bereiche eingeschaltet</string>
+    <string name="notify_item_spaces_off">Ausgeschaltet für: %1$s. Über das ⋯-Menü des Bereichs wieder einschalten.</string>
+    <string name="notify_open_settings">Einstellungen öffnen</string>
+    <string name="notify_check_tip">Kommt immer noch nichts? Öffne den Bereich und prüfe die Benachrichtigungseinstellungen in der App. Bei frisch angemeldeten Apps kann es etwas dauern, bis Benachrichtigungen kommen.</string>
+    <string name="notify_section">Benachrichtigungen</string>
 </resources>

@@ -233,4 +233,25 @@
     <string name="settings_app_language_desc">Utiliser une autre langue pour cette appli uniquement</string>
     <string name="settings_share_app">Partager avec des amis</string>
     <string name="settings_share_text">%1$s permet d\'utiliser la même appli avec des comptes séparés, chacun dans son espace : %2$s</string>
+    <string name="notify_check_title">Recevoir les notifications sans faute</string>
+    <string name="notify_check_desc">À vérifier si les notifications arrivent en retard ou pas du tout</string>
+    <string name="notify_check_needs">À vérifier</string>
+    <string name="notify_check_intro">%1$s reçoit et affiche les notifications des applis de vos espaces. Si tout est vert ci-dessous, elles arrivent sans faute.</string>
+    <string name="notify_item_permission">Autoriser les notifications</string>
+    <string name="notify_item_permission_ok">Activées</string>
+    <string name="notify_item_permission_bad">Désactivées : les notifications de vos espaces ne s\'affichent pas.</string>
+    <string name="notify_item_battery">Utilisation de la batterie : Non restreinte</string>
+    <string name="notify_item_battery_ok">Non restreinte</string>
+    <string name="notify_item_battery_bad">L\'optimisation de la batterie peut retarder les notifications écran éteint. Ouvrez Infos sur l\'appli → Batterie et choisissez « Non restreinte ».</string>
+    <string name="notify_item_background">Activité en arrière-plan</string>
+    <string name="notify_item_background_ok">Autorisée</string>
+    <string name="notify_item_background_bad">L\'activité en arrière-plan est restreinte : les notifications ne peuvent pas arriver. Levez la restriction dans Infos sur l\'appli → Batterie.</string>
+    <string name="notify_item_samsung">Hors des applis en veille (Samsung)</string>
+    <string name="notify_item_samsung_desc">Dans Paramètres → Batterie → Limites d\'utilisation en arrière-plan, retirez cette appli des « Applis en veille » et « Applis en veille prolongée » si elle y est. À vérifier vous-même.</string>
+    <string name="notify_item_spaces">Notifications par espace</string>
+    <string name="notify_item_spaces_ok">Activées pour tous les espaces</string>
+    <string name="notify_item_spaces_off">Désactivées pour : %1$s. Réactivez-les depuis le menu ⋯ de chaque espace.</string>
+    <string name="notify_open_settings">Ouvrir les paramètres</string>
+    <string name="notify_check_tip">Toujours rien ? Ouvrez l\'espace et vérifiez les réglages de notification dans l\'appli. Une appli où vous venez de vous connecter peut mettre un moment avant d\'envoyer des notifications.</string>
+    <string name="notify_section">Notifications</string>
 </resources>

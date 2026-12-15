@@ -31,6 +31,7 @@ import androidx.compose.material.icons.outlined.Palette
 import androidx.compose.material.icons.outlined.PrivacyTip
 import androidx.compose.material.icons.outlined.Timer
 import androidx.compose.material.icons.outlined.Lock
+import androidx.compose.material.icons.outlined.NotificationsActive
 import androidx.compose.material.icons.outlined.Language
 import androidx.compose.material.icons.outlined.Share
 import androidx.compose.material.icons.outlined.Storage
@@ -96,7 +97,7 @@ private fun Page(title: String, onBack: () -> Unit, bannerUnit: String? = null, 
 }
 
 @Composable
-fun SettingsScreen(onBack: () -> Unit, onGuide: () -> Unit, onDoc: (Doc) -> Unit, onStorage: () -> Unit = {}) {
+fun SettingsScreen(onBack: () -> Unit, onGuide: () -> Unit, onDoc: (Doc) -> Unit, onStorage: () -> Unit = {}, onNotify: () -> Unit = {}) {
     val ctx = LocalContext.current
     val adFree by AdFree.enabled.collectAsStateWithLifecycle()
     var showCode by remember { mutableStateOf(false) }
@@ -142,6 +143,18 @@ fun SettingsScreen(onBack: () -> Unit, onGuide: () -> Unit, onDoc: (Doc) -> Unit
                     }
                 }
             }
+        }
+        // 알림 잘 받기 (F3): 문제가 있으면 '확인 필요'
+        Section(stringResource(R.string.notify_section)) {
+            var tick by remember { mutableIntStateOf(0) }
+            androidx.lifecycle.compose.LifecycleResumeEffect(Unit) { tick++; onPauseOrDispose { } }
+            val health = remember(tick) { NotifyHealth.read(ctx) }
+            SectionItem(
+                stringResource(R.string.notify_check_title), stringResource(R.string.notify_check_desc),
+                icon = Icons.Outlined.NotificationsActive,
+                trailing = if (health.ok) null else stringResource(R.string.notify_check_needs),
+                onClick = onNotify,
+            )
         }
         Section(stringResource(R.string.storage_section)) {
             SectionItem(stringResource(R.string.storage_title), stringResource(R.string.storage_desc), icon = Icons.Outlined.Storage, onClick = onStorage)

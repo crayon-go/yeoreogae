@@ -210,4 +210,25 @@
     <string name="settings_app_language_desc">このアプリだけ別の言語にできます</string>
     <string name="settings_share_app">友だちに教える</string>
     <string name="settings_share_text">同じアプリをアカウントごとに別々のスペースで使えるアプリ %1$s: %2$s</string>
+    <string name="notify_check_title">通知をきちんと受け取る</string>
+    <string name="notify_check_desc">通知が遅い・来ないときに確認します</string>
+    <string name="notify_check_needs">確認が必要</string>
+    <string name="notify_check_intro">スペース内のアプリの通知は %1$s が代わりに受け取って表示します。下がすべて緑なら、通知はきちんと届きます。</string>
+    <string name="notify_item_permission">通知の許可</string>
+    <string name="notify_item_permission_ok">オンです</string>
+    <string name="notify_item_permission_bad">オフのため、スペースのアプリの通知が表示されません。</string>
+    <string name="notify_item_battery">バッテリー使用量「制限なし」</string>
+    <string name="notify_item_battery_ok">制限なしになっています</string>
+    <string name="notify_item_battery_bad">バッテリーの最適化により、画面オフ中の通知が遅れることがあります。アプリ情報 → バッテリーで「制限なし」を選んでください。</string>
+    <string name="notify_item_background">バックグラウンドでの動作</string>
+    <string name="notify_item_background_ok">許可されています</string>
+    <string name="notify_item_background_bad">バックグラウンドでの動作が制限されているため、通知を受け取れません。アプリ情報 → バッテリーで制限を解除してください。</string>
+    <string name="notify_item_samsung">スリープ中のアプリから外す（Samsung）</string>
+    <string name="notify_item_samsung_desc">設定 → バッテリー → バックグラウンドでの使用制限で、「スリープ中のアプリ」「ディープスリープ中のアプリ」にこのアプリがあれば外してください。この項目はご自身で確認が必要です。</string>
+    <string name="notify_item_spaces">スペースごとの通知</string>
+    <string name="notify_item_spaces_ok">すべてのスペースでオンです</string>
+    <string name="notify_item_spaces_off">通知をオフにしたスペース: %1$s。スペースの ⋯ メニューでオンに戻せます。</string>
+    <string name="notify_open_settings">設定を開く</string>
+    <string name="notify_check_tip">それでも届かない場合は、スペースを開いてそのアプリ内の通知設定を確認してください。ログインしたばかりのアプリは、通知が届き始めるまで時間がかかることがあります。</string>
+    <string name="notify_section">通知</string>
 </resources>
