@@ -47,7 +47,7 @@
     <string name="settings_faq_q7">¿Hay apps que no funcionan en un espacio?</string>
     <string name="settings_faq_a7">Algunas apps de bancos, inversiones, pagos, envíos a domicilio y compraventa de segunda mano no se dejan ejecutar en entornos clonados por motivos de seguridad. Si una app muestra un mensaje como \"Se detectó una amenaza de seguridad\" y se cierra, no se puede usar en un espacio. Las apps de Google que requieren una Cuenta de Google, como YouTube, también podrían no abrirse en un espacio.</string>
     <string name="settings_faq_q8">No recibo notificaciones</string>
-    <string name="settings_faq_a8">Comprueba en el menú ⋯ del espacio que las notificaciones estén activadas. La mayoría de las apps que usan notificaciones push, como las de mensajería, también te avisan desde un espacio. Si no llegan bien, ve a Ajustes del teléfono → Apps → %1$s → Batería y elige \'Sin restricciones\'. Algunas apps pueden no enviar notificaciones desde un espacio.</string>
+    <string name="settings_faq_a8">Abre Configuración → Recibir notificaciones sin fallos en %1$s: revisa el permiso de notificaciones, la batería y los límites en segundo plano, y te lleva al ajuste que hay que cambiar. Comprueba también en el menú ⋯ del espacio que las notificaciones estén activadas. La mayoría de las apps con notificaciones push, como las de mensajería, también avisan desde un espacio, aunque algunas no.</string>
     <string name="settings_faq_q9">Una app se congela o se cierra</string>
     <string name="settings_faq_a9">Toca ⋯ junto al espacio → \"Forzar detención\" y vuelve a abrirlo, o prueba con \"Borrar caché\". Si sigue pasando, avísanos desde Configuración → \"Enviar registro de errores\".</string>
     <string name="settings_faq_q10">¿Qué pasa si actualizo la app original?</string>
@@ -193,7 +193,7 @@
     <string name="share_failed">No se pudo leer el archivo compartido</string>
     <string name="backup_title">Copia de los ajustes de espacios</string>
     <string name="backup_desc">Guarda nombres, colores e iconos en un archivo</string>
-    <string name="backup_note">Guarda el nombre, color, icono, notificaciones, bloqueo y reglas de enlaces de cada espacio en un archivo. No incluye datos de las apps, como sesiones o chats.</string>
+    <string name="backup_note">Guarda en un solo archivo el nombre, color, icono, notificaciones, bloqueo y reglas de enlaces de cada espacio. Los datos de las apps, como sesiones y chats, quedan ligados a este teléfono por seguridad y no se incluyen. En un teléfono nuevo, restaura este archivo para recrear todos tus espacios de una vez y solo vuelve a iniciar sesión en cada app.</string>
     <string name="backup_export">Guardar en un archivo</string>
     <string name="backup_export_desc">Úsalo en un teléfono nuevo o tras reinstalar</string>
     <string name="backup_import">Restaurar desde un archivo</string>
@@ -254,4 +254,6 @@
     <string name="notify_open_settings">Abrir ajustes</string>
     <string name="notify_check_tip">¿Siguen sin llegar? Abre el espacio y revisa los ajustes de notificaciones dentro de esa app. Las apps en las que acabas de iniciar sesión pueden tardar un poco en empezar a enviarlas.</string>
     <string name="notify_section">Notificaciones</string>
+    <string name="settings_faq_q16">¿Y si cambio de teléfono?</string>
+    <string name="settings_faq_a16">Las sesiones y los datos de los espacios se quedan en este teléfono por seguridad y no se pasan al nuevo. Antes de cambiar, guarda un archivo en Configuración → Copia de los ajustes de espacios. En el teléfono nuevo, instala %1$s y las apps originales, restaura el archivo para recrear tus espacios con los mismos nombres, colores e iconos y vuelve a iniciar sesión en cada app.</string>
 </resources>

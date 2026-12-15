@@ -47,7 +47,7 @@
     <string name="settings_faq_q7">Bir alanda çalışmayan uygulamalar var mı?</string>
     <string name="settings_faq_a7">Bazı bankacılık, yatırım, ödeme, yemek siparişi ve ikinci el pazar yeri uygulamaları, güvenlik nedeniyle klonlanmış ortamlarda çalışmayı engeller. Bir uygulama \'Güvenlik tehdidi algılandı\' gibi bir mesaj gösterip kapanıyorsa bir alanda kullanılamaz. YouTube gibi Google hesabı gerektiren Google uygulamaları da bir alanda açılmayabilir.</string>
     <string name="settings_faq_q8">Bildirim almıyorum</string>
-    <string name="settings_faq_a8">Alanın yanındaki ⋯ menüsünden bildirimlerin açık olduğunu kontrol et. Mesajlaşma uygulamaları gibi anlık bildirim kullanan uygulamaların çoğu alandan da bildirim gönderir. Bildirimler düzgün gelmiyorsa telefon Ayarlar → Uygulamalar → %1$s → Pil bölümünden \'Kısıtlamasız\'ı seç. Bazı uygulamalar alandan bildirim göndermeyebilir.</string>
+    <string name="settings_faq_a8">%1$s içinde Ayarlar → Bildirimleri sorunsuz al\'ı açın: bildirim izni, pil ve arka plan sınırlarını kontrol eder ve sizi doğru ayara götürür. Alanın yanındaki ⋯ menüsünde bildirimlerin açık olduğunu da kontrol edin. Mesajlaşma uygulamaları gibi anlık bildirim kullanan uygulamaların çoğu alandan da bildirim gönderir, ancak bazıları göndermeyebilir.</string>
     <string name="settings_faq_q9">Bir uygulama donuyor veya kapanıyor</string>
     <string name="settings_faq_a9">Alanın yanındaki ⋯ → \'Durmaya zorla\' seçeneğine dokunup yeniden aç veya \'Önbelleği temizle\' seçeneğini dene. Sorun devam ederse Ayarlar → \'Hata kaydını gönder\' ile bize bildir.</string>
     <string name="settings_faq_q10">Orijinal uygulamayı güncellersem ne olur?</string>
@@ -184,7 +184,7 @@
     <string name="share_failed">Paylaşılan dosya okunamadı</string>
     <string name="backup_title">Alan ayarlarını yedekle</string>
     <string name="backup_desc">Adları, renkleri ve simgeleri dosyaya kaydet</string>
-    <string name="backup_note">Her alanın adını, rengini, simgesini, bildirimlerini, kilidini ve bağlantı kurallarını tek dosyada saklar. Oturumlar ve sohbetler gibi uygulama içi veriler dahil değildir.</string>
+    <string name="backup_note">Her alanın adını, rengini, simgesini, bildirimlerini, kilidini ve bağlantı kurallarını tek dosyaya kaydeder. Uygulamaların içindeki oturum ve sohbet gibi veriler güvenlik nedeniyle bu telefona bağlıdır ve dahil edilmez. Yeni telefonda bu dosyayı geri yükleyerek tüm alanları tek seferde yeniden oluşturun, ardından her uygulamada yeniden oturum açmanız yeterli.</string>
     <string name="backup_export">Dosyaya kaydet</string>
     <string name="backup_export_desc">Yeni telefonda veya yeniden yüklemeden sonra kullanın</string>
     <string name="backup_import">Dosyadan geri yükle</string>
@@ -242,4 +242,6 @@
     <string name="notify_open_settings">Ayarları aç</string>
     <string name="notify_check_tip">Hâlâ gelmiyor mu? Alanı açıp o uygulamanın içindeki bildirim ayarlarını kontrol edin. Yeni giriş yaptığınız uygulamaların bildirim göndermeye başlaması biraz sürebilir.</string>
     <string name="notify_section">Bildirimler</string>
+    <string name="settings_faq_q16">Telefonumu değiştirirsem ne olur?</string>
+    <string name="settings_faq_a16">Alanlardaki oturumlar ve veriler güvenlik nedeniyle bu telefonda kalır, yenisine taşınmaz. Değiştirmeden önce Ayarlar → Alan ayarlarını yedekle\'den bir dosya kaydedin. Yeni telefona %1$s ve asıl uygulamaları yükleyip dosyayı geri yükleyin; alanlar aynı ad, renk ve simgelerle yeniden oluşur. Sonra her uygulamada yeniden oturum açmanız yeterli.</string>
 </resources>

@@ -252,6 +252,7 @@ private val faqs = listOf(
     R.string.settings_faq_q13 to R.string.settings_faq_a13,
     R.string.settings_faq_q14 to R.string.settings_faq_a14,
     R.string.settings_faq_q15 to R.string.settings_faq_a15,
+    R.string.settings_faq_q16 to R.string.settings_faq_a16,
 )
 private val adFaqs = setOf(R.string.settings_faq_q12, R.string.settings_faq_q13)
 

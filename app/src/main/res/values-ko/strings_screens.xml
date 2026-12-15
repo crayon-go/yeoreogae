@@ -46,7 +46,7 @@
     <string name="settings_faq_q7">공간에서 안 되는 앱도 있어요?</string>
     <string name="settings_faq_a7">은행·증권·간편결제 앱이나 배달·중고거래 앱 중에는 보안을 위해 복제 환경에서 실행을 스스로 막는 앱이 있어요. \'보안 위협이 감지됐어요\' 같은 안내가 뜨고 꺼진다면 그 앱은 공간에서 쓸 수 없어요. 유튜브처럼 구글 계정이 꼭 필요한 구글 앱도 공간에서는 열리지 않을 수 있어요.</string>
     <string name="settings_faq_q8">알림이 안 와요</string>
-    <string name="settings_faq_a8">공간 옆 ⋯ 에서 알림이 켜져 있는지 확인해 주세요. 메신저처럼 푸시 알림을 쓰는 앱은 대부분 공간에서도 알림이 와요. 잘 안 오면 휴대폰 설정 → 앱 → %1$s → 배터리를 \'제한 없음\'으로 바꿔 보세요. 일부 앱은 공간에서 알림이 오지 않을 수 있어요.</string>
+    <string name="settings_faq_a8">%1$s의 설정 → 알림 잘 받기를 열어 보세요. 알림 허용·배터리·백그라운드 제한을 한 번에 점검하고 고칠 설정 화면으로 데려다줘요. 공간 옆 ⋯ 에서 알림이 켜져 있는지도 확인해 주세요. 메신저처럼 푸시 알림을 쓰는 앱은 대부분 공간에서도 알림이 오지만, 일부 앱은 오지 않을 수 있어요.</string>
     <string name="settings_faq_q9">앱이 멈추거나 꺼져요</string>
     <string name="settings_faq_a9">공간 옆 ⋯ → \'강제 종료\' 후 다시 열거나 \'캐시 지우기\'를 해 보세요. 계속되면 설정 → \'오류 기록 보내기\'로 알려 주세요.</string>
     <string name="settings_faq_q10">원본 앱을 업데이트하면요?</string>
@@ -175,7 +175,7 @@
     <string name="share_failed">공유한 파일을 읽지 못했어요</string>
     <string name="backup_title">공간 설정 백업</string>
     <string name="backup_desc">이름·색·아이콘을 파일로 저장하고 되돌리기</string>
-    <string name="backup_note">공간마다 이름·색·아이콘·알림·잠금과 링크 규칙을 파일 하나로 저장해요. 공간 안 앱의 로그인·대화 같은 데이터는 담기지 않아요.</string>
+    <string name="backup_note">공간마다 이름·색·아이콘·알림·잠금과 링크 규칙을 파일 하나로 저장해요. 공간 안 앱의 로그인·대화 같은 데이터는 보안상 이 폰에 묶여 있어 담기지 않아요. 새 폰에서는 이 파일로 공간을 한 번에 다시 만들고, 앱마다 로그인만 다시 하면 돼요.</string>
     <string name="backup_export">파일로 저장</string>
     <string name="backup_export_desc">새 폰이나 다시 설치할 때 쓸 수 있어요</string>
     <string name="backup_import">파일에서 되돌리기</string>
@@ -230,4 +230,6 @@
     <string name="notify_open_settings">설정 열기</string>
     <string name="notify_check_tip">그래도 안 오면 공간을 열어 그 앱 안의 알림 설정을 확인해 보세요. 막 로그인한 앱은 알림이 오기 시작할 때까지 시간이 걸릴 수 있어요.</string>
     <string name="notify_section">알림</string>
+    <string name="settings_faq_q16">폰을 바꾸면요?</string>
+    <string name="settings_faq_a16">공간 안의 로그인·데이터는 보안상 이 폰에만 있고 새 폰으로 옮겨지지 않아요. 바꾸기 전에 설정 → 공간 설정 백업에서 파일로 저장해 두세요. 새 폰에 %1$s와 원본 앱을 설치하고 그 파일을 되돌리면 같은 이름·색·아이콘으로 공간이 다시 생겨요. 그다음 앱마다 로그인만 다시 하면 돼요.</string>
 </resources>

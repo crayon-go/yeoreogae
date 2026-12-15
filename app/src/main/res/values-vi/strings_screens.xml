@@ -47,7 +47,7 @@
     <string name="settings_faq_q7">Có ứng dụng nào không hoạt động trong không gian không?</string>
     <string name="settings_faq_a7">Một số ứng dụng ngân hàng, đầu tư, thanh toán, giao hàng và mua bán đồ cũ tự chặn việc chạy trong môi trường nhân bản vì lý do bảo mật. Nếu ứng dụng hiện thông báo như \"Phát hiện mối đe dọa bảo mật\" rồi tự đóng, thì không thể dùng ứng dụng đó trong không gian. Các ứng dụng Google cần tài khoản Google, như YouTube, cũng có thể không mở được trong không gian.</string>
     <string name="settings_faq_q8">Tôi không nhận được thông báo</string>
-    <string name="settings_faq_a8">Hãy kiểm tra trong menu ⋯ của không gian xem thông báo đã bật chưa. Hầu hết ứng dụng dùng thông báo đẩy, như ứng dụng nhắn tin, cũng gửi thông báo từ không gian. Nếu thông báo đến không đều, vào Cài đặt điện thoại → Ứng dụng → %1$s → Pin và chọn \'Không hạn chế\'. Một số ứng dụng có thể không gửi thông báo từ không gian.</string>
+    <string name="settings_faq_a8">Mở Cài đặt → Nhận thông báo ổn định trong %1$s: mục này kiểm tra quyền thông báo, pin và giới hạn chạy nền, rồi đưa bạn đến đúng cài đặt cần sửa. Hãy kiểm tra cả menu ⋯ cạnh không gian xem thông báo có đang bật không. Hầu hết ứng dụng dùng thông báo đẩy như ứng dụng nhắn tin đều báo được từ không gian, nhưng một số ứng dụng có thể không.</string>
     <string name="settings_faq_q9">Ứng dụng bị treo hoặc tự đóng</string>
     <string name="settings_faq_a9">Nhấn ⋯ bên cạnh không gian → \"Buộc dừng\" rồi mở lại, hoặc thử \"Xóa bộ nhớ đệm\". Nếu vẫn tiếp tục xảy ra, hãy báo cho chúng tôi qua Cài đặt → \"Gửi nhật ký lỗi\".</string>
     <string name="settings_faq_q10">Nếu tôi cập nhật ứng dụng gốc thì sao?</string>
@@ -176,7 +176,7 @@
     <string name="share_failed">Không đọc được tệp được chia sẻ</string>
     <string name="backup_title">Sao lưu cài đặt không gian</string>
     <string name="backup_desc">Lưu tên, màu và biểu tượng vào tệp</string>
-    <string name="backup_note">Lưu tên, màu, biểu tượng, thông báo, khóa và quy tắc liên kết của mỗi không gian vào một tệp. Không gồm dữ liệu trong ứng dụng như đăng nhập hay trò chuyện.</string>
+    <string name="backup_note">Lưu tên, màu, biểu tượng, thông báo, khóa và quy tắc liên kết của từng không gian vào một tệp. Dữ liệu trong ứng dụng như đăng nhập, trò chuyện được gắn với điện thoại này vì lý do bảo mật nên không có trong tệp. Trên điện thoại mới, khôi phục tệp này để tạo lại mọi không gian cùng lúc, rồi chỉ cần đăng nhập lại từng ứng dụng.</string>
     <string name="backup_export">Lưu vào tệp</string>
     <string name="backup_export_desc">Dùng trên điện thoại mới hoặc sau khi cài lại</string>
     <string name="backup_import">Khôi phục từ tệp</string>
@@ -231,4 +231,6 @@
     <string name="notify_open_settings">Mở cài đặt</string>
     <string name="notify_check_tip">Vẫn không có? Hãy mở không gian và kiểm tra cài đặt thông báo bên trong ứng dụng đó. Ứng dụng vừa đăng nhập có thể cần một lúc mới bắt đầu gửi thông báo.</string>
     <string name="notify_section">Thông báo</string>
+    <string name="settings_faq_q16">Nếu tôi đổi điện thoại thì sao?</string>
+    <string name="settings_faq_a16">Đăng nhập và dữ liệu trong không gian chỉ ở trên điện thoại này vì lý do bảo mật và không được chuyển sang máy mới. Trước khi đổi, hãy lưu tệp trong Cài đặt → Sao lưu cài đặt không gian. Trên máy mới, cài %1$s và các ứng dụng gốc, khôi phục tệp để tạo lại không gian với cùng tên, màu và biểu tượng, rồi đăng nhập lại từng ứng dụng.</string>
 </resources>

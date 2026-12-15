@@ -47,7 +47,7 @@
     <string name="settings_faq_q7">スペースで使えないアプリはありますか？</string>
     <string name="settings_faq_a7">銀行、投資、決済、フードデリバリー、フリマなどのアプリには、セキュリティのためにクローン環境での動作を自らブロックするものがあります。「セキュリティ上の脅威を検出しました」のようなメッセージが出て終了する場合、そのアプリはスペースでは使えません。YouTube など Google アカウントが必要な Google アプリも、スペースでは開けないことがあります。</string>
     <string name="settings_faq_q8">通知が届かない</string>
-    <string name="settings_faq_a8">スペースの横の ⋯ で通知がオンになっているか確認してください。メッセンジャーなどプッシュ通知を使うアプリの多くは、スペースでも通知が届きます。届きにくい場合は、端末の設定 → アプリ → %1$s → バッテリーを「制限なし」にしてください。一部のアプリはスペースで通知が届かないことがあります。</string>
+    <string name="settings_faq_a8">%1$s の設定 →「通知をきちんと受け取る」を開いてください。通知の許可・バッテリー・バックグラウンド制限をまとめて確認し、直すべき設定画面へ案内します。スペース横の ⋯ で通知がオンかどうかも確認してください。メッセンジャーなどプッシュ通知を使うアプリはほとんどスペースでも通知が届きますが、届かないアプリもあります。</string>
     <string name="settings_faq_q9">アプリが固まる・終了する</string>
     <string name="settings_faq_a9">スペースの横の ⋯ →「強制停止」をしてから開き直すか、「キャッシュを削除」をお試しください。それでも続く場合は、設定 →「エラーログを送信」でお知らせください。</string>
     <string name="settings_faq_q10">元のアプリをアップデートしたら？</string>
@@ -176,7 +176,7 @@
     <string name="share_failed">共有されたファイルを読み込めませんでした</string>
     <string name="backup_title">スペース設定のバックアップ</string>
     <string name="backup_desc">名前・色・アイコンをファイルに保存して復元</string>
-    <string name="backup_note">各スペースの名前・色・アイコン・通知・ロックとリンクのルールを1つのファイルに保存します。ログインやトークなどアプリ内のデータは含まれません。</string>
+    <string name="backup_note">スペースごとの名前・色・アイコン・通知・ロックとリンクルールを1つのファイルに保存します。スペース内アプリのログインやトークなどのデータは、セキュリティのためこの端末に結びついているので含まれません。新しい端末ではこのファイルでスペースをまとめて作り直し、アプリごとにログインし直すだけです。</string>
     <string name="backup_export">ファイルに保存</string>
     <string name="backup_export_desc">新しいスマホや再インストール時に使えます</string>
     <string name="backup_import">ファイルから復元</string>
@@ -231,4 +231,6 @@
     <string name="notify_open_settings">設定を開く</string>
     <string name="notify_check_tip">それでも届かない場合は、スペースを開いてそのアプリ内の通知設定を確認してください。ログインしたばかりのアプリは、通知が届き始めるまで時間がかかることがあります。</string>
     <string name="notify_section">通知</string>
+    <string name="settings_faq_q16">スマホを機種変更したら？</string>
+    <string name="settings_faq_a16">スペース内のログインやデータはセキュリティのためこの端末にだけあり、新しい端末には移りません。変更前に、設定 →「スペース設定のバックアップ」でファイルに保存してください。新しい端末に %1$s と元のアプリを入れてそのファイルを復元すると、同じ名前・色・アイコンでスペースが作り直されます。あとはアプリごとにログインし直すだけです。</string>
 </resources>

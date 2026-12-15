@@ -47,7 +47,7 @@
     <string name="settings_faq_q7">Are there apps that don\'t work in a space?</string>
     <string name="settings_faq_a7">Some banking, investing, payment, delivery, and secondhand marketplace apps block themselves from running in cloned environments for security. If an app shows a message like \'Security threat detected\' and closes, it can\'t be used in a space. Google apps that require a Google account, like YouTube, may also not open in a space.</string>
     <string name="settings_faq_q8">I\'m not getting notifications</string>
-    <string name="settings_faq_a8">Check that notifications are on in the ⋯ menu next to the space. Most apps that use push notifications, such as messengers, also notify you from a space. If they don\'t arrive reliably, go to phone Settings → Apps → %1$s → Battery and choose \'Unrestricted\'. Some apps may not send notifications from a space.</string>
+    <string name="settings_faq_a8">Open Settings → Get notifications reliably in %1$s: it checks notification permission, battery and background limits and takes you to the right setting. Also check that notifications are on in the ⋯ menu next to the space. Most apps that use push notifications, such as messengers, also notify you from a space, but some apps may not.</string>
     <string name="settings_faq_q9">An app freezes or closes</string>
     <string name="settings_faq_a9">Tap ⋯ next to the space → \'Force stop\' and open it again, or try \'Clear cache\'. If it keeps happening, let us know with Settings → \'Send error log\'.</string>
     <string name="settings_faq_q10">What if I update the original app?</string>
@@ -184,7 +184,7 @@
     <string name="share_failed">Couldn\'t read the shared file</string>
     <string name="backup_title">Back up space settings</string>
     <string name="backup_desc">Save names, colors and icons to a file</string>
-    <string name="backup_note">Saves each space\'s name, color, icon, notifications, lock and link rules in one file. Data inside the apps, such as logins and chats, is not included.</string>
+    <string name="backup_note">Saves each space\'s name, color, icon, notifications, lock and link rules in one file. Data inside the apps, such as logins and chats, is not included: for security it stays tied to this phone. On a new phone, restore this file to recreate your spaces at once, then just sign in to each app again.</string>
     <string name="backup_export">Save to a file</string>
     <string name="backup_export_desc">Use it on a new phone or after reinstalling</string>
     <string name="backup_import">Restore from a file</string>
@@ -242,4 +242,6 @@
     <string name="notify_open_settings">Open settings</string>
     <string name="notify_check_tip">Still missing? Open the space and check the notification settings inside that app. Apps you\'ve just signed in to may take a while to start sending notifications.</string>
     <string name="notify_section">Notifications</string>
+    <string name="settings_faq_q16">What if I change phones?</string>
+    <string name="settings_faq_a16">Logins and data inside spaces stay on this phone for security and aren\'t moved to a new one. Before you switch, save a file in Settings → Back up space settings. On the new phone, install %1$s and the original apps, restore the file to recreate your spaces with the same names, colors and icons, then sign in to each app again.</string>
 </resources>

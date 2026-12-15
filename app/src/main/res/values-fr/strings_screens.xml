@@ -47,7 +47,7 @@
     <string name="settings_faq_q7">Certaines applications ne fonctionnent-elles pas dans un espace ?</string>
     <string name="settings_faq_a7">Certaines applications de banque, d\'investissement, de paiement, de livraison et de vente entre particuliers bloquent leur exécution dans des environnements clonés pour des raisons de sécurité. Si une application affiche un message comme « Menace de sécurité détectée » puis se ferme, elle ne peut pas être utilisée dans un espace. Les applications Google qui nécessitent un compte Google, comme YouTube, peuvent aussi ne pas s\'ouvrir dans un espace.</string>
     <string name="settings_faq_q8">Je ne reçois pas de notifications</string>
-    <string name="settings_faq_a8">Vérifiez dans le menu ⋯ de l\'espace que les notifications sont activées. La plupart des applications qui utilisent les notifications push, comme les messageries, vous préviennent aussi depuis un espace. Si elles arrivent mal, ouvrez Paramètres → Applications → %1$s → Batterie et choisissez « Non restreinte ». Certaines applications peuvent ne pas envoyer de notifications depuis un espace.</string>
+    <string name="settings_faq_a8">Ouvrez Paramètres → Recevoir les notifications sans faute dans %1$s : l\'autorisation des notifications, la batterie et les limites en arrière-plan y sont vérifiées, et vous êtes guidé vers le bon réglage. Vérifiez aussi dans le menu ⋯ de l\'espace que les notifications sont activées. La plupart des applis à notifications push, comme les messageries, notifient aussi depuis un espace, mais pas toutes.</string>
     <string name="settings_faq_q9">Une application se bloque ou se ferme</string>
     <string name="settings_faq_a9">Touchez ⋯ à côté de l\'espace → « Forcer l\'arrêt », puis rouvrez-le, ou essayez « Vider le cache ». Si le problème persiste, signalez-le-nous via Paramètres → « Envoyer le journal d\'erreurs ».</string>
     <string name="settings_faq_q10">Que se passe-t-il si je mets à jour l\'application d\'origine ?</string>
@@ -193,7 +193,7 @@
     <string name="share_failed">Impossible de lire le fichier partagé</string>
     <string name="backup_title">Sauvegarder les réglages des espaces</string>
     <string name="backup_desc">Enregistrer noms, couleurs et icônes dans un fichier</string>
-    <string name="backup_note">Enregistre le nom, la couleur, l\'icône, les notifications, le verrouillage et les règles de liens de chaque espace dans un fichier. Les données des apps, comme les connexions et les discussions, ne sont pas incluses.</string>
+    <string name="backup_note">Enregistre dans un seul fichier le nom, la couleur, l\'icône, les notifications, le verrouillage et les règles de liens de chaque espace. Les données des applis, comme les connexions et les discussions, restent liées à ce téléphone par sécurité et ne sont pas incluses. Sur un nouveau téléphone, restaurez ce fichier pour recréer tous vos espaces d\'un coup, puis reconnectez-vous simplement à chaque appli.</string>
     <string name="backup_export">Enregistrer dans un fichier</string>
     <string name="backup_export_desc">Pour un nouveau téléphone ou après une réinstallation</string>
     <string name="backup_import">Restaurer depuis un fichier</string>
@@ -254,4 +254,6 @@
     <string name="notify_open_settings">Ouvrir les paramètres</string>
     <string name="notify_check_tip">Toujours rien ? Ouvrez l\'espace et vérifiez les réglages de notification dans l\'appli. Une appli où vous venez de vous connecter peut mettre un moment avant d\'envoyer des notifications.</string>
     <string name="notify_section">Notifications</string>
+    <string name="settings_faq_q16">Et si je change de téléphone ?</string>
+    <string name="settings_faq_a16">Les connexions et données des espaces restent sur ce téléphone par sécurité et ne sont pas transférées. Avant de changer, enregistrez un fichier dans Paramètres → Sauvegarder les réglages des espaces. Sur le nouveau téléphone, installez %1$s et les applis d\'origine, restaurez le fichier pour recréer vos espaces avec les mêmes noms, couleurs et icônes, puis reconnectez-vous à chaque appli.</string>
 </resources>

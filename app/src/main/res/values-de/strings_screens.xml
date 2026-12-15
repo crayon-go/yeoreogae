@@ -47,7 +47,7 @@
     <string name="settings_faq_q7">Gibt es Apps, die in einem Bereich nicht funktionieren?</string>
     <string name="settings_faq_a7">Manche Banking-, Investment-, Bezahl-, Liefer- und Second-Hand-Apps verhindern aus Sicherheitsgründen, dass sie in geklonten Umgebungen laufen. Wenn eine App eine Meldung wie „Sicherheitsbedrohung erkannt“ zeigt und sich schließt, kann sie nicht in einem Bereich genutzt werden. Auch Google-Apps, die ein Google-Konto benötigen, wie YouTube, öffnen sich in einem Bereich eventuell nicht.</string>
     <string name="settings_faq_q8">Ich erhalte keine Benachrichtigungen</string>
-    <string name="settings_faq_a8">Prüfe im ⋯-Menü neben dem Bereich, ob Benachrichtigungen eingeschaltet sind. Die meisten Apps mit Push-Benachrichtigungen, etwa Messenger, benachrichtigen dich auch aus einem Bereich. Kommen sie unzuverlässig an, öffne Einstellungen → Apps → %1$s → Akku und wähle „Uneingeschränkt“. Manche Apps senden aus einem Bereich keine Benachrichtigungen.</string>
+    <string name="settings_faq_a8">Öffne in %1$s Einstellungen → Benachrichtigungen zuverlässig erhalten: Dort werden Benachrichtigungsberechtigung, Akku- und Hintergrundlimits geprüft, und du kommst direkt zur passenden Einstellung. Prüfe auch im ⋯-Menü neben dem Bereich, ob Benachrichtigungen an sind. Die meisten Apps mit Push-Benachrichtigungen, etwa Messenger, melden sich auch aus einem Bereich – manche aber nicht.</string>
     <string name="settings_faq_q9">Eine App hängt oder schließt sich</string>
     <string name="settings_faq_a9">Tippe neben dem Bereich auf ⋯ → „Beenden erzwingen“ und öffne ihn erneut, oder versuche es mit „Cache leeren“. Wenn es weiter passiert, gib uns über Einstellungen → „Fehlerprotokoll senden“ Bescheid.</string>
     <string name="settings_faq_q10">Was passiert, wenn ich die Original-App aktualisiere?</string>
@@ -184,7 +184,7 @@
     <string name="share_failed">Die geteilte Datei konnte nicht gelesen werden</string>
     <string name="backup_title">Bereichseinstellungen sichern</string>
     <string name="backup_desc">Namen, Farben und Symbole in einer Datei speichern</string>
-    <string name="backup_note">Speichert Name, Farbe, Symbol, Benachrichtigungen, Sperre und Link-Regeln aller Bereiche in einer Datei. Daten in den Apps, etwa Anmeldungen und Chats, sind nicht enthalten.</string>
+    <string name="backup_note">Speichert Name, Farbe, Symbol, Benachrichtigungen, Sperre und Link-Regeln jedes Bereichs in einer Datei. Daten in den Apps, etwa Anmeldungen und Chats, sind aus Sicherheitsgründen an dieses Telefon gebunden und nicht enthalten. Auf einem neuen Telefon stellst du mit dieser Datei alle Bereiche auf einmal wieder her und meldest dich nur in jeder App neu an.</string>
     <string name="backup_export">In Datei speichern</string>
     <string name="backup_export_desc">Für ein neues Handy oder nach der Neuinstallation</string>
     <string name="backup_import">Aus Datei wiederherstellen</string>
@@ -242,4 +242,6 @@
     <string name="notify_open_settings">Einstellungen öffnen</string>
     <string name="notify_check_tip">Kommt immer noch nichts? Öffne den Bereich und prüfe die Benachrichtigungseinstellungen in der App. Bei frisch angemeldeten Apps kann es etwas dauern, bis Benachrichtigungen kommen.</string>
     <string name="notify_section">Benachrichtigungen</string>
+    <string name="settings_faq_q16">Und wenn ich das Telefon wechsle?</string>
+    <string name="settings_faq_a16">Anmeldungen und Daten in den Bereichen bleiben aus Sicherheitsgründen auf diesem Telefon und werden nicht übertragen. Speichere vor dem Wechsel unter Einstellungen → Bereichseinstellungen sichern eine Datei. Installiere auf dem neuen Telefon %1$s und die Original-Apps, stelle die Datei wieder her – deine Bereiche entstehen mit gleichen Namen, Farben und Symbolen neu. Danach meldest du dich nur in jeder App neu an.</string>
 </resources>
