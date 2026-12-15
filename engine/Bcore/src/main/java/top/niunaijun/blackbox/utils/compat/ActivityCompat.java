@@ -50,7 +50,8 @@ public class ActivityCompat {
             Intent intent = activity.getIntent();
             ApplicationInfo applicationInfo = baseContext.getApplicationInfo();
             PackageManager pm = activity.getPackageManager();
-            if (intent != null && activity.isTaskRoot()) {
+            // 공간 앱 화면만 (여러개 자신의 시작 화면·홈은 그대로 — 예전엔 '여러개 · 공간 이름'이 붙었다)
+            if (intent != null && activity.isTaskRoot() && BlackBoxCore.get().isBlackProcess()) {
                 try {
                     String label = TaskDescriptionCompat.getTaskDescriptionLabel(
                             BlackBoxCore.getUserId(), applicationInfo.loadLabel(pm));

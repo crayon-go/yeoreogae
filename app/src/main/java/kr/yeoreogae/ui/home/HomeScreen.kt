@@ -241,14 +241,14 @@ fun HomeScreen(
                 )
             }
             if (searching && !selecting) item { SearchBar(query) { query = it } }
-            crash?.let { c ->
+            val crashed = crash?.let { c -> spaces.firstOrNull { it.userId == c.userId && it.packageName == c.packageName } }
+            crashed?.let { s ->
                 if (!selecting) item {
-                    val crashed = spaces.firstOrNull { it.userId == c.userId && it.packageName == c.packageName }
                     CrashBanner(
-                        name = crashed?.displayName ?: c.packageName,
+                        name = s.displayName,
                         // C6: 바로 다시 열거나 캐시를 지워 볼 수 있게 (로그인·데이터는 그대로)
-                        onReopen = crashed?.let { s -> { vm.dismissCrash(); open(s) } },
-                        onClearCache = crashed?.let { s -> { vm.dismissCrash(); vm.clearCache(s) } },
+                        onReopen = { vm.dismissCrash(); open(s) },
+                        onClearCache = { vm.dismissCrash(); vm.clearCache(s) },
                         onSendLog = { showLog = true },
                         onDismiss = vm::dismissCrash,
                     )

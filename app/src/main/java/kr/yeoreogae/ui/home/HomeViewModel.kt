@@ -51,7 +51,10 @@ class HomeViewModel(app: Application) : AndroidViewModel(app) {
 
     fun checkCrashes() {
         val app = getApplication<Application>()
-        _crash.value = kr.yeoreogae.data.SpaceCrashes.since(app, AppGraph.prefs.crashSeenAt).firstOrNull()
+        // 지금 있는 공간의 기록만 (지운 공간의 옛 기록이 빈 홈에 패키지 이름으로 뜨던 것)
+        val live = repo.spaces.value.map { it.userId to it.packageName }.toSet()
+        _crash.value = kr.yeoreogae.data.SpaceCrashes.since(app, AppGraph.prefs.crashSeenAt)
+            .firstOrNull { (it.userId to it.packageName) in live }
         kr.yeoreogae.data.SpaceCrashes.prune(app)
     }
 
