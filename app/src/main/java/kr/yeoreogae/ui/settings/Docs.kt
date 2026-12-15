@@ -43,7 +43,7 @@ object Docs {
         2. 보안 환경을 요구하는 앱(금융·인증 앱 등)은 공간에서 실행되지 않을 수 있습니다.
 
         제5조 (데이터)
-        공간의 데이터는 이 기기 안의 보호된 저장소에만 보관되며, 공간을 삭제하거나 앱을 지우면 함께 삭제됩니다. 데이터 백업과 새 기기로 옮기기는 제공하지 않습니다.
+        공간의 데이터는 이 기기 안의 보호된 저장소에만 보관되며, 공간을 삭제하거나 앱을 지우면 함께 삭제됩니다. 공간 안 앱의 데이터(로그인 정보·대화 등) 백업과 새 기기로 옮기기는 제공하지 않습니다. 공간의 이름·색·아이콘 같은 설정은 '공간 설정 백업'으로 파일에 저장할 수 있습니다.
 
         제6조 (책임의 한계)
         앱은 공간에서 실행되는 다른 앱의 동작, 계정 제재, 데이터 손실에 대해 고의 또는 중대한 과실이 없는 한 책임을 지지 않습니다. 공간에서 쓰는 앱과 그 상표는 각 운영자의 것이며, 앱은 해당 운영자와 제휴 관계가 없습니다.
@@ -57,7 +57,7 @@ object Docs {
         운영자: $DEVELOPER
         연락처: $EMAIL
 
-        시행일: 2026년 12월 10일
+        시행일: 2026년 12월 16일
     """.trimIndent()
 
     private val PRIVACY = """
@@ -147,7 +147,7 @@ object Docs {
         2. Apps that require a secure environment (banking and authentication apps, etc.) may not run in a space.
 
         Article 5 (Data)
-        Space data is kept only in protected storage on this device and is deleted together with the space when you delete the space or uninstall the App. Data backup and transfer to a new device are not provided.
+        Space data is kept only in protected storage on this device and is deleted together with the space when you delete the space or uninstall the App. Backup and transfer to a new device of the data of apps in a space (sign-in info, chats, etc.) are not provided. Space settings such as names, colors and icons can be saved to a file with "Back up space settings".
 
         Article 6 (Limitation of liability)
         Except in cases of intent or gross negligence, the App is not liable for the behavior of other apps run in a space, account sanctions, or data loss. The apps used in spaces and their trademarks belong to their respective operators, and the App is not affiliated with those operators.
@@ -161,7 +161,7 @@ object Docs {
         Operator: $DEVELOPER
         Contact: $EMAIL
 
-        Effective date: December 10, 2026
+        Effective date: December 16, 2026
     """.trimIndent()
 
     private val PRIVACY_EN = """

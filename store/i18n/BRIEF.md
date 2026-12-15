@@ -38,7 +38,7 @@ It checks XML parses, key parity with English, placeholder parity, plural catego
   "lang": "ja-JP",
   "title": "Multi Apps - …",            // ≤ 30 characters, starts with "Multi Apps - " + localized "Multiple Accounts" (or the closest natural short phrase)
   "short": "…",                          // ≤ 80 characters, from the English short description; NO other companies' app names
-  "full": "…",                           // translation of the English full description in store/listing.md (section 'English listing' → Full description). Keep the ■ headers and · bullets, keep every fact (ads, AdMob, 10 minutes, privacy). ≤ 4000 chars
+  "full": "…",                           // translation of the English full description in store/listing.md (section 'English listing' → Full description). Keep the ■ headers and · bullets, keep every fact (ads, AdMob, 30 minutes, privacy). ≤ 4000 chars
   "release_notes_1_4_2": "…",           // ≤ 500 chars, from 'Release notes 1.4.2 (16)'; replace the first bullet with "<this language> is now supported" style line, and the last bullet ("In English, the app is now called 'Multi Apps'") with "The app is now called 'Multi Apps'" in this language
   "shots": [                             // captions drawn on the 5 store screenshots; title has exactly one \n line break, both lines short (≤ ~14 CJK chars or ~22 Latin chars per line); sub ≤ ~45 Latin / ~28 CJK chars, one line
     {"id": "home",      "title": "…\n…", "sub": "…"},

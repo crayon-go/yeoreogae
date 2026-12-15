@@ -25,15 +25,15 @@ SHOTS_KO = [
     ("create", "앱을 고르고\n개수만 정하면 끝", "공간은 빈 상태로 시작해 처음부터 따로 로그인해요", (0xF7, 0xF5, 0xFC), False),
     ("sheet", "바로가기·알림도\n공간마다", "홈 화면에서 바로 열고, 알림은 공간 이름과 함께", (0xF7, 0xF5, 0xFC), False),
     ("home_dark", "밤에는\n어두운 화면으로", "기기 설정을 따르거나 직접 고를 수 있어요", (0x11, 0x0F, 0x17), True),
-    # 1.4.0 부터 광고가 있으므로 '광고 없이' 는 쓰지 않는다
-    ("welcome", "가입 없이\n내 기기 안에만", "개인정보를 모으지 않고, 공간 데이터는 기기에만 둬요", (0xF7, 0xF5, 0xFC), False),
+    # 1.4.0 부터 광고가 있으므로 '광고 없이' 는 쓰지 않는다. 광고 SDK 가 광고 데이터를 모으므로(데이터 보안 신고) '개인정보를 모으지 않음' 도 쓰지 않는다
+    ("welcome", "가입 없이\n내 기기 안에만", "공간과 로그인 정보는 기기에만 둬요", (0xF7, 0xF5, 0xFC), False),
 ]
 SHOTS_EN = [
     ("home", "Same app,\nseparate accounts", "Stop logging out to switch between work and personal", (0xF7, 0xF5, 0xFC), False),
     ("create", "Pick an app,\nchoose how many", "Each space starts empty, so you sign in separately", (0xF7, 0xF5, 0xFC), False),
     ("sheet", "Shortcuts & alerts\nfor every space", "Open from home; alerts show which space", (0xF7, 0xF5, 0xFC), False),
     ("home_dark", "Easy on the eyes\nat night", "Follow your device setting or pick a theme yourself", (0x11, 0x0F, 0x17), True),
-    ("welcome", "No sign-up.\nStays on your phone", "No personal data collected; spaces stay on device", (0xF7, 0xF5, 0xFC), False),
+    ("welcome", "No sign-up.\nStays on your phone", "Spaces and sign-ins stay on your device", (0xF7, 0xF5, 0xFC), False),
 ]
 BG, BG_DARK = (0xF7, 0xF5, 0xFC), (0x11, 0x0F, 0x17)
 if LANG == "en":

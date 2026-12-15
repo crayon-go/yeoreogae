@@ -4,7 +4,7 @@
 - 업로드 파일: `app/build/outputs/bundle/playRelease/yeoreogae-play-release.aab` (`./gradlew :app:bundlePlayRelease`)
 - 버전: 1.4.5 (19) 출시됨 (2026-12-11, 제출 12). 1.4.6 (20) + 자세한 설명 17개 언어(보상형 광고 30분) 출시됨 (2026-12-12, 제출 13). **1.4.7 (21) 검토 전송 (2026-12-13, 제출 14, 초대 링크로 연 앱이 꺼지던 문제)**
 - 이미지: `store/app_icon_512.png`, `store/feature_graphic_1024x500.png`(ko) / `store/feature_graphic_1024x500_en.png`(en), `store/screenshots/01~05_*.png`(ko) / `store/screenshots/en/`(en) (1080x1920). 만들기: `tools/store/make_graphics.py store`, `tools/store/make_screenshots.py`
-- 개인정보처리방침 URL: (GitHub Pages 에 올린 뒤 채우기) `https://crayon-go.github.io/yeoreogae-docs/privacy.html`
+- 개인정보처리방침 URL: `https://crayon-go.github.io/yeoreogae-docs/privacy.html` (게시됨, 2026-12-15 확인)
 
 ## 스토어 등록정보
 
@@ -31,12 +31,18 @@
 ■ 주요 기능
 · 앱별로 한눈에 — 같은 앱의 공간들이 한 카드에 모여 있어요.
 · 이름과 색으로 구분 — '업무', '개인'처럼 이름과 색 라벨을 붙여 헷갈리지 않게.
-· 독립된 로그인 — 새 공간은 빈 상태로 시작하고, 계정과 데이터가 서로 섞이지 않아요.
+· 독립된 로그인 — 새 공간은 빈 상태로 시작하고, 로그인과 앱 데이터는 공간마다 따로 보관돼요.
 · 빠른 관리 — 공간 옆 ⋯ 에서 홈 화면 추가, 아이콘 변경, 캐시 지우기, 강제 종료, 삭제를 할 수 있어요.
 · 한꺼번에 정리 — 여러 공간을 골라 홈 화면 추가·종료·삭제를 한 번에.
 · 공간별 알림 — 알림에 공간 이름이 붙고, 누르면 그 공간으로 바로 들어가요.
-· 링크 열기 — 공유받은 링크를 원하는 공간에서 열 수 있어요.
+· 링크·사진 공유 — 공유받은 링크와 사진·파일을 원하는 공간에서 열고, 사이트마다 늘 같은 공간에서 열리게 할 수 있어요.
 · 공간 잠금 — 지문이나 화면 잠금으로 확인해야 열리게.
+· 한 공간에 여러 앱 — 같은 회사 앱끼리 한 공간에 넣어 로그인을 함께 써요.
+· 알림 시간 — 공간마다 정한 시간에만 알림을 받아요.
+· 알림 잘 받기 — 알림이 늦거나 안 오면 무엇을 고칠지 설정에서 바로 보여 줘요.
+· 실행 중인 공간 — 홈에서 실행 중인 공간을 보고 한 번에 모두 종료해요.
+· 위젯·빠른 설정 — 최근에 연 공간을 홈 화면 위젯과 빠른 설정 타일에서 바로 열어요.
+· 설정 백업 — 공간 이름·색·아이콘·잠금·링크 규칙을 파일로 저장해 새 폰에서 되살려요.
 · 다크 모드, 최근에 연 공간, 공간 검색.
 
 ■ 무료로 써요
@@ -68,7 +74,7 @@
 - 영구 이용권(1.3.x)을 없애고 광고로 바꿨다. 결제 코드는 git 태그 `billing-lifetime-1.3.3`.
 - AdMob 앱 `ca-app-pub-7394067648690237~4800432230`. 실제 ID 는 play release 빌드에만 들어가고, 나머지 빌드는 Google 테스트 ID(`app/build.gradle.kts` androidComponents).
   - 전면 `…/9669615531`: 앱 안에서 공간을 열 때(홈, ⋯ 메뉴, 링크 열기)
-  - 앱 오프닝 `…/2118428578`: 홈 화면 바로가기로 공간을 열 때(앱을 켜는 순간이라 전면 광고 금지 → 앱 오프닝)
+  - 앱 오프닝 `…/2118428578`: 홈 화면 바로가기로 공간을 열 때, 그리고 1.4.8 부터 링크 규칙으로 다른 앱에서 바로 공간을 열 때(앱을 켜는 순간이라 전면 광고 금지 → 앱 오프닝)
   - 배너 `…/1345557905` 홈 하단, `…/8181274041` 설정 하단, `…/6746717539` 새 공간 하단, `…/8045542671` 도움말·문서(가이드, 약관 등) 하단. 화면 아래 고정, 홈에서 여러 개 고르는 중에는 숨김
   - 보상형 `…/4893920673` (AdMob 리워드 설정 값은 코드에서 안 씀): 홈 공간 목록 아래(공간 2개 이상)·설정 '광고'. 끝까지 보면 볼 때마다 30분 공간 열기 광고(전면·앱 오프닝) 쉼(2026-12-12, 전에는 처음 1시간·두 번째부터 자정까지), 쉬는 중에 또 보면 그때부터 30분, 배너는 그대로 (`AdFree.kt`)
 - 간격 (2026-12-10, `ads/AdPacing.kt`): 설치 후 12시간(2026-12-11, 전에는 24시간) 또는 처음 5번 열기는 광고 없음 · 새 알림이 있는 공간 없음 · 같은 공간 5분 안 재열기 없음 · 전면·앱 오프닝 공통 3분 간격 · 하루 15번. 잠근 공간은 본인 확인 뒤 광고. 광고가 3초 안에 준비되지 않으면 광고 없이 연다.
@@ -95,6 +101,14 @@
 | 앱 활동 › 앱 상호작용(광고 상호작용) | 예 | 예(Google AdMob) | 광고, 분석, 사기 방지 | 필수 |
 | 앱 정보 및 성능 › 진단 | 예 | 예(Google AdMob) | 광고, 분석, 사기 방지 | 필수 |
 | 기기 또는 기타 ID(광고 ID) | 예 | 예(Google AdMob) | 광고, 분석, 사기 방지 | 필수 |
+
+## 출시 노트 1.4.8 (22) (다른 언어는 `tools/store/console/release_notes_1.4.8.txt`, 모두 500자 이하)
+
+• 새 기능: 설정 > 알림 잘 받기. 공간 앱 알림이 늦거나 안 오는 이유를 찾고, 고칠 설정을 바로 열 수 있어요.
+• 홈에서 실행 중인 공간을 보고 한 번에 모두 종료할 수 있어요.
+• 최근 앱 화면의 아이콘에 공간 번호와 색이 붙고, 공간 이름이 보여요.
+• 설정에서 이 앱만 다른 언어로 바꾸고, 친구에게 앱을 알려 줄 수 있어요.
+• SIM 카드가 없는 태블릿에도 설치할 수 있어요.
 
 ## 출시 노트 1.4.7 (21)
 
@@ -177,7 +191,7 @@
 ## English listing
 
 Play Console → 스토어 등록정보 → 번역 추가 → English (United States) en-US. 내용은 위 한국어 등록정보와 같게 유지한다(지원하지 않는 앱, 광고, 앱 자체의 개인정보 수집 없음 등).
-영어 개인정보처리방침: `https://crayon-go.github.io/yeoreogae-docs/privacy-en.html` (게시 후)
+영어 개인정보처리방침: `https://crayon-go.github.io/yeoreogae-docs/privacy-en.html` (게시됨)
 
 ### App name (30/30)
 
@@ -191,7 +205,7 @@ Multi Apps - Multiple Accounts
 Run the same app in separate spaces. Switch work & personal accounts, no logout.
 ```
 
-### Full description (2306/4000)
+### Full description (3050/4000)
 
 ```text
 One app, many accounts. Use each one in its own space.
@@ -201,12 +215,18 @@ Multi Apps runs apps installed on your phone separately in "spaces". Each space 
 ■ Key features
 · Grouped by app — spaces of the same app are gathered on one card.
 · Tell them apart by name and color — add names and color labels like "Work" and "Personal" so you never mix them up.
-· Separate sign-ins — a new space starts empty, and accounts and data never mix.
+· Separate sign-ins — a new space starts empty, and each space keeps its own sign-ins and app data.
 · Quick management — tap ⋯ next to a space to add it to the home screen, change its icon, clear its cache, force stop it, or delete it.
 · Tidy up in one go — select several spaces to add them to the home screen, stop them, or delete them at once.
 · Per-space notifications — notifications show the space name, and tapping one takes you straight into that space.
-· Open links — open a link shared with you in the space you choose.
+· Share links and photos — open shared links, photos and files in the space you choose, and always open certain sites in the same space.
 · Space lock — require your fingerprint or screen lock to open a space.
+· Several apps in one space — put apps from the same company in one space to share their sign-in.
+· Notification hours — get a space's notifications only during the hours you set.
+· Reliable notifications — if notifications arrive late or not at all, Settings shows what to fix.
+· Running spaces — see which spaces are running on the home screen and stop them all at once.
+· Widget and Quick Settings — open recently used spaces from a home screen widget or a Quick Settings tile.
+· Settings backup — save space names, colors, icons, locks and link rules to a file and restore them on a new phone.
 · Dark mode, recently opened spaces, and space search.
 
 ■ Free to use
@@ -226,6 +246,14 @@ Multi Apps runs apps installed on your phone separately in "spaces". Each space 
 · Apps that require a secure environment (banking and authentication apps, etc.) cannot be opened in a space.
 · The terms of service of each app you use in a space still apply, and Multi Apps is not affiliated with the operators of those apps.
 ```
+
+### Release notes 1.4.8 (22) (461/500)
+
+• New: Settings > Get notifications reliably. Find out why notifications from your spaces arrive late or not at all, and open the right setting in one tap.
+• Home now shows which spaces are running. Stop them all at once.
+• The recent apps screen shows each space's number and color on its icon, with the space name.
+• Settings: choose a different language just for this app, and share the app with friends.
+• Can now be installed on tablets without a SIM card.
 
 ### Release notes 1.4.7 (21)
 

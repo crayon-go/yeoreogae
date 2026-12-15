@@ -4,7 +4,7 @@ Play Console → 정책 → **앱 콘텐츠** 에서 아래처럼 답한다. 근
 
 ## 개인정보처리방침
 
-- URL: `https://crayon-go.github.io/yeoreogae-docs/privacy.html` (GitHub Pages 게시 후)
+- URL: `https://crayon-go.github.io/yeoreogae-docs/privacy.html` (게시됨, 2026-12-15 확인)
 - 내용 원본: `app/src/main/java/kr/yeoreogae/ui/settings/Docs.kt` → `tools/store/make_legal_html.py` 로 HTML 생성
 
 ## 로그인 세부정보 (옛 이름: 앱 액세스)
