@@ -222,7 +222,12 @@ import top.niunaijun.blackbox.utils.compat.PackageParserCompat;
             Slog.d(TAG, "loaded Package: " + packageName);
         } catch (Throwable e) {
             e.printStackTrace();
-            
+            // [여러개 수정] 이미 쓰고 있던 앱인데 폰에는 그대로 설치돼 있으면(업데이트 직후 APK 읽기 실패 등) 지우지 않고
+            // 예전 정보를 그대로 둔다. 예전엔 오류 한 번에 공간 앱 등록을 지워, 공간이 '설치 안 됨'이 될 수 있었다.
+            if (mPackages.containsKey(packageName) && hostHasPackage(packageName)) {
+                Slog.w(TAG, "keep package after scan error: " + packageName, e);
+                return;
+            }
             FileUtils.deleteDir(app);
             removePackage(packageName);
             BProcessManagerService.get().killAllByPackageName(packageName);
@@ -241,6 +246,15 @@ import top.niunaijun.blackbox.utils.compat.PackageParserCompat;
         }
         aPackage.applicationInfo = BlackBoxCore.getPackageManager().getPackageInfo(aPackage.packageName, 0).applicationInfo;
         return getPackageLPw(aPackage.packageName, aPackage, option);
+    }
+
+    private static boolean hostHasPackage(String packageName) {
+        try {
+            BlackBoxCore.getPackageManager().getPackageInfo(packageName, 0);
+            return true;
+        } catch (Throwable t) {
+            return false;
+        }
     }
 
     public void removePackage(String packageName) {

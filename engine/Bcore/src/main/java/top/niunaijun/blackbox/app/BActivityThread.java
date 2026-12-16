@@ -28,6 +28,7 @@ import android.os.IInterface;
 import android.os.Looper;
 import android.os.RemoteException;
 import android.os.StrictMode;
+import android.os.SystemClock;
 import android.text.TextUtils;
 import android.util.Log;
 import android.webkit.WebView;
@@ -403,7 +404,20 @@ public class BActivityThread extends IBActivityThread.Stub {
 
         Object boundApplication = BRActivityThread.get(BlackBoxCore.mainThread()).mBoundApplication();
 
+        // [여러개 수정] 폰에서 그 앱이 업데이트되는 중이면 잠깐 못 읽는다. 예전엔 바로 null 로 넘어가 IOCore.enableRedirect 에서
+        // NPE 로 죽고, 3초마다 다시 떠서 또 죽었다 (2026-12-15 폰: Play 가 앱 14개를 업데이트하는 동안 41번).
+        // → 0.3초 간격으로 3초까지 다시 시도하고, 끝내 못 읽으면 원인을 남기고 끝낸다.
         Context packageContext = createPackageContext(applicationInfo);
+        for (int i = 0; packageContext == null && i < 10; i++) {
+            SystemClock.sleep(300);
+            packageContext = createPackageContext(applicationInfo);
+        }
+        if (packageContext == null) {
+            packageContext = createMinimalPackageContext(applicationInfo);
+        }
+        if (packageContext == null) {
+            throw new IllegalStateException("cannot load package " + packageName + " (not installed on the phone or being updated)");
+        }
         Object loadedApk = BRContextImpl.get(packageContext).mPackageInfo();
         BRLoadedApk.get(loadedApk)._set_mSecurityViolation(false);
         
@@ -954,7 +968,8 @@ public class BActivityThread extends IBActivityThread.Stub {
             return BlackBoxCore.getContext().createPackageContext(info.packageName,
                     Context.CONTEXT_INCLUDE_CODE | Context.CONTEXT_IGNORE_SECURITY);
         } catch (Exception e) {
-            e.printStackTrace();
+            // 오류 기록(logcat)에 원인이 남게
+            Slog.e(TAG, "createPackageContext failed: " + (info == null ? null : info.packageName), e);
         }
         return null;
     }

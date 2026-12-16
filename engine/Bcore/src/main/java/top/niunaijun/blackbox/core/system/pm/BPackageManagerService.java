@@ -79,13 +79,40 @@ public class BPackageManagerService extends IBPackageManagerService.Stub impleme
         @Override
         public void onReceive(Context context, Intent intent) {
             String action = intent.getAction();
-            if (!TextUtils.isEmpty(action)) {
-                if ("android.intent.action.PACKAGE_ADDED".equals(action) || "android.intent.action.PACKAGE_REMOVED".equals(action)) {
-                    mSettings.scanPackage();
-                }
+            if (TextUtils.isEmpty(action)) return;
+            if (!"android.intent.action.PACKAGE_ADDED".equals(action) && !"android.intent.action.PACKAGE_REMOVED".equals(action)) return;
+            // [여러개 수정] 예전엔 폰의 앱 하나가 설치·삭제·업데이트될 때마다 공간 앱 전체를 다시 읽고(업데이트 한 번에 두 번),
+            // 화면·서비스 목록(ComponentResolver)은 새로 고치지 않아 지워진 예전 APK 경로를 계속 썼다.
+            // Play 가 앱 여러 개를 한꺼번에 업데이트하면 다시 읽기가 수십 번 겹쳤다 (2026-12-15 폰 로그).
+            // → 바뀐 앱이 공간에 있을 때만 그 앱 하나를, 업데이트는 끝난 뒤(ADDED) 한 번만 다시 읽는다.
+            String pkg = intent.getData() != null ? intent.getData().getSchemeSpecificPart() : null;
+            boolean replacing = intent.getBooleanExtra(Intent.EXTRA_REPLACING, false);
+            if ("android.intent.action.PACKAGE_REMOVED".equals(action) && replacing) return;
+            if (TextUtils.isEmpty(pkg)) {
+                mSettings.scanPackage();
+                return;
             }
+            refreshPackage(pkg);
         }
     };
+
+    private void refreshPackage(String pkg) {
+        BPackageSettings old;
+        synchronized (mPackages) {
+            old = mPackages.get(pkg);
+        }
+        if (old == null) return;
+        mSettings.scanPackage(pkg);
+        BPackageSettings now;
+        synchronized (mPackages) {
+            now = mPackages.get(pkg);
+        }
+        // 다시 읽으면 늘 새 객체가 들어온다. 지워졌으면(폰에서 앱 삭제) Settings 가 onPackageUninstalled 까지 처리했다
+        mComponentResolver.removeAllComponents(old.pkg);
+        if (now == null || now == old) return;
+        mComponentResolver.addAllComponents(now.pkg);
+        Slog.d(TAG, "refreshed package after host update: " + pkg);
+    }
 
     @Override
     public ApplicationInfo getApplicationInfo(String packageName, int flags, int userId) {

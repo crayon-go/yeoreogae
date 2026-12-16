@@ -44,3 +44,5 @@
 
 ## 3. 끝나고
 - [ ] 결과를 `tools/compat/RESULTS.md` 에 적고, 고칠 게 없으면 1.4.3 (17) Play 빌드에 넣기 (`store/listing.md` 출시 노트, 설명의 '푸시 알림 제한' 문장 수정 검토)
+
+- [ ] **Play 가 공간 앱을 업데이트한 뒤 (1.4.8-2~)**: 다음에 카카오톡·피클 등이 자동 업데이트되면 `adb logcat -d -b crash | grep "kr.yeoreogae.app:p"` 가 비어 있는지, 공간이 그대로 열리는지. 남아 있으면 `adb logcat -d | grep "createPackageContext failed"` 로 원인 확인
