@@ -34,28 +34,28 @@
 • 現在也能安裝在沒有 SIM 卡的平板電腦上。
 </zh-HK>
 <es-419>
-• Nuevo: Configuración > Recibir notificaciones sin fallos. Descubre por qué las notificaciones de tus espacios llegan tarde o no llegan, y corrígelo con un toque.
+• Nuevo: Configuración > Recibir notificaciones sin fallos. Descubre por qué las notificaciones de tus espacios llegan tarde o no llegan, y abre el ajuste correcto con un toque.
 • El inicio muestra qué espacios están en ejecución. Detenlos todos a la vez.
 • La pantalla de apps recientes muestra el número y el color de cada espacio en su ícono, con su nombre.
 • Configuración: elige otro idioma solo para esta app y compártela con tus amigos.
 • Ahora se puede instalar en tablets sin tarjeta SIM.
 </es-419>
 <es-ES>
-• Nuevo: Configuración > Recibir notificaciones sin fallos. Descubre por qué las notificaciones de tus espacios llegan tarde o no llegan, y corrígelo con un toque.
+• Nuevo: Configuración > Recibir notificaciones sin fallos. Descubre por qué las notificaciones de tus espacios llegan tarde o no llegan, y abre el ajuste correcto con un toque.
 • El inicio muestra qué espacios están en ejecución. Detenlos todos a la vez.
 • La pantalla de apps recientes muestra el número y el color de cada espacio en su icono, con su nombre.
 • Configuración: elige otro idioma solo para esta app y compártela con tus amigos.
 • Ahora se puede instalar en tablets sin tarjeta SIM.
 </es-ES>
 <es-US>
-• Nuevo: Configuración > Recibir notificaciones sin fallos. Descubre por qué las notificaciones de tus espacios llegan tarde o no llegan, y corrígelo con un toque.
+• Nuevo: Configuración > Recibir notificaciones sin fallos. Descubre por qué las notificaciones de tus espacios llegan tarde o no llegan, y abre el ajuste correcto con un toque.
 • El inicio muestra qué espacios están en ejecución. Detenlos todos a la vez.
 • La pantalla de apps recientes muestra el número y el color de cada espacio en su ícono, con su nombre.
 • Configuración: elige otro idioma solo para esta app y compártela con tus amigos.
 • Ahora se puede instalar en tablets sin tarjeta SIM.
 </es-US>
 <pt-BR>
-• Novo: Configurações > Receber notificações sem falhas. Descubra por que as notificações dos seus espaços chegam atrasadas ou não chegam e corrija com um toque.
+• Novo: Configurações > Receber notificações sem falhas. Descubra por que as notificações dos seus espaços chegam atrasadas ou não chegam e abra o ajuste certo com um toque.
 • A tela inicial mostra quais espaços estão em execução. Pare todos de uma vez.
 • A tela de apps recentes mostra o número e a cor de cada espaço no ícone, com o nome do espaço.
 • Configurações: escolha outro idioma só para este app e compartilhe o app com amigos.
@@ -76,28 +76,28 @@
 • Installation désormais possible sur les tablettes sans carte SIM.
 </fr-FR>
 <it-IT>
-• Novità: Impostazioni > Ricevere le notifiche senza problemi. Scopri perché le notifiche dei tuoi spazi arrivano in ritardo o non arrivano, e risolvi con un tocco.
+• Novità: Impostazioni > Ricevere le notifiche senza problemi. Scopri perché le notifiche dei tuoi spazi arrivano in ritardo o non arrivano, e apri l'impostazione giusta con un tocco.
 • La schermata principale mostra quali spazi sono in esecuzione. Fermali tutti insieme.
-• La schermata delle app recenti mostra numero e colore di ogni spazio sull'icona, con il suo nome.
+• Le app recenti mostrano numero e colore di ogni spazio sull'icona, con il suo nome.
 • Impostazioni: scegli un'altra lingua solo per questa app e condividila con gli amici.
 • Ora si può installare anche sui tablet senza SIM.
 </it-IT>
 <ru-RU>
-• Новое: Настройки > Надёжные уведомления. Узнайте, почему уведомления из пространств приходят с опозданием или не приходят, и исправьте это одним касанием.
+• Новое: Настройки > Надёжные уведомления. Узнайте, почему уведомления из пространств приходят с опозданием или не приходят, и сразу откройте нужную настройку.
 • На главном экране видно, какие пространства запущены. Остановите все сразу.
 • На экране недавних приложений на значке видны номер и цвет пространства, а также его название.
 • Настройки: отдельный язык только для этого приложения и возможность поделиться им с друзьями.
 • Теперь приложение можно установить на планшеты без SIM-карты.
 </ru-RU>
 <id>
-• Baru: Setelan > Terima notifikasi dengan lancar. Cari tahu kenapa notifikasi dari ruang Anda terlambat atau tidak datang, lalu perbaiki dengan sekali ketuk.
+• Baru: Setelan > Terima notifikasi dengan lancar. Cari tahu kenapa notifikasi dari ruang Anda terlambat atau tidak datang, lalu buka setelan yang perlu diubah dengan sekali ketuk.
 • Beranda menampilkan ruang yang sedang berjalan. Hentikan semuanya sekaligus.
 • Layar aplikasi terbaru menampilkan nomor dan warna setiap ruang pada ikonnya, beserta nama ruang.
 • Setelan: pilih bahasa lain khusus untuk aplikasi ini dan bagikan aplikasi ke teman.
 • Kini dapat dipasang di tablet tanpa kartu SIM.
 </id>
 <vi>
-• Mới: Cài đặt > Nhận thông báo ổn định. Tìm lý do thông báo từ các không gian đến muộn hoặc không đến, và sửa chỉ với một lần chạm.
+• Mới: Cài đặt > Nhận thông báo ổn định. Tìm lý do thông báo từ các không gian đến muộn hoặc không đến, và mở đúng cài đặt cần sửa chỉ với một lần chạm.
 • Màn hình chính cho biết không gian nào đang chạy. Dừng tất cả cùng lúc.
 • Màn hình ứng dụng gần đây hiện số và màu của từng không gian trên biểu tượng, kèm tên không gian.
 • Cài đặt: chọn ngôn ngữ riêng cho ứng dụng này và chia sẻ ứng dụng với bạn bè.
@@ -111,7 +111,7 @@
 • ติดตั้งบนแท็บเล็ตที่ไม่มีซิมการ์ดได้แล้ว
 </th>
 <tr-TR>
-• Yeni: Ayarlar > Bildirimleri sorunsuz al. Alanlarınızdaki bildirimlerin neden geç geldiğini veya hiç gelmediğini öğrenin ve tek dokunuşla düzeltin.
+• Yeni: Ayarlar > Bildirimleri sorunsuz al. Alanlarınızdaki bildirimlerin neden geç geldiğini veya hiç gelmediğini öğrenin ve düzeltilecek ayarı tek dokunuşla açın.
 • Ana ekran hangi alanların çalıştığını gösterir. Hepsini tek seferde durdurun.
 • Son uygulamalar ekranında her alanın numarası ve rengi simgesinde, alan adıyla birlikte görünür.
 • Ayarlar: yalnızca bu uygulama için başka bir dil seçin ve uygulamayı arkadaşlarınızla paylaşın.
