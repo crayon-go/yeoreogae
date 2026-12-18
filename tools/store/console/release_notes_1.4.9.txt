@@ -1,0 +1,119 @@
+<en-US>
+• Notifications from your spaces no longer disappear when your phone closes a space in the background.
+• Deleting a space now also removes its notification settings and push registration, so the deleted account no longer wakes your phone.
+• Spaces keep opening normally right after their apps are updated from the Play Store.
+• Cleaned up leftover entries for deleted spaces in your phone's notification settings.
+• Storage cleanup now opens at the top of the list.
+</en-US>
+<ko-KR>
+• 휴대폰이 백그라운드의 공간을 정리해도 공간 앱 알림이 사라지지 않아요.
+• 공간을 지우면 그 공간의 알림 설정과 푸시 등록도 함께 지워져, 지운 계정 때문에 휴대폰이 깨어나지 않아요.
+• Play 스토어에서 공간 앱이 업데이트된 직후에도 공간이 잘 열려요.
+• 휴대폰 알림 설정에 남아 있던 지운 공간의 항목을 정리했어요.
+• 저장공간 정리 화면이 목록 맨 위부터 보여요.
+</ko-KR>
+<ja-JP>
+• スマホがバックグラウンドのスペースを終了しても、スペースのアプリの通知が消えなくなりました。
+• スペースを削除すると、その通知設定とプッシュ登録も削除され、削除したアカウント宛てのプッシュでスマホが余計に動かなくなります。
+• Play ストアでスペースのアプリが更新された直後も、スペースが正常に開きます。
+• スマホの通知設定に残っていた、削除したスペースの項目を整理しました。
+• ストレージの整理画面がリストの一番上から表示されます。
+</ja-JP>
+<zh-TW>
+• 手機在背景關閉空間時，空間中應用程式的通知不會再消失。
+• 刪除空間時，也會一併刪除它的通知設定和推播註冊，已刪除的帳號不會再喚醒手機。
+• 空間中的應用程式透過 Play 商店更新後，空間也能正常開啟。
+• 已清除手機通知設定中已刪除空間留下的項目。
+• 整理儲存空間畫面現在會從清單最上方開始顯示。
+</zh-TW>
+<zh-HK>
+• 手機在背景關閉空間時，空間中應用程式的通知不會再消失。
+• 刪除空間時，也會一併刪除它的通知設定和推播註冊，已刪除的帳號不會再喚醒手機。
+• 空間中的應用程式透過 Play 商店更新後，空間也能正常開啟。
+• 已清除手機通知設定中已刪除空間留下的項目。
+• 整理儲存空間畫面現在會從清單最上方開始顯示。
+</zh-HK>
+<es-419>
+• Las notificaciones de tus espacios ya no desaparecen cuando el teléfono cierra un espacio en segundo plano.
+• Al eliminar un espacio también se borran sus ajustes de notificaciones y su registro push, así la cuenta eliminada ya no despierta tu teléfono.
+• Los espacios abren bien justo después de que sus apps se actualizan desde Play Store.
+• Se limpiaron restos de espacios eliminados en los ajustes de notificaciones.
+• Liberar almacenamiento ahora abre al inicio de la lista.
+</es-419>
+<es-ES>
+• Las notificaciones de tus espacios ya no desaparecen cuando el teléfono cierra un espacio en segundo plano.
+• Al eliminar un espacio también se borran sus ajustes de notificaciones y su registro push, así la cuenta eliminada ya no despierta tu teléfono.
+• Los espacios abren bien justo después de que sus apps se actualizan desde Play Store.
+• Se limpiaron restos de espacios eliminados en los ajustes de notificaciones.
+• Liberar almacenamiento ahora abre al inicio de la lista.
+</es-ES>
+<es-US>
+• Las notificaciones de tus espacios ya no desaparecen cuando el teléfono cierra un espacio en segundo plano.
+• Al eliminar un espacio también se borran sus ajustes de notificaciones y su registro push, así la cuenta eliminada ya no despierta tu teléfono.
+• Los espacios abren bien justo después de que sus apps se actualizan desde Play Store.
+• Se limpiaron restos de espacios eliminados en los ajustes de notificaciones.
+• Liberar almacenamiento ahora abre al inicio de la lista.
+</es-US>
+<pt-BR>
+• As notificações dos seus espaços não somem mais quando o celular fecha um espaço em segundo plano.
+• Ao excluir um espaço, as configurações de notificação e o registro push dele também são apagados, e a conta excluída não acorda mais o celular.
+• Os espaços abrem normalmente logo depois que os apps deles são atualizados pela Play Store.
+• Limpamos restos de espaços excluídos nas configurações de notificação.
+• A limpeza de armazenamento agora abre no topo da lista.
+</pt-BR>
+<de-DE>
+• Benachrichtigungen aus deinen Bereichen verschwinden nicht mehr, wenn das Handy einen Bereich im Hintergrund schließt.
+• Beim Löschen eines Bereichs werden auch seine Benachrichtigungseinstellungen und die Push-Registrierung entfernt – das gelöschte Konto weckt dein Handy nicht mehr.
+• Bereiche öffnen sich direkt nach einem Update ihrer Apps im Play Store normal.
+• Reste gelöschter Bereiche in den Benachrichtigungseinstellungen entfernt.
+• Speicher aufräumen beginnt jetzt oben in der Liste.
+</de-DE>
+<fr-FR>
+• Les notifications de vos espaces ne disparaissent plus quand le téléphone ferme un espace en arrière-plan.
+• Supprimer un espace supprime aussi ses réglages de notification et son inscription push : le compte supprimé ne réveille plus votre téléphone.
+• Les espaces s'ouvrent normalement juste après la mise à jour de leurs applis sur le Play Store.
+• Nettoyage des restes d'espaces supprimés dans les réglages de notification.
+• Le nettoyage du stockage s'ouvre en haut de la liste.
+</fr-FR>
+<it-IT>
+• Le notifiche dei tuoi spazi non spariscono più quando il telefono chiude uno spazio in background.
+• Eliminando uno spazio si eliminano anche le sue impostazioni di notifica e la registrazione push, così l'account eliminato non riattiva più il telefono.
+• Gli spazi si aprono normalmente subito dopo l'aggiornamento delle loro app dal Play Store.
+• Rimossi i residui degli spazi eliminati nelle impostazioni di notifica.
+• Libera spazio ora si apre dall'inizio dell'elenco.
+</it-IT>
+<ru-RU>
+• Уведомления из пространств больше не пропадают, когда телефон закрывает пространство в фоне.
+• При удалении пространства удаляются и его настройки уведомлений и регистрация push, поэтому удалённый аккаунт больше не будит телефон.
+• Пространства нормально открываются сразу после обновления их приложений в Play Маркете.
+• Убраны остатки удалённых пространств в настройках уведомлений.
+• Очистка памяти теперь открывается с начала списка.
+</ru-RU>
+<id>
+• Notifikasi dari ruang Anda tidak lagi hilang saat ponsel menutup ruang di latar belakang.
+• Menghapus ruang kini juga menghapus setelan notifikasi dan pendaftaran push-nya, jadi akun yang dihapus tidak lagi membangunkan ponsel.
+• Ruang tetap terbuka normal tepat setelah aplikasinya diperbarui dari Play Store.
+• Sisa ruang yang dihapus di setelan notifikasi sudah dibersihkan.
+• Bersihkan penyimpanan kini dibuka dari atas daftar.
+</id>
+<vi>
+• Thông báo từ các không gian không còn biến mất khi điện thoại đóng không gian chạy nền.
+• Xóa không gian giờ cũng xóa cài đặt thông báo và đăng ký push của nó, nên tài khoản đã xóa không còn đánh thức điện thoại.
+• Không gian vẫn mở bình thường ngay sau khi ứng dụng của nó được cập nhật từ Play Store.
+• Đã dọn các mục còn sót của không gian đã xóa trong cài đặt thông báo.
+• Màn hình dọn bộ nhớ giờ mở từ đầu danh sách.
+</vi>
+<th>
+• การแจ้งเตือนจากพื้นที่จะไม่หายไปอีกเมื่อโทรศัพท์ปิดพื้นที่ที่ทำงานอยู่เบื้องหลัง
+• เมื่อลบพื้นที่ การตั้งค่าการแจ้งเตือนและการลงทะเบียนพุชของพื้นที่นั้นจะถูกลบด้วย บัญชีที่ลบแล้วจึงไม่ปลุกโทรศัพท์อีก
+• พื้นที่เปิดได้ตามปกติทันทีหลังจากแอปในพื้นที่อัปเดตจาก Play Store
+• ล้างรายการที่ค้างจากพื้นที่ที่ลบแล้วในการตั้งค่าการแจ้งเตือน
+• หน้าล้างพื้นที่เก็บข้อมูลจะเปิดจากด้านบนของรายการ
+</th>
+<tr-TR>
+• Telefon arka plandaki bir alanı kapattığında alanlarınızın bildirimleri artık kaybolmuyor.
+• Bir alanı silmek artık bildirim ayarlarını ve push kaydını da siliyor; silinen hesap telefonunuzu artık uyandırmıyor.
+• Uygulamaları Play Store'dan güncellendikten hemen sonra da alanlar normal açılıyor.
+• Bildirim ayarlarında silinen alanlardan kalanlar temizlendi.
+• Depolama temizliği artık listenin başından açılıyor.
+</tr-TR>
