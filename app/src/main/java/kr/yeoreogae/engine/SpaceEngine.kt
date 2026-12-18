@@ -14,6 +14,7 @@ import top.niunaijun.blackbox.BlackBoxCore
 import top.niunaijun.blackbox.core.env.BEnvironment
 import top.niunaijun.blackbox.core.system.ServiceManager
 import top.niunaijun.blackbox.core.system.notification.SpaceNotifications
+import top.niunaijun.blackbox.fake.delegate.PushRegistrations
 
 /**
  * 공간 엔진(BlackBox) 호출을 한곳에 모은 얇은 래퍼.
@@ -160,6 +161,9 @@ object SpaceEngine {
     suspend fun delete(packageName: String, userId: Int, keepUser: Boolean = false) = withContext(Dispatchers.IO) {
         awaitReady()
         runCatching { core.stopPackage(packageName, userId) }
+        // 이 공간 앱의 푸시 등록을 GMS 에서 지운다. 안 지우면 앱 서버가 지운 공간 앞 푸시를 계속 보내 여러개가 깨어난다
+        runCatching { PushRegistrations.unregister(AppGraph.app, userId, packageName) }
+            .onFailure { Log.e(TAG, "push unregister", it) }
         runCatching { core.uninstallPackageAsUser(packageName, userId) }
             .onFailure { Log.e(TAG, "uninstall", it) }
         SpaceNotifications.cancel(AppGraph.app, packageName, userId, false)

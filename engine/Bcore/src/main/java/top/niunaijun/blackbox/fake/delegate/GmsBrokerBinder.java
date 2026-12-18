@@ -75,16 +75,33 @@ public class GmsBrokerBinder extends Binder {
         if (b == null || !guest.equals(b.getString("pkg"))) return null;
         b.putString("pkg", host);
         m.setData(b);
+        // 토큰 등록·삭제 요청이면 기억해 둔다 (공간을 지울 때 등록도 지우려고: PushRegistrations)
+        if (m.what == 1) PushRegistrations.onRequest(BActivityThread.getUserId(), guest, b.getBundle("data"));
         Parcel out = Parcel.obtain();
         out.writeInterfaceToken(MESSENGER);
         out.writeInt(1);
         m.writeToParcel(out, 0);
         out.setDataPosition(0);
-        Slog.d(TAG, "messenger pkg -> " + host + " what=" + m.what);
+        Slog.d(TAG, "messenger pkg -> " + host + " what=" + m.what + " arg1=" + m.arg1 + " keys=" + b.keySet()
+                + " data=" + describe(b.getBundle("data")));
         return out;
     }
 
     private static final String MESSENGER = "android.os.IMessenger";
+
+    /** 로그용: 요청 안의 키 이름과, 비밀이 아닌 몇 개 값만 (토큰·ID 값은 남기지 않는다) */
+    private static String describe(android.os.Bundle d) {
+        if (d == null) return "null";
+        StringBuilder sb = new StringBuilder("{");
+        for (String k : d.keySet()) {
+            sb.append(k);
+            if (k.equals("sender") || k.equals("scope") || k.equals("subtype") || k.equals("delete") || k.equals("gmsv")) {
+                sb.append('=').append(d.get(k));
+            }
+            sb.append(',');
+        }
+        return sb.append('}').toString();
+    }
 
     /** callingPackage 가 공간 앱 이름이면 호스트 이름으로 바꾼 새 Parcel, 아니면 null */
     private Parcel rewrite(Parcel data) throws RemoteException {

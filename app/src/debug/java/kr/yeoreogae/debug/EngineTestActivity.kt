@@ -42,6 +42,27 @@ class EngineTestActivity : Activity() {
                         .setClass(this@EngineTestActivity, kr.yeoreogae.link.LinkOpenActivity::class.java))
                     "started"
                 }.getOrElse { it.toString() }
+                // 푸시 등록 삭제가 실제로 먹는지: 지금 토큰 T → 삭제 → 같은 요청으로 다시 등록 → 새 토큰이 T 와 다르면 삭제된 것
+                // (토큰 값은 남기지 않고 같은지만 남긴다)
+                "pushcheck" -> kotlinx.coroutines.withContext(Dispatchers.IO) {
+                    val sender = intent.getStringExtra("sender") ?: "552367303137"
+                    val P = top.niunaijun.blackbox.fake.delegate.PushRegistrations::class.java
+                    val req = top.niunaijun.blackbox.fake.delegate.PushRegistrations.recorded(user, pkg, sender)
+                        ?: return@withContext "no record"
+                    val r1 = top.niunaijun.blackbox.fake.delegate.PushRegistrations.send(this@EngineTestActivity, Bundle(req))
+                    val t1 = r1?.getString("registration_id")
+                    val del = Bundle(req).apply { putString("delete", "1") }
+                    val rd = top.niunaijun.blackbox.fake.delegate.PushRegistrations.send(this@EngineTestActivity, del)
+                    val r2 = top.niunaijun.blackbox.fake.delegate.PushRegistrations.send(this@EngineTestActivity, Bundle(req))
+                    val t2 = r2?.getString("registration_id")
+                    "r1=${r1?.keySet()} e1=${r1?.getString("error")} rdErr=${rd?.getString("error")} r2=${r2?.keySet()} e2=${r2?.getString("error")} before=${t1?.length} deleteReply=${rd?.keySet()} same=${rd?.getString("registration_id") == t1} after=${t2?.length} changed=${t1 != null && t2 != null && t1 != t2} again=${P.simpleName}"
+                }
+                // 에뮬레이터 전용 정리: 여러개 이름의 GCM 등록 전부 해제 (옛 방식 UNREGISTER). 폰에서 쓰지 않는다
+                "unregall" -> runCatching {
+                    val pi = android.app.PendingIntent.getBroadcast(this@EngineTestActivity, 0, android.content.Intent(), android.app.PendingIntent.FLAG_IMMUTABLE)
+                    startService(android.content.Intent("com.google.android.c2dm.intent.UNREGISTER").setPackage("com.google.android.gms").putExtra("app", pi))
+                    "sent"
+                }.getOrElse { it.toString() }
                 else -> "unknown op"
             }
             Log.i(TAG, "op=$op pkg=$pkg user=$user -> $r (${System.currentTimeMillis() - t}ms)")
