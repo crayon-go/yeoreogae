@@ -17,6 +17,7 @@ import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
@@ -116,6 +117,9 @@ fun StorageScreen(onBack: () -> Unit, vm: StorageViewModel = viewModel()) {
     val measured = spaces.all { sizes.containsKey(it.id) }
     val sorted = if (measured) spaces.sortedByDescending { sizes[it.id] ?: 0L } else spaces.sortedBy { it.lastUsedAt ?: 0L }
     val total = sizes.values.sum()
+    // 다 잰 뒤 큰 순서로 다시 줄 세우면 목록이 '맨 위에 있던 줄'을 따라가 가장 큰 공간이 화면 위로 숨었다 (폰에서 확인) → 맨 위로
+    val listState = rememberLazyListState()
+    LaunchedEffect(measured) { if (measured) listState.scrollToItem(0) }
 
     Column(Modifier.fillMaxSize().background(Yc.Bg).navigationBarsPadding()) {
         TopBar(stringResource(R.string.storage_title), onBack)
@@ -128,7 +132,7 @@ fun StorageScreen(onBack: () -> Unit, vm: StorageViewModel = viewModel()) {
         VSpace(4.dp)
         Text(stringResource(R.string.storage_hint), style = Yt.BodySub, modifier = Modifier.padding(horizontal = 24.dp))
         VSpace(8.dp)
-        LazyColumn(contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = 8.dp, bottom = 24.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        LazyColumn(state = listState, contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = 8.dp, bottom = 24.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             if (spaces.isEmpty()) item {
                 Text(stringResource(R.string.storage_empty), style = Yt.BodySub, modifier = Modifier.padding(top = 24.dp, start = 4.dp))
             }
