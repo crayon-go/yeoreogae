@@ -1516,6 +1516,9 @@ public class BlackBoxCore extends ClientConfiguration {
     }
 
     private void initNotificationManager() {
+        // [여러개 수정] 'blackbox_core' 채널(지운 로그 올리기 기능용)을 더는 만들지 않는다. 휴대폰 설정 → 여러개 → 알림에
+        // 영어 내부 이름으로 보였다. 예전에 만든 것은 SpaceNotifications.deleteOrphans 가 지운다
+        if (true) return;
         NotificationManager nm = (NotificationManager) BlackBoxCore.getContext().getSystemService(Context.NOTIFICATION_SERVICE);
         String CHANNEL_ONE_ID = BlackBoxCore.getContext().getPackageName() + ".blackbox_core";
         String CHANNEL_ONE_NAME = "blackbox_core";

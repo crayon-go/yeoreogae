@@ -22,9 +22,8 @@ public class NotificationChannelManager {
     }
 
     public NotificationChannelManager() {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            registerAppChannel();
-        }
+        // [여러개 수정] 'black-box-app' 채널은 어디서도 안 쓰는데 설정 화면에 영어 이름으로 보였다 → 만들지 않음
+        // (예전에 만든 것은 SpaceNotifications.deleteOrphans 가 지운다)
     }
 
     @RequiresApi(api = Build.VERSION_CODES.O)

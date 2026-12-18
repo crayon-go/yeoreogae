@@ -13,6 +13,7 @@ import kr.yeoreogae.R
 import top.niunaijun.blackbox.BlackBoxCore
 import top.niunaijun.blackbox.core.env.BEnvironment
 import top.niunaijun.blackbox.core.system.ServiceManager
+import top.niunaijun.blackbox.core.system.notification.SpaceNotifications
 
 /**
  * 공간 엔진(BlackBox) 호출을 한곳에 모은 얇은 래퍼.
@@ -117,7 +118,23 @@ object SpaceEngine {
         awaitReady()
         runCatching { core.stopPackage(packageName, userId) }
             .onFailure { Log.e(TAG, "stop", it) }
+        // Android 의 강제 종료처럼 그 앱의 알림도 지운다 (공간 프로세스가 저절로 죽을 때는 남긴다)
+        SpaceNotifications.cancel(AppGraph.app, packageName, userId, false)
         Unit
+    }
+
+    /**
+     * 없는 공간의 알림 채널과 엔진이 예전에 만들던 쓰지 않는 채널을 지운다 (앱 시작 때 한 번).
+     * 기준은 엔진의 공간(사용자) 목록 — 엔진에 못 붙으면 아무것도 안 지운다.
+     */
+    suspend fun cleanupNotifications() = withContext(Dispatchers.IO) {
+        if (!awaitReady()) return@withContext
+        // 엔진의 사용자 목록에 빠지는 공간이 있어(에뮬레이터에서 확인) 셋 중 하나라도 있으면 살아 있는 공간으로 본다:
+        // 여러개의 공간 목록, 엔진 사용자 목록, 공간 데이터 폴더
+        val engineUsers = runCatching { core.users.map { it.id } }.getOrNull() ?: return@withContext
+        val listed = AppGraph.repo.spaces.value.map { it.userId }
+        val dirs = BEnvironment.getUserDir(0).parentFile?.list()?.mapNotNull { it.toIntOrNull() }.orEmpty()
+        SpaceNotifications.deleteOrphans(AppGraph.app, (engineUsers + listed + dirs).toSet())
     }
 
     /** 캐시만 지움 — 로그인과 데이터는 유지 */
@@ -145,6 +162,9 @@ object SpaceEngine {
         runCatching { core.stopPackage(packageName, userId) }
         runCatching { core.uninstallPackageAsUser(packageName, userId) }
             .onFailure { Log.e(TAG, "uninstall", it) }
+        SpaceNotifications.cancel(AppGraph.app, packageName, userId, false)
+        // 공간을 통째로 지울 때만 채널도 지운다 (채널 이름에 앱 이름이 없어 같은 공간의 다른 앱 것과 못 가른다)
+        if (!keepUser) SpaceNotifications.deleteChannels(AppGraph.app, userId)
         if (keepUser) {
             listOf(
                 BEnvironment.getDataDir(packageName, userId),

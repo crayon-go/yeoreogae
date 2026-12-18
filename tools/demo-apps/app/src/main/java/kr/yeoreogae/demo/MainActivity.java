@@ -20,6 +20,12 @@ public class MainActivity extends Activity {
     for (String s : items) { TextView t = new TextView(this); t.setText(s); t.setTextSize(17); t.setTextColor(Color.parseColor("#222222"));
       t.setBackgroundColor(Color.WHITE); t.setPadding(40, 36, 40, 36); LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-1, -2); lp.setMargins(32, 24, 32, 0); root.addView(t, lp); }
     setContentView(root);
+    // 엔진 시험: 채팅 판은 열 때 알림 하나를 올린다 (공간 프로세스가 죽은 뒤에도 알림이 남는지 보는 용도)
+    if (kind.equals("chat")) {
+      android.app.NotificationManager nm = getSystemService(android.app.NotificationManager.class);
+      nm.createNotificationChannel(new android.app.NotificationChannel("messages", "메시지", android.app.NotificationManager.IMPORTANCE_DEFAULT));
+      nm.notify(7, new android.app.Notification.Builder(this, "messages").setSmallIcon(android.R.drawable.stat_notify_chat)
+        .setContentTitle("민트 채팅").setContentText("감사합니다! 3시에 봬요").build()); }
     // 엔진 시험: files/crash_loop 가 있으면 코루틴처럼 '잡지 못한 오류'를 메인 스레드에서 처리기에 되풀이해 보고한다
     // (스레드는 안 죽음). 엔진이 되풀이를 알아채고 앱을 끝내는지 본다 (CrashMonitor.isReportLoop)
     if (new java.io.File(getFilesDir(), "crash_loop").exists()) {

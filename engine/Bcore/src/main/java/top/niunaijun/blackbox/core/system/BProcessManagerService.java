@@ -22,7 +22,6 @@ import java.util.Set;
 import top.niunaijun.blackbox.BlackBoxCore;
 import top.niunaijun.blackbox.core.IBActivityThread;
 import top.niunaijun.blackbox.core.env.BEnvironment;
-import top.niunaijun.blackbox.core.system.notification.BNotificationManagerService;
 import top.niunaijun.blackbox.core.system.pm.BPackageManagerService;
 import top.niunaijun.blackbox.core.system.user.BUserHandle;
 import top.niunaijun.blackbox.entity.AppConfig;
@@ -214,7 +213,11 @@ public class BProcessManagerService implements ISystemService {
             // [여러개 수정] 같은 이름의 새 프로세스가 이미 자리를 이어받았으면(restartAppProcess) 그 기록·알림은 건드리지 않는다
             boolean current = forgetLocked(record);
             removeProc(record);
-            if (current) BNotificationManagerService.get().deletePackageNotification(record.getPackageName(), record.userId);
+            // [여러개 수정] 예전엔 여기서 그 공간 앱의 알림을 모두 지우고 채널까지 지웠다. 시스템이 백그라운드 공간 프로세스를
+            // 정리할 때마다 사용자가 아직 못 본 알림이 사라지고 채널 설정(소리·중요도)도 초기화됐다 (2026-12-18 에뮬레이터 재현).
+            // → 계속 떠 있는 알림(재생 중·포그라운드 서비스)만 지운다. 보통 알림은 Android 와 같이 남긴다.
+            if (current) top.niunaijun.blackbox.core.system.notification.SpaceNotifications.cancel(
+                    top.niunaijun.blackbox.BlackBoxCore.getContext(), record.getPackageName(), record.userId, true);
         }
     }
 
