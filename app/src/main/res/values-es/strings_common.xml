@@ -52,8 +52,8 @@
     <string name="ad_free_active_title">Abriendo sin anuncios</string>
     <string name="ad_free_active_desc">Sin anuncios al abrir un espacio</string>
     <string name="ad_free_minutes_left">Quedan %1$d min</string>
-    <string name="ad_reward_title">Mira un anuncio: %1$d min sin anuncios</string>
-    <string name="ad_reward_desc">Sin anuncios al abrir espacios durante ese tiempo</string>
+    <string name="ad_reward_title">Mira un anuncio y pausa los de pantalla completa durante %1$d min</string>
+    <string name="ad_reward_desc">Abre espacios sin anuncios a pantalla completa. Los banners siguen visibles.</string>
     <string name="ad_watch">Ver</string>
     <string name="ad_reward_granted">Puedes abrir espacios sin anuncios durante %1$d min</string>
     <string name="ad_free_hours_left">Quedan %1$d h %2$d min</string>
@@ -93,9 +93,23 @@
     <string name="home_notif_off_body">Actívalas para recibir notificaciones de las apps de tus espacios.</string>
     <string name="home_notif_off_action">Activar</string>
     <string name="home_opening">Abriendo…</string>
-    <string name="add_compat_ok">Funciona en espacios</string>
-    <string name="add_compat_blocked">No se abre en un espacio</string>
-    <string name="add_compat_blocked_note">Esta app impide por seguridad que se ejecute en un espacio. Aunque lo crees, es posible que no se abra.</string>
+    <string name="add_compat_ok">Pantalla inicial verificada en pruebas</string>
+    <string name="add_compat_blocked">Error de inicio en pruebas</string>
+    <string name="add_compat_blocked_note">La app no se abrió o se cerró enseguida. Usa la app original.</string>
     <string name="home_empty_quick">Crear con un toque</string>
     <string name="link_create_title">Crear un espacio y abrirlo con:</string>
+    <string name="common_retry">Reintentar</string>
+    <string name="space_action_failed">No se pudo completar la acción. Comprueba el estado e inténtalo de nuevo.</string>
+    <string name="storage_unavailable">Tamaño no disponible</string>
+    <string name="space_save_failed">No se guardaron todos los cambios. Libera espacio y vuelve a intentarlo antes de cerrar la app.</string>
+    <string name="storage_no_cache">Sin caché</string>
+    <string name="space_read_failed">No se pudieron leer los espacios. Para proteger tus datos, la creación de espacios está en pausa.</string>
+    <string name="home_quick">Acceso rápido</string>
+    <string name="home_pin">Fijar arriba</string>
+    <string name="home_unpin">Desfijar</string>
+    <string name="home_pinned">Espacio fijado</string>
+    <string name="home_unpinned">Espacio desfijado</string>
+    <string name="home_pin_limit">Puedes fijar hasta %1$d espacios. Desfija uno primero.</string>
+    <string name="add_compat_unknown">Inicio sin verificar</string>
+    <string name="add_compat_scope">No se han verificado el inicio de sesión, las notificaciones ni el uso compartido en la versión instalada.</string>
 </resources>

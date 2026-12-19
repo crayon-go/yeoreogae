@@ -2,13 +2,13 @@ package kr.yeoreogae.data
 
 /**
  * 공간에서 실제로 시험해 본 앱 (tools/compat/RESULTS.md, 실기기·에뮬레이터).
- * 새 공간 만들기 목록에서 '잘 돼요'를 위로, '안 열려요'는 아래로 보내고 표시한다.
- * 목록에 없는 앱은 표시하지 않는다(모름).
+ * 첫 화면 진입과 실행 실패 기록만 구분한다. 설치된 버전의 다른 기능은 추정하지 않는다.
+ * 목록에 없는 앱은 미확인이다.
  */
 object Compat {
     enum class Status { OK, BLOCKED }
 
-    /** 첫 화면·로그인까지 확인. 앞쪽일수록 많이 쓰는 앱 (빈 홈의 '바로 만들기' 순서) */
+    /** 첫 화면 진입 기록이 있는 앱. 앞쪽일수록 많이 쓰는 앱 (빈 홈의 '바로 만들기' 순서) */
     private val okOrdered = listOf(
         "com.kakao.talk", "net.daum.android.map",
         "com.instagram.android", "com.instagram.barcelona",

@@ -112,8 +112,8 @@
     <string name="welcome_subtitle">İş ve kişisel hesapların arasında geçiş yaparken her seferinde oturumu kapatmana gerek yok.</string>
     <string name="welcome_feature_login_title">Her alanda ayrı oturum</string>
     <string name="welcome_feature_login_body">Aynı uygulamanın birkaç kopyasını oluştur ve her alanda farklı bir hesap kullan.</string>
-    <string name="welcome_feature_data_title">Verilerin asla karışmaz</string>
-    <string name="welcome_feature_data_body">Orijinal uygulamadaki ve diğer alanlarındaki oturumlar ve veriler olduğu gibi kalır.</string>
+    <string name="welcome_feature_data_title">Alana göre veri yönetimi</string>
+    <string name="welcome_feature_data_body">Tüm alanlar Multi Apps içinde çalışır. Yalnızca güvendiğin uygulamaları ekle.</string>
     <string name="welcome_feature_local_title">Yalnızca bu cihazda saklanır</string>
     <string name="welcome_feature_local_body_personal">Kayıt, reklam veya analiz yok. Cihazından hiçbir şey gönderilmez.</string>
     <string name="welcome_feature_local_body">Üyelik yok, analiz yok. Alanlarındaki sohbetleri, fotoğrafları ve giriş bilgilerini asla toplamayız.</string>
@@ -122,7 +122,7 @@
     <string name="welcome_note_terms">Bir alanda kullandığın uygulamaların hizmet şartları geçerli olmaya devam eder.</string>
     <string name="welcome_note_limits">Bazı uygulamalar veya özellikler (başka bir uygulama üzerinden oturum açma ya da bildirimler gibi) bir alanda çalışmayabilir.</string>
     <string name="welcome_note_permissions">Bir alandaki uygulama kamera, konum gibi şeyleri kullanmak istediğinde izin isteğinde \'%1$s\' adı görünür. Yalnızca güvendiğin uygulamaları ekle.</string>
-    <string name="welcome_note_ads">Alan oluşturmak ücretsizdir ve bir alanı her açtığında bir kez reklam gösterilir.</string>
+    <string name="welcome_note_ads">Alan oluşturmak ücretsizdir. Bazı ekranlarda banner reklamlar, ana sayfadan alan açarken bazen tam ekran reklamlar görünür.</string>
     <string name="welcome_agree_start">Kabul et ve başla</string>
     <string name="welcome_consent">Başlayarak Hizmet Şartları ve Gizlilik Politikası\'nı kabul etmiş olursun. (Bunları Ayarlar &gt; Hakkında bölümünde görebilirsin.)</string>
     <string name="storage_section">Alanlar</string>

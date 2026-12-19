@@ -46,8 +46,8 @@
     <string name="ad_free_active_title">เปิดแบบไม่มีโฆษณา</string>
     <string name="ad_free_active_desc">ไม่มีโฆษณาเมื่อเปิดพื้นที่</string>
     <string name="ad_free_minutes_left">เหลือ %1$d นาที</string>
-    <string name="ad_reward_title">ดูโฆษณา 1 ครั้ง ไม่มีโฆษณา %1$d นาที</string>
-    <string name="ad_reward_desc">ไม่มีโฆษณาเมื่อเปิดพื้นที่ในช่วงเวลานั้น</string>
+    <string name="ad_reward_title">ดูโฆษณาเพื่อพักโฆษณาเต็มหน้าจอ %1$d นาที</string>
+    <string name="ad_reward_desc">เปิดพื้นที่โดยไม่มีโฆษณาเต็มหน้าจอ แบนเนอร์ยังคงแสดงอยู่</string>
     <string name="ad_watch">ดู</string>
     <string name="ad_reward_granted">เปิดพื้นที่ได้โดยไม่มีโฆษณาเป็นเวลา %1$d นาที</string>
     <string name="ad_free_hours_left">เหลือ %1$d ชม. %2$d นาที</string>
@@ -87,9 +87,23 @@
     <string name="home_notif_off_body">เปิดเพื่อรับการแจ้งเตือนจากแอปในพื้นที่ของคุณ</string>
     <string name="home_notif_off_action">เปิด</string>
     <string name="home_opening">กำลังเปิด…</string>
-    <string name="add_compat_ok">ใช้ในพื้นที่ได้</string>
-    <string name="add_compat_blocked">เปิดในพื้นที่ไม่ได้</string>
-    <string name="add_compat_blocked_note">แอปนี้ป้องกันตัวเองไม่ให้ทำงานในพื้นที่เพื่อความปลอดภัย แม้จะสร้างพื้นที่แล้วก็อาจเปิดไม่ได้</string>
+    <string name="add_compat_ok">เปิดหน้าแรกได้ในการทดสอบ</string>
+    <string name="add_compat_blocked">เปิดไม่ได้ในการทดสอบ</string>
+    <string name="add_compat_blocked_note">แอปเปิดไม่ได้หรือปิดทันทีเมื่อทดสอบ แนะนำให้ใช้แอปต้นฉบับ</string>
     <string name="home_empty_quick">สร้างทันที</string>
     <string name="link_create_title">สร้างพื้นที่แล้วเปิดด้วย:</string>
+    <string name="common_retry">ลองอีกครั้ง</string>
+    <string name="space_action_failed">ดำเนินการไม่สำเร็จ โปรดตรวจสอบสถานะแล้วลองอีกครั้ง</string>
+    <string name="storage_unavailable">ตรวจสอบขนาดไม่ได้</string>
+    <string name="space_save_failed">บันทึกการเปลี่ยนแปลงบางส่วนไม่ได้ โปรดเพิ่มพื้นที่ว่างแล้วลองอีกครั้งก่อนปิดแอป</string>
+    <string name="storage_no_cache">ไม่มีแคช</string>
+    <string name="space_read_failed">อ่านรายการพื้นที่ไม่ได้ จึงหยุดการสร้างพื้นที่ใหม่ชั่วคราวเพื่อปกป้องข้อมูลเดิม</string>
+    <string name="home_quick">เปิดด่วน</string>
+    <string name="home_pin">ปักหมุดไว้ด้านบน</string>
+    <string name="home_unpin">เลิกปักหมุด</string>
+    <string name="home_pinned">ปักหมุดแล้ว</string>
+    <string name="home_unpinned">เลิกปักหมุดแล้ว</string>
+    <string name="home_pin_limit">ปักหมุดได้สูงสุด %1$d พื้นที่ โปรดเลิกปักหมุดพื้นที่อื่นก่อน</string>
+    <string name="add_compat_unknown">ยังไม่ได้ทดสอบการเปิด</string>
+    <string name="add_compat_scope">ยังไม่ได้ตรวจสอบการเข้าสู่ระบบ การแจ้งเตือน และการแชร์ในเวอร์ชันที่ติดตั้ง</string>
 </resources>

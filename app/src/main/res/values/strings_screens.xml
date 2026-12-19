@@ -55,9 +55,9 @@
     <string name="settings_faq_q11">What if I uninstall the original app?</string>
     <string name="settings_faq_a11">Spaces can\'t open without the original app. Reinstalling it lets you open your spaces again, but to keep your space data safe, it\'s best not to uninstall the original app.</string>
     <string name="settings_faq_q12">When do ads appear?</string>
-    <string name="settings_faq_a12">A full-screen ad sometimes appears when you open a space, and the space opens when you close it. No ad appears during your first 12 hours (or first 5 opens), when the space has new notifications, or when you reopen the same space within 5 minutes. Ads are at least 3 minutes apart and shown at most 15 times a day. Some screens have a small banner ad at the bottom.</string>
+    <string name="settings_faq_a12">Full-screen ads may appear when you open spaces from Home after both 12 hours and 5 opens. We skip first opens, spaces with new notifications, repeat opens within 5 minutes, shortcuts and shares. Ads are at least 3 minutes and one ad-free open apart, up to 15 per day. Some screens have a banner at the bottom.</string>
     <string name="settings_faq_q13">Can I use it without ads?</string>
-    <string name="settings_faq_a13">Watch an ad to the end and no ads appear when you open spaces for 30 minutes. You\'ll find it below your spaces on the home screen (with 2 or more spaces) and in settings. Banner ads at the bottom of the screen still appear.</string>
+    <string name="settings_faq_a13">Finish watching a rewarded ad to pause full-screen ads when opening spaces for 30 minutes. Banners stay visible. When you qualify and an ad is ready, look in Settings or below your list on Home (2 or more spaces).</string>
     <string name="settings_faq_q14">Where is my data stored?</string>
     <string name="settings_faq_a14">Everything is kept in %1$s\'s protected storage on this device. It\'s deleted when you delete a space or uninstall %1$s, and it isn\'t backed up.</string>
     <string name="settings_faq_q15">Are spaces completely separate?</string>
@@ -112,8 +112,8 @@
     <string name="welcome_subtitle">No need to log out every time you switch between work and personal accounts.</string>
     <string name="welcome_feature_login_title">Separate login for each space</string>
     <string name="welcome_feature_login_body">Make several copies of the same app and use a different account in each space.</string>
-    <string name="welcome_feature_data_title">Your data never mixes</string>
-    <string name="welcome_feature_data_body">Logins and data in the original app and your other spaces stay untouched.</string>
+    <string name="welcome_feature_data_title">Manage data by space</string>
+    <string name="welcome_feature_data_body">All spaces run inside Multi Apps. Only add apps you trust.</string>
     <string name="welcome_feature_local_title">Stored only on this device</string>
     <string name="welcome_feature_local_body_personal">No sign-up, ads, or analytics. Nothing is sent off your device.</string>
     <string name="welcome_feature_local_body">No sign-up or analytics. We never collect the chats, photos or sign-in info in your spaces.</string>
@@ -122,7 +122,7 @@
     <string name="welcome_note_terms">The terms of service of apps you use in a space still apply.</string>
     <string name="welcome_note_limits">Some apps or features (like signing in through another app, or notifications) may not work in a space.</string>
     <string name="welcome_note_permissions">When an app in a space wants to use the camera, location, and so on, the permission prompt shows the name \'%1$s\'. Only add apps you trust.</string>
-    <string name="welcome_note_ads">Spaces are free to create, and an ad shows once each time you open a space.</string>
+    <string name="welcome_note_ads">Spaces are free to create. Some screens have banners. You may occasionally see a full-screen ad when opening a space from Home.</string>
     <string name="welcome_agree_start">Agree and start</string>
     <string name="welcome_consent">By starting, you agree to the Terms of Service and Privacy Policy. (You can view them in Settings &gt; About.)</string>
     <string name="storage_section">Spaces</string>

@@ -49,8 +49,8 @@
     <string name="ad_free_active_title">Öffnen ohne Werbung</string>
     <string name="ad_free_active_desc">Keine Werbung beim Öffnen eines Bereichs</string>
     <string name="ad_free_minutes_left">Noch %1$d Min.</string>
-    <string name="ad_reward_title">Werbung ansehen, %1$d Min. werbefrei</string>
-    <string name="ad_reward_desc">In dieser Zeit keine Werbung beim Öffnen von Bereichen</string>
+    <string name="ad_reward_title">Werbung ansehen und Vollbildanzeigen für %1$d Min. pausieren</string>
+    <string name="ad_reward_desc">Öffne Bereiche ohne Vollbildanzeigen. Banner bleiben sichtbar.</string>
     <string name="ad_watch">Ansehen</string>
     <string name="ad_reward_granted">Du kannst Bereiche jetzt %1$d Min. ohne Werbung öffnen</string>
     <string name="ad_free_hours_left">Noch %1$d Std. %2$d Min.</string>
@@ -90,9 +90,23 @@
     <string name="home_notif_off_body">Schalte sie ein, um Benachrichtigungen der Apps in deinen Bereichen zu erhalten.</string>
     <string name="home_notif_off_action">Einschalten</string>
     <string name="home_opening">Wird geöffnet…</string>
-    <string name="add_compat_ok">Funktioniert in Bereichen</string>
-    <string name="add_compat_blocked">Öffnet sich nicht in einem Bereich</string>
-    <string name="add_compat_blocked_note">Diese App verhindert aus Sicherheitsgründen, dass sie in einem Bereich läuft. Auch wenn du einen erstellst, öffnet sie sich eventuell nicht.</string>
+    <string name="add_compat_ok">Startbildschirm im Test geöffnet</string>
+    <string name="add_compat_blocked">Start im Test fehlgeschlagen</string>
+    <string name="add_compat_blocked_note">Die App ließ sich nicht öffnen oder wurde sofort geschlossen. Nutze die Original-App.</string>
     <string name="home_empty_quick">Mit einem Tipp erstellen</string>
     <string name="link_create_title">Bereich erstellen und öffnen mit:</string>
+    <string name="common_retry">Erneut versuchen</string>
+    <string name="space_action_failed">Aktion nicht abgeschlossen. Prüfe den Status und versuche es erneut.</string>
+    <string name="storage_unavailable">Größe unbekannt</string>
+    <string name="space_save_failed">Einige Änderungen wurden nicht gespeichert. Gib Speicher frei und versuche es vor dem Schließen erneut.</string>
+    <string name="storage_no_cache">Kein Cache</string>
+    <string name="space_read_failed">Die Bereiche konnten nicht geladen werden. Zum Schutz deiner Daten kannst du vorerst keine neuen Bereiche erstellen.</string>
+    <string name="home_quick">Schnellzugriff</string>
+    <string name="home_pin">Oben anheften</string>
+    <string name="home_unpin">Loslösen</string>
+    <string name="home_pinned">Angeheftet</string>
+    <string name="home_unpinned">Losgelöst</string>
+    <string name="home_pin_limit">Du kannst höchstens %1$d Bereiche anheften. Löse zuerst einen anderen.</string>
+    <string name="add_compat_unknown">Start nicht geprüft</string>
+    <string name="add_compat_scope">Anmeldung, Benachrichtigungen und Teilen wurden für die installierte Version nicht geprüft.</string>
 </resources>

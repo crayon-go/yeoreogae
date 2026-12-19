@@ -106,8 +106,8 @@
     <string name="welcome_subtitle">Không cần đăng xuất mỗi lần chuyển giữa tài khoản công việc và cá nhân.</string>
     <string name="welcome_feature_login_title">Đăng nhập riêng cho từng không gian</string>
     <string name="welcome_feature_login_body">Tạo nhiều bản sao của cùng một ứng dụng và dùng tài khoản khác nhau trong mỗi không gian.</string>
-    <string name="welcome_feature_data_title">Dữ liệu không bao giờ lẫn lộn</string>
-    <string name="welcome_feature_data_body">Thông tin đăng nhập và dữ liệu trong ứng dụng gốc và các không gian khác vẫn được giữ nguyên.</string>
+    <string name="welcome_feature_data_title">Quản lý dữ liệu theo không gian</string>
+    <string name="welcome_feature_data_body">Mọi không gian đều chạy trong Multi Apps. Chỉ thêm ứng dụng mà bạn tin tưởng.</string>
     <string name="welcome_feature_local_title">Chỉ lưu trên thiết bị này</string>
     <string name="welcome_feature_local_body_personal">Không cần đăng ký, không quảng cáo, không phân tích. Không có gì được gửi ra khỏi thiết bị của bạn.</string>
     <string name="welcome_feature_local_body">Không cần đăng ký, không phân tích. Chúng tôi không bao giờ thu thập tin nhắn, ảnh hay thông tin đăng nhập trong không gian của bạn.</string>
@@ -116,7 +116,7 @@
     <string name="welcome_note_terms">Điều khoản dịch vụ của các ứng dụng bạn dùng trong không gian vẫn được áp dụng.</string>
     <string name="welcome_note_limits">Một số ứng dụng hoặc tính năng (như đăng nhập thông qua ứng dụng khác, hoặc thông báo) có thể không hoạt động trong không gian.</string>
     <string name="welcome_note_permissions">Khi ứng dụng trong không gian muốn dùng máy ảnh, vị trí, v.v., lời nhắc cấp quyền sẽ hiện tên \"%1$s\". Chỉ thêm những ứng dụng bạn tin tưởng.</string>
-    <string name="welcome_note_ads">Tạo không gian hoàn toàn miễn phí, và mỗi lần bạn mở không gian sẽ có một quảng cáo hiện ra.</string>
+    <string name="welcome_note_ads">Tạo không gian miễn phí. Một số màn hình có quảng cáo biểu ngữ. Đôi khi bạn sẽ thấy quảng cáo toàn màn hình khi mở không gian từ Trang chủ.</string>
     <string name="welcome_agree_start">Đồng ý và bắt đầu</string>
     <string name="welcome_consent">Khi bắt đầu, bạn đồng ý với Điều khoản dịch vụ và Chính sách quyền riêng tư. (Bạn có thể xem trong Cài đặt &gt; Giới thiệu.)</string>
     <string name="storage_section">Không gian</string>

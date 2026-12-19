@@ -1,10 +1,14 @@
 package kr.yeoreogae.data
 
 import android.content.Context
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.NonCancellable
+import kotlinx.coroutines.withContext
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
+import kr.yeoreogae.R
 import kr.yeoreogae.engine.SpaceEngine
 import kr.yeoreogae.shortcut.Shortcuts
 
@@ -14,6 +18,14 @@ class SpaceRepository(
     private val store: SpaceStore,
 ) {
     val spaces = store.spaces
+    val readFailed = store.readFailed
+    suspend fun retryLoad(): Boolean = writeLock.withLock {
+        withContext(Dispatchers.IO) {
+            store.retryLoad().also { if (it) syncLocks() }
+        }
+    }
+    val pendingSave = store.pendingSave
+    suspend fun retrySave() = withContext(Dispatchers.IO) { store.retrySave() }
 
     fun get(id: Long) = store.get(id)
 
@@ -49,6 +61,7 @@ class SpaceRepository(
         onProgress: (done: Int) -> Unit,
     ): CreateResult {
         val label = InstalledApps.label(context, packageName) ?: packageName
+        if (readFailed.value) return CreateResult(emptyList(), context.getString(R.string.space_read_failed))
         val firstEver = store.spaces.value.isEmpty()
         val made = mutableListOf<Space>()
         fun finish(error: String?): CreateResult {
@@ -60,7 +73,7 @@ class SpaceRepository(
             val number = store.nextNumber(packageName)
             when (val r = SpaceEngine.install(packageName, userId, fresh = true)) {
                 is SpaceEngine.Result.Fail -> {
-                    SpaceEngine.delete(packageName, userId)
+                    if (r.installStarted) SpaceEngine.delete(packageName, userId)
                     return finish(r.message)
                 }
                 SpaceEngine.Result.Ok -> {
@@ -81,23 +94,33 @@ class SpaceRepository(
         return finish(null)
     }
 
-    /** 링크·공유로 공간을 열었을 때도 '최근에 연 공간'에 반영 (D7) */
-    fun markUsed(space: Space) {
-        store.update(space.id) { it.copy(lastUsedAt = System.currentTimeMillis()) }
+    /** 홈·바로가기·공유에서 엔진이 실행에 성공한 경우에만 최근 기록과 광고 유예 횟수를 갱신한다. */
+    suspend fun markUsed(space: Space) {
+        val now = System.currentTimeMillis()
+        if (!AdFree.isPersonalBuild) kr.yeoreogae.ads.AdPacing.onOpened()
+        withContext(Dispatchers.IO) {
+            store.markUsed(space.id, now)
+        }
     }
 
-    suspend fun open(space: Space): String? {
-        store.update(space.id) { it.copy(lastUsedAt = System.currentTimeMillis()) }
-        val error = (SpaceEngine.launch(space.packageName, space.userId) as? SpaceEngine.Result.Fail)?.message
-        if (error == null) kr.yeoreogae.AppGraph.prefs.let { it.goodOpens = it.goodOpens + 1 }
-        return error
+    suspend fun open(space: Space): String? = writeLock.withLock {
+        if (store.get(space.id) == null) return@withLock context.getString(R.string.shortcut_space_deleted)
+        val result = SpaceEngine.launch(space.packageName, space.userId)
+        if (result is SpaceEngine.Result.Fail) return@withLock result.message
+        markUsed(space)
+        kr.yeoreogae.AppGraph.prefs.let { it.goodOpens = it.goodOpens + 1 }
+        null
     }
 
-    suspend fun forceStop(space: Space) = SpaceEngine.forceStop(space.packageName, space.userId)
+    // 삭제·재생성 중 오래된 행에서 들어온 조작이 다른 공간에 반영되지 않게 한다.
+    private suspend fun maintain(space: Space, action: suspend () -> SpaceEngine.Result): String? = writeLock.withLock {
+        if (store.get(space.id) == null) return@withLock context.getString(R.string.shortcut_space_deleted)
+        (action() as? SpaceEngine.Result.Fail)?.message
+    }
 
-    suspend fun clearCache(space: Space) = SpaceEngine.clearCache(space.packageName, space.userId)
-
-    suspend fun clearData(space: Space) = SpaceEngine.clearData(space.packageName, space.userId)
+    suspend fun forceStop(space: Space) = maintain(space) { SpaceEngine.forceStop(space.packageName, space.userId) }
+    suspend fun clearCache(space: Space) = maintain(space) { SpaceEngine.clearCache(space.packageName, space.userId) }
+    suspend fun clearData(space: Space) = maintain(space) { SpaceEngine.clearData(space.packageName, space.userId) }
 
     /** 같은 공간(userId)을 함께 쓰는 다른 앱 (D9) */
     fun companions(space: Space): List<Space> = store.spaces.value.filter { it.userId == space.userId && it.id != space.id }
@@ -109,6 +132,7 @@ class SpaceRepository(
     suspend fun addToSpace(space: Space, packageName: String): CreateResult = writeLock.withLock { addToSpaceLocked(space, packageName) }
 
     private suspend fun addToSpaceLocked(space: Space, packageName: String): CreateResult {
+        if (store.get(space.id) == null) return CreateResult(emptyList(), context.getString(R.string.shortcut_space_deleted))
         if (store.spaces.value.any { it.userId == space.userId && it.packageName == packageName }) return CreateResult(emptyList(), null)
         val label = InstalledApps.label(context, packageName) ?: packageName
         return when (val r = SpaceEngine.install(packageName, space.userId, fresh = false)) {
@@ -130,16 +154,23 @@ class SpaceRepository(
         }
     }
 
-    suspend fun delete(space: Space) = writeLock.withLock {
-        SpaceEngine.delete(space.packageName, space.userId, keepUser = companions(space).isNotEmpty())
-        Shortcuts.remove(context, space)
-        space.customIconPath?.let { java.io.File(it).delete() }
-        store.remove(space.id)
-        kr.yeoreogae.link.LinkRules.removeSpace(context, space.id)
-        if (space.locked) syncLocks()
+    suspend fun delete(space: Space) = maintain(space) {
+        // 확인한 삭제가 시작된 뒤 화면이 닫혀도 엔진과 목록의 정리를 함께 마친다.
+        withContext(NonCancellable) {
+            val current = store.get(space.id) ?: return@withContext SpaceEngine.Result.Fail(context.getString(R.string.shortcut_space_deleted))
+            val result = SpaceEngine.delete(current.packageName, current.userId, keepUser = companions(current).isNotEmpty())
+            if (result is SpaceEngine.Result.Fail) return@withContext result
+            store.remove(current.id)
+            if (current.locked) syncLocks()
+            Shortcuts.remove(context, current)
+            current.customIconPath?.let { java.io.File(it).delete() }
+            kr.yeoreogae.link.LinkRules.removeSpace(context, current.id)
+            if (pendingSave.value) SpaceEngine.Result.Fail(context.getString(R.string.space_save_failed))
+            else SpaceEngine.Result.Ok
+        }
     }
 
-    suspend fun storageBytes(space: Space) = SpaceEngine.storageBytes(space.packageName, space.userId)
+    suspend fun usage(space: Space) = SpaceEngine.usage(space.packageName, space.userId)
 
     fun rename(space: Space, name: String?) {
         store.update(space.id) { it.copy(customName = name?.trim()?.ifEmpty { null }) }
@@ -170,14 +201,18 @@ class SpaceRepository(
 
     // ───────── 공간 설정 백업 (D8, data/SpaceBackup.kt) ─────────
 
-    fun exportBackup(): String = SpaceBackup.export(store.spaces.value, kr.yeoreogae.link.LinkRules.all(context)) { s ->
-        s.customIconPath?.let { java.io.File(it) }?.takeIf { it.isFile && it.length() < 512 * 1024 }?.readBytes()
+    fun exportBackup(): String {
+        check(!readFailed.value)
+        return SpaceBackup.export(store.spaces.value, kr.yeoreogae.link.LinkRules.all(context)) { s ->
+            s.customIconPath?.let { java.io.File(it) }?.takeIf { it.isFile && it.length() < 512 * 1024 }?.readBytes()
+        }
     }
 
     data class RestoreResult(val updated: Int, val created: Int, val error: String?)
 
     /** 백업을 되돌린다: 있는 공간은 덮어쓰고, 없는 것은 만든다. 하나 만들기에 실패하면 거기서 멈춘다 */
     suspend fun restore(plan: SpaceBackup.Plan, rules: List<SpaceBackup.Rule>, onProgress: (done: Int, total: Int) -> Unit = { _, _ -> }): RestoreResult = writeLock.withLock {
+        if (readFailed.value) return@withLock RestoreResult(0, 0, context.getString(R.string.space_read_failed))
         val canLock = kr.yeoreogae.lock.LockAuth.supported && kr.yeoreogae.lock.LockAuth.deviceSecure(context)
         val total = plan.update.size + plan.create.size
         val idByKey = HashMap<Pair<String, Int>, Long>()
@@ -207,8 +242,10 @@ class SpaceRepository(
     }
 
     /** 공간 프로세스가 읽는 잠금 목록 파일을 공간 목록과 맞춘다 */
-    fun syncLocks() = kr.yeoreogae.lock.SpaceLocks.write(context, store.spaces.value)
+    fun syncLocks() {
+        if (!readFailed.value) kr.yeoreogae.lock.SpaceLocks.write(context, store.spaces.value)
+    }
 
     /** 원본 앱이 폰에서 지워졌는지 */
-    fun isSourceMissing(space: Space): Boolean = InstalledApps.label(context, space.packageName) == null
+    fun isSourceMissing(space: Space): Boolean = InstalledApps.missing(context, space.packageName)
 }

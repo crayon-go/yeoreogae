@@ -118,8 +118,8 @@
     <string name="welcome_subtitle">Plus besoin de vous déconnecter chaque fois que vous passez du compte pro au compte perso.</string>
     <string name="welcome_feature_login_title">Une connexion par espace</string>
     <string name="welcome_feature_login_body">Créez plusieurs copies d\'une même application et utilisez un compte différent dans chaque espace.</string>
-    <string name="welcome_feature_data_title">Vos données ne se mélangent jamais</string>
-    <string name="welcome_feature_data_body">Les connexions et données de l\'application d\'origine et de vos autres espaces restent intactes.</string>
+    <string name="welcome_feature_data_title">Données par espace</string>
+    <string name="welcome_feature_data_body">Tous les espaces fonctionnent dans Multi Apps. Ajoutez uniquement des applications fiables.</string>
     <string name="welcome_feature_local_title">Stocké uniquement sur cet appareil</string>
     <string name="welcome_feature_local_body_personal">Ni inscription, ni publicité, ni statistiques. Rien ne quitte votre appareil.</string>
     <string name="welcome_feature_local_body">Sans inscription ni statistiques. Nous ne collectons jamais les discussions, photos ou identifiants de vos espaces.</string>
@@ -128,7 +128,7 @@
     <string name="welcome_note_terms">Les conditions d\'utilisation des applications que vous utilisez dans un espace continuent de s\'appliquer.</string>
     <string name="welcome_note_limits">Certaines applications ou fonctionnalités (comme la connexion via une autre application, ou les notifications) peuvent ne pas fonctionner dans un espace.</string>
     <string name="welcome_note_permissions">Lorsqu\'une application d\'un espace veut utiliser l\'appareil photo, la localisation, etc., la demande d\'autorisation affiche le nom « %1$s ». N\'ajoutez que des applications de confiance.</string>
-    <string name="welcome_note_ads">La création d\'espaces est gratuite, et une publicité s\'affiche une fois à chaque ouverture d\'un espace.</string>
+    <string name="welcome_note_ads">Créer des espaces est gratuit. Certaines pages affichent des bannières. Une publicité plein écran peut apparaître en ouvrant un espace depuis l’accueil.</string>
     <string name="welcome_agree_start">Accepter et commencer</string>
     <string name="welcome_consent">En commençant, vous acceptez les Conditions d\'utilisation et la Politique de confidentialité. (Vous pouvez les consulter dans Paramètres &gt; À propos.)</string>
     <string name="storage_section">Espaces</string>

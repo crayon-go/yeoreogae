@@ -40,7 +40,9 @@ class RecentTile : TileService() {
         if (Build.VERSION.SDK_INT >= 34) {
             startActivityAndCollapse(PendingIntent.getActivity(this, 1, intent, PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT))
         } else {
-            @Suppress("DEPRECATION") startActivityAndCollapse(intent)
+            // PendingIntent 오버로드는 API 34부터 지원한다. 이전 버전만 이 분기를 쓴다.
+            @Suppress("DEPRECATION", "StartActivityAndCollapseDeprecated")
+            startActivityAndCollapse(intent)
         }
     }
 }

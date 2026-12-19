@@ -44,7 +44,7 @@ object AppLock {
         if (!_locked.value) { done(true); return }
         if (prompting) return
         prompting = true
-        LockAuth.prompt(activity, activity.mainExecutor, activity.getString(R.string.applock_prompt_title), null) { ok ->
+        LockAuth.prompt(activity, androidx.core.content.ContextCompat.getMainExecutor(activity), activity.getString(R.string.applock_prompt_title), null) { ok ->
             prompting = false
             if (ok) _locked.value = false
             done(ok)

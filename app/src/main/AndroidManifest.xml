@@ -139,8 +139,7 @@
             </intent-filter>
         </activity>
 
-        <!-- 홈 화면 바로가기에서 공간을 바로 여는 투명 화면. 광고(앱 오프닝)가 위에 떠도 닫히지 않게 noHistory 는 쓰지 않고 직접 finish 한다.
-             바로가기(ShortcutManager)는 런처가 여러개 이름으로 열어 주므로 내보내지 않는다 (다른 앱이 공간을 열거나 광고를 띄우지 못하게) -->
+        <!-- 본인 확인 뒤 바로 열고 직접 finish 한다. 런처가 여러개 이름으로 실행하므로 내보내지 않는다. -->
         <activity
             android:name=".shortcut.ShortcutLaunchActivity"
             android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboard|keyboardHidden|navigation|uiMode|density|fontScale|locale|layoutDirection"

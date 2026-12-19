@@ -118,8 +118,8 @@
     <string name="welcome_subtitle">Ya no tienes que cerrar sesión cada vez que cambias entre tu cuenta de trabajo y la personal.</string>
     <string name="welcome_feature_login_title">Un inicio de sesión por espacio</string>
     <string name="welcome_feature_login_body">Crea varias copias de la misma app y usa una cuenta distinta en cada espacio.</string>
-    <string name="welcome_feature_data_title">Tus datos nunca se mezclan</string>
-    <string name="welcome_feature_data_body">Los inicios de sesión y los datos de la app original y de tus otros espacios no se modifican.</string>
+    <string name="welcome_feature_data_title">Datos por espacio</string>
+    <string name="welcome_feature_data_body">Todos los espacios se ejecutan en Multi Apps. Añade solo apps de confianza.</string>
     <string name="welcome_feature_local_title">Guardado solo en este dispositivo</string>
     <string name="welcome_feature_local_body_personal">Sin registro, anuncios ni estadísticas. Nada sale de tu dispositivo.</string>
     <string name="welcome_feature_local_body">Sin registro ni analíticas. Nunca recopilamos los chats, fotos ni datos de inicio de sesión de tus espacios.</string>
@@ -128,7 +128,7 @@
     <string name="welcome_note_terms">Las condiciones del servicio de las apps que uses en un espacio siguen aplicándose.</string>
     <string name="welcome_note_limits">Algunas apps o funciones (como iniciar sesión a través de otra app o las notificaciones) podrían no funcionar en un espacio.</string>
     <string name="welcome_note_permissions">Cuando una app de un espacio quiere usar la cámara, la ubicación, etc., la solicitud de permiso muestra el nombre \"%1$s\". Agrega solo apps de confianza.</string>
-    <string name="welcome_note_ads">Crear espacios es gratis, y se muestra un anuncio cada vez que abres un espacio.</string>
+    <string name="welcome_note_ads">Crear espacios es gratis. Algunas pantallas tienen banners y a veces verás un anuncio a pantalla completa al abrir un espacio desde Inicio.</string>
     <string name="welcome_agree_start">Aceptar y empezar</string>
     <string name="welcome_consent">Al empezar, aceptas las Condiciones del servicio y la Política de privacidad. (Puedes consultarlas en Configuración &gt; Acerca de).</string>
     <string name="storage_section">Espacios</string>

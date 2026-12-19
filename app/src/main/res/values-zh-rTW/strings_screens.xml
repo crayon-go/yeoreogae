@@ -106,8 +106,8 @@
     <string name="welcome_subtitle">在工作和個人帳號之間切換時，不必每次都登出。</string>
     <string name="welcome_feature_login_title">每個空間各自登入</string>
     <string name="welcome_feature_login_body">為同一個應用程式建立多份副本，每個空間使用不同帳號。</string>
-    <string name="welcome_feature_data_title">資料絕不混在一起</string>
-    <string name="welcome_feature_data_body">原始應用程式和其他空間的登入資訊與資料都不受影響。</string>
+    <string name="welcome_feature_data_title">依空間管理資料</string>
+    <string name="welcome_feature_data_body">所有空間都在這個應用程式內執行。請只加入你信任的應用程式。</string>
     <string name="welcome_feature_local_title">只儲存在這部裝置上</string>
     <string name="welcome_feature_local_body_personal">不需註冊，沒有廣告和分析。任何資料都不會傳出裝置。</string>
     <string name="welcome_feature_local_body">免註冊、無數據分析。我們不會收集空間內的聊天、相片或登入資訊。</string>
@@ -116,7 +116,7 @@
     <string name="welcome_note_terms">在空間中使用的應用程式，其服務條款仍然適用。</string>
     <string name="welcome_note_limits">部分應用程式或功能 (例如透過其他應用程式登入或通知) 在空間中可能無法運作。</string>
     <string name="welcome_note_permissions">空間內的應用程式要使用相機、位置資訊等功能時，權限要求會以「%1$s」的名稱顯示。請只加入你信任的應用程式。</string>
-    <string name="welcome_note_ads">建立空間完全免費，每次開啟空間時會顯示一次廣告。</string>
+    <string name="welcome_note_ads">建立空間完全免費。部分畫面會顯示橫幅廣告，從首頁開啟空間時偶爾會顯示全螢幕廣告。</string>
     <string name="welcome_agree_start">同意並開始</string>
     <string name="welcome_consent">開始使用即表示你同意服務條款和隱私權政策。(可在「設定」&gt;「關於」中查看)</string>
     <string name="storage_section">空間</string>

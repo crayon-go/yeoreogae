@@ -106,8 +106,8 @@
     <string name="welcome_subtitle">ไม่ต้องออกจากระบบทุกครั้งที่สลับระหว่างบัญชีงานกับบัญชีส่วนตัว</string>
     <string name="welcome_feature_login_title">เข้าสู่ระบบแยกกันในแต่ละพื้นที่</string>
     <string name="welcome_feature_login_body">สร้างแอปเดียวกันได้หลายชุด และใช้บัญชีที่ต่างกันในแต่ละพื้นที่</string>
-    <string name="welcome_feature_data_title">ข้อมูลไม่ปะปนกัน</string>
-    <string name="welcome_feature_data_body">การเข้าสู่ระบบและข้อมูลในแอปต้นฉบับและพื้นที่อื่นจะยังอยู่เหมือนเดิม</string>
+    <string name="welcome_feature_data_title">จัดการข้อมูลแยกตามพื้นที่</string>
+    <string name="welcome_feature_data_body">ทุกพื้นที่ทำงานภายใน Multi Apps โปรดเพิ่มเฉพาะแอปที่คุณเชื่อถือ</string>
     <string name="welcome_feature_local_title">เก็บไว้ในอุปกรณ์นี้เท่านั้น</string>
     <string name="welcome_feature_local_body_personal">ไม่ต้องสมัครสมาชิก ไม่มีโฆษณาหรือการวิเคราะห์ ไม่มีสิ่งใดถูกส่งออกจากอุปกรณ์ของคุณ</string>
     <string name="welcome_feature_local_body">ไม่ต้องสมัครสมาชิก ไม่มีการวิเคราะห์ข้อมูล เราไม่เก็บแชท รูปภาพ หรือข้อมูลการเข้าสู่ระบบในพื้นที่ของคุณ</string>
@@ -116,7 +116,7 @@
     <string name="welcome_note_terms">ข้อกำหนดในการให้บริการของแอปที่คุณใช้ในพื้นที่ยังคงมีผลบังคับใช้</string>
     <string name="welcome_note_limits">บางแอปหรือบางฟีเจอร์ (เช่น การเข้าสู่ระบบผ่านแอปอื่น หรือการแจ้งเตือน) อาจใช้ไม่ได้ในพื้นที่</string>
     <string name="welcome_note_permissions">เมื่อแอปในพื้นที่ต้องการใช้กล้อง ตำแหน่ง และอื่นๆ คำขอสิทธิ์จะแสดงชื่อ \'%1$s\' โปรดเพิ่มเฉพาะแอปที่คุณไว้ใจ</string>
-    <string name="welcome_note_ads">สร้างพื้นที่ได้ฟรี และจะมีโฆษณาแสดง 1 ครั้งทุกครั้งที่คุณเปิดพื้นที่</string>
+    <string name="welcome_note_ads">สร้างพื้นที่ได้ฟรี บางหน้ามีแบนเนอร์ และบางครั้งจะมีโฆษณาเต็มหน้าจอเมื่อเปิดพื้นที่จากหน้าแรก</string>
     <string name="welcome_agree_start">ยอมรับและเริ่มใช้งาน</string>
     <string name="welcome_consent">การเริ่มใช้งานถือว่าคุณยอมรับข้อกำหนดในการให้บริการและนโยบายความเป็นส่วนตัว (ดูได้ที่ การตั้งค่า &gt; เกี่ยวกับ)</string>
     <string name="storage_section">พื้นที่</string>

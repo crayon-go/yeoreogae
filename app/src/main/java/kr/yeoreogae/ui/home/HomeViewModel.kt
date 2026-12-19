@@ -11,6 +11,9 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
+import kotlinx.coroutines.delay
 import kr.yeoreogae.AppGraph
 import kr.yeoreogae.R
 import kr.yeoreogae.data.Icons
@@ -22,6 +25,13 @@ import kr.yeoreogae.ui.common.josaKo
 class HomeViewModel(app: Application) : AndroidViewModel(app) {
     private val repo = AppGraph.repo
     val spaces: StateFlow<List<Space>> = repo.spaces
+    val readFailed = repo.readFailed
+    val pendingSave = repo.pendingSave
+    fun retryStorage() = viewModelScope.launch {
+        if (readFailed.value) {
+            if (!repo.retryLoad()) toast(str(R.string.space_read_failed))
+        } else if (!repo.retrySave()) toast(str(R.string.space_save_failed))
+    }
     val justCreated = repo.justCreated
     fun consumeJustCreated() = repo.consumeJustCreated()
     val compact: StateFlow<Boolean> = AppGraph.prefs.compact
@@ -43,7 +53,10 @@ class HomeViewModel(app: Application) : AndroidViewModel(app) {
     private fun plural(id: Int, count: Int): String =
         getApplication<Application>().resources.getQuantityString(id, count, count)
 
-    private fun toast(s: String) { android.util.Log.i("YrgHome", "toast: $s"); _messages.tryEmit(s) }
+    private fun toast(s: String) { _messages.tryEmit(s) }
+
+    private fun settingFeedback(message: String) =
+        toast(if (pendingSave.value) str(R.string.space_save_failed) else message)
 
     /** 아직 확인하지 않은 가장 최근의 비정상 종료 기록 */
     private val _crash = MutableStateFlow<kr.yeoreogae.data.SpaceCrash?>(null)
@@ -74,12 +87,7 @@ class HomeViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     /** 실행 중인 공간 모두 종료 (F4) */
-    fun stopRunning() = viewModelScope.launch {
-        val list = spaces.value.filter { it.id in _running.value }
-        list.forEach { repo.forceStop(it) }
-        refreshRunning()
-        toast(plural(R.plurals.home_toast_stopped_count, list.size))
-    }
+    fun stopRunning() = stopMany(spaces.value.filter { it.id in _running.value })
 
     fun setColor(space: Space, tag: Int?) = repo.setColor(space, tag)
 
@@ -92,40 +100,77 @@ class HomeViewModel(app: Application) : AndroidViewModel(app) {
 
     private fun selectedSpaces() = spaces.value.filter { it.id in _selected.value }
 
-    /**
-     * 공간 열기. [activity]가 있으면 Play 빌드는 광고를 보여 준 뒤에 연다(ads/Ads.kt).
-     * 원본 앱이 지워졌으면 광고 없이 안내만 한다.
-     */
-    /** 지금 여는 중인 공간 (C2): 목록에 '여는 중' 표시, 그동안 다른 공간을 눌러도 무시 */
+    /** 실패한 공간은 사용자가 직접 재시도한다. 이미 전달된 실행을 자동 반복하지 않는다. */
+    data class OpenFailure(val id: Long, val message: String)
+    private val _failure = MutableStateFlow<OpenFailure?>(null)
+    val failure = _failure.asStateFlow()
+    fun dismissFailure() { _failure.value = null }
+
     private val _opening = MutableStateFlow<Long?>(null)
     val opening = _opening.asStateFlow()
     private var openingTimeout: kotlinx.coroutines.Job? = null
-    private fun doneOpening() { openingTimeout?.cancel(); _opening.value = null }
+    private var request = 0L
 
-    fun open(space: Space, activity: android.app.Activity? = null) = viewModelScope.launch {
-        if (_opening.value != null) return@launch
-        if (repo.isSourceMissing(space)) {
-            toast(str(R.string.home_toast_source_missing))
+    fun open(space: Space, activity: android.app.Activity? = null, retry: Boolean = false) = viewModelScope.launch {
+        if (_opening.value != null || _busy.value != null) return@launch
+        val token = ++request
+        _opening.value = space.id
+        dismissFailure()
+        fun pending() = request == token && _opening.value == space.id
+        fun finish() {
+            if (!pending()) return
+            openingTimeout?.cancel()
+            _opening.value = null
+        }
+        val missing = withContext(Dispatchers.IO) { repo.isSourceMissing(space) }
+        if (missing) {
+            _failure.value = OpenFailure(space.id, str(R.string.home_toast_source_missing))
+            finish()
             return@launch
         }
-        _opening.value = space.id
-        // 혹시 어디선가 끝을 못 받아도 표시가 남지 않게
-        openingTimeout = viewModelScope.launch { kotlinx.coroutines.delay(60_000); _opening.value = null }
+        if (activity != null && (activity.isFinishing || activity.isDestroyed)) {
+            finish()
+            return@launch
+        }
+        // 타임아웃은 인증·광고 응답에만 적용한다. 이전 요청의 늦은 콜백은 새 실행에 관여하지 않는다.
+        openingTimeout = viewModelScope.launch { delay(120_000); finish() }
+        var dispatched = false
         val go: () -> Unit = {
-            viewModelScope.launch {
-                SpaceNotifications.clear(space.id)
-                repo.open(space)?.let { toast(it) }
-                // 공간 화면이 뜰 시간을 조금 두고 표시를 지운다
-                kotlinx.coroutines.delay(1500)
-                doneOpening()
+            if (pending() && !dispatched) {
+                dispatched = true
+                openingTimeout?.cancel()
+                viewModelScope.launch {
+                    try {
+                        val error = repo.open(space)
+                        if (error != null) _failure.value = OpenFailure(space.id, error)
+                        else {
+                            SpaceNotifications.clear(space.id)
+                            delay(1500)
+                        }
+                    } finally {
+                        finish()
+                    }
+                }
             }
         }
-        val unread = (notificationCounts.value[space.id] ?: 0) > 0
         if (activity == null) { go(); return@launch }
-        // 잠근 공간은 본인 확인을 먼저 하고, 그다음 광고 → 열기
-        kr.yeoreogae.lock.LockGate.confirmOpen(activity, space, cancel = { doneOpening() }) {
-            // 광고가 이미 떠 있어 무시된 경우(false)에는 열기가 오지 않으므로 표시를 바로 지운다
-            if (!kr.yeoreogae.ads.Ads.beforeOpen(activity, space.id, unread, go)) doneOpening()
+        kr.yeoreogae.lock.LockGate.confirmOpen(activity, space, cancel = { finish() }) {
+            if (!pending()) return@confirmOpen
+            if (retry || !kr.yeoreogae.ads.Ads.hasInterstitial()) {
+                go()
+                return@confirmOpen
+            }
+            viewModelScope.launch checkAd@{
+                // 홈이 유휴 상태였더라도 막 도착한 알림에는 광고를 끼우지 않는다.
+                val alreadyUnread = (notificationCounts.value[space.id] ?: 0) > 0
+                val refreshed = withContext(Dispatchers.IO) {
+                    SpaceNotifications.refresh(getApplication(), spaces.value)
+                }
+                if (!pending()) return@checkAd
+                if (activity.isFinishing || activity.isDestroyed) { finish(); return@checkAd }
+                val unread = alreadyUnread || !refreshed || (notificationCounts.value[space.id] ?: 0) > 0
+                if (!kr.yeoreogae.ads.Ads.beforeOpen(activity, space.lastUsedAt, unread, go)) finish()
+            }
         }
     }
 
@@ -139,6 +184,7 @@ class HomeViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     fun duplicate(space: Space) = viewModelScope.launch {
+        if (_busy.value != null) return@launch
         _busy.value = str(R.string.home_busy_creating)
         val r = repo.create(space.packageName, 1)
         _busy.value = null
@@ -158,6 +204,21 @@ class HomeViewModel(app: Application) : AndroidViewModel(app) {
         }
     }
 
+    val homePins = AppGraph.prefs.homePins
+
+    fun toggleHomePin(space: Space) {
+        val list = spaces.value
+        if (list.none { it.id == space.id }) return
+        val current = HomeShortcuts.active(list, homePins.value)
+        val next = HomeShortcuts.toggle(list, current, space.id)
+        if (next == current) {
+            toast(str(R.string.home_pin_limit, HomeShortcuts.MAX_PINS))
+            return
+        }
+        AppGraph.prefs.setHomePins(next)
+        toast(str(if (space.id in next) R.string.home_pinned else R.string.home_unpinned))
+    }
+
     fun pinShortcut(space: Space) {
         if (!Shortcuts.pin(getApplication(), space)) toast(str(R.string.home_toast_shortcut_unsupported))
     }
@@ -174,48 +235,50 @@ class HomeViewModel(app: Application) : AndroidViewModel(app) {
 
     fun setLocked(space: Space, locked: Boolean) {
         repo.setLocked(space, locked)
-        toast(str(if (locked) R.string.home_toast_lock_on else R.string.home_toast_lock_off))
+        settingFeedback(str(if (locked) R.string.home_toast_lock_on else R.string.home_toast_lock_off))
     }
 
     fun setHours(space: Space, days: Int, start: Int, end: Int) {
         repo.setHours(space, days, start, end)
-        toast(if (days == 0) str(R.string.hours_toast_always) else str(R.string.hours_toast_set, Hours.summary(getApplication(), space.copy(hoursDays = days, hoursStart = start, hoursEnd = end))))
+        settingFeedback(if (days == 0) str(R.string.hours_toast_always) else str(R.string.hours_toast_set, Hours.summary(getApplication(), space.copy(hoursDays = days, hoursStart = start, hoursEnd = end))))
     }
 
     fun toggleNotifications(space: Space) {
         val next = !space.notificationsEnabled
         repo.setNotifications(space, next)
-        toast(str(if (next) R.string.home_toast_notifications_on else R.string.home_toast_notifications_off))
+        settingFeedback(str(if (next) R.string.home_toast_notifications_on else R.string.home_toast_notifications_off))
     }
 
     fun forceStop(space: Space) = viewModelScope.launch {
-        repo.forceStop(space)
+        val error = repo.forceStop(space)
         refreshRunning()
-        toast(str(R.string.home_toast_stopped, space.displayName.josaKo("을", "를")))
+        toast(error ?: str(R.string.home_toast_stopped, space.displayName.josaKo("을", "를")))
     }
 
-    fun clearCache(space: Space) = viewModelScope.launch {
-        _busy.value = str(R.string.home_busy_clearing_cache)
+    private fun perform(label: Int, success: Int, action: suspend () -> String?) = viewModelScope.launch {
+        if (_busy.value != null) return@launch
+        _busy.value = str(label)
+        try {
+            toast(action() ?: str(success))
+        } finally {
+            _busy.value = null
+        }
+        refreshRunning()
+    }
+
+    fun clearCache(space: Space) = perform(R.string.home_busy_clearing_cache, R.string.home_toast_cache_cleared) {
         repo.clearCache(space)
-        _busy.value = null
-        toast(str(R.string.home_toast_cache_cleared))
     }
 
-    fun clearData(space: Space) = viewModelScope.launch {
-        _busy.value = str(R.string.home_busy_clearing_storage)
+    fun clearData(space: Space) = perform(R.string.home_busy_clearing_storage, R.string.home_toast_storage_cleared) {
         repo.clearData(space)
-        _busy.value = null
-        toast(str(R.string.home_toast_storage_cleared))
     }
 
-    fun delete(space: Space) = viewModelScope.launch {
-        _busy.value = str(R.string.home_busy_deleting)
+    fun delete(space: Space) = perform(R.string.home_busy_deleting, R.string.home_toast_deleted) {
         repo.delete(space)
-        _busy.value = null
-        toast(str(R.string.home_toast_deleted))
     }
 
-    suspend fun storageBytes(space: Space) = repo.storageBytes(space)
+    suspend fun usage(space: Space) = repo.usage(space)
 
     // ── 여러 개 한꺼번에 ──
     fun pinSelected() {
@@ -223,20 +286,32 @@ class HomeViewModel(app: Application) : AndroidViewModel(app) {
         stopSelecting()
     }
 
-    fun stopSelected() = viewModelScope.launch {
-        val list = selectedSpaces()
-        list.forEach { repo.forceStop(it) }
+    fun stopSelected() = stopMany(selectedSpaces())
+
+    private fun stopMany(list: List<Space>) = viewModelScope.launch {
+        val error = list.firstNotNullOfOrNull { repo.forceStop(it) }
         refreshRunning()
-        stopSelecting()
-        toast(plural(R.plurals.home_toast_stopped_count, list.size))
+        if (error == null) stopSelecting()
+        toast(error ?: plural(R.plurals.home_toast_stopped_count, list.size))
     }
 
     fun deleteSelected() = viewModelScope.launch {
+        if (_busy.value != null) return@launch
         val list = selectedSpaces()
         _busy.value = str(R.string.home_busy_deleting_multiple)
-        list.forEach { repo.delete(it) }
-        _busy.value = null
-        stopSelecting()
-        toast(plural(R.plurals.home_toast_deleted_count, list.size))
+        try {
+            for (space in list) {
+                val error = repo.delete(space)
+                if (repo.get(space.id) == null) _selected.value = _selected.value - space.id
+                if (error != null) {
+                    toast(error)
+                    return@launch
+                }
+            }
+            stopSelecting()
+            toast(plural(R.plurals.home_toast_deleted_count, list.size))
+        } finally {
+            _busy.value = null
+        }
     }
 }

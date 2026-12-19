@@ -25,6 +25,8 @@ import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.PushPin
+import androidx.compose.material.icons.rounded.PushPin
 import androidx.compose.material.icons.outlined.AddBox
 import androidx.compose.material.icons.outlined.ContentCopy
 import androidx.compose.material.icons.outlined.Delete
@@ -81,6 +83,7 @@ import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
 import kotlinx.coroutines.launch
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import kr.yeoreogae.R
 import kr.yeoreogae.data.InstalledApps
 import kr.yeoreogae.data.Space
@@ -100,8 +103,11 @@ private enum class SubDialog { Edit, Icon, Info, ClearData, Delete, Hours, Toget
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun SpaceActionSheet(space: Space, vm: HomeViewModel, onDismiss: () -> Unit) {
+fun SpaceActionSheet(space: Space, vm: HomeViewModel, onDismiss: () -> Unit, onTogglePin: () -> Unit) {
     val activity = LocalContext.current.findActivity()
+    val pins by vm.homePins.collectAsStateWithLifecycle()
+    val spaces by vm.spaces.collectAsStateWithLifecycle()
+    val pinned = space.id in pins
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
     val scope = rememberCoroutineScope()
     var dialog by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf<SubDialog?>(null) }
@@ -159,6 +165,14 @@ fun SpaceActionSheet(space: Space, vm: HomeViewModel, onDismiss: () -> Unit) {
 
             // ── 꾸미기 ──
             Group {
+                SectionItem(
+                    stringResource(if (pinned) R.string.home_unpin else R.string.home_pin),
+                    icon = if (pinned) Icons.Rounded.PushPin else Icons.Outlined.PushPin,
+                    trailing = "${HomeShortcuts.active(spaces, pins).size} / ${HomeShortcuts.MAX_PINS}",
+                    showChevron = false,
+                    onClick = { close(onTogglePin) },
+                )
+                SectionDivider()
                 SectionItem(stringResource(R.string.home_edit_name_color), icon = Icons.Rounded.Edit, onClick = { dialog = SubDialog.Edit })
                 SectionDivider()
                 SectionItem(stringResource(R.string.home_change_icon), icon = Icons.Rounded.Image, onClick = { dialog = SubDialog.Icon })
@@ -352,17 +366,22 @@ fun EditSpaceDialog(space: Space, onSave: (name: String, tag: Int?) -> Unit, onD
 @Composable
 private fun SpaceInfoDialog(space: Space, vm: HomeViewModel, onDismiss: () -> Unit) {
     val ctx = LocalContext.current
-    val bytes by produceState<Long?>(null, space.id) { value = vm.storageBytes(space) }
+    val calculating = stringResource(R.string.home_info_calculating)
+    val usage by produceState(calculating, space.id) {
+        value = vm.usage(space)?.let { Formatter.formatShortFileSize(ctx, it.total) }
+            ?: ctx.getString(R.string.storage_unavailable)
+    }
     val version = remember(space.packageName) { InstalledApps.versionName(ctx, space.packageName) }
     BaseDialog(stringResource(R.string.home_space_info), onDismiss = onDismiss, dismissLabel = stringResource(R.string.home_close)) {
         Column {
             InfoRow(stringResource(R.string.home_info_name), space.displayName)
             InfoRow(stringResource(R.string.home_info_app), space.appLabel + (version?.let { " ($it)" } ?: ""))
+            kr.yeoreogae.ui.common.CompatibilityNote(space.packageName)
             InfoRow(stringResource(R.string.home_info_package), space.packageName)
             InfoRow(stringResource(R.string.home_color_label), stringResource(SpaceColors.nameRes[(space.colorTag ?: (space.number - 1)).mod(SpaceColors.all.size)]))
             InfoRow(stringResource(R.string.home_info_created), SimpleDateFormat(android.text.format.DateFormat.getBestDateTimePattern(Locale.getDefault(), "yMdHm"), Locale.getDefault()).format(Date(space.createdAt)))
             InfoRow(stringResource(R.string.home_info_last_used), relativeTime(space.lastUsedAt))
-            InfoRow(stringResource(R.string.home_info_storage), bytes?.let { Formatter.formatShortFileSize(ctx, it) } ?: stringResource(R.string.home_info_calculating))
+            InfoRow(stringResource(R.string.home_info_storage), usage)
             kr.yeoreogae.AppGraph.repo.companions(space).takeIf { it.isNotEmpty() }?.let { t ->
                 InfoRow(stringResource(R.string.together_info), t.joinToString(", ") { it.displayName })
             }

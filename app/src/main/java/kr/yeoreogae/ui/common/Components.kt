@@ -35,7 +35,6 @@ import androidx.compose.runtime.produceState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -100,25 +99,6 @@ fun SecondaryButton(text: String, modifier: Modifier = Modifier, onClick: () -> 
             .padding(horizontal = 12.dp, vertical = 8.dp),
         contentAlignment = Alignment.Center,
     ) { Text(text, style = Yt.Button.copy(color = Yc.Brand), textAlign = androidx.compose.ui.text.style.TextAlign.Center) }
-}
-
-/** 오른쪽 아래에 떠 있는 둥근 버튼 */
-@Composable
-fun FloatingPill(text: String, icon: ImageVector, modifier: Modifier = Modifier, onClick: () -> Unit) {
-    Row(
-        modifier
-            .height(58.dp)
-            .shadow(14.dp, Ys.Pill, ambientColor = Yc.Brand, spotColor = Yc.Brand)
-            .clip(Ys.Pill)
-            .background(Yc.Brand)
-            .clickable(onClick = onClick)
-            .padding(horizontal = 22.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Icon(icon, null, tint = Yc.OnBrand, modifier = Modifier.size(22.dp))
-        Spacer(Modifier.width(8.dp))
-        Text(text, style = Yt.Button)
-    }
 }
 
 @Composable
@@ -379,3 +359,10 @@ fun relativeTime(t: Long?, now: Long = System.currentTimeMillis()): String = rel
 /** 정해진 크기(dp) 상자 안의 글자: 기기 글꼴 크기를 키워도 상자 밖으로 넘치지 않게 고정 (C9) */
 @Composable
 fun Dp.fixedSp(): androidx.compose.ui.unit.TextUnit = with(androidx.compose.ui.platform.LocalDensity.current) { this@fixedSp.toSp() }
+
+/** 현재 앱 창의 높이로 판단해 가로 모드와 분할 화면에 같은 기준을 적용한다. */
+@Composable
+internal fun isCompactHeight(): Boolean {
+    val height = androidx.compose.ui.platform.LocalWindowInfo.current.containerSize.height
+    return with(androidx.compose.ui.platform.LocalDensity.current) { height.toDp() < 480.dp }
+}

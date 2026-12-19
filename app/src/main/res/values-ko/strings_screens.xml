@@ -54,9 +54,9 @@
     <string name="settings_faq_q11">원본 앱을 지우면요?</string>
     <string name="settings_faq_a11">원본 앱이 없으면 공간을 열 수 없어요. 다시 설치하면 공간도 다시 열 수 있지만, 공간 데이터를 지키려면 원본 앱은 지우지 않는 게 안전해요.</string>
     <string name="settings_faq_q12">광고는 언제 나와요?</string>
-    <string name="settings_faq_a12">공간을 열 때 가끔 전면 광고가 나오고, 광고를 닫으면 공간이 열려요. 처음 쓰는 12시간(또는 처음 5번), 새 알림이 온 공간을 열 때, 같은 공간을 5분 안에 다시 열 때는 광고가 나오지 않아요. 광고 사이는 3분 넘게 띄우고 하루 15번까지만 보여요. 몇몇 화면 아래에는 작은 배너 광고가 있어요.</string>
+    <string name="settings_faq_a12">홈에서 공간을 열 때 가끔 전면 광고가 나와요. 설치 후 12시간이 지나고 공간을 5번 연 뒤부터예요. 새 공간의 첫 실행, 새 알림이 있는 공간, 5분 안에 다시 여는 공간, 바로가기와 공유에는 나오지 않아요. 전면 광고 사이에는 3분 이상 간격을 두고 공간을 한 번 이상 광고 없이 열 수 있어요. 하루 최대 15번이에요. 일부 화면 아래에는 배너가 보여요.</string>
     <string name="settings_faq_q13">광고 없이 쓸 수는 없어요?</string>
-    <string name="settings_faq_a13">광고를 한 번 끝까지 보면 30분 동안 공간을 열 때 광고가 나오지 않아요. 공간이 2개 이상이면 홈 아래에, 설정에도 있어요. 화면 아래 배너는 그대로 보여요.</string>
+    <string name="settings_faq_a13">보상형 광고를 끝까지 보면 30분 동안 공간을 열 때 전면 광고가 나오지 않아요. 배너는 그대로 보여요. 혜택을 받을 수 있고 광고가 준비되면 설정과 홈의 공간 목록 아래(공간 2개 이상)에 시청 버튼이 나타나요.</string>
     <string name="settings_faq_q14">데이터는 어디에 저장돼요?</string>
     <string name="settings_faq_a14">모두 이 기기의 \'%1$s\' 전용 보호 저장소에 있어요. 공간을 삭제하거나 %1$s를 지우면 함께 지워지고, 백업되지 않아요.</string>
     <string name="settings_faq_q15">공간끼리 완전히 분리돼요?</string>
@@ -105,8 +105,8 @@
     <string name="welcome_subtitle">업무용·개인용 계정을 오갈 때마다 로그아웃할 필요가 없어요.</string>
     <string name="welcome_feature_login_title">공간마다 따로 로그인</string>
     <string name="welcome_feature_login_body">같은 앱을 여러 개 만들고, 공간마다 다른 계정으로 써요.</string>
-    <string name="welcome_feature_data_title">데이터는 서로 섞이지 않아요</string>
-    <string name="welcome_feature_data_body">원본 앱과 다른 공간의 로그인·데이터는 그대로예요.</string>
+    <string name="welcome_feature_data_title">공간별 데이터 관리</string>
+    <string name="welcome_feature_data_body">모든 공간은 여러개 안에서 실행돼요. 믿을 수 있는 앱만 추가해 주세요.</string>
     <string name="welcome_feature_local_title">이 기기 안에만 저장</string>
     <string name="welcome_feature_local_body_personal">회원가입·광고·통계 없이, 정보를 밖으로 보내지 않아요.</string>
     <string name="welcome_feature_local_body">회원가입·통계 없이 써요. 공간 안의 대화·사진·로그인 정보는 운영자가 수집하지 않아요.</string>
@@ -115,7 +115,7 @@
     <string name="welcome_note_terms">공간에서 쓰는 앱의 이용약관은 그대로 적용돼요.</string>
     <string name="welcome_note_limits">일부 앱이나 기능(다른 앱을 거치는 로그인, 알림 등)은 공간에서 동작하지 않을 수 있어요.</string>
     <string name="welcome_note_permissions">공간 안의 앱이 카메라·위치 등을 쓰려 하면 \'%1$s\' 이름으로 허용 창이 떠요. 믿을 수 있는 앱만 넣어 주세요.</string>
-    <string name="welcome_note_ads">공간은 무료로 만들 수 있고, 공간을 열 때 광고가 한 번 나와요.</string>
+    <string name="welcome_note_ads">공간 만들기는 무료예요. 일부 화면에 배너가 보이고, 홈에서 공간을 열 때 가끔 전면 광고가 나와요.</string>
     <string name="welcome_agree_start">동의하고 시작하기</string>
     <string name="welcome_consent">시작하면 이용약관과 개인정보처리방침에 동의하게 돼요. (설정 &gt; 정보에서 볼 수 있어요)</string>
     <string name="storage_section">공간</string>

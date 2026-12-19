@@ -29,7 +29,7 @@ class EngineTestActivity : Activity() {
                 "clear" -> SpaceEngine.clearData(pkg, user)
                 "cache" -> SpaceEngine.clearCache(pkg, user)
                 "delete" -> SpaceEngine.delete(pkg, user)
-                "size" -> SpaceEngine.storageBytes(pkg, user)
+                "size" -> SpaceEngine.usage(pkg, user)?.total ?: "unavailable"
                 "gms" -> kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
                     top.niunaijun.blackbox.BlackBoxCore.get().installGms(user).let { "success=${it.success} msg=${it.msg}" }
                 }

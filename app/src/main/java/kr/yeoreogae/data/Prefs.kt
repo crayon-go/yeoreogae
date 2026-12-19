@@ -1,6 +1,7 @@
 package kr.yeoreogae.data
 
 import android.content.Context
+import androidx.core.content.edit
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -60,6 +61,16 @@ class Prefs(context: Context) {
     fun setTheme(v: Int) {
         sp.edit().putInt("theme", v).apply()
         _theme.value = v
+    }
+
+    // 기기별 홈 표시 설정. 순서를 보존하고 공간 데이터 백업과 분리한다.
+    private val _homePins = MutableStateFlow(
+        sp.getString("homePins", null).orEmpty().split(',').mapNotNull { it.toLongOrNull() },
+    )
+    val homePins = _homePins.asStateFlow()
+    fun setHomePins(ids: List<Long>) {
+        sp.edit { putString("homePins", ids.joinToString(",")) }
+        _homePins.value = ids
     }
 
     private val _compact = MutableStateFlow(sp.getBoolean("compact", false))

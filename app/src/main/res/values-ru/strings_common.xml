@@ -55,8 +55,8 @@
     <string name="ad_free_active_title">Открытие без рекламы</string>
     <string name="ad_free_active_desc">При открытии пространства рекламы не будет</string>
     <string name="ad_free_minutes_left">Осталось %1$d мин</string>
-    <string name="ad_reward_title">Посмотрите рекламу — %1$d мин без рекламы</string>
-    <string name="ad_reward_desc">В это время пространства открываются без рекламы</string>
+    <string name="ad_reward_title">Посмотрите ролик и отключите полноэкранную рекламу на %1$d мин</string>
+    <string name="ad_reward_desc">Открывайте пространства без полноэкранной рекламы. Баннеры останутся.</string>
     <string name="ad_watch">Смотреть</string>
     <string name="ad_reward_granted">Пространства открываются без рекламы ещё %1$d мин</string>
     <string name="ad_free_hours_left">Осталось %1$d ч %2$d мин</string>
@@ -96,9 +96,23 @@
     <string name="home_notif_off_body">Включите их, чтобы получать уведомления приложений в ваших пространствах.</string>
     <string name="home_notif_off_action">Включить</string>
     <string name="home_opening">Открывается…</string>
-    <string name="add_compat_ok">Работает в пространствах</string>
-    <string name="add_compat_blocked">Не открывается в пространстве</string>
-    <string name="add_compat_blocked_note">Это приложение из соображений безопасности само запрещает запуск в пространстве. Даже если вы его создадите, оно может не открыться.</string>
+    <string name="add_compat_ok">Начальный экран открылся при проверке</string>
+    <string name="add_compat_blocked">Ошибка запуска при проверке</string>
+    <string name="add_compat_blocked_note">При проверке приложение не открылось или сразу закрылось. Используйте исходное приложение.</string>
     <string name="home_empty_quick">Создать одним нажатием</string>
     <string name="link_create_title">Создать пространство и открыть в:</string>
+    <string name="common_retry">Повторить</string>
+    <string name="space_action_failed">Не удалось завершить действие. Проверьте результат и повторите попытку.</string>
+    <string name="storage_unavailable">Размер неизвестен</string>
+    <string name="space_save_failed">Не все изменения сохранены. Освободите место и повторите попытку до закрытия приложения.</string>
+    <string name="storage_no_cache">Кеш пуст</string>
+    <string name="space_read_failed">Не удалось прочитать список пространств. Для защиты данных создание новых пространств приостановлено.</string>
+    <string name="home_quick">Быстрый доступ</string>
+    <string name="home_pin">Закрепить вверху</string>
+    <string name="home_unpin">Открепить</string>
+    <string name="home_pinned">Закреплено</string>
+    <string name="home_unpinned">Откреплено</string>
+    <string name="home_pin_limit">Можно закрепить до %1$d пространств. Сначала открепите одно из них.</string>
+    <string name="add_compat_unknown">Запуск не проверен</string>
+    <string name="add_compat_scope">Вход, уведомления и отправка данных в установленной версии не проверены.</string>
 </resources>

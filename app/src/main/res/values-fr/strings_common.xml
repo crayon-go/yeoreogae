@@ -52,8 +52,8 @@
     <string name="ad_free_active_title">Ouverture sans publicité</string>
     <string name="ad_free_active_desc">Aucune publicité à l\'ouverture d\'un espace</string>
     <string name="ad_free_minutes_left">Encore %1$d min</string>
-    <string name="ad_reward_title">Une pub, puis %1$d min sans pub</string>
-    <string name="ad_reward_desc">Aucune publicité à l\'ouverture des espaces pendant ce temps</string>
+    <string name="ad_reward_title">Regardez une pub pour suspendre les pubs plein écran pendant %1$d min</string>
+    <string name="ad_reward_desc">Ouvrez vos espaces sans pub plein écran. Les bannières restent visibles.</string>
     <string name="ad_watch">Regarder</string>
     <string name="ad_reward_granted">Vous pouvez ouvrir vos espaces sans publicité pendant %1$d min</string>
     <string name="ad_free_hours_left">Encore %1$d h %2$d min</string>
@@ -93,9 +93,23 @@
     <string name="home_notif_off_body">Activez-les pour recevoir les notifications des applications de vos espaces.</string>
     <string name="home_notif_off_action">Activer</string>
     <string name="home_opening">Ouverture…</string>
-    <string name="add_compat_ok">Fonctionne dans les espaces</string>
-    <string name="add_compat_blocked">Ne s\'ouvre pas dans un espace</string>
-    <string name="add_compat_blocked_note">Cette application empêche, par sécurité, son exécution dans un espace. Même si vous en créez un, elle risque de ne pas s\'ouvrir.</string>
+    <string name="add_compat_ok">Écran initial affiché pendant le test</string>
+    <string name="add_compat_blocked">Échec du lancement pendant le test</string>
+    <string name="add_compat_blocked_note">L’application ne s’est pas ouverte ou s’est fermée aussitôt. Utilisez l’application d’origine.</string>
     <string name="home_empty_quick">Créer en un geste</string>
     <string name="link_create_title">Créer un espace et l’ouvrir avec :</string>
+    <string name="common_retry">Réessayer</string>
+    <string name="space_action_failed">Action incomplète. Vérifiez le résultat et réessayez.</string>
+    <string name="storage_unavailable">Taille indisponible</string>
+    <string name="space_save_failed">Certaines modifications ne sont pas enregistrées. Libérez de la place et réessayez avant de quitter l’appli.</string>
+    <string name="storage_no_cache">Cache vide</string>
+    <string name="space_read_failed">Impossible de lire les espaces. La création est suspendue pour protéger vos données.</string>
+    <string name="home_quick">Accès rapide</string>
+    <string name="home_pin">Épingler en haut</string>
+    <string name="home_unpin">Détacher</string>
+    <string name="home_pinned">Espace épinglé</string>
+    <string name="home_unpinned">Espace détaché</string>
+    <string name="home_pin_limit">Vous pouvez épingler %1$d espaces au maximum. Détachez-en un au préalable.</string>
+    <string name="add_compat_unknown">Lancement non vérifié</string>
+    <string name="add_compat_scope">La connexion, les notifications et le partage restent à vérifier pour la version installée.</string>
 </resources>

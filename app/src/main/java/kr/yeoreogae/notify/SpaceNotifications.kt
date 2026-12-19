@@ -17,10 +17,12 @@ object SpaceNotifications {
     private val _counts = MutableStateFlow<Map<Long, Int>>(emptyMap())
     val counts: StateFlow<Map<Long, Int>> = _counts.asStateFlow()
 
-    fun refresh(context: Context, spaces: List<Space>) {
-        val nm = context.getSystemService(NotificationManager::class.java) ?: return
+    fun refresh(context: Context, spaces: List<Space>): Boolean {
+        if (spaces.isEmpty()) { _counts.value = emptyMap(); return true }
+        val nm = context.getSystemService(NotificationManager::class.java) ?: return false
         // (userId, 패키지) 별로 센다: 한 공간에 앱이 여럿이면(D9) 앱마다 따로
-        val byKey = runCatching { nm.activeNotifications }.getOrNull().orEmpty()
+        val active = runCatching { nm.activeNotifications }.getOrNull() ?: return false
+        val byKey = active
             .filter { (it.notification.flags and Notification.FLAG_GROUP_SUMMARY) == 0 }
             .mapNotNull { sbn ->
                 val x = sbn.notification.extras?.takeIf { it.containsKey(SpaceMeta.EXTRA_USER_ID) } ?: return@mapNotNull null
@@ -34,6 +36,7 @@ object SpaceNotifications {
                 ?: byKey[s.userId to null]?.takeIf { shared[s.userId] == 1 }
             n?.let { s.id to it }
         }.toMap()
+        return true
     }
 
     /** 공간을 열면 배지를 바로 지운다 (실제 알림은 앱이 스스로 정리) */

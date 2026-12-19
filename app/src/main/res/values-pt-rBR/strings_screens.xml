@@ -118,8 +118,8 @@
     <string name="welcome_subtitle">Não precisa sair da conta toda vez que alternar entre as contas de trabalho e pessoal.</string>
     <string name="welcome_feature_login_title">Login separado em cada espaço</string>
     <string name="welcome_feature_login_body">Crie várias cópias do mesmo app e use uma conta diferente em cada espaço.</string>
-    <string name="welcome_feature_data_title">Seus dados nunca se misturam</string>
-    <string name="welcome_feature_data_body">Os logins e dados do app original e dos seus outros espaços ficam intactos.</string>
+    <string name="welcome_feature_data_title">Dados por espaço</string>
+    <string name="welcome_feature_data_body">Todos os espaços funcionam no Multi Apps. Adicione apenas apps de confiança.</string>
     <string name="welcome_feature_local_title">Armazenado só neste dispositivo</string>
     <string name="welcome_feature_local_body_personal">Sem cadastro, anúncios ou estatísticas. Nada sai do seu dispositivo.</string>
     <string name="welcome_feature_local_body">Sem cadastro e sem análises. Nunca coletamos as conversas, fotos ou dados de login dos seus espaços.</string>
@@ -128,7 +128,7 @@
     <string name="welcome_note_terms">Os termos de serviço dos apps que você usa em um espaço continuam valendo.</string>
     <string name="welcome_note_limits">Alguns apps ou recursos (como login por outro app ou notificações) podem não funcionar em um espaço.</string>
     <string name="welcome_note_permissions">Quando um app em um espaço quer usar a câmera, a localização etc., o pedido de permissão mostra o nome \"%1$s\". Adicione só apps em que você confia.</string>
-    <string name="welcome_note_ads">Criar espaços é grátis, e um anúncio aparece uma vez sempre que você abre um espaço.</string>
+    <string name="welcome_note_ads">Criar espaços é grátis. Algumas telas têm banners. Às vezes, ao abrir um espaço pela tela inicial do app, aparece um anúncio em tela cheia.</string>
     <string name="welcome_agree_start">Concordar e começar</string>
     <string name="welcome_consent">Ao começar, você concorda com os Termos de Serviço e a Política de Privacidade. (Você pode consultá-los em Configurações &gt; Sobre.)</string>
     <string name="storage_section">Espaços</string>

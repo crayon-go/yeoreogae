@@ -49,8 +49,8 @@
     <string name="ad_free_active_title">Reklamsız açılıyor</string>
     <string name="ad_free_active_desc">Bir alanı açtığında reklam yok</string>
     <string name="ad_free_minutes_left">%1$d dk kaldı</string>
-    <string name="ad_reward_title">Reklam izle, %1$d dk reklamsız kullan</string>
-    <string name="ad_reward_desc">Bu süre boyunca alanları açarken reklam gösterilmez</string>
+    <string name="ad_reward_title">Reklam izle, tam ekran reklamlara %1$d dk ara ver</string>
+    <string name="ad_reward_desc">Alanları tam ekran reklam olmadan aç. Banner reklamlar görünmeye devam eder.</string>
     <string name="ad_watch">İzle</string>
     <string name="ad_reward_granted">Alanları %1$d dk boyunca reklamsız açabilirsin</string>
     <string name="ad_free_hours_left">%1$d sa %2$d dk kaldı</string>
@@ -90,9 +90,23 @@
     <string name="home_notif_off_body">Alanlarındaki uygulamaların bildirimlerini almak için aç.</string>
     <string name="home_notif_off_action">Aç</string>
     <string name="home_opening">Açılıyor…</string>
-    <string name="add_compat_ok">Alanlarda çalışır</string>
-    <string name="add_compat_blocked">Alanda açılmaz</string>
-    <string name="add_compat_blocked_note">Bu uygulama güvenlik nedeniyle alanda çalışmasını kendisi engeller. Oluştursan bile açılmayabilir.</string>
+    <string name="add_compat_ok">Testte ilk ekran açıldı</string>
+    <string name="add_compat_blocked">Testte açılış başarısız oldu</string>
+    <string name="add_compat_blocked_note">Uygulama açılmadı veya hemen kapandı. Orijinal uygulamayı kullan.</string>
     <string name="home_empty_quick">Tek dokunuşla oluştur</string>
     <string name="link_create_title">Alan oluştur ve şununla aç:</string>
+    <string name="common_retry">Tekrar dene</string>
+    <string name="space_action_failed">İşlem tamamlanamadı. Durumu kontrol edip tekrar dene.</string>
+    <string name="storage_unavailable">Boyut bilinmiyor</string>
+    <string name="space_save_failed">Bazı değişiklikler kaydedilemedi. Yer açıp uygulamayı kapatmadan önce tekrar dene.</string>
+    <string name="storage_no_cache">Önbellek boş</string>
+    <string name="space_read_failed">Alan listesi okunamadı. Verilerini korumak için yeni alan oluşturma duraklatıldı.</string>
+    <string name="home_quick">Hızlı erişim</string>
+    <string name="home_pin">Üste sabitle</string>
+    <string name="home_unpin">Sabitlemeyi kaldır</string>
+    <string name="home_pinned">Sabitlendi</string>
+    <string name="home_unpinned">Sabitleme kaldırıldı</string>
+    <string name="home_pin_limit">En fazla %1$d alan sabitleyebilirsin. Önce birinin sabitlemesini kaldır.</string>
+    <string name="add_compat_unknown">Açılış doğrulanmadı</string>
+    <string name="add_compat_scope">Yüklü sürümde oturum açma, bildirimler ve paylaşım doğrulanmadı.</string>
 </resources>

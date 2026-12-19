@@ -106,8 +106,8 @@
     <string name="welcome_subtitle">仕事用とプライベート用のアカウントを切り替えるたびに、ログアウトする必要はありません。</string>
     <string name="welcome_feature_login_title">スペースごとに別々にログイン</string>
     <string name="welcome_feature_login_body">同じアプリをいくつも用意して、スペースごとに別のアカウントで使えます。</string>
-    <string name="welcome_feature_data_title">データが混ざることはありません</string>
-    <string name="welcome_feature_data_body">元のアプリやほかのスペースのログイン情報とデータには影響しません。</string>
+    <string name="welcome_feature_data_title">スペースごとにデータを管理</string>
+    <string name="welcome_feature_data_body">すべてのスペースはこのアプリ内で動作します。信頼できるアプリのみ追加してください。</string>
     <string name="welcome_feature_local_title">この端末にだけ保存</string>
     <string name="welcome_feature_local_body_personal">会員登録、広告、分析はありません。端末の外には何も送信されません。</string>
     <string name="welcome_feature_local_body">会員登録・分析なし。スペース内のトーク・写真・ログイン情報を運営者が収集することはありません。</string>
@@ -116,7 +116,7 @@
     <string name="welcome_note_terms">スペースで使うアプリの利用規約は、引き続き適用されます。</string>
     <string name="welcome_note_limits">一部のアプリや機能（別のアプリを経由するログインや通知など）は、スペースでは動作しないことがあります。</string>
     <string name="welcome_note_permissions">スペース内のアプリがカメラや位置情報などを使おうとすると、「%1$s」という名前で許可の確認が表示されます。信頼できるアプリだけを追加してください。</string>
-    <string name="welcome_note_ads">スペースは無料で作成でき、スペースを開くたびに広告が1回表示されます。</string>
+    <string name="welcome_note_ads">スペースは無料で作成できます。一部の画面にバナーが表示され、ホームからスペースを開くときに全画面広告が表示されることがあります。</string>
     <string name="welcome_agree_start">同意してはじめる</string>
     <string name="welcome_consent">はじめると、利用規約とプライバシーポリシーに同意したものとみなされます。（設定 &gt; アプリ情報 で確認できます）</string>
     <string name="storage_section">スペース</string>

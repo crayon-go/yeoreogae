@@ -16,8 +16,11 @@ class YeoreogaeApp : Application() {
     override fun attachBaseContext(base: Context) {
         super.attachBaseContext(base)
         // 엔진이 클래스를 읽기 전에 숨겨진 시스템 API 접근을 연다 (targetSdk 를 올렸을 때 필요)
-        runCatching { org.lsposed.hiddenapibypass.HiddenApiBypass.addHiddenApiExemptions("") }
-            .onFailure { Log.e(TAG, "HiddenApiBypass failed", it) }
+        // API 26·27에서는 지원하지 않는 초기화 경로를 호출하지 않는다.
+        if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.P) {
+            runCatching { org.lsposed.hiddenapibypass.HiddenApiBypass.addHiddenApiExemptions("") }
+                .onFailure { Log.e(TAG, "HiddenApiBypass failed", it) }
+        }
         val core = BlackBoxCore.get()
         runCatching { core.closeCodeInit() }
         runCatching { core.onBeforeMainApplicationAttach(this, base) }

@@ -28,7 +28,7 @@ import kr.yeoreogae.ui.common.SectionItem
  * 광고를 띄울 수 없는 빌드·기기(개인용, 코드 입력, 동의 전)에서는 보이지 않는다.
  */
 @Composable
-fun RewardOffer(title: String? = null, modifier: Modifier = Modifier) {
+fun RewardOffer(modifier: Modifier = Modifier, title: String? = null) {
     val ready by Ads.ready.collectAsStateWithLifecycle()
     val adFree by AdFree.enabled.collectAsStateWithLifecycle()
     if (!ready || adFree || AdFree.isPersonalBuild) return
@@ -37,10 +37,16 @@ fun RewardOffer(title: String? = null, modifier: Modifier = Modifier) {
     val until by AdFree.pausedUntil.collectAsStateWithLifecycle()
     var now by remember { mutableLongStateOf(System.currentTimeMillis()) }
     LaunchedEffect(until) {
-        while (true) { now = System.currentTimeMillis(); delay(15_000) }
+        now = System.currentTimeMillis()
+        while (AdFree.openAdsPaused(now)) {
+            delay(minOf(15_000L, until - now))
+            now = System.currentTimeMillis()
+        }
     }
     var loading by remember { mutableStateOf(false) }
     val left = AdFree.pausedMinutesLeft(now)
+    val available by Ads.rewardAvailable.collectAsStateWithLifecycle()
+    if (left == 0 && !available) return
     val minutes = AdFree.REWARD_MINUTES
 
     Section(title, modifier) {

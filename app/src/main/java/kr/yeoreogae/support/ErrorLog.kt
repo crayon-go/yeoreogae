@@ -103,11 +103,19 @@ object ErrorLog {
             }
             val resolver = context.contentResolver
             val uri: Uri = resolver.insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, values) ?: return@runCatching null
-            resolver.openOutputStream(uri)?.use { out -> file.inputStream().use { it.copyTo(out) } }
-            values.clear()
-            values.put(MediaStore.Downloads.IS_PENDING, 0)
-            resolver.update(uri, values, null, null)
-            context.getString(R.string.errlog_saved_path, file.name)
+            try {
+                checkNotNull(resolver.openOutputStream(uri)).use { out ->
+                    file.inputStream().use { it.copyTo(out) }
+                }
+                values.clear()
+                values.put(MediaStore.Downloads.IS_PENDING, 0)
+                check(resolver.update(uri, values, null, null) == 1)
+                context.getString(R.string.errlog_saved_path, file.name)
+            } catch (e: Exception) {
+                // 이번 저장 시도로 만든 미완성 항목만 정리한다.
+                runCatching { resolver.delete(uri, null, null) }
+                throw e
+            }
         }.getOrNull()
     }
 

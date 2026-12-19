@@ -46,8 +46,8 @@
     <string name="ad_free_active_title">Đang mở không có quảng cáo</string>
     <string name="ad_free_active_desc">Không có quảng cáo khi bạn mở không gian</string>
     <string name="ad_free_minutes_left">Còn %1$d phút</string>
-    <string name="ad_reward_title">Xem quảng cáo, không quảng cáo trong %1$d phút</string>
-    <string name="ad_reward_desc">Không có quảng cáo khi bạn mở không gian trong thời gian đó</string>
+    <string name="ad_reward_title">Xem quảng cáo để tạm dừng quảng cáo toàn màn hình trong %1$d phút</string>
+    <string name="ad_reward_desc">Mở không gian mà không có quảng cáo toàn màn hình. Biểu ngữ vẫn hiển thị.</string>
     <string name="ad_watch">Xem</string>
     <string name="ad_reward_granted">Bạn có thể mở không gian mà không có quảng cáo trong %1$d phút</string>
     <string name="ad_free_hours_left">Còn %1$d giờ %2$d phút</string>
@@ -87,9 +87,23 @@
     <string name="home_notif_off_body">Hãy bật để nhận thông báo từ các ứng dụng trong không gian của bạn.</string>
     <string name="home_notif_off_action">Bật</string>
     <string name="home_opening">Đang mở…</string>
-    <string name="add_compat_ok">Dùng được trong không gian</string>
-    <string name="add_compat_blocked">Không mở được trong không gian</string>
-    <string name="add_compat_blocked_note">Vì lý do bảo mật, ứng dụng này tự chặn việc chạy trong không gian. Dù bạn tạo không gian, ứng dụng có thể không mở.</string>
+    <string name="add_compat_ok">Đã mở được màn hình đầu khi thử</string>
+    <string name="add_compat_blocked">Không mở được khi thử</string>
+    <string name="add_compat_blocked_note">Ứng dụng không mở được hoặc đóng ngay sau khi mở. Hãy dùng ứng dụng gốc.</string>
     <string name="home_empty_quick">Tạo nhanh</string>
     <string name="link_create_title">Tạo không gian và mở bằng:</string>
+    <string name="common_retry">Thử lại</string>
+    <string name="space_action_failed">Không thể hoàn tất thao tác. Hãy kiểm tra trạng thái rồi thử lại.</string>
+    <string name="storage_unavailable">Không rõ dung lượng</string>
+    <string name="space_save_failed">Một số thay đổi chưa được lưu. Hãy giải phóng dung lượng và thử lại trước khi đóng ứng dụng.</string>
+    <string name="storage_no_cache">Bộ nhớ đệm trống</string>
+    <string name="space_read_failed">Không thể đọc danh sách không gian. Đã tạm dừng tạo không gian để bảo vệ dữ liệu.</string>
+    <string name="home_quick">Truy cập nhanh</string>
+    <string name="home_pin">Ghim lên đầu</string>
+    <string name="home_unpin">Bỏ ghim</string>
+    <string name="home_pinned">Đã ghim</string>
+    <string name="home_unpinned">Đã bỏ ghim</string>
+    <string name="home_pin_limit">Bạn có thể ghim tối đa %1$d không gian. Hãy bỏ ghim một mục trước.</string>
+    <string name="add_compat_unknown">Chưa kiểm tra khả năng mở</string>
+    <string name="add_compat_scope">Chưa kiểm tra đăng nhập, thông báo và chia sẻ trên phiên bản đã cài đặt.</string>
 </resources>

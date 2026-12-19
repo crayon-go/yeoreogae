@@ -124,8 +124,8 @@
     <string name="welcome_subtitle">Не нужно выходить из аккаунта каждый раз, когда переключаетесь между рабочим и личным.</string>
     <string name="welcome_feature_login_title">Отдельный вход в каждом пространстве</string>
     <string name="welcome_feature_login_body">Создайте несколько копий одного приложения и используйте в каждом пространстве свой аккаунт.</string>
-    <string name="welcome_feature_data_title">Данные никогда не смешиваются</string>
-    <string name="welcome_feature_data_body">Вход и данные в исходном приложении и других пространствах остаются нетронутыми.</string>
+    <string name="welcome_feature_data_title">Данные по пространствам</string>
+    <string name="welcome_feature_data_body">Все пространства работают внутри Multi Apps. Добавляйте только приложения, которым доверяете.</string>
     <string name="welcome_feature_local_title">Хранится только на этом устройстве</string>
     <string name="welcome_feature_local_body_personal">Без регистрации, рекламы и аналитики. Ничего не покидает ваше устройство.</string>
     <string name="welcome_feature_local_body">Без регистрации и аналитики. Мы никогда не собираем чаты, фото и данные входа из ваших пространств.</string>
@@ -134,7 +134,7 @@
     <string name="welcome_note_terms">Условия использования приложений в пространстве продолжают действовать.</string>
     <string name="welcome_note_limits">Некоторые приложения или функции (например, вход через другое приложение или уведомления) могут не работать в пространстве.</string>
     <string name="welcome_note_permissions">Когда приложению в пространстве нужен доступ к камере, местоположению и т. д., в запросе разрешения будет указано название «%1$s». Добавляйте только приложения, которым доверяете.</string>
-    <string name="welcome_note_ads">Пространства создаются бесплатно, а при каждом открытии пространства один раз показывается реклама.</string>
+    <string name="welcome_note_ads">Создавать пространства можно бесплатно. На некоторых экранах есть баннеры. При открытии пространства с главного экрана приложения иногда появляется полноэкранная реклама.</string>
     <string name="welcome_agree_start">Принять и начать</string>
     <string name="welcome_consent">Начиная, вы принимаете Условия использования и Политику конфиденциальности. (Их можно посмотреть в разделе Настройки &gt; О приложении.)</string>
     <string name="storage_section">Пространства</string>

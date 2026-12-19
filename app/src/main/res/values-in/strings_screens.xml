@@ -106,8 +106,8 @@
     <string name="welcome_subtitle">Tak perlu logout setiap kali beralih antara akun kerja dan pribadi.</string>
     <string name="welcome_feature_login_title">Login terpisah di setiap ruang</string>
     <string name="welcome_feature_login_body">Buat beberapa salinan dari aplikasi yang sama dan gunakan akun berbeda di setiap ruang.</string>
-    <string name="welcome_feature_data_title">Data Anda tidak akan tercampur</string>
-    <string name="welcome_feature_data_body">Login dan data di aplikasi asli dan di ruang Anda yang lain tetap utuh.</string>
+    <string name="welcome_feature_data_title">Kelola data per ruang</string>
+    <string name="welcome_feature_data_body">Semua ruang berjalan di dalam Multi Apps. Hanya tambahkan aplikasi yang Anda percayai.</string>
     <string name="welcome_feature_local_title">Hanya disimpan di perangkat ini</string>
     <string name="welcome_feature_local_body_personal">Tanpa pendaftaran, iklan, atau analitik. Tidak ada yang dikirim keluar dari perangkat Anda.</string>
     <string name="welcome_feature_local_body">Tanpa daftar dan tanpa analitik. Kami tidak pernah mengumpulkan chat, foto, atau info masuk di ruang Anda.</string>
@@ -116,7 +116,7 @@
     <string name="welcome_note_terms">Persyaratan layanan aplikasi yang Anda gunakan di ruang tetap berlaku.</string>
     <string name="welcome_note_limits">Beberapa aplikasi atau fitur (seperti login melalui aplikasi lain, atau notifikasi) mungkin tidak berfungsi di ruang.</string>
     <string name="welcome_note_permissions">Saat aplikasi di ruang ingin menggunakan kamera, lokasi, dan lainnya, permintaan izin akan menampilkan nama \"%1$s\". Tambahkan hanya aplikasi yang Anda percaya.</string>
-    <string name="welcome_note_ads">Membuat ruang itu gratis, dan iklan muncul satu kali setiap kali Anda membuka ruang.</string>
+    <string name="welcome_note_ads">Membuat ruang gratis. Beberapa layar menampilkan banner. Iklan layar penuh terkadang muncul saat membuka ruang dari Beranda.</string>
     <string name="welcome_agree_start">Setuju dan mulai</string>
     <string name="welcome_consent">Dengan memulai, Anda menyetujui Persyaratan Layanan dan Kebijakan Privasi. (Anda dapat melihatnya di Setelan &gt; Tentang.)</string>
     <string name="storage_section">Ruang</string>

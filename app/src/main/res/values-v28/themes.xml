@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.Yeoreogae" parent="Base.Yeoreogae">
+        <item name="android:windowLightNavigationBar">?android:attr/windowLightStatusBar</item>
+        <item name="android:windowLayoutInDisplayCutoutMode">shortEdges</item>
+    </style>
+    <style name="Theme.Yeoreogae.Transparent" parent="Base.Yeoreogae.Transparent">
+        <item name="android:windowLayoutInDisplayCutoutMode">shortEdges</item>
+    </style>
+</resources>

@@ -112,8 +112,8 @@
     <string name="welcome_subtitle">Kein ständiges Abmelden mehr, wenn du zwischen Arbeits- und Privatkonto wechselst.</string>
     <string name="welcome_feature_login_title">Eigene Anmeldung pro Bereich</string>
     <string name="welcome_feature_login_body">Erstelle mehrere Kopien derselben App und nutze in jedem Bereich ein anderes Konto.</string>
-    <string name="welcome_feature_data_title">Deine Daten bleiben getrennt</string>
-    <string name="welcome_feature_data_body">Anmeldungen und Daten in der Original-App und in deinen anderen Bereichen bleiben unberührt.</string>
+    <string name="welcome_feature_data_title">Daten nach Bereich verwalten</string>
+    <string name="welcome_feature_data_body">Alle Bereiche laufen in Multi Apps. Füge nur vertrauenswürdige Apps hinzu.</string>
     <string name="welcome_feature_local_title">Nur auf diesem Gerät gespeichert</string>
     <string name="welcome_feature_local_body_personal">Keine Registrierung, keine Werbung, keine Analyse. Nichts verlässt dein Gerät.</string>
     <string name="welcome_feature_local_body">Ohne Anmeldung und ohne Analyse. Chats, Fotos und Anmeldedaten in deinen Bereichen erfassen wir nie.</string>
@@ -122,7 +122,7 @@
     <string name="welcome_note_terms">Die Nutzungsbedingungen der Apps, die du in einem Bereich nutzt, gelten weiterhin.</string>
     <string name="welcome_note_limits">Manche Apps oder Funktionen (z. B. die Anmeldung über eine andere App oder Benachrichtigungen) funktionieren in einem Bereich eventuell nicht.</string>
     <string name="welcome_note_permissions">Wenn eine App in einem Bereich Kamera, Standort usw. nutzen möchte, zeigt die Berechtigungsanfrage den Namen „%1$s“. Füge nur Apps hinzu, denen du vertraust.</string>
-    <string name="welcome_note_ads">Bereiche sind kostenlos. Bei jedem Öffnen eines Bereichs wird einmal Werbung angezeigt.</string>
+    <string name="welcome_note_ads">Bereiche sind kostenlos. Auf manchen Seiten siehst du Banner und beim Öffnen über die Startseite gelegentlich Vollbildanzeigen.</string>
     <string name="welcome_agree_start">Zustimmen und starten</string>
     <string name="welcome_consent">Mit dem Start stimmst du den Nutzungsbedingungen und der Datenschutzerklärung zu. (Du findest sie unter Einstellungen &gt; Info.)</string>
     <string name="storage_section">Bereiche</string>

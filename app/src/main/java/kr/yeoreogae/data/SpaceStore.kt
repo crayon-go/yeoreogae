@@ -7,25 +7,49 @@ import java.io.File
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
-import kotlinx.coroutines.flow.update
 
 /** 공간 목록을 앱 내부 저장소(JSON)에 보관한다. 메인 프로세스 전용. */
 class SpaceStore(private val context: Context) {
     private val file = AtomicFile(File(context.filesDir, "spaces.json"))
-    private val _spaces = MutableStateFlow(load())
+    /** 엔진(:black 프로세스)이 읽는 공간 이름·알림 설정 (engine/.../SpaceMeta.java) */
+    private val metaFile = AtomicFile(File(context.filesDir, "space_meta.json"))
+    private val _readFailed = MutableStateFlow(false)
+    val readFailed = _readFailed.asStateFlow()
+    private val _spaces = MutableStateFlow(load().orEmpty())
     val spaces: StateFlow<List<Space>> = _spaces.asStateFlow()
+    private val _pendingSave = MutableStateFlow(false)
+    val pendingSave = _pendingSave.asStateFlow()
 
-    private fun load(): List<Space> = runCatching {
-        if (!file.baseFile.exists()) emptyList()
-        else Space.listFromJson(String(file.readFully(), Charsets.UTF_8))
-    }.getOrElse {
-        // 파일 전체가 깨졌으면 원본을 따로 남겨 둔다 (빈 목록으로 덮어써 공간 정보를 영영 잃지 않게)
-        Log.e("SpaceStore", "load failed", it)
-        runCatching { file.baseFile.copyTo(File(context.filesDir, "spaces.json.bad"), overwrite = true) }
-        emptyList()
+    private fun load(): List<Space>? = try {
+        // 한 번 읽지 못한 목록은 재시도 중 파일이 사라져도 새 설치로 취급하지 않는다.
+        if (!_readFailed.value && !file.baseFile.exists() && !File(context.filesDir, "spaces.json.bak").exists()) {
+            // 첫 설치에서는 빈 메타 파일만 있을 수 있다. 기존 공간 정보가 남아 있으면 복구를 기다린다.
+            if (metaFile.baseFile.exists() || File(context.filesDir, "space_meta.json.bak").exists()) {
+                val metadata = org.json.JSONObject(String(metaFile.readFully(), Charsets.UTF_8))
+                check(metadata.length() == 0) { "Missing space list" }
+            }
+            emptyList()
+        } else {
+            Space.listFromJson(String(file.readFully(), Charsets.UTF_8))
+        }
+    } catch (e: Exception) {
+        Log.e("SpaceStore", "load failed", e)
+        _readFailed.value = true
+        null
     }
 
-    private fun save(list: List<Space>) {
+    /** 목록을 못 읽은 상태에서 새 공간을 만들면 기존 공간 번호를 재사용할 수 있다. 원본을 먼저 다시 읽는다. */
+    @Synchronized
+    fun retryLoad(): Boolean {
+        if (!_readFailed.value) return true
+        val recovered = load() ?: return false
+        _spaces.value = recovered
+        _readFailed.value = false
+        refreshMetadata()
+        return true
+    }
+
+    private fun save(list: List<Space>, updateMeta: Boolean) {
         val out = file.startWrite()
         try {
             out.write(Space.listToJson(list).toByteArray(Charsets.UTF_8))
@@ -34,13 +58,10 @@ class SpaceStore(private val context: Context) {
             file.failWrite(out)
             throw e
         }
-        saveMeta(list)
+        if (updateMeta) saveMeta(list)
     }
 
-    /** 엔진(:black 프로세스)이 읽는 공간 이름·알림 설정 (engine/.../SpaceMeta.java) */
-    private val metaFile = AtomicFile(File(context.filesDir, "space_meta.json"))
-
-    private fun saveMeta(list: List<Space>) = runCatching {
+    private fun saveMeta(list: List<Space>) {
         val root = org.json.JSONObject()
         // 키: "userId:패키지" (한 공간에 앱이 여럿일 수 있음, D9). "userId" 는 그 공간에서 먼저 만든 것 (예전 엔진·모르는 패키지 대비)
         val first = list.sortedBy { it.id }.distinctBy { it.userId }.map { it.id }.toSet()
@@ -71,19 +92,49 @@ class SpaceStore(private val context: Context) {
             metaFile.finishWrite(out)
         } catch (e: Exception) {
             metaFile.failWrite(out)
+            throw e
         }
     }
 
     init {
-        saveMeta(_spaces.value)
+        if (!_readFailed.value) refreshMetadata()
     }
 
-    /** 저장에 실패해도(저장공간 가득 참 등) 앱이 꺼지지 않게: 바뀐 목록은 메모리에 두고 다음 저장 때 함께 쓴다 */
-    @Synchronized
-    fun mutate(block: (List<Space>) -> List<Space>) {
-        _spaces.update { old ->
-            block(old).also { runCatching { save(it) }.onFailure { e -> Log.e("SpaceStore", "save failed", e) } }
+    private fun refreshMetadata() {
+        try {
+            saveMeta(_spaces.value)
+        } catch (e: Exception) {
+            Log.e("SpaceStore", "metadata write failed", e)
+            _pendingSave.value = true
         }
+    }
+
+    /** 이전에 한 파일이라도 저장을 못 했다면 최근 사용 갱신 때도 두 파일 모두 복구한다. */
+    private fun persist(list: List<Space>, updateMeta: Boolean): Boolean {
+        try {
+            save(list, updateMeta || _pendingSave.value)
+            _pendingSave.value = false
+        } catch (e: Exception) {
+            Log.e("SpaceStore", "save failed", e)
+            _pendingSave.value = true
+        }
+        return !_pendingSave.value
+    }
+
+    @Synchronized
+    fun retrySave(): Boolean = !_pendingSave.value || persist(_spaces.value, updateMeta = true)
+
+    @Synchronized
+    private fun mutate(updateMeta: Boolean = true, block: (List<Space>) -> List<Space>) {
+        if (_readFailed.value) return
+        val next = block(_spaces.value)
+        persist(next, updateMeta)
+        _spaces.value = next
+    }
+
+    /** 최근 사용 시각은 엔진 메타에 없으므로 별도 파일을 다시 쓰지 않는다. */
+    fun markUsed(id: Long, now: Long) = mutate(updateMeta = false) { list ->
+        list.map { if (it.id == id) it.copy(lastUsedAt = now) else it }
     }
 
     fun get(id: Long): Space? = _spaces.value.firstOrNull { it.id == id }

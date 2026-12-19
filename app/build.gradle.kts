@@ -24,8 +24,8 @@ android {
         minSdk = rootExt["minSdk"] as Int
         @Suppress("ExpiredTargetSdkVersion")
         targetSdk = rootExt["targetSdkVersion"] as Int
-        versionCode = 23
-        versionName = "1.4.9"
+        versionCode = 24
+        versionName = "1.5.0"
         ndk { abiFilters += "arm64-v8a" }
 
         buildConfigField("String", "SUPPORT_EMAIL", "\"mintchoco.biz@gmail.com\"")
@@ -34,7 +34,6 @@ android {
         // (내 앱의 실제 광고를 직접 보거나 누르면 무효 트래픽으로 계정이 정지될 수 있다)
         manifestPlaceholders["admobAppId"] = "ca-app-pub-3940256099942544~3347511713"
         buildConfigField("String", "AD_INTERSTITIAL", "\"ca-app-pub-3940256099942544/1033173712\"")
-        buildConfigField("String", "AD_APP_OPEN", "\"ca-app-pub-3940256099942544/9257395921\"")
         buildConfigField("String", "AD_BANNER_HOME", "\"ca-app-pub-3940256099942544/9214589741\"")
         buildConfigField("String", "AD_BANNER_SETTINGS", "\"ca-app-pub-3940256099942544/9214589741\"")
         buildConfigField("String", "AD_BANNER_ADD", "\"ca-app-pub-3940256099942544/9214589741\"")
@@ -118,8 +117,6 @@ androidComponents {
         v.manifestPlaceholders.put("admobAppId", "ca-app-pub-7394067648690237~4800432230")
         v.buildConfigFields?.put("AD_INTERSTITIAL",
             com.android.build.api.variant.BuildConfigField("String", "\"ca-app-pub-7394067648690237/9669615531\"", "공간 열기 전면"))
-        v.buildConfigFields?.put("AD_APP_OPEN",
-            com.android.build.api.variant.BuildConfigField("String", "\"ca-app-pub-7394067648690237/2118428578\"", "바로가기 앱 오프닝"))
         v.buildConfigFields?.put("AD_BANNER_HOME",
             com.android.build.api.variant.BuildConfigField("String", "\"ca-app-pub-7394067648690237/1345557905\"", "홈 하단 배너"))
         v.buildConfigFields?.put("AD_BANNER_SETTINGS",
@@ -160,7 +157,6 @@ dependencies {
     implementation(libs.androidx.navigation.compose)
     implementation(libs.androidx.lifecycle.viewmodel.compose)
     implementation(libs.androidx.lifecycle.runtime.compose)
-    // 25.1+ 는 Kotlin 2.3 으로 빌드돼 지금 Kotlin(2.1)으로는 못 읽는다. Kotlin 을 올리면 같이 올린다.
     implementation("com.google.android.gms:play-services-ads:25.5.0")
     implementation("com.google.android.ump:user-messaging-platform:4.0.0")
     // Play 앱 평가 창 (D2)

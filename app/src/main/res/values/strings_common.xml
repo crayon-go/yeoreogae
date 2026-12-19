@@ -49,8 +49,8 @@
     <string name="ad_free_active_title">Opening without ads</string>
     <string name="ad_free_active_desc">No ads when you open a space</string>
     <string name="ad_free_minutes_left">%1$d min left</string>
-    <string name="ad_reward_title">Watch an ad, go ad-free for %1$d min</string>
-    <string name="ad_reward_desc">No ads when you open spaces during that time</string>
+    <string name="ad_reward_title">Watch an ad to pause full-screen ads for %1$d min</string>
+    <string name="ad_reward_desc">Open spaces without full-screen ads. Banners stay visible.</string>
     <string name="ad_watch">Watch</string>
     <string name="ad_reward_granted">You can open spaces ad-free for %1$d min</string>
     <string name="ad_free_hours_left">%1$dh %2$dm left</string>
@@ -90,9 +90,23 @@
     <string name="home_notif_off_body">Turn them on to get notifications from apps in your spaces.</string>
     <string name="home_notif_off_action">Turn on</string>
     <string name="home_opening">Opening…</string>
-    <string name="add_compat_ok">Works in spaces</string>
-    <string name="add_compat_blocked">Won\'t open in a space</string>
-    <string name="add_compat_blocked_note">This app blocks itself from running in a space for security reasons. Even if you create one, it may not open.</string>
+    <string name="add_compat_ok">First screen opened in testing</string>
+    <string name="add_compat_blocked">Launch failed in testing</string>
+    <string name="add_compat_blocked_note">The app failed to open or closed shortly after launch. Try the original app.</string>
     <string name="home_empty_quick">Create in one tap</string>
     <string name="link_create_title">Create a space and open it in:</string>
+    <string name="common_retry">Retry</string>
+    <string name="space_action_failed">Could not complete the action. Check the current state and try again.</string>
+    <string name="storage_unavailable">Size unavailable</string>
+    <string name="space_save_failed">Some space changes could not be saved. Free up storage and retry before closing the app.</string>
+    <string name="storage_no_cache">No cache</string>
+    <string name="space_read_failed">Could not read your spaces. Creating new spaces is paused to protect existing data.</string>
+    <string name="home_quick">Quick access</string>
+    <string name="home_pin">Pin to the top</string>
+    <string name="home_unpin">Unpin from the top</string>
+    <string name="home_pinned">Pinned</string>
+    <string name="home_unpinned">Unpinned</string>
+    <string name="home_pin_limit">Pin limit reached (%1$d). Unpin another space first.</string>
+    <string name="add_compat_unknown">Launch unverified</string>
+    <string name="add_compat_scope">Sign-in, notifications and sharing are unverified for the installed version.</string>
 </resources>

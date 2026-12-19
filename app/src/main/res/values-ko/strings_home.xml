@@ -48,7 +48,7 @@
 
     <!-- 공간 메뉴 -->
     <string name="home_open">열기</string>
-    <string name="home_to_home_screen">홈 화면에</string>
+    <string name="home_to_home_screen">폰 바로가기</string>
     <string name="home_notifications_on">알림 켜짐</string>
     <string name="home_edit_name_color">이름·색 바꾸기</string>
     <string name="home_change_icon">아이콘 바꾸기</string>

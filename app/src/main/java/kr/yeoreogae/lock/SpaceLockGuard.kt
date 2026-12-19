@@ -106,7 +106,7 @@ class SpaceLockGuard(private val host: Context, private val lockFile: File) : Ap
             if (prompting) return
             prompting = true
             val label = runCatching { a.applicationInfo.loadLabel(a.packageManager).toString() }.getOrDefault(host.getString(R.string.lock_fallback_label))
-            LockAuth.prompt(host, a.mainExecutor, host.getString(R.string.lock_prompt_title), host.getString(R.string.lock_prompt_subtitle, label)) { ok ->
+            LockAuth.prompt(host, androidx.core.content.ContextCompat.getMainExecutor(a), host.getString(R.string.lock_prompt_title), host.getString(R.string.lock_prompt_subtitle, label)) { ok ->
                 prompting = false
                 if (ok) { unlocked = true; autoAsked = false; hideAll() }
             }
@@ -190,6 +190,7 @@ class SpaceLockGuard(private val host: Context, private val lockFile: File) : Ap
 
     companion object {
         private const val TAG = "SpaceLock"
-        private const val LIGHT_BARS = 0x8 or 0x10 // APPEARANCE_LIGHT_STATUS_BARS | APPEARANCE_LIGHT_NAVIGATION_BARS
+        private const val LIGHT_BARS = android.view.WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS or
+            android.view.WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS
     }
 }

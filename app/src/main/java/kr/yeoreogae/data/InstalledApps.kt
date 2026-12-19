@@ -43,6 +43,16 @@ object InstalledApps {
             .toList()
     }
 
+    /** 라벨을 읽는 데 실패한 것과 원본 패키지가 사라진 것을 구분한다. */
+    fun missing(context: Context, packageName: String): Boolean = try {
+        context.packageManager.getApplicationInfo(packageName, 0)
+        false
+    } catch (_: android.content.pm.PackageManager.NameNotFoundException) {
+        true
+    } catch (_: RuntimeException) {
+        false
+    }
+
     fun label(context: Context, packageName: String): String? = runCatching {
         val pm = context.packageManager
         pm.getApplicationInfo(packageName, 0).loadLabel(pm).toString()

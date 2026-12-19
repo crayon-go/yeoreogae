@@ -2,9 +2,16 @@ package kr.yeoreogae.ui.add
 
 import android.app.Application
 import android.widget.Toast
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import kr.yeoreogae.data.Compat
+import kr.yeoreogae.ui.common.CompatibilityNote
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.ime
+import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -87,6 +94,7 @@ class AddAppViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     fun create(app: InstalledApp, count: Int, name: String?, onDone: (kr.yeoreogae.data.SpaceRepository.CreateResult) -> Unit) = viewModelScope.launch {
+        if (_progress.value != null || _finished.value) return@launch
         _progress.value = getApplication<Application>().getString(R.string.add_progress, 0, count)
         val r = AppGraph.repo.create(app.packageName, count, firstName = name) { done ->
             _progress.value = getApplication<Application>().getString(R.string.add_progress, done, count)
@@ -110,20 +118,29 @@ fun AddAppScreen(onBack: () -> Unit, onCreated: () -> Unit, vm: AddAppViewModel 
     val finished by vm.finished.collectAsStateWithLifecycle()
     androidx.compose.runtime.LaunchedEffect(finished) { if (finished) { vm.consumeFinished(); onCreated() } }
     val spaces by AppGraph.repo.spaces.collectAsStateWithLifecycle()
-    var query by remember { mutableStateOf("") }
+    var query by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf("") }
     var picked by remember { mutableStateOf<InstalledApp?>(null) }
     val ctx = LocalContext.current
     val countByPkg = remember(spaces) { spaces.groupingBy { it.packageName }.eachCount() }
 
     Column(Modifier.fillMaxSize().background(Yc.Bg).navigationBarsPadding()) {
-        TopBar(stringResource(R.string.add_title), onBack)
-        Text(
-            stringResource(R.string.add_intro),
-            style = Yt.BodySub,
-            modifier = Modifier.padding(horizontal = 24.dp),
-        )
-        VSpace(14.dp)
-        SearchField(query, { query = it })
+        val compact = kr.yeoreogae.ui.common.isCompactHeight()
+        val keyboard = WindowInsets.ime.getBottom(androidx.compose.ui.platform.LocalDensity.current) > 0
+        if (!compact) {
+            TopBar(stringResource(R.string.add_title), onBack)
+            if (!keyboard) {
+                Text(
+                    stringResource(R.string.add_intro),
+                    style = Yt.BodySub,
+                    modifier = Modifier.padding(horizontal = 24.dp),
+                )
+                VSpace(14.dp)
+            }
+        }
+        Row(Modifier.padding(top = if (compact) 4.dp else 0.dp), verticalAlignment = Alignment.CenterVertically) {
+            if (compact) RoundIconButton(Icons.AutoMirrored.Rounded.ArrowBack, stringResource(R.string.common_back), onBack)
+            Box(Modifier.weight(1f)) { SearchField(query, { query = it }) }
+        }
         VSpace(6.dp)
 
         val list = apps
@@ -131,16 +148,18 @@ fun AddAppScreen(onBack: () -> Unit, onCreated: () -> Unit, vm: AddAppViewModel 
             Box(Modifier.weight(1f).fillMaxWidth(), contentAlignment = Alignment.Center) { CircularProgressIndicator(color = Yc.Brand) }
         } else {
             val q = query.trim()
-            val filtered = if (q.isEmpty()) list else list.filter {
-                it.label.contains(q, ignoreCase = true) || it.packageName.contains(q, ignoreCase = true)
-            }
-            val using = filtered.filter { (countByPkg[it.packageName] ?: 0) > 0 }
-            // 잘 되는 앱을 위로, 공간에서 안 열리는 앱은 맨 아래로 (C3, data/Compat.kt)
-            val others = filtered.filter { (countByPkg[it.packageName] ?: 0) == 0 }.sortedBy {
-                when (kr.yeoreogae.data.Compat.of(it.packageName)) {
-                    kr.yeoreogae.data.Compat.Status.OK -> 0
-                    null -> 1
-                    kr.yeoreogae.data.Compat.Status.BLOCKED -> 2
+            // 시트에서 이름이나 개수를 바꿀 때마다 설치 앱 전체를 다시 정렬하지 않는다.
+            val (using, others) = remember(list, q, countByPkg) {
+                val filtered = if (q.isEmpty()) list else list.filter {
+                    it.label.contains(q, ignoreCase = true) || it.packageName.contains(q, ignoreCase = true)
+                }
+                val (used, unused) = filtered.partition { it.packageName in countByPkg }
+                used to unused.sortedBy {
+                    when (Compat.of(it.packageName)) {
+                        Compat.Status.OK -> 0
+                        null -> 1
+                        Compat.Status.BLOCKED -> 2
+                    }
                 }
             }
             LazyColumn(contentPadding = PaddingValues(bottom = 24.dp), modifier = Modifier.weight(1f)) {
@@ -158,7 +177,7 @@ fun AddAppScreen(onBack: () -> Unit, onCreated: () -> Unit, vm: AddAppViewModel 
                         }
                     }
                 }
-                if (filtered.isEmpty()) item {
+                if (using.isEmpty() && others.isEmpty()) item {
                     Text(
                         stringResource(R.string.add_no_results, q),
                         style = Yt.BodySub.copy(textAlign = TextAlign.Center),
@@ -168,7 +187,7 @@ fun AddAppScreen(onBack: () -> Unit, onCreated: () -> Unit, vm: AddAppViewModel 
             }
         }
         // 화면 아래 고정 배너 (만들기 버튼은 위에 뜨는 시트 안에 있어 겹치지 않는다)
-        kr.yeoreogae.ads.AdBanner(kr.yeoreogae.BuildConfig.AD_BANNER_ADD)
+        if (!keyboard) kr.yeoreogae.ads.AdBanner(kr.yeoreogae.BuildConfig.AD_BANNER_ADD)
     }
 
     picked?.let { app ->
@@ -178,7 +197,8 @@ fun AddAppScreen(onBack: () -> Unit, onCreated: () -> Unit, vm: AddAppViewModel 
         val existing = countByPkg[app.packageName] ?: 0
         val maxCount = MAX_AT_ONCE
         ModalBottomSheet(onDismissRequest = { picked = null }, sheetState = sheetState, containerColor = Yc.Bg, shape = Ys.Sheet) {
-            Column(Modifier.fillMaxWidth().navigationBarsPadding().padding(horizontal = 24.dp).padding(bottom = 20.dp)) {
+            Column(Modifier.fillMaxWidth().navigationBarsPadding().verticalScroll(rememberScrollState())
+                .padding(horizontal = 24.dp).padding(bottom = 20.dp)) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     PackageIcon(app.packageName, 52.dp)
                     Spacer(Modifier.width(14.dp))
@@ -187,15 +207,9 @@ fun AddAppScreen(onBack: () -> Unit, onCreated: () -> Unit, vm: AddAppViewModel 
                         Text(if (existing > 0) pluralStringResource(R.plurals.add_existing_count, existing, existing) else stringResource(R.string.add_first_space), style = Yt.Caption)
                     }
                 }
-                if (kr.yeoreogae.data.Compat.of(app.packageName) == kr.yeoreogae.data.Compat.Status.BLOCKED) {
-                    VSpace(16.dp)
-                    Text(
-                        stringResource(R.string.add_compat_blocked_note),
-                        style = Yt.BodySub.copy(color = Yc.Danger),
-                        modifier = Modifier.fillMaxWidth().clip(Ys.Card).background(Yc.Danger.copy(alpha = 0.08f)).padding(14.dp),
-                    )
-                }
-                VSpace(24.dp)
+                VSpace(14.dp)
+                CompatibilityNote(app.packageName)
+                VSpace(14.dp)
                 Row(
                     Modifier.fillMaxWidth().clip(Ys.Card).background(Yc.Card).padding(horizontal = 18.dp, vertical = 14.dp),
                     verticalAlignment = Alignment.CenterVertically,
@@ -286,14 +300,15 @@ private fun AppRow(app: InstalledApp, existing: Int, divider: Boolean, onClick: 
         Spacer(Modifier.width(14.dp))
         Column(Modifier.weight(1f)) {
             EllipsisText(app.label, Yt.Body.copy(fontWeight = FontWeight.SemiBold))
-            // 패키지 이름 대신: 공간 수, 또는 시험해 본 앱이면 잘 되는지 (C3)
-            val compat = kr.yeoreogae.data.Compat.of(app.packageName)
+            // 기존 공간이 있어도 과거 실행 실패 기록은 계속 표시한다.
+            if (existing > 0) EllipsisText(pluralStringResource(R.plurals.home_space_count, existing, existing), Yt.Caption)
+            val compat = Compat.of(app.packageName)
             when {
-                existing > 0 -> EllipsisText(pluralStringResource(R.plurals.home_space_count, existing, existing), Yt.Caption)
-                compat == kr.yeoreogae.data.Compat.Status.OK ->
+                compat == Compat.Status.OK ->
                     EllipsisText(stringResource(R.string.add_compat_ok), Yt.Caption.copy(color = Yc.Brand))
-                compat == kr.yeoreogae.data.Compat.Status.BLOCKED ->
+                compat == Compat.Status.BLOCKED ->
                     EllipsisText(stringResource(R.string.add_compat_blocked), Yt.Caption.copy(color = Yc.Danger))
+                existing == 0 -> EllipsisText(stringResource(R.string.add_compat_unknown), Yt.Caption)
             }
         }
         Icon(Icons.AutoMirrored.Rounded.KeyboardArrowRight, null, tint = Yc.Hint, modifier = Modifier.size(22.dp))

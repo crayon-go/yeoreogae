@@ -46,8 +46,8 @@
     <string name="ad_free_active_title">Membuka tanpa iklan</string>
     <string name="ad_free_active_desc">Tidak ada iklan saat Anda membuka ruang</string>
     <string name="ad_free_minutes_left">Sisa %1$d menit</string>
-    <string name="ad_reward_title">Tonton iklan, bebas iklan %1$d menit</string>
-    <string name="ad_reward_desc">Tidak ada iklan saat Anda membuka ruang selama waktu itu</string>
+    <string name="ad_reward_title">Tonton iklan untuk menjeda iklan layar penuh selama %1$d menit</string>
+    <string name="ad_reward_desc">Buka ruang tanpa iklan layar penuh. Banner tetap terlihat.</string>
     <string name="ad_watch">Tonton</string>
     <string name="ad_reward_granted">Anda dapat membuka ruang tanpa iklan selama %1$d menit</string>
     <string name="ad_free_hours_left">Sisa %1$d jam %2$d menit</string>
@@ -87,9 +87,23 @@
     <string name="home_notif_off_body">Aktifkan untuk menerima notifikasi dari aplikasi di ruang Anda.</string>
     <string name="home_notif_off_action">Aktifkan</string>
     <string name="home_opening">Membuka…</string>
-    <string name="add_compat_ok">Berfungsi di ruang</string>
-    <string name="add_compat_blocked">Tidak bisa dibuka di ruang</string>
-    <string name="add_compat_blocked_note">Demi keamanan, aplikasi ini memblokir dirinya agar tidak berjalan di ruang. Meski Anda membuatnya, aplikasi mungkin tidak terbuka.</string>
+    <string name="add_compat_ok">Layar awal terbuka saat diuji</string>
+    <string name="add_compat_blocked">Gagal dibuka saat diuji</string>
+    <string name="add_compat_blocked_note">Aplikasi gagal dibuka atau langsung tertutup. Gunakan aplikasi asli.</string>
     <string name="home_empty_quick">Buat sekali ketuk</string>
     <string name="link_create_title">Buat ruang dan buka dengan:</string>
+    <string name="common_retry">Coba lagi</string>
+    <string name="space_action_failed">Tindakan belum selesai. Periksa status dan coba lagi.</string>
+    <string name="storage_unavailable">Ukuran tidak tersedia</string>
+    <string name="space_save_failed">Sebagian perubahan ruang belum tersimpan. Kosongkan penyimpanan dan coba lagi sebelum menutup aplikasi.</string>
+    <string name="storage_no_cache">Cache kosong</string>
+    <string name="space_read_failed">Daftar ruang tidak dapat dibaca. Pembuatan ruang baru dijeda untuk melindungi data.</string>
+    <string name="home_quick">Akses cepat</string>
+    <string name="home_pin">Sematkan di atas</string>
+    <string name="home_unpin">Lepas sematan</string>
+    <string name="home_pinned">Disematkan</string>
+    <string name="home_unpinned">Sematan dilepas</string>
+    <string name="home_pin_limit">Maksimal %1$d ruang dapat disematkan. Lepas satu sematan dulu.</string>
+    <string name="add_compat_unknown">Belum diuji saat dibuka</string>
+    <string name="add_compat_scope">Login, notifikasi, dan berbagi belum diverifikasi untuk versi yang terpasang.</string>
 </resources>

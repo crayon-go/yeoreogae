@@ -175,7 +175,8 @@ fun SettingsScreen(onBack: () -> Unit, onGuide: () -> Unit, onDoc: (Doc) -> Unit
         if (showRules) LinkRulesDialog(onDismiss = { showRules = false })
         if (showBackup) BackupDialog(onDismiss = { showBackup = false })
         if (kr.yeoreogae.lock.LockAuth.supported) LockSection()
-        kr.yeoreogae.ads.RewardOffer(title = stringResource(R.string.settings_section_ads))
+        val spaces by AppGraph.repo.spaces.collectAsStateWithLifecycle()
+        if (spaces.any { it.lastUsedAt != null }) kr.yeoreogae.ads.RewardOffer(title = stringResource(R.string.settings_section_ads))
         Section(stringResource(R.string.settings_section_help)) {
             SectionItem(stringResource(R.string.settings_guide_faq), icon = Icons.Outlined.HelpOutline, onClick = onGuide)
             SectionDivider()
@@ -208,7 +209,8 @@ fun SettingsScreen(onBack: () -> Unit, onGuide: () -> Unit, onDoc: (Doc) -> Unit
             SectionDivider()
             SectionItem(stringResource(R.string.settings_open_source), icon = Icons.Rounded.Code) { onDoc(Doc.OpenSource) }
             // 유럽 등 맞춤 광고 동의가 필요한 지역에서만 보인다
-            if (Ads.privacyOptionsRequired(ctx)) {
+            val privacyRequired by Ads.privacyRequired.collectAsStateWithLifecycle()
+            if (privacyRequired && !adFree) {
                 SectionDivider()
                 SectionItem(stringResource(R.string.settings_ad_privacy), icon = Icons.Outlined.PrivacyTip) {
                     ctx.findActivity()?.let { Ads.showPrivacyOptions(it) }
@@ -311,7 +313,7 @@ private fun CodeDialog(onDismiss: () -> Unit) {
 
 @Composable
 fun DocScreen(doc: Doc, onBack: () -> Unit) {
-    Page(stringResource(doc.titleRes), onBack, bannerUnit = BuildConfig.AD_BANNER_HELP) {
+    Page(stringResource(doc.titleRes), onBack) {
         Box(Modifier.padding(horizontal = 20.dp).clip(Ys.Card).background(Yc.Card).padding(22.dp)) {
             Text(Docs.text(doc), style = Yt.Body.copy(fontSize = 15.sp, lineHeight = 23.sp))
         }
@@ -344,7 +346,7 @@ private fun LockSection() {
                 return@SectionItem
             }
             // 켜고 끌 때 모두 본인 확인 (폰을 빌린 사람이 끄지 못하게)
-            kr.yeoreogae.lock.LockAuth.prompt(a, a.mainExecutor, ctx.getString(R.string.applock_title), null) { ok ->
+            kr.yeoreogae.lock.LockAuth.prompt(a, androidx.core.content.ContextCompat.getMainExecutor(a), ctx.getString(R.string.applock_title), null) { ok ->
                 if (ok) kr.yeoreogae.lock.AppLock.set(a, !appLock)
             }
         }

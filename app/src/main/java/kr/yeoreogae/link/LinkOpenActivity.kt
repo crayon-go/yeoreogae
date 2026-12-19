@@ -16,7 +16,9 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
-import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.safeDrawingPadding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
@@ -230,14 +232,10 @@ class LinkOpenActivity : ComponentActivity() {
     /** 파일을 복사하는 동안 고르기 창에 '준비 중' 표시 */
     private val preparing = mutableStateOf(false)
 
-    /** 잠근 공간은 본인 확인 먼저, 그다음 Play 빌드는 전면 광고를 보고 나서 연다 */
-    /** quiet: 고르기 창 없이 바로 여는 경우(링크 규칙). 본인 확인을 취소하면 보이지 않는 창이 남지 않게 닫는다 */
+    /** 외부 링크·공유는 광고 없이 처리한다. 규칙으로 들어온 경우 인증을 취소하면 창을 닫는다. */
     private fun pick(p: Payload, space: Space, quiet: Boolean = false) {
         kr.yeoreogae.lock.LockGate.confirmOpen(this, space, cancel = { if (quiet) finish() }) {
-            // 링크 규칙으로 바로 여는 경우는 다른 앱에서 넘어오는 순간이라, 앱을 켤 때 허용되는 앱 오프닝 광고로 (전면 광고는 정책상 안 됨)
-            val started = if (quiet) kr.yeoreogae.ads.Ads.beforeShortcutOpen(this, space.id) { open(p, space) }
-            else kr.yeoreogae.ads.Ads.beforeOpen(this, space.id) { open(p, space) }
-            if (!started && quiet) finish()
+            open(p, space)
         }
     }
 
@@ -309,7 +307,9 @@ private fun Picker(
         Column(
             Modifier.fillMaxWidth().clip(Ys.Sheet).background(Yc.Card)
                 .clickable(enabled = false) {}
-                .navigationBarsPadding().padding(horizontal = 24.dp, vertical = 24.dp),
+                .safeDrawingPadding()
+                .then(if (spaces.isEmpty()) Modifier.verticalScroll(rememberScrollState()) else Modifier)
+                .padding(24.dp),
         ) {
             Text(stringResource(R.string.link_pick_title), style = Yt.Title)
             VSpace(6.dp)

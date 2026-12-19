@@ -32,6 +32,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Settings
+import androidx.compose.material.icons.rounded.PushPin
 import androidx.compose.material.icons.rounded.Add
 import androidx.compose.material.icons.rounded.Check
 import androidx.compose.material.icons.rounded.CheckCircle
@@ -86,7 +87,6 @@ import kr.yeoreogae.notify.SpaceNotifications
 import kr.yeoreogae.support.ErrorLog
 import kr.yeoreogae.ui.common.CountBadge
 import kr.yeoreogae.ui.common.EllipsisText
-import kr.yeoreogae.ui.common.FloatingPill
 import kr.yeoreogae.ui.common.Logo
 import kr.yeoreogae.ui.common.PackageIcon
 import kr.yeoreogae.ui.common.PillButton
@@ -109,6 +109,7 @@ private data class AppGroup(val packageName: String, val label: String, val spac
 fun HomeScreen(
     onAddApp: () -> Unit,
     onSettings: () -> Unit,
+    onNotify: () -> Unit,
     vm: HomeViewModel = viewModel(),
 ) {
     val spaces by vm.spaces.collectAsStateWithLifecycle()
@@ -119,22 +120,42 @@ fun HomeScreen(
     val crash by vm.crash.collectAsStateWithLifecycle()
     val opening by vm.opening.collectAsStateWithLifecycle()
     val running by vm.running.collectAsStateWithLifecycle()
+    val failure by vm.failure.collectAsStateWithLifecycle()
+    val readFailed by vm.readFailed.collectAsStateWithLifecycle()
+    val pendingSave by vm.pendingSave.collectAsStateWithLifecycle()
     var confirmStopAll by remember { mutableStateOf(false) }
     var sheetSpaceId by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf<Long?>(null) }
     var confirmBulkDelete by remember { mutableStateOf(false) }
     var showLog by remember { mutableStateOf(false) }
     if (showLog) kr.yeoreogae.ui.common.ErrorLogDialog(onDismiss = { showLog = false })
-    var searching by remember { mutableStateOf(false) }
-    var query by remember { mutableStateOf("") }
+    var searching by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(false) }
+    var query by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf("") }
     val ctx = LocalContext.current
     val scope = rememberCoroutineScope()
 
     LaunchedEffect(Unit) { vm.messages.collect { Toast.makeText(ctx, it, Toast.LENGTH_SHORT).show() } }
 
     val prefs = kr.yeoreogae.AppGraph.prefs
-    // 공간 열기: Play 빌드는 전면 광고를 보고 나서 열린다 (ads/Ads.kt)
+    // 홈에서 직접 여는 경우만 전면 광고 후보가 된다.
     val activity = ctx.findActivity()
     fun open(s: Space) = vm.open(s, activity)
+
+    failure?.let { error ->
+        val target = spaces.firstOrNull { it.id == error.id }
+        if (target != null) BaseDialog(
+            title = target.displayName,
+            confirm = stringResource(R.string.common_retry),
+            dismissLabel = stringResource(R.string.common_close),
+            onConfirm = { vm.dismissFailure(); vm.open(target, activity, retry = true) },
+            onDismiss = vm::dismissFailure,
+        ) {
+            Text(error.message, style = Yt.BodySub)
+            VSpace(12.dp)
+            PillButton(stringResource(R.string.errlog_title), onClick = { vm.dismissFailure(); showLog = true })
+            VSpace(4.dp)
+            PillButton(stringResource(R.string.notify_check_title), onClick = { vm.dismissFailure(); onNotify() })
+        }
+    }
 
     // 알림 (C4): 처음부터 묻지 않고, 첫 공간을 만든 뒤 이유와 함께 묻는다. 꺼져 있으면 홈에 배너
     var notifOn by remember { mutableStateOf(notificationsOn(ctx)) }
@@ -187,17 +208,27 @@ fun HomeScreen(
 
     // 화면이 보이는 동안 알림 개수·비정상 종료 기록을 갱신
     val lifecycle = LocalLifecycleOwner.current.lifecycle
-    LaunchedEffect(spaces) {
+    val appLocked by kr.yeoreogae.lock.AppLock.locked.collectAsStateWithLifecycle()
+    LaunchedEffect(spaces, lifecycle, appLocked) {
+        if (appLocked) return@LaunchedEffect
         lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
-            // 시스템·엔진 호출(알림 목록, 파일)은 메인 스레드 밖에서: 엔진이 공간을 설치하느라 바쁠 때 화면이 멈추지 않게
+            if (spaces.isEmpty()) {
+                SpaceNotifications.refresh(ctx, spaces)
+                vm.refreshRunning()
+                return@repeatOnLifecycle
+            }
+            val schedule = HomeRefresh()
             kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { vm.checkCrashes() }
             while (true) {
+                val previousCounts = vm.notificationCounts.value
+                val previousRunning = vm.running.value
                 notifOn = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
                     SpaceNotifications.refresh(ctx, spaces)
                     notificationsOn(ctx)
                 }
                 vm.refreshRunning()
-                delay(3000)
+                val changed = previousRunning != vm.running.value || previousCounts != vm.notificationCounts.value
+                delay(schedule.nextDelay(changed))
             }
         }
     }
@@ -209,15 +240,19 @@ fun HomeScreen(
             .map { (pkg, list) -> AppGroup(pkg, list.first().appLabel, list.sortedBy { it.number }) }
             .sortedByDescending { it.lastUsed }
     }
-    // 원본 앱이 폰에서 지워진 경우 표시
-    val missing by androidx.compose.runtime.produceState(emptySet<String>(), spaces) {
-        value = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
-            spaces.map { it.packageName }.distinct().filter { kr.yeoreogae.data.InstalledApps.label(ctx, it) == null }.toSet()
+    // 원본 앱을 재설치하고 돌아온 경우 공간 목록은 동일해도 상태를 다시 확인한다.
+    val packages = remember(spaces) { spaces.map { it.packageName }.distinct() }
+    val missing by androidx.compose.runtime.produceState(emptySet<String>(), packages, lifecycle, appLocked) {
+        if (!appLocked) lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
+            value = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+                packages.filter { kr.yeoreogae.data.InstalledApps.missing(ctx, it) }.toSet()
+            }
         }
     }
-    val recent = remember(spaces) {
-        spaces.filter { it.lastUsedAt != null }.sortedByDescending { it.lastUsedAt }.take(6)
-    }
+    val pins by vm.homePins.collectAsStateWithLifecycle()
+    val quick = remember(spaces, pins) { HomeShortcuts.items(spaces, pins) }
+    val listState = androidx.compose.foundation.lazy.rememberLazyListState()
+    val compactSearch = searching && !selecting && kr.yeoreogae.ui.common.isCompactHeight()
 
     fun addOne(pkg: String) = vm.duplicate(spaces.first { it.packageName == pkg })
     var notifBannerHidden by remember { mutableStateOf(prefs.notifBannerHidden) }
@@ -227,19 +262,35 @@ fun HomeScreen(
     Box(Modifier.weight(1f).fillMaxWidth()) {
         LazyColumn(
             Modifier.fillMaxSize(),
-            contentPadding = PaddingValues(bottom = 120.dp),
+            state = listState,
+            contentPadding = PaddingValues(bottom = if (selecting) 120.dp else 32.dp),
         ) {
-            item {
+            // 세로 공간이 좁으면 키보드 위에 검색창과 결과가 함께 보이도록 제목을 접는다.
+            if (compactSearch) item {
+                Row(Modifier.padding(top = 4.dp, start = 8.dp)) {
+                    RoundIconButton(Icons.Rounded.Close, stringResource(R.string.common_close), {
+                        searching = false
+                        query = ""
+                    })
+                    Box(Modifier.weight(1f)) { SearchBar(query) { query = it } }
+                }
+            } else item {
                 Header(
+                    onAddApp = onAddApp,
                     selecting = selecting,
                     selectedCount = selected.size,
                     hasSpaces = spaces.isNotEmpty(),
-                    summary = spaces.map { it.packageName }.distinct().size.let { apps ->
+                    summary = packages.size.let { apps ->
                         pluralStringResource(R.plurals.home_summary_apps, apps, apps) + " · " +
                             pluralStringResource(R.plurals.home_space_count, spaces.size, spaces.size)
                     },
                     onSearch = { searching = !searching; if (!searching) query = "" },
-                    onSelect = { if (selecting) vm.stopSelecting() else vm.startSelecting() },
+                    onSelect = {
+                        // 숨겨진 검색 결과까지 선택·삭제하지 않도록 전체 목록을 먼저 보여 준다.
+                        searching = false
+                        query = ""
+                        vm.startSelecting()
+                    },
                     onSettings = onSettings,
                     runningCount = running.size,
                     onStopAll = { confirmStopAll = true },
@@ -247,21 +298,29 @@ fun HomeScreen(
                     onCancelSelect = vm::stopSelecting,
                 )
             }
-            if (searching && !selecting) item { SearchBar(query) { query = it } }
+            if ((readFailed || pendingSave) && !selecting) item {
+                Column(Modifier.padding(horizontal = 20.dp, vertical = 8.dp).clip(Ys.Card)
+                    .background(Yc.Card).fillMaxWidth().padding(16.dp)) {
+                    Text(stringResource(if (readFailed) R.string.space_read_failed else R.string.space_save_failed), style = Yt.BodySub)
+                    VSpace(8.dp)
+                    PillButton(stringResource(R.string.common_retry), filled = true, onClick = { vm.retryStorage() })
+                }
+            }
+            if (searching && !selecting && !compactSearch) item { SearchBar(query) { query = it } }
             val crashed = crash?.let { c -> spaces.firstOrNull { it.userId == c.userId && it.packageName == c.packageName } }
             crashed?.let { s ->
                 if (!selecting) item {
                     CrashBanner(
                         name = s.displayName,
                         // C6: 바로 다시 열거나 캐시를 지워 볼 수 있게 (로그인·데이터는 그대로)
-                        onReopen = { vm.dismissCrash(); open(s) },
+                        onReopen = { vm.dismissCrash(); vm.open(s, activity, retry = true) },
                         onClearCache = { vm.dismissCrash(); vm.clearCache(s) },
                         onSendLog = { showLog = true },
                         onDismiss = vm::dismissCrash,
                     )
                 }
             }
-            if (!selecting && createdSpace != null && justCreated?.firstEver == false) item {
+            if (!searching && !selecting && createdSpace != null && justCreated?.firstEver == false) item {
                 NoticeCard(
                     icon = Icons.Rounded.CheckCircle,
                     tint = Yc.Brand,
@@ -272,7 +331,7 @@ fun HomeScreen(
                     onDismiss = vm::consumeJustCreated,
                 )
             }
-            if (!selecting && spaces.isNotEmpty() && !notifOn && !notifBannerHidden && askNotifThenOpen == null) item {
+            if (!selecting && !searching && spaces.isNotEmpty() && !notifOn && !notifBannerHidden && askNotifThenOpen == null) item {
                 NoticeCard(
                     icon = Icons.Rounded.NotificationsOff,
                     tint = Yc.Sub,
@@ -284,14 +343,17 @@ fun HomeScreen(
                 )
             }
             if (spaces.isEmpty()) {
-                item { EmptyState(onAddApp, onQuick = vm::createQuick) }
+                if (!readFailed) item { EmptyState(onAddApp, onQuick = vm::createQuick) }
             } else {
-                if (recent.size >= 2 && !selecting && query.isBlank()) {
-                    item { RecentStrip(recent, counts) { open(it) } }
+                if (quick.isNotEmpty() && !selecting && !searching) {
+                    item(key = "quick") {
+                        QuickStrip(quick, pins, counts, opening, onOpen = { open(it) }, onMenu = { sheetSpaceId = it.id })
+                    }
                 }
                 items(groups, key = { it.packageName }) { g ->
                     AppGroupCard(
                         group = g,
+                        pins = pins,
                         sourceMissing = g.packageName in missing,
                         counts = counts,
                         selecting = selecting,
@@ -306,7 +368,7 @@ fun HomeScreen(
                 }
                 // 광고 보고 한동안 광고 없이 (Play 빌드, 광고를 띄울 수 있을 때만). 공간 목록이 먼저 보이게 맨 아래,
                 // 공간이 2개 이상일 때부터 (처음 쓰는 사람에게 광고 권유가 먼저 보이지 않게)
-                if (!selecting && query.isBlank() && spaces.size >= 2) item {
+                if (!selecting && !searching && !pendingSave && failure == null && spaces.size >= 2) item {
                     kr.yeoreogae.ads.RewardOffer(modifier = Modifier.padding(top = 6.dp))
                 }
                 if (groups.isEmpty()) item {
@@ -319,32 +381,36 @@ fun HomeScreen(
             }
         }
 
-        Box(Modifier.align(Alignment.BottomCenter).fillMaxWidth().padding(20.dp)) {
-            if (selecting) {
+        if (selecting) {
+            Box(Modifier.align(Alignment.BottomCenter).fillMaxWidth().padding(20.dp)) {
                 BulkBar(
                     enabled = selected.isNotEmpty(),
                     onPin = vm::pinSelected,
                     onStop = { vm.stopSelected() },
                     onDelete = { confirmBulkDelete = true },
                 )
-            } else if (spaces.isNotEmpty() && !searching) {
-                FloatingPill(stringResource(R.string.home_new_space), Icons.Rounded.Add, Modifier.align(Alignment.BottomEnd)) {
-                    onAddApp()
-                }
             }
         }
 
         busy?.let { BusyDialog(it) }
     }
-    // 고르는 중(아래에 삭제·종료 버튼이 뜰 때)에는 실수로 누르지 않게 배너를 숨긴다
-    if (!selecting) kr.yeoreogae.ads.AdBanner(kr.yeoreogae.BuildConfig.AD_BANNER_HOME)
+    // 첫 공간 만들기·검색·여러 개 선택 중에는 배너를 숨긴다.
+    if (!searching && !selecting && !pendingSave && !readFailed && failure == null) {
+        kr.yeoreogae.ads.AdBanner(kr.yeoreogae.BuildConfig.AD_BANNER_HOME)
+    }
     }
 
     sheetSpaceId?.let { id ->
         val space = spaces.firstOrNull { it.id == id }
         // 지워진 공간이면 닫는다 (그리는 중에 상태를 바꾸지 않게 효과로)
         if (space == null) androidx.compose.runtime.LaunchedEffect(id) { sheetSpaceId = null }
-        else SpaceActionSheet(space = space, vm = vm, onDismiss = { sheetSpaceId = null })
+        else SpaceActionSheet(space = space, vm = vm, onDismiss = { sheetSpaceId = null }, onTogglePin = {
+            val adding = space.id !in pins
+            vm.toggleHomePin(space)
+            if (adding && space.id in vm.homePins.value && !searching) {
+                scope.launch { listState.animateScrollToItem(0) }
+            }
+        })
     }
 
     if (confirmStopAll) {
@@ -377,6 +443,7 @@ fun HomeScreen(
 
 @Composable
 private fun Header(
+    onAddApp: () -> Unit,
     selecting: Boolean,
     selectedCount: Int,
     hasSpaces: Boolean,
@@ -399,7 +466,7 @@ private fun Header(
             }
             if (!selecting) RoundIconButton(Icons.Outlined.Settings, stringResource(R.string.home_settings), onSettings)
         }
-        VSpace(20.dp)
+        VSpace(10.dp)
         if (selecting) {
             Text(pluralStringResource(R.plurals.home_selected_count, selectedCount, selectedCount), style = Yt.Display)
             VSpace(10.dp)
@@ -409,14 +476,24 @@ private fun Header(
                 PillButton(stringResource(R.string.home_done), filled = true, onClick = onCancelSelect)
             }
         } else {
-            Text(stringResource(R.string.home_my_spaces), style = Yt.Display)
-            if (hasSpaces) {
-                VSpace(4.dp)
-                Text(summary, style = Yt.BodySub)
+            // 새 공간 버튼이 목록의 메뉴나 하단 광고를 가리지 않도록 제목과 함께 배치한다.
+            Row(Modifier.fillMaxWidth().padding(end = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+                Column(Modifier.weight(1f)) {
+                    Text(stringResource(R.string.home_my_spaces), style = Yt.Display)
+                    if (hasSpaces) {
+                        VSpace(4.dp)
+                        Text(summary, style = Yt.BodySub)
+                    }
+                }
+                if (hasSpaces) {
+                    Spacer(Modifier.width(8.dp))
+                    PillButton(stringResource(R.string.home_new_space), Modifier.widthIn(max = 156.dp),
+                        filled = true, icon = Icons.Rounded.Add, onClick = onAddApp)
+                }
             }
             // 실행 중인 공간 (F4): 몇 개가 떠 있는지, 한 번에 끄기
             if (hasSpaces && runningCount > 0) {
-                VSpace(10.dp)
+                VSpace(4.dp)
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Box(Modifier.size(8.dp).clip(androidx.compose.foundation.shape.CircleShape).background(RunningGreen))
                     Spacer(Modifier.width(8.dp))
@@ -426,7 +503,7 @@ private fun Header(
                 }
             }
         }
-        VSpace(16.dp)
+        VSpace(12.dp)
     }
 }
 
@@ -453,42 +530,68 @@ private fun SearchBar(value: String, onChange: (String) -> Unit) {
     }
 }
 
+@OptIn(ExperimentalFoundationApi::class)
 @Composable
-private fun RecentStrip(recent: List<Space>, counts: Map<Long, Int>, onOpen: (Space) -> Unit) {
-    Column(Modifier.padding(bottom = 8.dp)) {
-        Text(stringResource(R.string.home_recent_spaces), style = Yt.Label, modifier = Modifier.padding(start = 26.dp, bottom = 10.dp))
-        if (recent.size <= 4) {
-            // 몇 개 안 되면 폭을 고르게 나눠 오른쪽이 비지 않게 (E3). 칸은 3개 이상으로 (2개일 때 너무 넓지 않게)
-            Row(Modifier.padding(horizontal = 20.dp).fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                recent.forEach { s -> RecentCard(s, counts[s.id] ?: 0, Modifier.weight(1f)) { onOpen(s) } }
-                repeat(3 - recent.size) { Spacer(Modifier.weight(1f)) }
-            }
-        } else {
-            LazyRow(contentPadding = PaddingValues(horizontal = 20.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                items(recent, key = { it.id }) { s -> RecentCard(s, counts[s.id] ?: 0, Modifier.width(96.dp)) { onOpen(s) } }
+private fun QuickStrip(
+    quick: List<Space>,
+    pins: List<Long>,
+    counts: Map<Long, Int>,
+    opening: Long?,
+    onOpen: (Space) -> Unit,
+    onMenu: (Space) -> Unit,
+) {
+    val hasPins = quick.any { it.id in pins }
+    Column(Modifier.padding(bottom = 12.dp)) {
+        Text(
+            stringResource(if (hasPins) R.string.home_quick else R.string.home_recent_spaces),
+            style = Yt.Label, modifier = Modifier.padding(start = 24.dp, bottom = 8.dp),
+        )
+        @Composable
+        fun Tile(s: Space, modifier: Modifier) {
+            val pinned = s.id in pins
+            val color = if (pinned) Yc.BrandSoft else Yc.Card
+            val menu = stringResource(R.string.home_space_menu, s.displayName)
+            val title = if (opening == s.id) stringResource(R.string.home_opening) else s.displayName
+            Box(
+                modifier.clip(Ys.Row).background(color)
+                    .then(if (pinned) Modifier.border(1.dp, Yc.Brand.copy(alpha = 0.24f), Ys.Row) else Modifier)
+                    .combinedClickable(onLongClickLabel = menu, onLongClick = { onMenu(s) }, onClick = { onOpen(s) })
+                    .padding(horizontal = 8.dp, vertical = 12.dp),
+            ) {
+                Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
+                    Box {
+                        PackageIcon(s.packageName, 40.dp)
+                        SpaceAvatar(s, 22.dp, Modifier.align(Alignment.BottomEnd).padding(start = 26.dp, top = 26.dp)
+                            .border(2.dp, color, CircleShape))
+                        counts[s.id]?.takeIf { it > 0 }?.let { CountBadge(it, Modifier.align(Alignment.TopEnd)) }
+                    }
+                    VSpace(6.dp)
+                    EllipsisText(
+                        title, Yt.Caption.copy(color = Yc.Ink,
+                            fontWeight = FontWeight.SemiBold, textAlign = TextAlign.Center),
+                        maxLines = 2,
+                    )
+                }
+                if (pinned) Icon(Icons.Rounded.PushPin, stringResource(R.string.home_pinned),
+                    tint = Yc.Brand, modifier = Modifier.align(Alignment.TopStart).size(16.dp))
+                if (s.locked) Icon(Icons.Outlined.Lock, stringResource(R.string.home_locked),
+                    tint = Yc.Sub, modifier = Modifier.align(Alignment.TopEnd).size(16.dp))
             }
         }
-        VSpace(14.dp)
-    }
-}
-
-@Composable
-private fun RecentCard(s: Space, count: Int, modifier: Modifier, onOpen: () -> Unit) {
-    Column(
-        modifier.clip(Ys.Card).background(Yc.Card).clickable(onClick = onOpen)
-            .padding(vertical = 14.dp, horizontal = 8.dp),
-        horizontalAlignment = Alignment.CenterHorizontally,
-    ) {
-        Box {
-            PackageIcon(s.packageName, 44.dp)
-            Box(Modifier.align(Alignment.BottomEnd).padding(start = 30.dp, top = 30.dp)) {
-                SpaceAvatar(s, 22.dp, Modifier.border(2.dp, Yc.Card, CircleShape))
+        androidx.compose.foundation.layout.BoxWithConstraints(Modifier.fillMaxWidth()) {
+            if (quick.size <= 3 && maxWidth >= (40 + quick.size * 104).dp) {
+                Row(Modifier.padding(horizontal = 20.dp).fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                    quick.forEach { Tile(it, Modifier.weight(1f)) }
+                }
+            } else {
+                // 순서가 바뀐 뒤에는 첫 고정 공간부터 보이게 한다.
+                androidx.compose.runtime.key(quick.map { it.id }, pins) {
+                    LazyRow(contentPadding = PaddingValues(horizontal = 20.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                        items(quick, key = { it.id }) { Tile(it, Modifier.width(108.dp)) }
+                    }
+                }
             }
-            count.takeIf { it > 0 }?.let { CountBadge(it, Modifier.align(Alignment.TopEnd)) }
         }
-        VSpace(8.dp)
-        // 큰 글꼴에서 'Kakao…' 처럼 번호까지 잘리지 않게 두 줄까지 (C9)
-        EllipsisText(s.displayName, Yt.Caption.copy(color = Yc.Ink, fontWeight = FontWeight.SemiBold, textAlign = TextAlign.Center), maxLines = 2)
     }
 }
 
@@ -509,6 +612,7 @@ private fun QuietAddButton(text: String, onClick: () -> Unit) {
 @Composable
 private fun AppGroupCard(
     group: AppGroup,
+    pins: List<Long>,
     sourceMissing: Boolean,
     counts: Map<Long, Int>,
     selecting: Boolean,
@@ -553,7 +657,13 @@ private fun AppGroupCard(
                 SpaceAvatar(s, 40.dp)
                 Spacer(Modifier.width(14.dp))
                 Column(Modifier.weight(1f)) {
-                    EllipsisText(s.displayName, Yt.Body.copy(fontWeight = FontWeight.SemiBold))
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        if (s.id in pins) {
+                            Icon(Icons.Rounded.PushPin, stringResource(R.string.home_pinned), tint = Yc.Brand, modifier = Modifier.size(16.dp))
+                            Spacer(Modifier.width(4.dp))
+                        }
+                        EllipsisText(s.displayName, Yt.Body.copy(fontWeight = FontWeight.SemiBold))
+                    }
                     if (opening == s.id) Row(verticalAlignment = Alignment.CenterVertically) {
                         CircularProgressIndicator(Modifier.size(12.dp), color = Yc.Brand, strokeWidth = 2.dp)
                         Spacer(Modifier.width(6.dp))

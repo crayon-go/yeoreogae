@@ -34,7 +34,7 @@ object AppGraph {
         // 지운 공간의 알림 채널·엔진의 쓰지 않는 채널 정리 (첫 화면을 늦추지 않게 조금 뒤에, 한 번)
         appScope.launch {
             kotlinx.coroutines.delay(5_000)
-            kr.yeoreogae.engine.SpaceEngine.cleanupNotifications()
+            if (!repo.readFailed.value) kr.yeoreogae.engine.SpaceEngine.cleanupNotifications()
         }
         // 공간 목록(최근 연 순서·이름·잠금)이 바뀌면 런처 길게 누르기 메뉴(D1)·홈 화면 위젯(D6)을 맞춘다
         @OptIn(kotlinx.coroutines.FlowPreview::class)
@@ -43,7 +43,12 @@ object AppGraph {
                 .map { list -> list.map { listOf(it.id, it.lastUsedAt, it.displayName, it.locked, it.colorTag, it.customIconPath) } to list }
                 .distinctUntilChangedBy { it.first }
                 .debounce(1_000)
-                .collect { (_, list) -> withContext(Dispatchers.Default) { Shortcuts.setRecent(app, list); kr.yeoreogae.widget.RecentWidget.refresh(app, list) } }
+                .collect { (_, list) ->
+                    if (!repo.readFailed.value) withContext(Dispatchers.Default) {
+                        Shortcuts.setRecent(app, list)
+                        kr.yeoreogae.widget.RecentWidget.refresh(app, list)
+                    }
+                }
         }
     }
 }

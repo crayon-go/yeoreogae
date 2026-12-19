@@ -2,7 +2,10 @@ package kr.yeoreogae.engine
 
 import android.content.Intent
 import android.util.Log
-import java.io.File
+import android.os.SystemClock
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.ensureActive
+import kotlinx.coroutines.withTimeoutOrNull
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.sync.Mutex
@@ -30,15 +33,17 @@ object SpaceEngine {
     /** 엔진 서버 프로세스(:black)가 떠서 서비스에 연결될 때까지 기다린다. */
     suspend fun awaitReady(timeoutMs: Long = 20_000): Boolean = withContext(Dispatchers.IO) {
         if (ready && ping()) return@withContext true
-        readyLock.withLock {
-            val end = System.currentTimeMillis() + timeoutMs
-            while (System.currentTimeMillis() < end) {
-                if (ping()) { ready = true; return@withLock true }
-                delay(300)
+        // 대기열에서 보낸 시간도 제한에 포함한다. 기기 시각을 바꿔도 대기가 길어지지 않는다.
+        val start = SystemClock.elapsedRealtime()
+        val connected = withTimeoutOrNull(timeoutMs) {
+            readyLock.withLock {
+                while (!ping()) delay(300)
+                ready = true
+                true
             }
-            Log.e(TAG, "engine not ready after ${timeoutMs}ms")
-            false
-        }
+        } ?: false
+        if (!connected) Log.w(TAG, "engine not ready after ${SystemClock.elapsedRealtime() - start}ms")
+        connected
     }
 
     private fun ping(): Boolean = runCatching {
@@ -50,7 +55,7 @@ object SpaceEngine {
 
     sealed interface Result {
         data object Ok : Result
-        data class Fail(val message: String) : Result
+        data class Fail(val message: String, val installStarted: Boolean = false) : Result
     }
 
     /**
@@ -68,10 +73,11 @@ object SpaceEngine {
             }
             val r = core.installPackageAsUser(packageName, userId)
             if (r != null && r.success) Result.Ok
-            else Result.Fail(r?.msg ?: msg(R.string.engine_unknown_error))
+            else Result.Fail(r?.msg ?: msg(R.string.engine_unknown_error), installStarted = true)
         }.getOrElse {
-            Log.e(TAG, "install $packageName@$userId", it)
-            Result.Fail(it.message ?: it.javaClass.simpleName)
+            if (it is CancellationException) throw it
+            Log.e(TAG, "install failed", it)
+            Result.Fail(msg(R.string.space_action_failed), installStarted = true)
         }
     }
 
@@ -85,8 +91,9 @@ object SpaceEngine {
             if (core.launchApk(packageName, userId)) Result.Ok
             else Result.Fail(msg(R.string.engine_cannot_open_app))
         }.getOrElse {
-            Log.e(TAG, "launch $packageName@$userId", it)
-            Result.Fail(it.message ?: it.javaClass.simpleName)
+            if (it is CancellationException) throw it
+            Log.e(TAG, "launch failed", it)
+            Result.Fail(msg(R.string.engine_cannot_open_app))
         }
     }
 
@@ -115,14 +122,29 @@ object SpaceEngine {
         }.toSet()
     }
 
-    suspend fun forceStop(packageName: String, userId: Int) = withContext(Dispatchers.IO) {
-        awaitReady()
-        runCatching { core.stopPackage(packageName, userId) }
-            .onFailure { Log.e(TAG, "stop", it) }
-        // Android 의 강제 종료처럼 그 앱의 알림도 지운다 (공간 프로세스가 저절로 죽을 때는 남긴다)
-        SpaceNotifications.cancel(AppGraph.app, packageName, userId, false)
-        Unit
+    /** 연결 실패나 작업 예외를 UI까지 전달한다. 취소된 작업은 재시도나 성공으로 처리하지 않는다. */
+    private suspend fun maintenance(action: () -> Unit): Result = withContext(Dispatchers.IO) {
+        if (!awaitReady()) return@withContext Result.Fail(msg(R.string.engine_not_ready))
+        try {
+            action()
+            Result.Ok
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            Log.w(TAG, "space maintenance failed", e)
+            Result.Fail(msg(R.string.space_action_failed))
+        }
     }
+
+    // 원격 예외를 내부에서 삼키는 편의 메서드 대신 서비스의 완료 응답을 확인한다.
+    private fun packages() = checkNotNull(BlackBoxCore.getBPackageManager().service)
+
+    private fun stop(packageName: String, userId: Int) {
+        packages().stopPackage(packageName, userId)
+        SpaceNotifications.cancel(AppGraph.app, packageName, userId, false)
+    }
+
+    suspend fun forceStop(packageName: String, userId: Int) = maintenance { stop(packageName, userId) }
 
     /**
      * 없는 공간의 알림 채널과 엔진이 예전에 만들던 쓰지 않는 채널을 지운다 (앱 시작 때 한 번).
@@ -138,60 +160,60 @@ object SpaceEngine {
         SpaceNotifications.deleteOrphans(AppGraph.app, (engineUsers + listed + dirs).toSet())
     }
 
-    /** 캐시만 지움 — 로그인과 데이터는 유지 */
-    suspend fun clearCache(packageName: String, userId: Int) = withContext(Dispatchers.IO) {
-        forceStop(packageName, userId)
-        listOf(
-            BEnvironment.getDataCacheDir(packageName, userId),
-            File(BEnvironment.getDataDir(packageName, userId), "code_cache"),
-            BEnvironment.getExternalDataCacheDir(packageName, userId),
-        ).forEach { dir -> dir.listFiles()?.forEach { it.deleteRecursively() } }
+    private fun files(packageName: String, userId: Int): SpaceFiles {
+        checkNotNull(BEnvironment.getExternalVirtualRoot())
+        return SpaceFiles(
+            BEnvironment.getDataDir(packageName, userId),
+            BEnvironment.getDeDataDir(packageName, userId),
+            BEnvironment.getExternalDataDir(packageName, userId),
+        )
     }
 
-    /** 저장소 전체 삭제 — 로그아웃되고 처음 상태로 */
-    suspend fun clearData(packageName: String, userId: Int) = withContext(Dispatchers.IO) {
-        awaitReady()
-        runCatching { core.clearPackage(packageName, userId) }
-            .onFailure { Log.e(TAG, "clear", it) }
-        Unit
+    suspend fun clearCache(packageName: String, userId: Int) = maintenance {
+        val target = files(packageName, userId)
+        stop(packageName, userId)
+        target.clearCache()
     }
 
-    /** 공간 삭제 — 앱과 데이터, 가상 사용자까지 모두 제거 */
-    /** keepUser: 같은 공간(userId)에 다른 앱이 남아 있으면(D9) 이 앱만 지우고 공간(사용자)은 둔다 */
-    suspend fun delete(packageName: String, userId: Int, keepUser: Boolean = false) = withContext(Dispatchers.IO) {
-        awaitReady()
-        runCatching { core.stopPackage(packageName, userId) }
-        // 이 공간 앱의 푸시 등록을 GMS 에서 지운다. 안 지우면 앱 서버가 지운 공간 앞 푸시를 계속 보내 여러개가 깨어난다
+    suspend fun clearData(packageName: String, userId: Int) = maintenance {
+        val pm = packages()
+        check(pm.isInstalled(packageName, userId))
+        pm.clearPackage(packageName, userId)
+    }
+
+    /** 마지막 앱이 아니면 같은 공간의 다른 앱과 채널을 유지한다. 실패하면 목록을 남겨 다시 시도할 수 있게 한다. */
+    suspend fun delete(packageName: String, userId: Int, keepUser: Boolean = false) = maintenance {
+        checkNotNull(BEnvironment.getExternalVirtualRoot())
+        val pm = packages()
+        pm.stopPackage(packageName, userId)
         runCatching { PushRegistrations.unregister(AppGraph.app, userId, packageName) }
             .onFailure { Log.e(TAG, "push unregister", it) }
-        runCatching { core.uninstallPackageAsUser(packageName, userId) }
-            .onFailure { Log.e(TAG, "uninstall", it) }
+        pm.uninstallPackageAsUser(packageName, userId)
+        check(!pm.isInstalled(packageName, userId))
         SpaceNotifications.cancel(AppGraph.app, packageName, userId, false)
-        // 공간을 통째로 지울 때만 채널도 지운다 (채널 이름에 앱 이름이 없어 같은 공간의 다른 앱 것과 못 가른다)
-        if (!keepUser) SpaceNotifications.deleteChannels(AppGraph.app, userId)
-        if (keepUser) {
+        val dirs = if (keepUser) {
             listOf(
                 BEnvironment.getDataDir(packageName, userId),
                 BEnvironment.getDeDataDir(packageName, userId),
                 BEnvironment.getExternalDataDir(packageName, userId),
-            ).forEach { it.deleteRecursively() }
-            return@withContext Unit
+            )
+        } else {
+            SpaceNotifications.deleteChannels(AppGraph.app, userId)
+            core.deleteUser(userId)
+            listOf(BEnvironment.getUserDir(userId), BEnvironment.getExternalUserDir(userId))
         }
-        runCatching { core.deleteUser(userId) }
-            .onFailure { Log.e(TAG, "deleteUser", it) }
-        listOf(
-            BEnvironment.getUserDir(userId),
-            BEnvironment.getExternalUserDir(userId),
-        ).forEach { it.deleteRecursively() }
-        Unit
+        dirs.forEach { check(it.deleteRecursively()) }
     }
 
-    /** 공간이 차지하는 저장공간(바이트) */
-    suspend fun storageBytes(packageName: String, userId: Int): Long = withContext(Dispatchers.IO) {
-        listOf(
-            BEnvironment.getDataDir(packageName, userId),
-            BEnvironment.getDeDataDir(packageName, userId),
-            BEnvironment.getExternalDataDir(packageName, userId),
-        ).sumOf { dir -> dir.walkBottomUp().filter { it.isFile }.sumOf { it.length() } }
+    /** null 은 측정 실패, 0은 실제 빈 공간이다. */
+    suspend fun usage(packageName: String, userId: Int): SpaceUsage? = withContext(Dispatchers.IO) {
+        try {
+            files(packageName, userId).measure { ensureActive() }
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            Log.w(TAG, "storage measurement failed", e)
+            null
+        }
     }
 }

@@ -50,6 +50,7 @@ fun BackupDialog(onDismiss: () -> Unit) {
     val scope = rememberCoroutineScope()
     var pending by remember { mutableStateOf<Pair<SpaceBackup.Backup, SpaceBackup.Plan>?>(null) }
     var busy by remember { mutableStateOf<String?>(null) }
+    fun progress(done: Int, total: Int) = app.getString(R.string.backup_restoring, done, total)
     fun toast(id: Int, vararg args: Any) = Toast.makeText(app, app.getString(id, *args), Toast.LENGTH_LONG).show()
 
     val save = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/json")) { uri: Uri? ->
@@ -115,11 +116,11 @@ fun BackupDialog(onDismiss: () -> Unit) {
             confirm = stringResource(R.string.backup_restore),
             onConfirm = {
                 pending = null
-                val total = plan.update.size + plan.create.size
-                busy = app.getString(R.string.backup_restoring, 0, total)
+                val total: Int = plan.update.size + plan.create.size
+                busy = progress(0, total)
                 // 되돌리는 중에 화면을 돌려도 끊기지 않게 앱 범위에서 (끊기면 일부만 만들어지고 링크 규칙·잠금이 빠진다)
                 AppGraph.appScope.launch {
-                    val r = AppGraph.repo.restore(plan, backup.rules) { d, t -> busy = app.getString(R.string.backup_restoring, d, t) }
+                    val r = AppGraph.repo.restore(plan, backup.rules) { d, t -> busy = progress(d, t) }
                     busy = null
                     if (r.error != null) toast(R.string.backup_restore_partial, r.error) else toast(R.string.backup_restored)
                     onDismiss()

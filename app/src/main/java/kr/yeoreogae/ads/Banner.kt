@@ -16,7 +16,10 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.platform.LocalLifecycleOwner
+import androidx.lifecycle.compose.LocalLifecycleOwner
+import androidx.compose.runtime.key
+import kr.yeoreogae.lock.AppLock
+import kr.yeoreogae.AppGraph
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.lifecycle.Lifecycle
@@ -41,7 +44,12 @@ import kr.yeoreogae.ui.theme.Yc
 fun AdBanner(unitId: String, modifier: Modifier = Modifier) {
     val ready by Ads.ready.collectAsStateWithLifecycle()
     val adFree by AdFree.enabled.collectAsStateWithLifecycle()
-    if (!ready || adFree || AdFree.isPersonalBuild) return
+    val locked by AppLock.locked.collectAsStateWithLifecycle()
+    if (!ready || adFree || locked || AdFree.isPersonalBuild) return
+
+    // 첫 공간을 생성한 직후에는 알림 권한 안내가 떠 있다. 첫 실행 성공까지 배너를 요청하지 않는다.
+    val spaces by AppGraph.repo.spaces.collectAsStateWithLifecycle()
+    if (spaces.none { it.lastUsedAt != null }) return
 
     val ctx = LocalContext.current
     var failed by remember(unitId) { mutableStateOf(false) }
@@ -49,8 +57,10 @@ fun AdBanner(unitId: String, modifier: Modifier = Modifier) {
 
     BoxWithConstraints(modifier.fillMaxWidth().background(Yc.Bg).padding(top = 8.dp)) {
         val width = maxWidth.value.toInt()
+        if (width < 320) return@BoxWithConstraints
         val size = remember(width) { AdSize.getCurrentOrientationAnchoredAdaptiveBannerAdSize(ctx, width) }
-        val view = remember(unitId, width) {
+        val lifecycle = LocalLifecycleOwner.current.lifecycle
+        val view = remember(unitId, width, lifecycle) {
             AdView(ctx).apply {
                 setAdSize(size)
                 adUnitId = unitId
@@ -63,7 +73,6 @@ fun AdBanner(unitId: String, modifier: Modifier = Modifier) {
                 loadAd(AdRequest.Builder().build())
             }
         }
-        val lifecycle = LocalLifecycleOwner.current.lifecycle
         DisposableEffect(view, lifecycle) {
             val obs = LifecycleEventObserver { _, e ->
                 when (e) {
@@ -77,7 +86,7 @@ fun AdBanner(unitId: String, modifier: Modifier = Modifier) {
         }
         // 광고가 오기 전에도 높이를 잡아 두어 화면이 밀리지 않게
         Box(Modifier.fillMaxWidth().height(size.height.dp), contentAlignment = Alignment.Center) {
-            AndroidView(factory = { view })
+            key(view) { AndroidView(factory = { view }) }
         }
     }
 }

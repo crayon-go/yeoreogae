@@ -74,9 +74,20 @@ data class Space(
 
         fun listFromJson(s: String): List<Space> {
             val arr = JSONArray(s)
-            // 한 항목이 깨져도 나머지 공간은 살린다
-            return (0 until arr.length()).mapNotNull { i ->
-                runCatching { fromJson(arr.getJSONObject(i)) }.onFailure { android.util.Log.e("Space", "bad entry $i", it) }.getOrNull()
+            // 일부만 읽고 저장하면 누락된 공간의 데이터가 새 공간에 재할당될 수 있다.
+            val ids = mutableSetOf<Long>()
+            val slots = mutableSetOf<Pair<Int, String>>()
+            return List(arr.length()) { i ->
+                val space = try {
+                    fromJson(arr.getJSONObject(i))
+                } catch (e: org.json.JSONException) {
+                    throw IllegalArgumentException("Unreadable space at index $i", e)
+                }
+                require(space.userId >= 0 && space.number > 0 && space.packageName.isNotBlank())
+                require(ids.add(space.id) && slots.add(space.userId to space.packageName)) {
+                    "Duplicate space at index $i"
+                }
+                space
             }
         }
     }
