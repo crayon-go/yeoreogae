@@ -1,0 +1,85 @@
+<en-US>
+• Pin up to three spaces to the top of the home screen.
+• Check app compatibility notes before creating a space.
+• Search fields stay above the keyboard in landscape mode.
+</en-US>
+<ko-KR>
+• 자주 쓰는 공간을 홈 상단에 최대 3개까지 고정할 수 있어요.
+• 공간을 만들기 전에 앱 호환성 안내를 확인할 수 있어요.
+• 가로 화면에서 검색할 때 키보드가 검색창을 가리지 않도록 개선했어요.
+</ko-KR>
+<ja-JP>
+• よく使うスペースをホームの上部に3つまで固定できます。
+• スペースを作成する前に、アプリの互換性に関する案内を確認できます。
+• 横向きでも検索欄がキーボードに隠れにくくなりました。
+</ja-JP>
+<zh-TW>
+• 可在首頁頂端釘選最多 3 個常用空間。
+• 建立空間前可查看應用程式相容性提示。
+• 改善橫向畫面中鍵盤遮住搜尋欄的問題。
+</zh-TW>
+<zh-HK>
+• 可在首頁頂端釘選最多 3 個常用空間。
+• 建立空間前可查看應用程式相容性提示。
+• 改善橫向畫面中鍵盤遮住搜尋欄的問題。
+</zh-HK>
+<es-419>
+• Fija hasta 3 espacios en la parte superior de la pantalla de inicio.
+• Consulta las notas de compatibilidad antes de crear un espacio.
+• Mejoramos la búsqueda en horizontal para que el teclado no tape el campo de búsqueda.
+</es-419>
+<es-ES>
+• Fija hasta 3 espacios en la parte superior de la pantalla de inicio.
+• Consulta las notas de compatibilidad antes de crear un espacio.
+• Mejoramos la búsqueda en horizontal para que el teclado no tape el campo de búsqueda.
+</es-ES>
+<es-US>
+• Fija hasta 3 espacios en la parte superior de la pantalla de inicio.
+• Consulta las notas de compatibilidad antes de crear un espacio.
+• Mejoramos la búsqueda en horizontal para que el teclado no tape el campo de búsqueda.
+</es-US>
+<pt-BR>
+• Fixe até 3 espaços no topo da tela inicial.
+• Consulte as informações de compatibilidade antes de criar um espaço.
+• Ajustamos a busca para que o teclado não cubra o campo no modo paisagem.
+</pt-BR>
+<de-DE>
+• Hefte bis zu 3 Bereiche oben auf der Startseite an.
+• Prüfe vor dem Erstellen eines Bereichs die Hinweise zur App-Kompatibilität.
+• Im Querformat bleibt das Suchfeld über der Tastatur sichtbar.
+</de-DE>
+<fr-FR>
+• Épinglez jusqu’à 3 espaces en haut de l’accueil.
+• Consultez les indications de compatibilité avant de créer un espace.
+• En mode paysage, le champ de recherche reste visible au-dessus du clavier.
+</fr-FR>
+<it-IT>
+• Fissa fino a 3 spazi in cima alla schermata principale.
+• Consulta le note sulla compatibilità prima di creare uno spazio.
+• In orizzontale, il campo di ricerca resta visibile sopra la tastiera.
+</it-IT>
+<ru-RU>
+• Закрепите до трёх пространств вверху главного экрана.
+• Перед созданием пространства можно проверить сведения о совместимости приложения.
+• В альбомной ориентации клавиатура больше не перекрывает поле поиска.
+</ru-RU>
+<id>
+• Sematkan hingga 3 ruang di bagian atas layar utama.
+• Periksa informasi kompatibilitas aplikasi sebelum membuat ruang.
+• Kolom pencarian tetap terlihat di atas keyboard dalam mode lanskap.
+</id>
+<vi>
+• Ghim tối đa 3 không gian lên đầu màn hình chính.
+• Xem thông tin tương thích của ứng dụng trước khi tạo không gian.
+• Ô tìm kiếm không còn bị bàn phím che khi xoay ngang màn hình.
+</vi>
+<th>
+• ปักหมุดพื้นที่ที่ใช้บ่อยไว้ด้านบนของหน้าหลักได้สูงสุด 3 พื้นที่
+• ดูข้อมูลความเข้ากันได้ของแอปก่อนสร้างพื้นที่
+• ปรับช่องค้นหาไม่ให้แป้นพิมพ์บังเมื่อใช้หน้าจอแนวนอน
+</th>
+<tr-TR>
+• Ana ekranın üst kısmına en fazla 3 alan sabitle.
+• Alan oluşturmadan önce uygulama uyumluluğu notlarına göz at.
+• Yatay modda klavyenin arama alanını kapatması sorunu giderildi.
+</tr-TR>
