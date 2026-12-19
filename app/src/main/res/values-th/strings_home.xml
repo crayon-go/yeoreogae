@@ -131,4 +131,6 @@
     <string name="home_stop_all_message">จะปิดแอปในทุกพื้นที่ที่กำลังทำงาน เพื่อประหยัดแบตเตอรี่และหน่วยความจำ การเข้าสู่ระบบและข้อมูลยังอยู่เหมือนเดิม</string>
     <string name="hours_earlier">%1$s: เร็วขึ้น 30 นาที</string>
     <string name="hours_later">%1$s: ช้าลง 30 นาที</string>
+    <string name="space_integrity_title">แอปนี้ใช้การตรวจสอบความปลอดภัยของ Google Play</string>
+    <string name="space_integrity_note">ในพื้นที่จะผ่านการตรวจสอบนี้ไม่ได้ จึงอาจเข้าสู่ระบบใหม่ไม่ได้ หรือแอปอาจออกจากระบบเมื่อตรวจสอบอีกครั้ง โปรดใช้บัญชีนี้ในแอปต้นฉบับ</string>
 </resources>

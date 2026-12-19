@@ -131,4 +131,6 @@
     <string name="home_stop_all_message">実行中のスペースのアプリをすべて終了し、バッテリーとメモリを節約します。ログインとデータはそのままです。</string>
     <string name="hours_earlier">%1$s：30分早める</string>
     <string name="hours_later">%1$s：30分遅らせる</string>
+    <string name="space_integrity_title">このアプリは Google Play のセキュリティ確認を使います</string>
+    <string name="space_integrity_note">スペースの中ではこの確認を通過できないため、新しくログインできなかったり、アプリが再確認したときにログアウトされたりすることがあります。このアカウントは元のアプリで使ってください。</string>
 </resources>

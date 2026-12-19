@@ -378,6 +378,12 @@ public class IActivityManagerProxy extends ClassInvocationStub {
                     (action != null && (
                         action.contains("expressintegrityservice") ||
                         action.contains("IntegrityService")));
+                // [여러개 추가] 무결성 확인을 시도한 공간 앱을 표시만 해 둔다 (요청은 그대로 보낸다: 공간 메뉴의 안내용)
+                if (isIntegrity || top.niunaijun.blackbox.fake.delegate.IntegrityUse.isIntegrityIntent(intent)) {
+                    top.niunaijun.blackbox.fake.delegate.IntegrityUse.mark(
+                            top.niunaijun.blackbox.app.BActivityThread.getUserId(),
+                            top.niunaijun.blackbox.app.BActivityThread.getAppPackageName());
+                }
                 // [여러개 수정] Play Integrity 토큰 중계(우회) 기능 비활성화
                 if (false && isIntegrity && connection != null) {
                     Slog.d(TAG, "Phase 2: Wrapping integrity service connection for bridge");

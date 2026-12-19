@@ -137,4 +137,6 @@
     <string name="home_stop_all_message">Die Apps in allen aktiven Bereichen werden geschlossen – das spart Akku und Speicher. Anmeldungen und Daten bleiben erhalten.</string>
     <string name="hours_earlier">%1$s: 30 Minuten früher</string>
     <string name="hours_later">%1$s: 30 Minuten später</string>
+    <string name="space_integrity_title">Diese App nutzt die Sicherheitsprüfung von Google Play</string>
+    <string name="space_integrity_note">In einem Bereich kann diese Prüfung nicht bestanden werden. Neue Anmeldungen können blockiert sein, und die App kann dich bei einer erneuten Prüfung abmelden. Nutze für dieses Konto die Original-App.</string>
 </resources>

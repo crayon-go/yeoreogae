@@ -151,6 +151,24 @@ fun SpaceActionSheet(space: Space, vm: HomeViewModel, onDismiss: () -> Unit, onT
             }
             VSpace(18.dp)
 
+            // ── 이 앱이 Google Play 무결성 확인을 쓰면 이유를 미리 알린다 (공간에서는 통과할 수 없고, 우회하지 않는다) ──
+            val integrity by androidx.compose.runtime.produceState(false, space.userId, space.packageName) {
+                value = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+                    kr.yeoreogae.engine.SpaceEngine.usesPlayIntegrity(space.packageName, space.userId)
+                }
+            }
+            if (integrity) {
+                Column(
+                    Modifier.padding(horizontal = 20.dp).fillMaxWidth()
+                        .background(Yc.Danger.copy(alpha = 0.07f), Ys.Row).padding(14.dp),
+                ) {
+                    Text(stringResource(R.string.space_integrity_title), style = Yt.Label.copy(color = Yc.Ink))
+                    VSpace(4.dp)
+                    Text(stringResource(R.string.space_integrity_note), style = Yt.Caption.copy(color = Yc.Ink))
+                }
+                VSpace(16.dp)
+            }
+
             // ── 빠른 동작 3개 ──
             Row(Modifier.padding(horizontal = 20.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 QuickAction(Icons.Rounded.OpenInNew, stringResource(R.string.home_open), primary = true, Modifier.weight(1f)) { close { vm.open(space, activity) } }

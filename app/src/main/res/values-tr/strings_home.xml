@@ -137,4 +137,6 @@
     <string name="home_stop_all_message">Çalışan tüm alanlardaki uygulamalar kapatılır; pil ve bellek tasarrufu sağlanır. Oturumlar ve veriler olduğu gibi kalır.</string>
     <string name="hours_earlier">%1$s: 30 dakika erken</string>
     <string name="hours_later">%1$s: 30 dakika geç</string>
+    <string name="space_integrity_title">Bu uygulama Google Play güvenlik denetimini kullanıyor</string>
+    <string name="space_integrity_note">Bir alanın içinde bu denetim geçilemez; bu yüzden yeni oturum açma engellenebilir ve uygulama yeniden denetlediğinde oturumunuzu kapatabilir. Bu hesap için orijinal uygulamayı kullanın.</string>
 </resources>

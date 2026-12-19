@@ -131,4 +131,6 @@
     <string name="home_stop_all_message">將關閉所有執行中空間內的應用程式，以節省電池與記憶體。登入狀態與資料都會保留。</string>
     <string name="hours_earlier">%1$s：提早 30 分鐘</string>
     <string name="hours_later">%1$s：延後 30 分鐘</string>
+    <string name="space_integrity_title">這個應用程式會使用 Google Play 安全性檢查</string>
+    <string name="space_integrity_note">在空間中無法通過這項檢查，因此可能無法重新登入，或在應用程式再次檢查時被登出。這個帳號請在原本的應用程式中使用。</string>
 </resources>

@@ -143,4 +143,6 @@
     <string name="home_stop_all_message">Le app di tutti gli spazi in esecuzione verranno chiuse per risparmiare batteria e memoria. Accessi e dati restano invariati.</string>
     <string name="hours_earlier">%1$s: 30 minuti prima</string>
     <string name="hours_later">%1$s: 30 minuti dopo</string>
+    <string name="space_integrity_title">Questa app usa il controllo di sicurezza di Google Play</string>
+    <string name="space_integrity_note">In uno spazio non può essere superato, quindi un nuovo accesso può essere bloccato e l\'app può disconnetterti quando ricontrolla. Usa l\'app originale per questo account.</string>
 </resources>

@@ -131,4 +131,6 @@
     <string name="home_stop_all_message">Aplikasi di semua ruang yang berjalan akan ditutup untuk menghemat baterai dan memori. Login dan data tetap seperti semula.</string>
     <string name="hours_earlier">%1$s: 30 menit lebih awal</string>
     <string name="hours_later">%1$s: 30 menit lebih lambat</string>
+    <string name="space_integrity_title">Aplikasi ini memakai pemeriksaan keamanan Google Play</string>
+    <string name="space_integrity_note">Pemeriksaan ini tidak bisa lolos di dalam ruang, jadi login baru bisa diblokir dan aplikasi bisa mengeluarkan Anda saat memeriksa lagi. Gunakan aplikasi asli untuk akun ini.</string>
 </resources>

@@ -143,4 +143,6 @@
     <string name="home_stop_all_message">Os apps de todos os espaços em execução serão fechados para economizar bateria e memória. Logins e dados continuam como estão.</string>
     <string name="hours_earlier">%1$s: 30 minutos antes</string>
     <string name="hours_later">%1$s: 30 minutos depois</string>
+    <string name="space_integrity_title">Este app usa a verificação de segurança do Google Play</string>
+    <string name="space_integrity_note">Dentro de um espaço ela não pode ser aprovada, então novos logins podem ser bloqueados e o app pode sair da sua conta ao verificar de novo. Use o app original para esta conta.</string>
 </resources>

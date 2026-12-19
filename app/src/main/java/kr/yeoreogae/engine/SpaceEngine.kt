@@ -17,6 +17,7 @@ import top.niunaijun.blackbox.BlackBoxCore
 import top.niunaijun.blackbox.core.env.BEnvironment
 import top.niunaijun.blackbox.core.system.ServiceManager
 import top.niunaijun.blackbox.core.system.notification.SpaceNotifications
+import top.niunaijun.blackbox.fake.delegate.IntegrityUse
 import top.niunaijun.blackbox.fake.delegate.PushRegistrations
 
 /**
@@ -181,6 +182,10 @@ object SpaceEngine {
         pm.clearPackage(packageName, userId)
     }
 
+    /** 이 공간 앱이 Google Play 무결성 확인을 시도한 적이 있는지 (있으면 공간에서 로그인이 막힐 수 있다) */
+    fun usesPlayIntegrity(packageName: String, userId: Int): Boolean =
+        runCatching { IntegrityUse.used(userId, packageName) }.getOrDefault(false)
+
     /** 마지막 앱이 아니면 같은 공간의 다른 앱과 채널을 유지한다. 실패하면 목록을 남겨 다시 시도할 수 있게 한다. */
     suspend fun delete(packageName: String, userId: Int, keepUser: Boolean = false) = maintenance {
         checkNotNull(BEnvironment.getExternalVirtualRoot())
@@ -191,6 +196,7 @@ object SpaceEngine {
         pm.uninstallPackageAsUser(packageName, userId)
         check(!pm.isInstalled(packageName, userId))
         SpaceNotifications.cancel(AppGraph.app, packageName, userId, false)
+        runCatching { IntegrityUse.clear(userId, packageName) }
         val dirs = if (keepUser) {
             listOf(
                 BEnvironment.getDataDir(packageName, userId),

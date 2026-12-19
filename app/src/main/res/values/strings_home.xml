@@ -137,4 +137,6 @@
     <string name="home_stop_all_message">The apps in all running spaces will be closed, saving battery and memory. Sign-ins and data stay as they are.</string>
     <string name="hours_earlier">%1$s: 30 minutes earlier</string>
     <string name="hours_later">%1$s: 30 minutes later</string>
+    <string name="space_integrity_title">This app uses Google Play\'s security check</string>
+    <string name="space_integrity_note">It can\'t pass inside a space, so new sign-ins may be blocked and the app may sign you out when it checks again. Use the original app for this account.</string>
 </resources>

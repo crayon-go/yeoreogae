@@ -174,7 +174,10 @@ public class IPackageManagerProxy extends BinderInvocationStub {
             try {
             String packageName = (String) args[0];
             int flags = MethodParameterUtils.toInt(args[1]);
-            
+            // [여러개 추가] 무결성 확인 라이브러리가 Play 스토어를 찾는 것이면 표시만 해 둔다 (결과는 바꾸지 않는다)
+            if ("com.android.vending".equals(packageName)) {
+                top.niunaijun.blackbox.fake.delegate.IntegrityUse.markIfCalledFromIntegrity();
+            }
             
             // For GMS and Play Store: return REAL system package info so signature check passes
             if ("com.google.android.gms".equals(packageName)
